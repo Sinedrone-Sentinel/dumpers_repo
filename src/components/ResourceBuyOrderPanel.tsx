@@ -11,6 +11,9 @@ import {
 } from '../config/resourceTypes'
 import { DEFAULT_STOCK_QUALITY, isNoQualityResource } from '../config/dfp'
 import {
+  DEFAULT_QUALITY,
+  DISMANTLED_QUALITY_LABEL,
+  DISMANTLED_STOCK_QUALITY,
   getDefaultBandQuality,
   getResourceBands,
   getQualityTier,
@@ -173,7 +176,7 @@ export default function ResourceBuyOrderPanel({
   const [bpSlotQualities, setBpSlotQualities] = useState<Record<number, number>>({})
   const [bpQty, setBpQty] = useState('1')
   const [resourceKey, setResourceKey] = useState('')
-  const [resQuality, setResQuality] = useState(String(DEFAULT_STOCK_QUALITY))
+  const [resQuality, setResQuality] = useState(String(DEFAULT_QUALITY))
   const [resQty, setResQty] = useState('1')
   const [resMax, setResMax] = useState('1')
   const [notes, setNotes] = useState('')
@@ -397,7 +400,7 @@ export default function ResourceBuyOrderPanel({
     } else if (resourceBands && resourceBands.length > 0) {
       setResQuality(String(getDefaultBandQuality(selectedResourceLabel)))
     } else {
-      setResQuality(String(DEFAULT_STOCK_QUALITY))
+      setResQuality(String(DEFAULT_QUALITY))
     }
   }, [resourceKey, selectedResNoQuality, resourceBands, selectedResourceLabel])
 
@@ -759,7 +762,10 @@ export default function ResourceBuyOrderPanel({
                     aria-label="Quality band"
                   >
                     {showPurchasedQuality && (
-                      <option value={PURCHASED_STOCK_QUALITY}>Purchased (Q0)</option>
+                      <>
+                        <option value={DISMANTLED_STOCK_QUALITY}>{DISMANTLED_QUALITY_LABEL}</option>
+                        <option value={PURCHASED_STOCK_QUALITY}>Purchased (Q0)</option>
+                      </>
                     )}
                     {resourceBands.map((bandValue, idx) => {
                       const tier = getQualityTier(bandValue)

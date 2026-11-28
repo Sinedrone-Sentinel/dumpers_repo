@@ -2,6 +2,8 @@ import React from 'react'
 import { SALVAGE_ORDER_MIN_QUALITY } from '../config/extraResources'
 import { stockQualityTiersForResource } from '../config/dfp'
 import {
+  DISMANTLED_QUALITY_LABEL,
+  DISMANTLED_STOCK_QUALITY,
   getDefaultBandQuality,
   getQualityTier,
   getQualityTierColor,
@@ -46,7 +48,10 @@ export default function ResourceQualitySelect({
         aria-label="Quality band"
       >
         {showPurchased && (
-          <option value={PURCHASED_STOCK_QUALITY}>Purchased (Q0)</option>
+          <>
+            <option value={DISMANTLED_STOCK_QUALITY}>{DISMANTLED_QUALITY_LABEL}</option>
+            <option value={PURCHASED_STOCK_QUALITY}>Purchased (Q0)</option>
+          </>
         )}
         {resourceBands.map((bandValue, idx) => {
           const tier = getQualityTier(bandValue)

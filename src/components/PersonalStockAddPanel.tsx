@@ -112,8 +112,8 @@ export default function PersonalStockAddPanel(props: PersonalStockAddPanelProps)
       <div>
         <h2 className="text-white font-medium text-sm">Add material stock</h2>
         <p className="text-slate-500 text-xs mt-1">
-          Create a card per resource and quality tier — Purchased (Q0) for store-bought refined
-          materials, Q0 for salvage (RMC, construction material), Q100–Q1000 for mined/refined ore.
+          Create a card per resource and quality tier — Dismantled: Q500 for materials returned by
+          dismantling a standard item, Purchased (Q0) for store-bought refined materials, Q0 for salvage (RMC, construction material), Q100–Q1000 for mined/refined ore.
           Use the buttons on each card to adjust in-game.{' '}
           <a
             href="/archive#dfp"

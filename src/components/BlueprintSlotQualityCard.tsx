@@ -3,6 +3,8 @@ import { resourceLabelClassName, resourceQuantityUnitLabel } from '../config/res
 import { slugifyResourceName } from '../lib/blueprintResources'
 import { clampSlotQuality, slotMinQuality } from '../lib/blueprintQuality'
 import {
+  DISMANTLED_QUALITY_LABEL,
+  DISMANTLED_STOCK_QUALITY,
   formatInventoryQualityLabel,
   formatStockAmount,
   getResourceBands,
@@ -89,7 +91,14 @@ export default function BlueprintSlotQualityCard({
   const craftResKey = craftResourceKey ?? slugifyResourceName(resourceName)
   const craftUnit = resourceQuantityUnitLabel(craftResKey)
   const minQuality = slotMinQuality(slot)
-  const craftQualityOptions = (craftAvailableQualities ?? []).filter((q) => q >= minQuality)
+  const craftQualityOptions = (craftAvailableQualities ?? [])
+    .filter((q) => q >= minQuality)
+    .sort(
+      (a, b) =>
+        Number(b === DISMANTLED_STOCK_QUALITY) - Number(a === DISMANTLED_STOCK_QUALITY) || a - b
+    )
+  const showDismantled = minQuality <= DISMANTLED_STOCK_QUALITY
+  const dismantledStock = ownedStock?.byQuality.get(DISMANTLED_STOCK_QUALITY)
   const bandStock = ownedStock && bands ? stockByBand(resourceName, ownedStock.byQuality) : null
   const indexedBands = (bands ?? []).map((bandValue, idx) => ({ bandValue, idx }))
   const allowedBands = indexedBands.filter(({ bandValue }) => bandValue >= minQuality)
@@ -181,7 +190,7 @@ export default function BlueprintSlotQualityCard({
                   value: q,
                   label: formatInventoryQualityLabel(craftResKey, q),
                   stockLabel:
-                    ownedStock && isBandedStockQuality(q)
+                    ownedStock && (isBandedStockQuality(q) || q === DISMANTLED_STOCK_QUALITY)
                       ? formatStockAmount(craftResKey, ownedStock.byQuality.get(q))
                       : undefined,
                 }))}
@@ -217,13 +226,27 @@ export default function BlueprintSlotQualityCard({
                 onChange={(q) => onQualityChange(slotIndex, q)}
                 ariaLabel={qualityDisplay === 'q-values' ? 'Quality' : 'Quality band'}
                 className="w-full min-w-0 sm:flex-1 px-2 py-1 text-sm font-mono"
-                options={pickableBands.map(({ bandValue, idx }) => ({
-                  value: bandValue,
-                  label:
-                    qualityDisplay === 'q-values' ? `Q${bandValue}` : `Band ${idx + 1}: Q${bandValue}`,
-                  className: getQualityTierColor(getQualityTier(bandValue)),
-                  stockLabel: bandStock ? formatStockAmount(craftResKey, bandStock[idx]) : undefined,
-                }))}
+                options={[
+                  ...(showDismantled
+                    ? [
+                        {
+                          value: DISMANTLED_STOCK_QUALITY,
+                          label: DISMANTLED_QUALITY_LABEL,
+                          className: getQualityTierColor(getQualityTier(DISMANTLED_STOCK_QUALITY)),
+                          stockLabel: ownedStock
+                            ? formatStockAmount(craftResKey, dismantledStock)
+                            : undefined,
+                        },
+                      ]
+                    : []),
+                  ...pickableBands.map(({ bandValue, idx }) => ({
+                    value: bandValue,
+                    label:
+                      qualityDisplay === 'q-values' ? `Q${bandValue}` : `Band ${idx + 1}: Q${bandValue}`,
+                    className: getQualityTierColor(getQualityTier(bandValue)),
+                    stockLabel: bandStock ? formatStockAmount(craftResKey, bandStock[idx]) : undefined,
+                  })),
+                ]}
               />
             ) : (
               <>

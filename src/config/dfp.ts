@@ -14,14 +14,15 @@ import { isNoQualityGameCommodity } from './gameCommodities'
 /** Public DFP UX constants only — formula lives in dfp-engine-private → public/dfp-engine.js */
 export const DFP_VERSION = '1.7.5-no-drop-runs'
 
-/** Q0 (purchased) = exactly Q500 in orders. Mined ores use game band thresholds (Band 1, 2, …). */
+/** Q0 = purchased stock (priced at the Q500 anchor). Mined ores use game band thresholds (Band 1, 2, …). */
 export const STOCK_QUALITY_TIERS: readonly number[] = [
   0,
   ...Array.from({ length: 10 }, (_, i) => (i + 1) * 100),
 ]
 
 export const ORDER_QUALITY_TIERS = STOCK_QUALITY_TIERS
-export const DEFAULT_STOCK_QUALITY = 500
+/** Purchased (Q0) — the saved value for store-bought stock and the fallback for a card with no quality. */
+export const DEFAULT_STOCK_QUALITY = 0
 /** Order sentinel — ammo listings do not pick a quality tier. */
 export const AMMO_ORDER_MIN_QUALITY = 0
 /** Material quality sent to engine for ammo crafts (Band 1 / game minQuality 1). */

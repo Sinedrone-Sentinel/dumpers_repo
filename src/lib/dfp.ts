@@ -1,8 +1,13 @@
 import { isSalvageResource } from '../config/extraResources'
 import { isHarvestResource, isWikeloItemResource } from '../config/resourceTypes'
-import { AMMO_ORDER_MIN_QUALITY } from '../config/dfp'
+import { AMMO_ORDER_MIN_QUALITY, isNoQualityResource } from '../config/dfp'
 import { slotQualitiesToParts } from './blueprintQuality'
-import { getResourceBands } from './qualityBands'
+import {
+  DISMANTLED_QUALITY_LABEL,
+  DISMANTLED_STOCK_QUALITY,
+  getResourceBands,
+  PURCHASED_STOCK_QUALITY,
+} from './qualityBands'
 import { ensureDfpEngine, getDfpEngine, isDfpEngineReady, type DfpEngineApi } from './dfpEngine'
 
 const MIN_SCU = 0.001
@@ -82,6 +87,10 @@ export function formatResourceOrderQualityLabel(
   if (isSalvageResource(resourceKey)) return 'Q0 (salvage)'
   if (isHarvestResource(resourceKey)) return 'Harvest'
   if (isWikeloItemResource(resourceKey)) return 'Wikelo item'
+  if (!isNoQualityResource(resourceKey)) {
+    if (minQuality === PURCHASED_STOCK_QUALITY) return 'Purchased (Q0)'
+    if (minQuality === DISMANTLED_STOCK_QUALITY) return DISMANTLED_QUALITY_LABEL
+  }
   return `Q${minQuality}`
 }
 

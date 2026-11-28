@@ -32,7 +32,7 @@ export const PAGE_GUIDES: ArchivePageGuide[] = [
       'Recoil Kick, Handling and Smoothness read the way the game shows them: the base is 0% and the final is the change from the gun\'s own recoil. Higher quality lowers Kick and raises Handling and Smoothness, and both show in green. Min Temperature shows red when the limit drops and green when it rises',
       'Ore pod blueprints show how many SCU the pod holds, and fuel nozzle blueprints show their hydrogen and quantum fuel flow per second, under Base Specifications',
       'A few recipes need a minimum material quality (e.g. Clearcut Module needs Q800 Iron and Copper). Those slots show **Min Q###** and only offer qualities at or above it — on Blueprints, Can Craft, Crafting Wishlist and WTS/WTB listings. Can Craft only counts stock that meets the minimum, and older saved recipes or listings below it show a **Below minimum quality** tag',
-      'When signed in, opening a material\'s Quality Band dropdown shows how much of that resource you hold in each band (e.g. 1.000scu, or whole units like 12 units for gems) from My Resources. Purchased (Q0) stock is not counted. The same amounts appear in the Can Craft blueprint view, following the selected location chip',
+      'When signed in, opening a material\'s Quality Band dropdown shows how much of that resource you hold in each band (e.g. 1.000scu, or whole units like 12 units for gems) from My Resources. Purchased (Q0) stock is not counted. **Dismantled: Q500** sits at the top of the list with its own amount. The same amounts appear in the Can Craft blueprint view, following the selected location chip',
       'Add a blueprint to your order draft from the detail view — continue on My Listings',
       'A gold treasure-chest mark on a blueprint card (and in the detail view) opens Loot Finder locations and relative rates when that item can drop at any tracked site — the mark updates when loot locations are added or removed, and only disappears when the item is no longer in any of them',
       '**RS Track** on a blueprint card or detail modal footer adds that blueprint\'s mineable ores to **Mining Tracker → RS Tracker** in one click — skips ores you already track',
@@ -134,6 +134,7 @@ export const PAGE_GUIDES: ArchivePageGuide[] = [
     details: [
       'Log quantities and quality levels of resources you\'ve collected',
       'Track store-purchased refined materials at Purchased (Q0)',
+      'Pick **Dismantled: Q500** (top of the quality list) for materials you got back from dismantling a standard item that has a matching blueprint. They count as Q500 for crafting and orders',
       'Track any hauled cargo from the game, not just crafting materials. Ship Ammunition (every size), countermeasures, Combat Supplies, MedGel, HLX99 Hyperprocessors and other trade goods are in the add search and are logged at Purchased (Q0). The list refreshes each game patch',
       '**Friends Resources** tab (next to My Resources) appears when you have at least one friend — pick a friend from the Members dropdown to browse their stock in a read-only list (search, quality, and location chips); you cannot edit their inventory',
       '**Can Craft** always uses only your My Resources — never a friend’s stock',
