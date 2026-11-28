@@ -45,6 +45,9 @@ export interface GuestTargetListData {
 
 export const GUEST_RESOURCES_STORAGE_KEY = 'dumpers_guest_resources'
 export const GUEST_GROUP_BLUEPRINT_VARIANTS_KEY = 'dumpers_guest_group_blueprint_variants'
+/** Set once guest stock saved before Dismantled: Q500 has had Purchased moved from 500 to 0. */
+export const GUEST_RESOURCE_QUALITY_VERSION_KEY = 'dumpers_guest_resource_quality_version'
+const GUEST_RESOURCE_QUALITY_VERSION = '1'
 /** Not part of the cache-version wipe — guest notes survive site updates. */
 export const GUEST_NOTEPAD_STORAGE_KEY = 'dumpers_guest_notepad'
 
@@ -136,6 +139,7 @@ export function clearAllGuestLocalData(): void {
   localStorage.removeItem(MINING_TRACKER_STORAGE_KEY)
   localStorage.removeItem('dumpers_mining_tracker_multiplier')
   localStorage.removeItem(GUEST_CACHE_VERSION_KEY)
+  localStorage.removeItem(GUEST_RESOURCE_QUALITY_VERSION_KEY)
 }
 
 /** Wipe legacy offline data and stamp v2. Returns true if a wipe occurred. */
@@ -302,8 +306,33 @@ export function writeGuestTargetIds(targetIds: Record<string, boolean>): void {
   stampGuestCacheVersion()
 }
 
+/** Purchased stock used to be saved as 500. Merge it into Q0 cards at the same location. */
+export function purchasedQualityToZero(entries: GuestResourceEntry[]): GuestResourceEntry[] {
+  const merged = new Map<string, GuestResourceEntry>()
+  for (const entry of entries) {
+    const quality = entry.quality === 500 ? 0 : entry.quality
+    const key = `${entry.resource_key}|${quality}|${(entry.note ?? '').trim().toLowerCase()}`
+    const existing = merged.get(key)
+    if (existing) existing.quantity += entry.quantity
+    else merged.set(key, { ...entry, quality })
+  }
+  return [...merged.values()]
+}
+
+function migrateGuestResourceQuality(): void {
+  if (localStorage.getItem(GUEST_RESOURCE_QUALITY_VERSION_KEY) === GUEST_RESOURCE_QUALITY_VERSION) return
+  const stored = safeParse<GuestResourceEntry[]>(localStorage.getItem(GUEST_RESOURCES_STORAGE_KEY), [])
+    .map((entry) => sanitizeResourceEntry(entry))
+    .filter((entry): entry is GuestResourceEntry => entry !== null)
+  if (stored.length > 0) {
+    localStorage.setItem(GUEST_RESOURCES_STORAGE_KEY, JSON.stringify(purchasedQualityToZero(stored)))
+  }
+  localStorage.setItem(GUEST_RESOURCE_QUALITY_VERSION_KEY, GUEST_RESOURCE_QUALITY_VERSION)
+}
+
 export function readGuestResources(): GuestResourceEntry[] {
   if (typeof localStorage === 'undefined') return []
+  migrateGuestResourceQuality()
   return safeParse<GuestResourceEntry[]>(localStorage.getItem(GUEST_RESOURCES_STORAGE_KEY), [])
     .map((entry) => sanitizeResourceEntry(entry))
     .filter((entry): entry is GuestResourceEntry => entry !== null)
@@ -315,6 +344,7 @@ export function writeGuestResources(entries: GuestResourceEntry[]): void {
     .map((entry) => sanitizeResourceEntry(entry))
     .filter((entry): entry is GuestResourceEntry => entry !== null)
   localStorage.setItem(GUEST_RESOURCES_STORAGE_KEY, JSON.stringify(valid))
+  localStorage.setItem(GUEST_RESOURCE_QUALITY_VERSION_KEY, GUEST_RESOURCE_QUALITY_VERSION)
   stampGuestCacheVersion()
 }
 

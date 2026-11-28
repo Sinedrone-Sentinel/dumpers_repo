@@ -43,6 +43,7 @@ const modules = [
   'src/config/dfp.ts',
   'src/config/resourceTypes.ts',
   'src/lib/qualityBands.ts',
+  'src/lib/localGuestCache.ts',
   'src/lib/bpWishlistDemand.ts',
   'src/lib/missionDisplay.ts',
   'src/lib/notepadText.ts',
@@ -2103,11 +2104,11 @@ const riccite = qualityBandsLib.stockByBand(
 )
 check(riccite.length === 8, 'band stock: one total per Riccite band')
 check(riccite[5] === 1.75, 'band stock: Q912 + Q905 add up in Band 6 (Q900-949)')
-check(riccite[1] === 1, 'band stock: mined Q512 lands in Band 2, Purchased (Q0) card is not counted')
+check(riccite[1] === 1, 'band stock: mined Q512 lands in Band 2, Dismantled (Q500) card is not counted')
 check(riccite[7] === 0.041, 'band stock: Q1000 lands in Band 8')
 check(
   [0, 2, 3, 4, 6].every((i) => riccite[i] === 0),
-  'band stock: Purchased (Q0) and Q0 cards never counted in any band',
+  'band stock: Dismantled (Q500) and Purchased (Q0) cards never counted in any band',
 )
 check(qualityBandsLib.stockByBand('Not A Resource', new Map([[700, 1]])).length === 0, 'band stock: unknown resource has no bands')
 check(qualityBandsLib.formatStockAmount('riccite', 0.041) === '0.041scu', 'stock label formats X.XXXscu')
@@ -2123,6 +2124,38 @@ check(
   qualityBandsLib.getResourceBandRanges('Quantanium')?.length ===
     qualityBandsLib.getResourceBands('Quantanium')?.length,
   'band ranges resolve through the same name aliases as band values',
+)
+check(qualityBandsLib.PURCHASED_STOCK_QUALITY === 0, 'Purchased stock is saved as Q0')
+check(qualityBandsLib.DISMANTLED_STOCK_QUALITY === 500, 'Dismantled stock is saved as a real Q500')
+check(
+  qualityBandsLib.formatInventoryQualityLabel('riccite', 0) === 'Purchased (Q0)' &&
+    qualityBandsLib.formatInventoryQualityLabel('riccite', 500) === 'Dismantled: Q500' &&
+    qualityBandsLib.formatInventoryQualityLabel('riccite', 912) === 'Q912',
+  'stock card labels: Purchased (Q0), Dismantled: Q500, mined Q',
+)
+check(
+  qualityBandsLib.formatInventoryQualityLabel('rmc', 0) === 'Q0 (salvage)',
+  'salvage Q0 keeps its own label',
+)
+const ricciteLedgerOptions = qualityBandsLib.getLedgerQualityOptions('riccite', 'Riccite')
+check(
+  ricciteLedgerOptions[0] === 500 && ricciteLedgerOptions[1] === 0,
+  'quality options list Dismantled: Q500 first, then Purchased (Q0), then bands',
+)
+check(!qualityBandsLib.isBandedStockQuality(500), 'Dismantled Q500 is not a band')
+check(!qualityBandsLib.isBandedStockQuality(0), 'Purchased Q0 is not a band')
+check(qualityBandsLib.resolveLedgerQuality('riccite', 'Riccite', 500) === 500, 'ledger keeps an exact Dismantled Q500')
+const guestCache = await import(pathToFileURL(path.join(outDir, 'localGuestCache.mjs')).href)
+const guestQualityFixed = guestCache.purchasedQualityToZero([
+  { resource_key: 'riccite', quantity: 3, quality: 500, note: 'Area18' },
+  { resource_key: 'riccite', quantity: 2, quality: 0, note: 'area18' },
+  { resource_key: 'riccite', quantity: 1, quality: 912, note: null },
+])
+check(
+  guestQualityFixed.length === 2 &&
+    guestQualityFixed.find((e) => e.quality === 0)?.quantity === 5 &&
+    !guestQualityFixed.some((e) => e.quality === 500),
+  'old guest Purchased stock at 500 merges into the Q0 card at the same location',
 )
 
 const wishlistDemand = await import(pathToFileURL(path.join(outDir, 'bpWishlistDemand.mjs')).href)

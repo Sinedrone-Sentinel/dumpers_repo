@@ -39,7 +39,7 @@ import {
   readGuestResources,
   writeGuestResources,
 } from '../lib/localGuestCache'
-import { formatInventoryQualityLabel } from '../lib/qualityBands'
+import { DISMANTLED_STOCK_QUALITY, formatInventoryQualityLabel } from '../lib/qualityBands'
 import { adjustInventoryQuantity, setInventoryQuantity, updateInventoryNote } from '../lib/operations'
 import type { InventoryScope } from '../lib/operations'
 import ResourceQuantityInput from '../components/ResourceQuantityInput'
@@ -300,7 +300,11 @@ export default function ResourceTrackerRoute() {
         seen.set(q, formatInventoryQualityLabel(card.resource_key, q))
       }
     }
-    return [...seen.entries()].sort((a, b) => a[0] - b[0])
+    return [...seen.entries()].sort(
+      (a, b) =>
+        Number(b[0] === DISMANTLED_STOCK_QUALITY) - Number(a[0] === DISMANTLED_STOCK_QUALITY) ||
+        a[0] - b[0]
+    )
   }, [stockCards])
 
   /**

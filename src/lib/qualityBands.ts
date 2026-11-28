@@ -13,8 +13,12 @@ import { isHarvestResource, isWholeUnitResource } from '../config/resourceTypes'
 import qualityBandsData from '../data/game-quality-bands.json'
 import { fromMilliScu, toMilliScu } from './resourceQuantity'
 
-/** Terminal-purchased stock — Q0 in UI maps to exactly Q500 for DFP (not a mined band). */
-export const PURCHASED_STOCK_QUALITY = 500
+/** Terminal-purchased stock (Q0). DFP prices it at the Q500 anchor. */
+export const PURCHASED_STOCK_QUALITY = 0
+
+/** Material returned by dismantling a standard item that has a matching blueprint. Not a band. */
+export const DISMANTLED_STOCK_QUALITY = 500
+export const DISMANTLED_QUALITY_LABEL = 'Dismantled: Q500'
 
 /**
  * Resource-specific quality bands (8 bands per resource)
@@ -92,9 +96,9 @@ export function getResourceBandRanges(
   return full?.bands?.map(({ start, end }) => ({ start, end }))
 }
 
-/** Mined/refined stock only — Purchased (Q0) and Q0-only cards never count toward a band. */
+/** Mined/refined stock only — Purchased (Q0), Dismantled (Q500) and Q0-only cards never count toward a band. */
 export function isBandedStockQuality(quality: number): boolean {
-  return quality > 0 && quality !== PURCHASED_STOCK_QUALITY
+  return quality > 0 && quality !== DISMANTLED_STOCK_QUALITY
 }
 
 /** Stock held per band (index-aligned with getResourceBands), summed in thousandths of SCU. */
@@ -218,7 +222,7 @@ export function supportsPurchasedQuality(resourceKey: string, label?: string): b
   return stockQualityTiersForResource(resourceKey, label).length > 1
 }
 
-/** Valid ledger/calculator quality values for a resource (Purchased Q0 + bands, or stock tiers). */
+/** Valid ledger/calculator quality values for a resource (Dismantled Q500 + Purchased Q0 + bands, or stock tiers). */
 export function getLedgerQualityOptions(resourceKey: string, resourceLabel: string): number[] {
   const tiers = stockQualityTiersForResource(resourceKey, resourceLabel)
   const selectedIsSalvage = tiers.length === 1 && tiers[0] === SALVAGE_ORDER_MIN_QUALITY
@@ -227,7 +231,10 @@ export function getLedgerQualityOptions(resourceKey: string, resourceLabel: stri
   const bands = getResourceBands(resourceLabel)
   const showPurchased = supportsPurchasedQuality(resourceKey, resourceLabel)
   if (bands && bands.length > 0) {
-    return [...(showPurchased ? [PURCHASED_STOCK_QUALITY] : []), ...bands]
+    return [
+      ...(showPurchased ? [DISMANTLED_STOCK_QUALITY, PURCHASED_STOCK_QUALITY] : []),
+      ...bands,
+    ]
   }
   return [...tiers]
 }
@@ -241,9 +248,6 @@ export function resolveLedgerQuality(
   const options = getLedgerQualityOptions(resourceKey, resourceLabel)
   if (options.includes(quality)) return quality
 
-  if (quality === PURCHASED_STOCK_QUALITY && options.includes(PURCHASED_STOCK_QUALITY)) {
-    return PURCHASED_STOCK_QUALITY
-  }
 
   const bands = getResourceBands(resourceLabel)
   if (bands && bands.length > 0) {
@@ -276,5 +280,6 @@ export function formatInventoryQualityLabel(resourceKey: string, quality: number
   if (isSalvageResource(resourceKey)) return 'Q0 (salvage)'
   if (isHarvestResource(resourceKey)) return 'Harvest'
   if (quality === PURCHASED_STOCK_QUALITY) return 'Purchased (Q0)'
+  if (quality === DISMANTLED_STOCK_QUALITY) return DISMANTLED_QUALITY_LABEL
   return `Q${quality}`
 }
