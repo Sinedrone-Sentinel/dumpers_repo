@@ -26,7 +26,6 @@ import ThemePreviewRoute from './ThemePreview.index'
 import AuthCallbackRoute from './AuthCallback.index'
 import PrivacyRoute from './Privacy.index'
 import ShipShopRoute from './ShipShop.index'
-import ShipRentalsRoute from './ShipRentals.index'
 import ExecutiveHangarRoute from './ExecutiveHangar.index'
 import LootFinderRoute from './LootFinder.index'
 import FlightProfileRoute from './FlightProfile.index'
@@ -243,13 +242,6 @@ const shipShopRoute = createRoute({
   component: ShipShopRoute,
 })
 
-const shipRentalsRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: '/ship-rentals',
-  component: ShipRentalsRoute,
-  beforeLoad: requireFeature('ship_rentals'),
-})
-
 
 const lootFinderRoute = createRoute({
   getParentRoute: () => rootRoute,
@@ -330,7 +322,6 @@ export const routeTree = rootRoute.addChildren([
   themePreviewRoute,
   authCallbackRoute,
   shipShopRoute,
-  shipRentalsRoute,
   lootFinderRoute,
   executiveHangarRoute,
   flightProfileRoute,

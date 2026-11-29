@@ -68,7 +68,7 @@ Crowdsourced prices and shop locations. Separate bakes, all offline-first — no
 | `npm run fetch-shop-item-index` | `shop-item-index.json` | UEX Lookup guns, armor, clothing, medpens, food, drinks, and plushies |
 | `npm run fetch-mining-gear-shops` | `mining-gear-shops.json` | Smart Cracker Advisor "where can I buy this head/module/gadget" |
 | `npm run fetch-ship-shop-shops` | `ship-shop-shops.json` | Fuzy's Ship Shop Where to Buy and cart (ships, components, weapons, racks, ordnance, gimbals) |
-| `npm run fetch-ship-rentals` | `ship-rentals.json` | Ship Rentals counters by system, the ships each rents, and rental prices |
+| `npm run fetch-ship-rentals` | `ship-rentals.json` | Fuzy's Ship Shop Where to Rent: counters by system, the ships each rents, and rental prices |
 
 ### Mining gear buy locations
 
@@ -98,7 +98,7 @@ These refreshes are **never** announced on the Updates ticker — prices and sto
 
 ### Ship rentals
 
-`fetch-ship-rentals.mjs` writes `src/data/ship-rentals.json`, grouped by system, then rental counter, then ship. The game files have the rental kiosks but not which ships each counter rents or the price, so this comes from UEX: `vehicles_rentals_prices_all` for prices and `terminals?type=vehicle_rent` for each counter's name and system. Ships join to `game-ships.json` the same way as the ship-shop bake. A ground vehicle with no game-ship match keeps its UEX name.
+`fetch-ship-rentals.mjs` writes `src/data/ship-rentals.json` for the Where to Rent modal in Fuzy's Ship Shop, grouped by system, then rental counter, then ship. The game files have the rental kiosks but not which ships each counter rents or the price, so this comes from UEX: `vehicles_rentals_prices_all` for prices and `terminals?type=vehicle_rent` for each counter's name and system. Ships join to `game-ships.json` the same way as the ship-shop bake. A ground vehicle with no game-ship match keeps its UEX name.
 
 Run it **every patch, after** `npm run parse-game-data`, next to `fetch-ship-shop-shops`. The bake fails if Stanton, Pyro, or Nyx comes back with no counters. Rental price refreshes are never announced on the Updates ticker.
 
@@ -200,7 +200,7 @@ When a new Star Citizen patch drops, follow these steps locally. The super-admin
      then `npm run copy-mining-advisor-catalog` and
      `npx supabase functions deploy mining-loadout-advisor`
    - **Every patch, after parse:** `npm run fetch-ship-shop-shops` — Fuzy's Ship Shop buy locations → `ship-shop-shops.json`. It must see the catalogs from step 2.
-   - **Every patch, after parse:** `npm run fetch-ship-rentals` — Ship Rentals counters and rental prices → `ship-rentals.json`. It joins to `game-ships.json` from step 2.
+   - **Every patch, after parse:** `npm run fetch-ship-rentals` — Fuzy's Where to Rent counters and rental prices → `ship-rentals.json`. It joins to `game-ships.json` from step 2.
    - **Every patch:** `npm run fetch-shop-item-index` — personal guns, armor, clothing, medpens, food, drinks, and plushies → `shop-item-index.json`. This feeds Where to buy and Add to cart.
 7. **DFP engine (required when blueprints changed):** in sibling **`dfp-engine-private`** → `npm run build`
    - Regenerates acquisition premiums for every reward blueprint, component metadata, commodity bases, and Wikelo ammo pricing from the parsed `game-blueprints.json`

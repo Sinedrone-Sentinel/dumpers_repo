@@ -80,7 +80,7 @@ const PATCH_DAY_STEPS: PatchDayStep[] = [
     step: 9,
     title: 'UEX ship shop buy locations',
     description:
-      'Every patch, after parse. Refresh Fuzy\'s Ship Shop Where to Buy and cart → ship-shop-shops.json, Ship Rentals counters and rental prices → ship-rentals.json, and personal shop icons (guns, armor, clothing, medpens, food, drinks, plushies) → shop-item-index.json. Those bakes plus the Loot Finder loot table are one set: $$$, cart, and the gold chest stay together. Joins the catalogs parse just wrote. Powered by UEX. Do not fold ship parts into the mining-gear bake. Price refreshes are never announced on the Updates ticker',
+      'Every patch, after parse. Refresh Fuzy\'s Ship Shop Where to Buy and cart → ship-shop-shops.json, Fuzy\'s Where to Rent counters and rental prices → ship-rentals.json, and personal shop icons (guns, armor, clothing, medpens, food, drinks, plushies) → shop-item-index.json. Those bakes plus the Loot Finder loot table are one set: $$$, cart, and the gold chest stay together. Joins the catalogs parse just wrote. Powered by UEX. Do not fold ship parts into the mining-gear bake. Price refreshes are never announced on the Updates ticker',
     commands: ['npm run fetch-ship-shop-shops', 'npm run fetch-ship-rentals', 'npm run fetch-shop-item-index'],
   },
   {

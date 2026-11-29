@@ -29,7 +29,6 @@ export const SEO_PRERENDER_PATHS = [
   '/commodity-lookup',
   '/shop-cart',
   '/ship-shop',
-  '/ship-rentals',
   '/loot-finder',
   '/executive-hangar',
   '/archive',
@@ -47,7 +46,6 @@ export const SEO_SITEMAP_PATHS = [
   '/commodity-lookup/',
   '/shop-cart/',
   '/ship-shop/',
-  '/ship-rentals/',
   '/loot-finder/',
   '/executive-hangar/',
   '/archive/',
@@ -116,12 +114,6 @@ const pages: Record<string, SeoPageConfig> = {
     description:
       "Build a Star Citizen ship loadout in Fuzy's Ship Shop, compare Pilot DPS and Burst DPS, and see where to buy the parts. Offline Mode keeps four builds in this browser.",
     canonicalPath: '/ship-shop/',
-  },
-  '/ship-rentals': {
-    title: "Ship Rentals | Dumper's Repo",
-    description:
-      'Every Star Citizen ship rental counter in Stanton, Pyro, and Nyx, the ships each one rents, and the rental price. Works signed out.',
-    canonicalPath: '/ship-rentals/',
   },
   '/loot-finder': {
     title: "Loot Finder | Dumper's Repo",
@@ -270,7 +262,6 @@ export function buildJsonLdGraph(): Record<string, unknown> {
           'Smart Cracker',
           'Flight Profile',
           "Fuzy's Ship Shop",
-          'Ship Rentals',
           'UEX Lookup',
           'Loot Finder',
           'Shopping Cart',

@@ -92,17 +92,10 @@ const FEATURES: FeatureCard[] = [
   },
   {
     title: "Fuzy's Ship Shop",
-    body: 'Build a ship loadout, compare Pilot DPS and Burst DPS, and see where to buy the parts. Sign in to save ships in My Hangar.',
+    body: 'Build a ship loadout, compare Pilot DPS and Burst DPS, see where to buy the parts, and find where to rent a ship. Sign in to save ships in My Hangar.',
     href: '/ship-shop',
     action: 'offline',
     cta: "Open Fuzy's Ship Shop offline →",
-  },
-  {
-    title: 'Ship Rentals',
-    body: 'Every ship rental counter in Stanton, Pyro, and Nyx, the ships each one rents, and the rental price.',
-    href: '/ship-rentals',
-    action: 'offline',
-    cta: 'Open Ship Rentals offline →',
   },
   {
     title: 'UEX Lookup',

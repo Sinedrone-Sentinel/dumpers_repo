@@ -118,7 +118,6 @@ function pathToTool(pathname: string): string | null {
   if (pathname.startsWith('/commodity-lookup')) return 'commodity_lookup'
   if (pathname.startsWith('/shop-cart')) return 'shop_cart'
   if (pathname.startsWith('/ship-shop')) return 'ship_shop'
-  if (pathname.startsWith('/ship-rentals')) return 'ship_rentals'
   if (pathname.startsWith('/loot-finder')) return 'loot_finder'
   if (pathname.startsWith('/executive-hangar')) return 'executive_hangar'
   if (pathname.startsWith('/orders')) return 'custom_orders'
@@ -280,7 +279,6 @@ export const ANALYTICS_TOOL_LABELS: Record<string, string> = {
   commodity_lookup: 'UEX Lookup',
   shop_cart: 'Shopping Cart',
   ship_shop: "Fuzy's Ship Shop",
-  ship_rentals: 'Ship Rentals',
   loot_finder: 'Loot Finder',
   executive_hangar: 'Executive Timer',
   custom_orders: 'My Listings',

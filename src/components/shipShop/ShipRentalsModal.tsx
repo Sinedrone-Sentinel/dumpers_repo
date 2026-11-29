@@ -1,12 +1,13 @@
 import { useMemo, useState } from 'react'
 import SiteTooltip from '../SiteTooltip'
 import { RENTAL_ATTRIBUTION, RENTAL_SYSTEMS, filterRentals } from '../../lib/shipRentals'
+import { ShopModalFrame } from './ShipShopCart'
 
 function shopKey(system: string, shop: string) {
   return `${system}|${shop}`
 }
 
-export default function ShipRentalsPage() {
+export default function ShipRentalsModal({ onClose }: { onClose: () => void }) {
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState<Set<string>>(() => new Set())
   const searching = query.trim().length > 0
@@ -22,32 +23,34 @@ export default function ShipRentalsPage() {
   }
 
   return (
-    <main className="site-shell relative z-10 px-4 py-8">
-      <div className="mx-auto w-full max-w-4xl">
-        <h1 className="site-page-title text-center">Ship Rentals</h1>
-        <p data-seo="tool-intro" className="mx-auto mt-3 max-w-2xl text-center text-sm leading-relaxed text-slate-300">
-          Every rental counter in each system, the ships it rents, and what each one costs.
-        </p>
-
-        <div className="mx-auto mt-6 max-w-md">
-          <input
-            type="search"
-            className="site-input w-full px-3 py-2"
-            placeholder="Search ships"
-            aria-label="Search ships"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-          />
+    <ShopModalFrame onClose={onClose}>
+      <div
+        className="site-modal-shell mt-16 flex max-h-[min(80dvh,calc(100dvh-6rem))] w-full max-w-3xl flex-col overflow-hidden p-4"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Where to rent"
+      >
+        <div className="mb-3 flex items-center gap-3">
+          <h3 className="min-w-0 flex-1 truncate text-base font-semibold text-white">Where to Rent</h3>
+          <button type="button" className="site-btn-ghost shrink-0 px-3 py-1 text-sm" aria-label="Close" onClick={onClose}>×</button>
         </div>
+        <input
+          type="search"
+          className="site-input mb-3 w-full shrink-0 px-3 py-2"
+          placeholder="Search ships"
+          aria-label="Search ships"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+        />
 
-        {systems.length === 0 ? (
-          <p className="site-empty mt-6 text-center">No rental counter has a ship by that name.</p>
-        ) : (
-          <div className="mt-6 space-y-6">
-            {systems.map((system) => (
+        <div data-shop-modal-scroll className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain">
+          {systems.length === 0 ? (
+            <p className="site-empty text-center">No rental counter has a ship by that name.</p>
+          ) : (
+            systems.map((system) => (
               <section key={system.name} className="site-section">
                 <header className="site-section-header flex items-baseline justify-between gap-3">
-                  <h2 className="text-lg font-semibold text-white">{system.name}</h2>
+                  <h4 className="text-base font-semibold text-white">{system.name}</h4>
                   <span className="site-hint text-xs">
                     {system.shops.length} {system.shops.length === 1 ? 'shop' : 'shops'}
                   </span>
@@ -98,12 +101,12 @@ export default function ShipRentalsPage() {
                   })}
                 </div>
               </section>
-            ))}
-          </div>
-        )}
+            ))
+          )}
+        </div>
 
-        <p className="site-hint mt-6 text-center text-xs">{RENTAL_ATTRIBUTION}</p>
+        <p className="site-hint mt-3 shrink-0 text-xs">{RENTAL_ATTRIBUTION}</p>
       </div>
-    </main>
+    </ShopModalFrame>
   )
 }

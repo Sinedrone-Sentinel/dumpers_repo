@@ -113,7 +113,6 @@ async function prerenderPath(browser, baseUrl, urlPath) {
     '/commodity-lookup',
     '/shop-cart',
     '/ship-shop',
-    '/ship-rentals',
     '/loot-finder',
     '/executive-hangar',
     '/archive',
