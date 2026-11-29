@@ -178,7 +178,7 @@ export function ShopBuyButtons({
         </button></SiteTooltip>
       )}
       {onRent && !icons && (
-        <SiteTooltip content="Rental counters by system, with each ship's rental price"><button type="button" className={`${CHIP} site-filter-selected-orange`} aria-label="Where to rent" onClick={onRent}>
+        <SiteTooltip content="Rental counters by system, with each ship's rental price"><button type="button" className={`${CHIP} site-filter-selected-tangerine`} aria-label="Where to rent" onClick={onRent}>
           Where to Rent
         </button></SiteTooltip>
       )}

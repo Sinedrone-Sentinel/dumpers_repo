@@ -84,6 +84,7 @@ export const siteFilter = {
   purple: 'site-filter-selected-purple',
   cyan: 'site-filter-selected-cyan',
   slate: 'site-filter-selected-slate',
+  tangerine: 'site-filter-selected-tangerine',
 } as const
 
 /** Nav */
