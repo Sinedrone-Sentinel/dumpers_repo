@@ -44,6 +44,8 @@ function normalizeDisplayKey(value: string): string {
 /** Extract catalog internalName from bp_craft file paths or return normalized key. */
 export function normalizeInternalKey(input: string): string {
   let normalized = input.replace(/\\/g, '/').trim().toLowerCase()
+  // Game.log sometimes logs the unlocalized key: @item_Name_<class> or @item_Name<class>.
+  normalized = normalized.replace(/^@?item_name_?/, '')
   if (normalized.endsWith(',p')) {
     normalized = normalized.slice(0, -2)
   }

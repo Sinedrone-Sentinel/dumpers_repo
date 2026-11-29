@@ -61,6 +61,7 @@ const modules = [
   'src/lib/starMapHighlight.ts',
   'src/lib/starMapLocationInfo.ts',
   'src/components/starMap/starMapPaint.ts',
+  'supabase/functions/_shared/blueprintResolver.ts',
 ]
 
 console.log('Unit tests: bundling modules...')
@@ -4412,5 +4413,21 @@ check(
     !protection.some((group) => /opening|interdiction/i.test(group.label)),
   'provide protection lists bomber waves and hides disabled waves',
 )
+
+const bpResolver = await import(pathToFileURL(path.join(outDir, 'blueprintResolver.mjs')).href)
+const bpLookup = JSON.parse(readFileSync(path.join(root, 'src/data/blueprint-name-lookup.json'), 'utf8'))
+const resolveBp = (input) => bpResolver.resolveBlueprintInput(input, {}, bpLookup)
+for (const [input, internalName] of [
+  ['@item_Name_omc_utility_heavy_core_01_03_01', 'omc_utility_heavy_core_01_03_01'],
+  ['@item_Name_qrt_utility_heavy_helmet_01_01_01', 'qrt_utility_heavy_helmet_01_01_01'],
+  ['@item_Namelbco_rifle_energy_01_mag', 'lbco_rifle_energy_01_mag'],
+  ['@item_Namelbco_rifle_energy_01_mr01', 'lbco_rifle_energy_01_mr01'],
+  ['item_Name_omc_utility_heavy_core_01_03_01,P', 'omc_utility_heavy_core_01_03_01'],
+  ['behr_rifle_ballistic_01', 'behr_rifle_ballistic_01'],
+  ['P4-AR Rifle', 'behr_rifle_ballistic_01'],
+]) {
+  const result = resolveBp(input)
+  check(result.ok && result.internalName === internalName, `blueprint resolver maps ${input}`)
+}
 
 console.log(`Unit tests: ${pass} passed`)
