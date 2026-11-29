@@ -927,6 +927,13 @@
     @apply bg-slate-800/90 text-slate-200 border border-slate-500/50;
   }
 
+  .site-filter-selected-tangerine {
+    @apply border;
+    background-color: rgba(255, 140, 26, 0.22);
+    color: #ffd29a;
+    border-color: rgba(255, 159, 41, 0.85);
+  }
+
   /* Hover shimmer sweep — v4 cannot @apply custom component classes; use shared selectors */
   .site-btn-shimmer,
   .site-btn-accent,
@@ -1061,6 +1068,12 @@
     box-shadow:
       0 0 10px rgba(148, 163, 184, 0.22),
       inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .site-filter-selected-tangerine {
+    box-shadow:
+      0 0 12px rgba(255, 150, 30, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
   }
 
   @media (prefers-reduced-motion: reduce) {
