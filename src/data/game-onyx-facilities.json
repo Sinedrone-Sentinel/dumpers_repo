@@ -1,0 +1,2161 @@
+{
+  "generatedAt": "2026-11-29T19:44:09.382Z",
+  "bodies": [
+    {
+      "id": "stanton1a",
+      "name": "Arial",
+      "label": "Stanton 1a",
+      "systemId": "stanton",
+      "systemName": "Stanton",
+      "navPointId": "stanton:arial",
+      "radiusM": 344500,
+      "omRadiusM": 501505
+    },
+    {
+      "id": "stanton1b",
+      "name": "Aberdeen",
+      "label": "Stanton 1b",
+      "systemId": "stanton",
+      "systemName": "Stanton",
+      "navPointId": "stanton:aberdeen",
+      "radiusM": 274000,
+      "omRadiusM": 400768
+    },
+    {
+      "id": "stanton1c",
+      "name": "Magda",
+      "label": "Stanton 1c",
+      "systemId": "stanton",
+      "systemName": "Stanton",
+      "navPointId": "stanton:magda",
+      "radiusM": 340833,
+      "omRadiusM": 496266
+    },
+    {
+      "id": "stanton1d",
+      "name": "Ita",
+      "label": "Stanton 1d",
+      "systemId": "stanton",
+      "systemName": "Stanton",
+      "navPointId": "stanton:ita",
+      "radiusM": 325000,
+      "omRadiusM": 473642
+    },
+    {
+      "id": "stanton2a",
+      "name": "Cellin",
+      "label": "Stanton 2a",
+      "systemId": "stanton",
+      "systemName": "Stanton",
+      "navPointId": "stanton:cellin",
+      "radiusM": 260333,
+      "omRadiusM": 381239
+    },
+    {
+      "id": "stanton2b",
+      "name": "Daymar",
+      "label": "Stanton 2b",
+      "systemId": "stanton",
+      "systemName": "Stanton",
+      "navPointId": "stanton:daymar",
+      "radiusM": 295167,
+      "omRadiusM": 431013
+    },
+    {
+      "id": "stanton2c",
+      "name": "Yela",
+      "label": "Stanton 2c",
+      "systemId": "stanton",
+      "systemName": "Stanton",
+      "navPointId": "stanton:yela",
+      "radiusM": 313000,
+      "omRadiusM": 456495
+    },
+    {
+      "id": "stanton3a",
+      "name": "Lyria",
+      "label": "Stanton 3a",
+      "systemId": "stanton",
+      "systemName": "Stanton",
+      "navPointId": "stanton:lyria",
+      "radiusM": 223000,
+      "omRadiusM": 327894
+    },
+    {
+      "id": "stanton3b",
+      "name": "Wala",
+      "label": "Stanton 3b",
+      "systemId": "stanton",
+      "systemName": "Stanton",
+      "navPointId": "stanton:wala",
+      "radiusM": 283833.344,
+      "omRadiusM": 414819
+    },
+    {
+      "id": "stanton4a",
+      "name": "Calliope",
+      "label": "Stanton 4a",
+      "systemId": "stanton",
+      "systemName": "Stanton",
+      "navPointId": "stanton:calliope",
+      "radiusM": 240333,
+      "omRadiusM": 352661
+    },
+    {
+      "id": "stanton4b",
+      "name": "Clio",
+      "label": "Stanton 4b",
+      "systemId": "stanton",
+      "systemName": "Stanton",
+      "navPointId": "stanton:clio",
+      "radiusM": 337167,
+      "omRadiusM": 491027
+    },
+    {
+      "id": "stanton4c",
+      "name": "Euterpe",
+      "label": "Stanton 4c",
+      "systemId": "stanton",
+      "systemName": "Stanton",
+      "navPointId": "stanton:euterpe",
+      "radiusM": 212833,
+      "omRadiusM": 313366
+    }
+  ],
+  "places": [
+    {
+      "bodyId": "stanton1a",
+      "name": "HDMS-Lathan",
+      "x": 339192.7,
+      "y": 33685.8,
+      "z": 55843.2
+    },
+    {
+      "bodyId": "stanton1a",
+      "name": "HDMS-Bezdek",
+      "x": 26735.4,
+      "y": -234697.7,
+      "z": 251505.2
+    },
+    {
+      "bodyId": "stanton1b",
+      "name": "HDMS-Anderson",
+      "x": -26950.1,
+      "y": 180220.8,
+      "z": 206879.1
+    },
+    {
+      "bodyId": "stanton1b",
+      "name": "Barton Flats Aid Shelter",
+      "x": 54340.8,
+      "y": 217120.5,
+      "z": -159881.1
+    },
+    {
+      "bodyId": "stanton1b",
+      "name": "HDMS-Norgaard",
+      "x": -141571.9,
+      "y": 195318.2,
+      "z": 132097.6
+    },
+    {
+      "bodyId": "stanton1c",
+      "name": "HDMS-Perlman",
+      "x": -140696,
+      "y": 287921.6,
+      "z": -116687.8
+    },
+    {
+      "bodyId": "stanton1c",
+      "name": "HDMS-Hahn",
+      "x": -147383.6,
+      "y": -292216.5,
+      "z": 95247.3
+    },
+    {
+      "bodyId": "stanton1d",
+      "name": "HDMS-Ryder",
+      "x": -175874.2,
+      "y": -263381.4,
+      "z": 73709.3
+    },
+    {
+      "bodyId": "stanton1d",
+      "name": "HDMS-Woodruff",
+      "x": 114792,
+      "y": 219661.1,
+      "z": 210466.6
+    },
+    {
+      "bodyId": "stanton2a",
+      "name": "Security Post Chilad",
+      "x": -223496.3,
+      "y": -115735,
+      "z": 66944.5
+    },
+    {
+      "bodyId": "stanton2a",
+      "name": "NT-999-XV",
+      "x": 146848.6,
+      "y": 135264.2,
+      "z": 167452.1
+    },
+    {
+      "bodyId": "stanton2a",
+      "name": "Security Post Birbari",
+      "x": -152438.1,
+      "y": -195542.4,
+      "z": 81448.5
+    },
+    {
+      "bodyId": "stanton2a",
+      "name": "Security Post Awala",
+      "x": 241707.6,
+      "y": 32955.7,
+      "z": 92301.2
+    },
+    {
+      "bodyId": "stanton2a",
+      "name": "Security Post Lespin",
+      "x": -214292.7,
+      "y": -149183.8,
+      "z": 4122.6
+    },
+    {
+      "bodyId": "stanton2a",
+      "name": "Mogote Aid Shelter",
+      "x": -198664.4,
+      "y": 50789.7,
+      "z": 160874.8
+    },
+    {
+      "bodyId": "stanton2a",
+      "name": "Security Post Criska",
+      "x": 252518.3,
+      "y": 62917.2,
+      "z": 13987.8
+    },
+    {
+      "bodyId": "stanton2a",
+      "name": "Security Post Dipur",
+      "x": 197594.3,
+      "y": 57562,
+      "z": -160055.4
+    },
+    {
+      "bodyId": "stanton2a",
+      "name": "Security Post Gandan",
+      "x": 43975.7,
+      "y": -179168,
+      "z": 184168.4
+    },
+    {
+      "bodyId": "stanton2a",
+      "name": "Security Post Pakote",
+      "x": 94224.2,
+      "y": -71326.6,
+      "z": 232358.8
+    },
+    {
+      "bodyId": "stanton2a",
+      "name": "Security Post Saktigar",
+      "x": 126781.4,
+      "y": -71927.7,
+      "z": 215953.6
+    },
+    {
+      "bodyId": "stanton2a",
+      "name": "Security Post Sharga",
+      "x": 102724.8,
+      "y": -55537.5,
+      "z": 233874.3
+    },
+    {
+      "bodyId": "stanton2a",
+      "name": "Security Post Kota",
+      "x": 67248.5,
+      "y": -95145.6,
+      "z": 232974.6
+    },
+    {
+      "bodyId": "stanton2a",
+      "name": "Ashburn Channel Aid Shelter",
+      "x": 3023.8,
+      "y": -257942.1,
+      "z": -37129.2
+    },
+    {
+      "bodyId": "stanton2a",
+      "name": "Terra Mills HydroFarm",
+      "x": 100136.9,
+      "y": 27700.7,
+      "z": 239024.4
+    },
+    {
+      "bodyId": "stanton2a",
+      "name": "Hickes Research Outpost",
+      "x": 3270.1,
+      "y": 13090.7,
+      "z": -260316
+    },
+    {
+      "bodyId": "stanton2a",
+      "name": "Tram & Myers Mining",
+      "x": -241164,
+      "y": 2396.4,
+      "z": -98700.2
+    },
+    {
+      "bodyId": "stanton2a",
+      "name": "Gallete Family Farms",
+      "x": -89471.1,
+      "y": 106716.8,
+      "z": 220041.1
+    },
+    {
+      "bodyId": "stanton2a",
+      "name": "Flanagan's Ravine Aid Shelter",
+      "x": -194282.4,
+      "y": 151722,
+      "z": 84996.7
+    },
+    {
+      "bodyId": "stanton2a",
+      "name": "Julep Ravine Aid Shelter",
+      "x": -111527.7,
+      "y": -56296.7,
+      "z": -228949.6
+    },
+    {
+      "bodyId": "stanton2b",
+      "name": "The Garden",
+      "x": -175970.1,
+      "y": 146722.5,
+      "z": 186025.5
+    },
+    {
+      "bodyId": "stanton2b",
+      "name": "Security Post Thaquray",
+      "x": -6981.3,
+      "y": -89665.4,
+      "z": 281360
+    },
+    {
+      "bodyId": "stanton2b",
+      "name": "Security Post Prashad",
+      "x": -223887.4,
+      "y": 65622.6,
+      "z": 180748.7
+    },
+    {
+      "bodyId": "stanton2b",
+      "name": "TPF",
+      "x": 37248.2,
+      "y": 203876.6,
+      "z": -209981.1
+    },
+    {
+      "bodyId": "stanton2b",
+      "name": "Security Post Moluto",
+      "x": 188858.1,
+      "y": 33746.4,
+      "z": -224162.9
+    },
+    {
+      "bodyId": "stanton2b",
+      "name": "Security Post Dawu",
+      "x": 138795.1,
+      "y": -259884.4,
+      "z": 18369.1
+    },
+    {
+      "bodyId": "stanton2b",
+      "name": "NT-999-XVI",
+      "x": 250895.1,
+      "y": 154055.3,
+      "z": -24262.7
+    },
+    {
+      "bodyId": "stanton2b",
+      "name": "Security Post Yafa",
+      "x": 150045.6,
+      "y": -250093.3,
+      "z": -48435.4
+    },
+    {
+      "bodyId": "stanton2b",
+      "name": "Security Post Menian",
+      "x": 119404.1,
+      "y": -263294.1,
+      "z": -62655.4
+    },
+    {
+      "bodyId": "stanton2b",
+      "name": "Security Post Erden",
+      "x": 114598,
+      "y": -269977.6,
+      "z": 32110
+    },
+    {
+      "bodyId": "stanton2b",
+      "name": "Security Post Reawick",
+      "x": 105286.6,
+      "y": -262019.4,
+      "z": -87861.6
+    },
+    {
+      "bodyId": "stanton2b",
+      "name": "Shubin Mining Facility SCD-1",
+      "x": 126025.2,
+      "y": -149581.5,
+      "z": 221253.3
+    },
+    {
+      "bodyId": "stanton2b",
+      "name": "Security Post Ulaga",
+      "x": 150880,
+      "y": -244523.1,
+      "z": -69994.8
+    },
+    {
+      "bodyId": "stanton2b",
+      "name": "Bountiful Harvest Hydroponics",
+      "x": 57552.3,
+      "y": -92267,
+      "z": -274246.4
+    },
+    {
+      "bodyId": "stanton2b",
+      "name": "Kudre Ore",
+      "x": 146617.2,
+      "y": -177093.3,
+      "z": -184862.3
+    },
+    {
+      "bodyId": "stanton2b",
+      "name": "Dunlow Ridge Aid Shelter",
+      "x": -51849.6,
+      "y": 280932,
+      "z": 75331.3
+    },
+    {
+      "bodyId": "stanton2b",
+      "name": "Wolf Point Aid Shelter",
+      "x": -4419.8,
+      "y": 279066.6,
+      "z": 95732.7
+    },
+    {
+      "bodyId": "stanton2b",
+      "name": "Eager Flats Aid Shelter",
+      "x": 200545.1,
+      "y": -104917.3,
+      "z": 190096.6
+    },
+    {
+      "bodyId": "stanton2b",
+      "name": "Tamdon Plains Aid Shelter",
+      "x": -138113.9,
+      "y": -24462.8,
+      "z": -259848.7
+    },
+    {
+      "bodyId": "stanton2b",
+      "name": "ArcCorp Mining Area 141",
+      "x": -18167,
+      "y": 180362.2,
+      "z": -232759.9
+    },
+    {
+      "bodyId": "stanton2b",
+      "name": "Security Post Tavan",
+      "x": 154634.7,
+      "y": -238234.2,
+      "z": -82130.8
+    },
+    {
+      "bodyId": "stanton2c",
+      "name": "Security Post Opal",
+      "x": 241072.9,
+      "y": 96291.3,
+      "z": -175019.2
+    },
+    {
+      "bodyId": "stanton2c",
+      "name": "Security Post Peska",
+      "x": 139436.9,
+      "y": 168322.8,
+      "z": 224701.7
+    },
+    {
+      "bodyId": "stanton2c",
+      "name": "Deakins Research Outpost",
+      "x": 231587,
+      "y": -210279.3,
+      "z": 13277.5
+    },
+    {
+      "bodyId": "stanton2c",
+      "name": "Benson Mining Outpost",
+      "x": 48998.1,
+      "y": -275606.3,
+      "z": -140136
+    },
+    {
+      "bodyId": "stanton2c",
+      "name": "Talarine Divide Aid Shelter",
+      "x": -21221.1,
+      "y": 310789.8,
+      "z": 30932.3
+    },
+    {
+      "bodyId": "stanton2c",
+      "name": "Afterlife",
+      "x": -254263.5,
+      "y": -153389.9,
+      "z": 99058
+    },
+    {
+      "bodyId": "stanton2c",
+      "name": "Nakamura Valley Aid Shelter",
+      "x": -275722.2,
+      "y": 124073.7,
+      "z": 81717.3
+    },
+    {
+      "bodyId": "stanton2c",
+      "name": "Kosso Basin Aid Shelter",
+      "x": -31289.5,
+      "y": -118130.2,
+      "z": 288314
+    },
+    {
+      "bodyId": "stanton2c",
+      "name": "Security Post Triolet",
+      "x": 121569.6,
+      "y": 151520.8,
+      "z": 245998.6
+    },
+    {
+      "bodyId": "stanton2c",
+      "name": "Utopia",
+      "x": -172.6,
+      "y": -1850.7,
+      "z": -313079.8
+    },
+    {
+      "bodyId": "stanton2c",
+      "name": "Aston Ridge Aid Shelter",
+      "x": 207943.9,
+      "y": 24050.6,
+      "z": -232784.6
+    },
+    {
+      "bodyId": "stanton2c",
+      "name": "Security Post Hasik",
+      "x": 208441.8,
+      "y": 95446.6,
+      "z": 213177.1
+    },
+    {
+      "bodyId": "stanton2c",
+      "name": "ArcCorp Mining Area 157",
+      "x": 6023,
+      "y": 222356.2,
+      "z": 220312.8
+    },
+    {
+      "bodyId": "stanton2c",
+      "name": "Security Post Moka",
+      "x": 187694.6,
+      "y": 136652.7,
+      "z": 210118.2
+    },
+    {
+      "bodyId": "stanton2c",
+      "name": "Security Post Wan",
+      "x": -208367.5,
+      "y": 53165.6,
+      "z": -227453.5
+    },
+    {
+      "bodyId": "stanton2c",
+      "name": "NT-999-XXII",
+      "x": 54564.8,
+      "y": 55938.8,
+      "z": -303343.9
+    },
+    {
+      "bodyId": "stanton2c",
+      "name": "Connor's",
+      "x": -139770.3,
+      "y": -254309.6,
+      "z": 118129.3
+    },
+    {
+      "bodyId": "stanton2c",
+      "name": "Security Post Klipra",
+      "x": 182520.1,
+      "y": 120862.5,
+      "z": 224067.7
+    },
+    {
+      "bodyId": "stanton2c",
+      "name": "Security Post Walvis",
+      "x": 102466.1,
+      "y": 162700.4,
+      "z": 246987.2
+    },
+    {
+      "bodyId": "stanton2c",
+      "name": "Security Post Iteke",
+      "x": 193746,
+      "y": 106799.7,
+      "z": 221442.8
+    },
+    {
+      "bodyId": "stanton3a",
+      "name": "Shubin Processing Facility SPAL-16",
+      "x": -40101.4,
+      "y": -66263.1,
+      "z": 209891.7
+    },
+    {
+      "bodyId": "stanton3a",
+      "name": "Launch Pad",
+      "x": -213839.9,
+      "y": -65162.7,
+      "z": 16507.9
+    },
+    {
+      "bodyId": "stanton3a",
+      "name": "ArcCorp Security Post 024",
+      "x": -199653.1,
+      "y": 7718.4,
+      "z": 101345.4
+    },
+    {
+      "bodyId": "stanton3a",
+      "name": "Shubin Processing Facility SPAL-7",
+      "x": 37913.8,
+      "y": -126142.2,
+      "z": 181386.7
+    },
+    {
+      "bodyId": "stanton3a",
+      "name": "Shubin Processing Facility SPAL-3",
+      "x": -208404.1,
+      "y": 11275.2,
+      "z": -81322.1
+    },
+    {
+      "bodyId": "stanton3a",
+      "name": "\"The Pit\"",
+      "x": 59094.3,
+      "y": 68115,
+      "z": 204996.6
+    },
+    {
+      "bodyId": "stanton3a",
+      "name": "Elsewhere",
+      "x": 207832.4,
+      "y": -67343.9,
+      "z": -50272.8
+    },
+    {
+      "bodyId": "stanton3a",
+      "name": "\"Wheeler's\"",
+      "x": -53369.5,
+      "y": -209899.7,
+      "z": -57123.4
+    },
+    {
+      "bodyId": "stanton3a",
+      "name": "ArcCorp Security Post 052",
+      "x": -161869.5,
+      "y": -68342.6,
+      "z": 138930.3
+    },
+    {
+      "bodyId": "stanton3a",
+      "name": "Buckets",
+      "x": -194038.5,
+      "y": -67996.8,
+      "z": -89479.9
+    },
+    {
+      "bodyId": "stanton3a",
+      "name": "Shubin Processing Facility SPAL-21",
+      "x": -19526.9,
+      "y": 13461.7,
+      "z": 222715.9
+    },
+    {
+      "bodyId": "stanton3a",
+      "name": "ArcCorp Security Post 042",
+      "x": -174728.7,
+      "y": -26066.5,
+      "z": 137582.8
+    },
+    {
+      "bodyId": "stanton3a",
+      "name": "Shubin Processing Facility SPAL-12",
+      "x": -173502.8,
+      "y": 124810.4,
+      "z": 66783.9
+    },
+    {
+      "bodyId": "stanton3a",
+      "name": "Shubin Processing Facility SPAL-9",
+      "x": 146676.4,
+      "y": -169035.5,
+      "z": 8340.5
+    },
+    {
+      "bodyId": "stanton3a",
+      "name": "Teddy's Playhouse",
+      "x": 95428.9,
+      "y": 160939.7,
+      "z": -122845.6
+    },
+    {
+      "bodyId": "stanton3a",
+      "name": "ArcCorp Security Post 045",
+      "x": -180818.1,
+      "y": -31263.1,
+      "z": 128529
+    },
+    {
+      "bodyId": "stanton3a",
+      "name": "ArcCorp Security Post 059",
+      "x": -21225.4,
+      "y": 142613.6,
+      "z": 171771.9
+    },
+    {
+      "bodyId": "stanton3a",
+      "name": "ArcCorp Security Post 038",
+      "x": -173070.3,
+      "y": 23745.3,
+      "z": 140530.4
+    },
+    {
+      "bodyId": "stanton3a",
+      "name": "ArcCorp Security Post 060",
+      "x": -17078.1,
+      "y": 142644.4,
+      "z": 172037.2
+    },
+    {
+      "bodyId": "stanton3a",
+      "name": "ArcCorp Security Post 011",
+      "x": -208537.2,
+      "y": 82098.5,
+      "z": 229.9
+    },
+    {
+      "bodyId": "stanton3a",
+      "name": "Shubin Mining Facility SAL-2",
+      "x": 150635.8,
+      "y": -53619.3,
+      "z": 156667.9
+    },
+    {
+      "bodyId": "stanton3a",
+      "name": "ArcCorp Security Post 033",
+      "x": -168833.2,
+      "y": 30067.7,
+      "z": 144403.5
+    },
+    {
+      "bodyId": "stanton3a",
+      "name": "ArcCorp Security Post 029",
+      "x": -182518,
+      "y": 27375.6,
+      "z": 127161.4
+    },
+    {
+      "bodyId": "stanton3a",
+      "name": "Shubin Mining Facility SAL-5",
+      "x": 98070,
+      "y": 78361,
+      "z": 185820.6
+    },
+    {
+      "bodyId": "stanton3a",
+      "name": "Loveridge Mineral Reserve",
+      "x": 181799.5,
+      "y": 128166.5,
+      "z": 24939.9
+    },
+    {
+      "bodyId": "stanton3a",
+      "name": "Humboldt Mines",
+      "x": 5310.7,
+      "y": -193818.5,
+      "z": -112544.8
+    },
+    {
+      "bodyId": "stanton3b",
+      "name": "Lost and Found",
+      "x": 62556.1,
+      "y": 114329.5,
+      "z": 251558.7
+    },
+    {
+      "bodyId": "stanton3b",
+      "name": "ArcCorp Security Post 111",
+      "x": 182515.8,
+      "y": 196264.8,
+      "z": -90067.9
+    },
+    {
+      "bodyId": "stanton3b",
+      "name": "Good Times Temple",
+      "x": -113299.7,
+      "y": 179510.2,
+      "z": 187365.8
+    },
+    {
+      "bodyId": "stanton3b",
+      "name": "ArcCorp Processing Center 115",
+      "x": -277356,
+      "y": 50110,
+      "z": 27880.1
+    },
+    {
+      "bodyId": "stanton3b",
+      "name": "ArcCorp Security Post 074",
+      "x": -236968.1,
+      "y": -152348.9,
+      "z": 26676.6
+    },
+    {
+      "bodyId": "stanton3b",
+      "name": "ArcCorp Security Post 066",
+      "x": -271897,
+      "y": -78901.6,
+      "z": 1436.1
+    },
+    {
+      "bodyId": "stanton3b",
+      "name": "ArcCorp Security Post 094",
+      "x": 68306.7,
+      "y": 274421.3,
+      "z": 13922
+    },
+    {
+      "bodyId": "stanton3b",
+      "name": "ArcCorp Security Post 092",
+      "x": 104306.8,
+      "y": 262594.8,
+      "z": 7222.8
+    },
+    {
+      "bodyId": "stanton3b",
+      "name": "ArcCorp Processing Center 123",
+      "x": 130624.3,
+      "y": -247520.6,
+      "z": 43128.6
+    },
+    {
+      "bodyId": "stanton3b",
+      "name": "ArcCorp Security Post 108",
+      "x": 65502.7,
+      "y": 249177.5,
+      "z": 117531
+    },
+    {
+      "bodyId": "stanton3b",
+      "name": "ArcCorp Security Post 089",
+      "x": 77120.9,
+      "y": 268302.7,
+      "z": 46800.8
+    },
+    {
+      "bodyId": "stanton3b",
+      "name": "ArcCorp Security Post 087",
+      "x": 207018.4,
+      "y": 193720.5,
+      "z": -16963.8
+    },
+    {
+      "bodyId": "stanton3b",
+      "name": "ArcCorp Security Post 101",
+      "x": 187506,
+      "y": 207716.4,
+      "z": -38281.9
+    },
+    {
+      "bodyId": "stanton3b",
+      "name": "ArcCorp Security Post 078",
+      "x": 176459,
+      "y": 219007.3,
+      "z": -27470.1
+    },
+    {
+      "bodyId": "stanton3b",
+      "name": "Shady Glen Farms",
+      "x": -20622.5,
+      "y": 268985.3,
+      "z": 87534.2
+    },
+    {
+      "bodyId": "stanton3b",
+      "name": "ArcCorp Mining Area 061",
+      "x": -21039.9,
+      "y": -247547.9,
+      "z": -132569.9
+    },
+    {
+      "bodyId": "stanton3b",
+      "name": "ArcCorp Mining Area 056",
+      "x": 116545.7,
+      "y": -50146.6,
+      "z": 253154.6
+    },
+    {
+      "bodyId": "stanton3b",
+      "name": "ArcCorp Mining Area 048",
+      "x": -178192.7,
+      "y": 97756.5,
+      "z": -196339.5
+    },
+    {
+      "bodyId": "stanton3b",
+      "name": "ArcCorp Mining Area 045",
+      "x": -282798.4,
+      "y": 14108,
+      "z": 10620.4
+    },
+    {
+      "bodyId": "stanton4a",
+      "name": "MT SecurityCenter 6EE-GVH-9",
+      "x": -153563.7,
+      "y": 183493.8,
+      "z": -21655.1
+    },
+    {
+      "bodyId": "stanton4a",
+      "name": "Shubin Processing Facility SPMC-5",
+      "x": -230045.6,
+      "y": 66603.7,
+      "z": 19440.9
+    },
+    {
+      "bodyId": "stanton4a",
+      "name": "MT SecurityCenter PLM-9YW-Q",
+      "x": -38499.2,
+      "y": 195145.3,
+      "z": -134641.9
+    },
+    {
+      "bodyId": "stanton4a",
+      "name": "Shubin Processing Facility SPMC-11",
+      "x": 72651.9,
+      "y": -187770,
+      "z": 131024.5
+    },
+    {
+      "bodyId": "stanton4a",
+      "name": "MT SecurityCenter FQ5-URX-8",
+      "x": -106028,
+      "y": 199821.5,
+      "z": -81201.8
+    },
+    {
+      "bodyId": "stanton4a",
+      "name": "MT SecurityCenter KWS-GPZ-5",
+      "x": -28243.3,
+      "y": 205477.8,
+      "z": -120901.9
+    },
+    {
+      "bodyId": "stanton4a",
+      "name": "Shubin Processing Facility SPMC-14",
+      "x": 228647.2,
+      "y": -21167.9,
+      "z": 71031.8
+    },
+    {
+      "bodyId": "stanton4a",
+      "name": "MT SecurityCenter DXC-25G-L",
+      "x": -124929.6,
+      "y": 202287.6,
+      "z": -33289.1
+    },
+    {
+      "bodyId": "stanton4a",
+      "name": "Shubin Processing Facility SPMC-10",
+      "x": -222947.3,
+      "y": -74155,
+      "z": -48946.1
+    },
+    {
+      "bodyId": "stanton4a",
+      "name": "MT SecurityCenter CTB-B3U-1",
+      "x": -142618.3,
+      "y": 191510.2,
+      "z": -28743.7
+    },
+    {
+      "bodyId": "stanton4a",
+      "name": "MT SecurityCenter H36-YBG-R",
+      "x": -68550.1,
+      "y": 206512.9,
+      "z": -101299.7
+    },
+    {
+      "bodyId": "stanton4a",
+      "name": "MT SecurityCenter JWB-D9L-4",
+      "x": -45161.1,
+      "y": 215401.4,
+      "z": -95894.7
+    },
+    {
+      "bodyId": "stanton4a",
+      "name": "Shubin Processing Facility SPMC-3",
+      "x": 239598.2,
+      "y": -11470,
+      "z": 8829.6
+    },
+    {
+      "bodyId": "stanton4a",
+      "name": "MT SecurityCenter VD9-87R-P",
+      "x": -489.5,
+      "y": 220693.9,
+      "z": -94335.1
+    },
+    {
+      "bodyId": "stanton4a",
+      "name": "Rayari Anvik Research Outpost",
+      "x": -184632.3,
+      "y": -127794.3,
+      "z": 84723.9
+    },
+    {
+      "bodyId": "stanton4a",
+      "name": "Shubin Mining Facility SMCa-6",
+      "x": 50066.4,
+      "y": 233437.3,
+      "z": 24935.5
+    },
+    {
+      "bodyId": "stanton4a",
+      "name": "Rayari Kaltag Research Outpost",
+      "x": 205267,
+      "y": 6260.8,
+      "z": -124485.4
+    },
+    {
+      "bodyId": "stanton4a",
+      "name": "Shubin Mining Facility SMCa-8",
+      "x": 160165.8,
+      "y": 168986.6,
+      "z": -58400.3
+    },
+    {
+      "bodyId": "stanton4b",
+      "name": "Rayari McGrath Research Outpost",
+      "x": -325904.2,
+      "y": -85713.4,
+      "z": -18786
+    },
+    {
+      "bodyId": "stanton4b",
+      "name": "Rayari Cantwell Research Outpost",
+      "x": -217174.8,
+      "y": 215278.4,
+      "z": 142842.3
+    },
+    {
+      "bodyId": "stanton4c",
+      "name": "Bud's Growery",
+      "x": 50173.3,
+      "y": -172259.2,
+      "z": 115270.9
+    }
+  ],
+  "facilities": [
+    {
+      "id": "s1a_asd_facility_001",
+      "code": "S1A1",
+      "name": "Onyx Facility S1A1",
+      "bodyId": "stanton1a",
+      "x": 130656.9,
+      "y": -243036.5,
+      "z": -207059.9
+    },
+    {
+      "id": "s1a_asd_facility_002",
+      "code": "S1A2",
+      "name": "Onyx Facility S1A2",
+      "bodyId": "stanton1a",
+      "x": 132035.4,
+      "y": 311316.7,
+      "z": 70006.2
+    },
+    {
+      "id": "s1a_asd_facility_003",
+      "code": "S1A3",
+      "name": "Onyx Facility S1A3",
+      "bodyId": "stanton1a",
+      "x": -241477.8,
+      "y": 162130.5,
+      "z": 186651.3
+    },
+    {
+      "id": "s1a_asd_facility_004",
+      "code": "S1A4",
+      "name": "Onyx Facility S1A4",
+      "bodyId": "stanton1a",
+      "x": -244435.4,
+      "y": -220397.3,
+      "z": 104248.1
+    },
+    {
+      "id": "s1a_asd_facility_005",
+      "code": "S1A5",
+      "name": "Onyx Facility S1A5",
+      "bodyId": "stanton1a",
+      "x": 301416.4,
+      "y": 1405,
+      "z": 168536.6
+    },
+    {
+      "id": "s1a_asd_facility_006",
+      "code": "S1A6",
+      "name": "Onyx Facility S1A6",
+      "bodyId": "stanton1a",
+      "x": -302533.4,
+      "y": -92754.3,
+      "z": -138020.3
+    },
+    {
+      "id": "s1a_asd_facility_007",
+      "code": "S1A7",
+      "name": "Onyx Facility S1A7",
+      "bodyId": "stanton1a",
+      "x": -295631.4,
+      "y": 178401.1,
+      "z": -5887.7
+    },
+    {
+      "id": "s1a_asd_facility_008",
+      "code": "S1A8",
+      "name": "Onyx Facility S1A8",
+      "bodyId": "stanton1a",
+      "x": 11777,
+      "y": 343887.5,
+      "z": 29717.5
+    },
+    {
+      "id": "s1a_asd_facility_009",
+      "code": "S1A9",
+      "name": "Onyx Facility S1A9",
+      "bodyId": "stanton1a",
+      "x": 224919.8,
+      "y": 138107.8,
+      "z": 222253
+    },
+    {
+      "id": "s1a_asd_facility_010",
+      "code": "S1A10",
+      "name": "Onyx Facility S1A10",
+      "bodyId": "stanton1a",
+      "x": 229023.4,
+      "y": -256766.9,
+      "z": -26961.7
+    },
+    {
+      "id": "s1b_asd_facility_001",
+      "code": "S1B1",
+      "name": "Onyx Facility S1B1",
+      "bodyId": "stanton1b",
+      "x": 234353.4,
+      "y": -131073,
+      "z": 58899.5
+    },
+    {
+      "id": "s1b_asd_facility_002",
+      "code": "S1B2",
+      "name": "Onyx Facility S1B2",
+      "bodyId": "stanton1b",
+      "x": 213758,
+      "y": 124261,
+      "z": 119737.4
+    },
+    {
+      "id": "s1b_asd_facility_003",
+      "code": "S1B3",
+      "name": "Onyx Facility S1B3",
+      "bodyId": "stanton1b",
+      "x": -119102.4,
+      "y": 246710.4,
+      "z": -25577
+    },
+    {
+      "id": "s1b_asd_facility_004",
+      "code": "S1B4",
+      "name": "Onyx Facility S1B4",
+      "bodyId": "stanton1b",
+      "x": -235996.6,
+      "y": -107176.1,
+      "z": -92353.1
+    },
+    {
+      "id": "s1b_asd_facility_005",
+      "code": "S1B5",
+      "name": "Onyx Facility S1B5",
+      "bodyId": "stanton1b",
+      "x": 3429.8,
+      "y": -251293.5,
+      "z": 112251.4
+    },
+    {
+      "id": "s1b_asd_facility_006",
+      "code": "S1B6",
+      "name": "Onyx Facility S1B6",
+      "bodyId": "stanton1b",
+      "x": -236120.7,
+      "y": 134305.3,
+      "z": 45387
+    },
+    {
+      "id": "s1b_asd_facility_007",
+      "code": "S1B7",
+      "name": "Onyx Facility S1B7",
+      "bodyId": "stanton1b",
+      "x": -202268.2,
+      "y": -185882.4,
+      "z": 14625.1
+    },
+    {
+      "id": "s1b_asd_facility_008",
+      "code": "S1B8",
+      "name": "Onyx Facility S1B8",
+      "bodyId": "stanton1b",
+      "x": -70285.9,
+      "y": 136108.9,
+      "z": -228353.4
+    },
+    {
+      "id": "s1b_asd_facility_009",
+      "code": "S1B9",
+      "name": "Onyx Facility S1B9",
+      "bodyId": "stanton1b",
+      "x": 57604.9,
+      "y": -259862,
+      "z": -69328.1
+    },
+    {
+      "id": "s1b_asd_facility_010",
+      "code": "S1B10",
+      "name": "Onyx Facility S1B10",
+      "bodyId": "stanton1b",
+      "x": 46855.3,
+      "y": -100029.6,
+      "z": 251831.4
+    },
+    {
+      "id": "s1c_asd_facility_001",
+      "code": "S1C1",
+      "name": "Onyx Facility S1C1",
+      "bodyId": "stanton1c",
+      "x": 189099.6,
+      "y": -11605.1,
+      "z": 283428.4
+    },
+    {
+      "id": "s1c_asd_facility_002",
+      "code": "S1C2",
+      "name": "Onyx Facility S1C2",
+      "bodyId": "stanton1c",
+      "x": 200466.2,
+      "y": 274658.5,
+      "z": -22454
+    },
+    {
+      "id": "s1c_asd_facility_003",
+      "code": "S1C3",
+      "name": "Onyx Facility S1C3",
+      "bodyId": "stanton1c",
+      "x": -273455.2,
+      "y": 135679,
+      "z": 152212.8
+    },
+    {
+      "id": "s1c_asd_facility_004",
+      "code": "S1C4",
+      "name": "Onyx Facility S1C4",
+      "bodyId": "stanton1c",
+      "x": -195873.7,
+      "y": -252334.9,
+      "z": -118837.2
+    },
+    {
+      "id": "s1c_asd_facility_005",
+      "code": "S1C5",
+      "name": "Onyx Facility S1C5",
+      "bodyId": "stanton1c",
+      "x": 34155.5,
+      "y": -246252.5,
+      "z": -233398.4
+    },
+    {
+      "id": "s1c_asd_facility_006",
+      "code": "S1C6",
+      "name": "Onyx Facility S1C6",
+      "bodyId": "stanton1c",
+      "x": -143798.5,
+      "y": -307799.1,
+      "z": -29790.3
+    },
+    {
+      "id": "s1c_asd_facility_007",
+      "code": "S1C7",
+      "name": "Onyx Facility S1C7",
+      "bodyId": "stanton1c",
+      "x": -8041.3,
+      "y": -156444.8,
+      "z": 303017.6
+    },
+    {
+      "id": "s1c_asd_facility_008",
+      "code": "S1C8",
+      "name": "Onyx Facility S1C8",
+      "bodyId": "stanton1c",
+      "x": -32110.5,
+      "y": 215939.1,
+      "z": -261765.3
+    },
+    {
+      "id": "s1c_asd_facility_009",
+      "code": "S1C9",
+      "name": "Onyx Facility S1C9",
+      "bodyId": "stanton1c",
+      "x": 290667.2,
+      "y": -177822.5,
+      "z": 11715.3
+    },
+    {
+      "id": "s1c_asd_facility_010",
+      "code": "S1C10",
+      "name": "Onyx Facility S1C10",
+      "bodyId": "stanton1c",
+      "x": 101831.7,
+      "y": -274673.6,
+      "z": 174613
+    },
+    {
+      "id": "s1d_asd_facility_001",
+      "code": "S1D1",
+      "name": "Onyx Facility S1D1",
+      "bodyId": "stanton1d",
+      "x": 86574.2,
+      "y": -186511.1,
+      "z": 251742.2
+    },
+    {
+      "id": "s1d_asd_facility_002",
+      "code": "S1D2",
+      "name": "Onyx Facility S1D2",
+      "bodyId": "stanton1d",
+      "x": 286935.6,
+      "y": -137699.4,
+      "z": 67341.6
+    },
+    {
+      "id": "s1d_asd_facility_003",
+      "code": "S1D3",
+      "name": "Onyx Facility S1D3",
+      "bodyId": "stanton1d",
+      "x": 280600.4,
+      "y": 113633.5,
+      "z": -118749.3
+    },
+    {
+      "id": "s1d_asd_facility_004",
+      "code": "S1D4",
+      "name": "Onyx Facility S1D4",
+      "bodyId": "stanton1d",
+      "x": -307404.2,
+      "y": 80573.5,
+      "z": 68729
+    },
+    {
+      "id": "s1d_asd_facility_005",
+      "code": "S1D5",
+      "name": "Onyx Facility S1D5",
+      "bodyId": "stanton1d",
+      "x": -155823.4,
+      "y": -251756,
+      "z": -135896
+    },
+    {
+      "id": "s1d_asd_facility_006",
+      "code": "S1D6",
+      "name": "Onyx Facility S1D6",
+      "bodyId": "stanton1d",
+      "x": -143308.5,
+      "y": -230603.9,
+      "z": 179541
+    },
+    {
+      "id": "s1d_asd_facility_007",
+      "code": "S1D7",
+      "name": "Onyx Facility S1D7",
+      "bodyId": "stanton1d",
+      "x": 3548.8,
+      "y": 325201.3,
+      "z": -4226.4
+    },
+    {
+      "id": "s1d_asd_facility_008",
+      "code": "S1D8",
+      "name": "Onyx Facility S1D8",
+      "bodyId": "stanton1d",
+      "x": -54895.6,
+      "y": 100329.4,
+      "z": 304342.8
+    },
+    {
+      "id": "s1d_asd_facility_009",
+      "code": "S1D9",
+      "name": "Onyx Facility S1D9",
+      "bodyId": "stanton1d",
+      "x": -30505.8,
+      "y": -276138.1,
+      "z": 169046.4
+    },
+    {
+      "id": "s1d_asd_facility_010",
+      "code": "S1D10",
+      "name": "Onyx Facility S1D10",
+      "bodyId": "stanton1d",
+      "x": -172102.5,
+      "y": -81732,
+      "z": 263174.3
+    },
+    {
+      "id": "s2a_asd_facility_001",
+      "code": "S2A1",
+      "name": "Onyx Facility S2A1",
+      "bodyId": "stanton2a",
+      "x": -21617.5,
+      "y": 260130.9,
+      "z": 7443.4
+    },
+    {
+      "id": "s2a_asd_facility_002",
+      "code": "S2A2",
+      "name": "Onyx Facility S2A2",
+      "bodyId": "stanton2a",
+      "x": 174259,
+      "y": -182968.3,
+      "z": 66966.9
+    },
+    {
+      "id": "s2a_asd_facility_003",
+      "code": "S2A3",
+      "name": "Onyx Facility S2A3",
+      "bodyId": "stanton2a",
+      "x": 20585.1,
+      "y": -80694.5,
+      "z": 246800.8
+    },
+    {
+      "id": "s2a_asd_facility_004",
+      "code": "S2A4",
+      "name": "Onyx Facility S2A4",
+      "bodyId": "stanton2a",
+      "x": 204694.9,
+      "y": -154661.5,
+      "z": -46140.6
+    },
+    {
+      "id": "s2a_asd_facility_005",
+      "code": "S2A5",
+      "name": "Onyx Facility S2A5",
+      "bodyId": "stanton2a",
+      "x": -19727.6,
+      "y": 257238.2,
+      "z": -37281.5
+    },
+    {
+      "id": "s2a_asd_facility_006",
+      "code": "S2A6",
+      "name": "Onyx Facility S2A6",
+      "bodyId": "stanton2a",
+      "x": -240992.8,
+      "y": 82895.6,
+      "z": -56455.7
+    },
+    {
+      "id": "s2a_asd_facility_007",
+      "code": "S2A7",
+      "name": "Onyx Facility S2A7",
+      "bodyId": "stanton2a",
+      "x": -58461.5,
+      "y": -231373.5,
+      "z": -104826.2
+    },
+    {
+      "id": "s2a_asd_facility_008",
+      "code": "S2A8",
+      "name": "Onyx Facility S2A8",
+      "bodyId": "stanton2a",
+      "x": -26608.6,
+      "y": -133673.5,
+      "z": 221949.3
+    },
+    {
+      "id": "s2a_asd_facility_009",
+      "code": "S2A9",
+      "name": "Onyx Facility S2A9",
+      "bodyId": "stanton2a",
+      "x": -138368.4,
+      "y": -165234.1,
+      "z": -146306.9
+    },
+    {
+      "id": "s2a_asd_facility_010",
+      "code": "S2A10",
+      "name": "Onyx Facility S2A10",
+      "bodyId": "stanton2a",
+      "x": 112741.7,
+      "y": -200818.6,
+      "z": -122751.1
+    },
+    {
+      "id": "s2b_asd_facility_001",
+      "code": "S2B1",
+      "name": "Onyx Facility S2B1",
+      "bodyId": "stanton2b",
+      "x": 242038.5,
+      "y": -168330,
+      "z": -13306.7
+    },
+    {
+      "id": "s2b_asd_facility_002",
+      "code": "S2B2",
+      "name": "Onyx Facility S2B2",
+      "bodyId": "stanton2b",
+      "x": -146445.5,
+      "y": -252667.7,
+      "z": 44455.8
+    },
+    {
+      "id": "s2b_asd_facility_003",
+      "code": "S2B3",
+      "name": "Onyx Facility S2B3",
+      "bodyId": "stanton2b",
+      "x": 252677.4,
+      "y": 55095.7,
+      "z": -142078.4
+    },
+    {
+      "id": "s2b_asd_facility_004",
+      "code": "S2B4",
+      "name": "Onyx Facility S2B4",
+      "bodyId": "stanton2b",
+      "x": 272333.7,
+      "y": -5632.4,
+      "z": 113682.8
+    },
+    {
+      "id": "s2b_asd_facility_005",
+      "code": "S2B5",
+      "name": "Onyx Facility S2B5",
+      "bodyId": "stanton2b",
+      "x": 122566.4,
+      "y": 39772.6,
+      "z": 265445
+    },
+    {
+      "id": "s2b_asd_facility_006",
+      "code": "S2B6",
+      "name": "Onyx Facility S2B6",
+      "bodyId": "stanton2b",
+      "x": -123044.4,
+      "y": 29224.4,
+      "z": 266653.5
+    },
+    {
+      "id": "s2b_asd_facility_007",
+      "code": "S2B7",
+      "name": "Onyx Facility S2B7",
+      "bodyId": "stanton2b",
+      "x": -119043.6,
+      "y": 242238.9,
+      "z": 119095.7
+    },
+    {
+      "id": "s2b_asd_facility_008",
+      "code": "S2B8",
+      "name": "Onyx Facility S2B8",
+      "bodyId": "stanton2b",
+      "x": -201410.8,
+      "y": 213094.6,
+      "z": -38568.3
+    },
+    {
+      "id": "s2b_asd_facility_009",
+      "code": "S2B9",
+      "name": "Onyx Facility S2B9",
+      "bodyId": "stanton2b",
+      "x": -230920.9,
+      "y": -116335.1,
+      "z": -141897.1
+    },
+    {
+      "id": "s2b_asd_facility_010",
+      "code": "S2B10",
+      "name": "Onyx Facility S2B10",
+      "bodyId": "stanton2b",
+      "x": -78437.3,
+      "y": -154694.4,
+      "z": 238719.4
+    },
+    {
+      "id": "s2c_asd_facility_001",
+      "code": "S2C1",
+      "name": "Onyx Facility S2C1",
+      "bodyId": "stanton2c",
+      "x": 301409.4,
+      "y": -76151.7,
+      "z": -38446.5
+    },
+    {
+      "id": "s2c_asd_facility_002",
+      "code": "S2C2",
+      "name": "Onyx Facility S2C2",
+      "bodyId": "stanton2c",
+      "x": 90220.2,
+      "y": 158834.9,
+      "z": -254335.4
+    },
+    {
+      "id": "s2c_asd_facility_003",
+      "code": "S2C3",
+      "name": "Onyx Facility S2C3",
+      "bodyId": "stanton2c",
+      "x": 300590.2,
+      "y": -58086.2,
+      "z": -65217.3
+    },
+    {
+      "id": "s2c_asd_facility_004",
+      "code": "S2C4",
+      "name": "Onyx Facility S2C4",
+      "bodyId": "stanton2c",
+      "x": 260357.8,
+      "y": 174724.6,
+      "z": 782.2
+    },
+    {
+      "id": "s2c_asd_facility_005",
+      "code": "S2C5",
+      "name": "Onyx Facility S2C5",
+      "bodyId": "stanton2c",
+      "x": 292851.5,
+      "y": 54679,
+      "z": 96090
+    },
+    {
+      "id": "s2c_asd_facility_006",
+      "code": "S2C6",
+      "name": "Onyx Facility S2C6",
+      "bodyId": "stanton2c",
+      "x": 120608.8,
+      "y": -279272.9,
+      "z": 74592.8
+    },
+    {
+      "id": "s2c_asd_facility_007",
+      "code": "S2C7",
+      "name": "Onyx Facility S2C7",
+      "bodyId": "stanton2c",
+      "x": 59965.7,
+      "y": -175196.8,
+      "z": 252382.5
+    },
+    {
+      "id": "s2c_asd_facility_008",
+      "code": "S2C8",
+      "name": "Onyx Facility S2C8",
+      "bodyId": "stanton2c",
+      "x": -233553.7,
+      "y": -205798.3,
+      "z": 33278.9
+    },
+    {
+      "id": "s2c_asd_facility_009",
+      "code": "S2C9",
+      "name": "Onyx Facility S2C9",
+      "bodyId": "stanton2c",
+      "x": -39650.8,
+      "y": -293908.7,
+      "z": -101617.6
+    },
+    {
+      "id": "s2c_asd_facility_010",
+      "code": "S2C10",
+      "name": "Onyx Facility S2C10",
+      "bodyId": "stanton2c",
+      "x": 200844.7,
+      "y": -199456.5,
+      "z": 134662.5
+    },
+    {
+      "id": "s3a_asd_facility_001",
+      "code": "S3A1",
+      "name": "Onyx Facility S3A1",
+      "bodyId": "stanton3a",
+      "x": -97228.6,
+      "y": 178894.2,
+      "z": -93370.3
+    },
+    {
+      "id": "s3a_asd_facility_002",
+      "code": "S3A2",
+      "name": "Onyx Facility S3A2",
+      "bodyId": "stanton3a",
+      "x": 51311.4,
+      "y": 207718,
+      "z": 65963.8
+    },
+    {
+      "id": "s3a_asd_facility_003",
+      "code": "S3A3",
+      "name": "Onyx Facility S3A3",
+      "bodyId": "stanton3a",
+      "x": -142859.3,
+      "y": -155280.6,
+      "z": -75232.1
+    },
+    {
+      "id": "s3a_asd_facility_004",
+      "code": "S3A4",
+      "name": "Onyx Facility S3A4",
+      "bodyId": "stanton3a",
+      "x": 147846.4,
+      "y": 11600.5,
+      "z": -167831.5
+    },
+    {
+      "id": "s3a_asd_facility_005",
+      "code": "S3A5",
+      "name": "Onyx Facility S3A5",
+      "bodyId": "stanton3a",
+      "x": 66941.9,
+      "y": -206797.4,
+      "z": 54819.5
+    },
+    {
+      "id": "s3a_asd_facility_006",
+      "code": "S3A6",
+      "name": "Onyx Facility S3A6",
+      "bodyId": "stanton3a",
+      "x": -165589,
+      "y": -135849,
+      "z": 65948.9
+    },
+    {
+      "id": "s3a_asd_facility_007",
+      "code": "S3A7",
+      "name": "Onyx Facility S3A7",
+      "bodyId": "stanton3a",
+      "x": -146744.2,
+      "y": 119636.3,
+      "z": 119669.4
+    },
+    {
+      "id": "s3a_asd_facility_008",
+      "code": "S3A8",
+      "name": "Onyx Facility S3A8",
+      "bodyId": "stanton3a",
+      "x": 160531.6,
+      "y": 147335.6,
+      "z": -51694.5
+    },
+    {
+      "id": "s3a_asd_facility_009",
+      "code": "S3A9",
+      "name": "Onyx Facility S3A9",
+      "bodyId": "stanton3a",
+      "x": 207781.1,
+      "y": 4431.1,
+      "z": 84102.8
+    },
+    {
+      "id": "s3a_asd_facility_010",
+      "code": "S3A10",
+      "name": "Onyx Facility S3A10",
+      "bodyId": "stanton3a",
+      "x": 66488.9,
+      "y": -53543,
+      "z": 206792.4
+    },
+    {
+      "id": "s3b_asd_facility_001",
+      "code": "S3B1",
+      "name": "Onyx Facility S3B1",
+      "bodyId": "stanton3b",
+      "x": 257179.1,
+      "y": 83640.6,
+      "z": -85751.1
+    },
+    {
+      "id": "s3b_asd_facility_002",
+      "code": "S3B2",
+      "name": "Onyx Facility S3B2",
+      "bodyId": "stanton3b",
+      "x": 263290.1,
+      "y": 30583,
+      "z": 97731.5
+    },
+    {
+      "id": "s3b_asd_facility_003",
+      "code": "S3B3",
+      "name": "Onyx Facility S3B3",
+      "bodyId": "stanton3b",
+      "x": -208159.2,
+      "y": -175715.2,
+      "z": -75123.8
+    },
+    {
+      "id": "s3b_asd_facility_004",
+      "code": "S3B4",
+      "name": "Onyx Facility S3B4",
+      "bodyId": "stanton3b",
+      "x": 23284.6,
+      "y": 269080.4,
+      "z": -85561.3
+    },
+    {
+      "id": "s3b_asd_facility_005",
+      "code": "S3B5",
+      "name": "Onyx Facility S3B5",
+      "bodyId": "stanton3b",
+      "x": -222502.5,
+      "y": -117275.9,
+      "z": 129046.4
+    },
+    {
+      "id": "s3b_asd_facility_006",
+      "code": "S3B6",
+      "name": "Onyx Facility S3B6",
+      "bodyId": "stanton3b",
+      "x": -81112.6,
+      "y": 265641.1,
+      "z": 55102
+    },
+    {
+      "id": "s3b_asd_facility_007",
+      "code": "S3B7",
+      "name": "Onyx Facility S3B7",
+      "bodyId": "stanton3b",
+      "x": -181405.2,
+      "y": 217827.5,
+      "z": 3825.1
+    },
+    {
+      "id": "s3b_asd_facility_008",
+      "code": "S3B8",
+      "name": "Onyx Facility S3B8",
+      "bodyId": "stanton3b",
+      "x": 197836.9,
+      "y": 170817.1,
+      "z": 108066
+    },
+    {
+      "id": "s3b_asd_facility_009",
+      "code": "S3B9",
+      "name": "Onyx Facility S3B9",
+      "bodyId": "stanton3b",
+      "x": 102283.9,
+      "y": -260065.5,
+      "z": -46491.1
+    },
+    {
+      "id": "s3b_asd_facility_010",
+      "code": "S3B10",
+      "name": "Onyx Facility S3B10",
+      "bodyId": "stanton3b",
+      "x": 249038,
+      "y": -108551.8,
+      "z": 82023.1
+    },
+    {
+      "id": "s4a_asd_facility_001",
+      "code": "S4A1",
+      "name": "Onyx Facility S4A1",
+      "bodyId": "stanton4a",
+      "x": 20562.5,
+      "y": -236173.5,
+      "z": -38637.1
+    },
+    {
+      "id": "s4a_asd_facility_002",
+      "code": "S4A2",
+      "name": "Onyx Facility S4A2",
+      "bodyId": "stanton4a",
+      "x": -169870.6,
+      "y": -120333.3,
+      "z": -119518
+    },
+    {
+      "id": "s4a_asd_facility_003",
+      "code": "S4A3",
+      "name": "Onyx Facility S4A3",
+      "bodyId": "stanton4a",
+      "x": -152877.3,
+      "y": 183939.3,
+      "z": 19942.4
+    },
+    {
+      "id": "s4a_asd_facility_004",
+      "code": "S4A4",
+      "name": "Onyx Facility S4A4",
+      "bodyId": "stanton4a",
+      "x": 166649.7,
+      "y": 108856.3,
+      "z": 134119.5
+    },
+    {
+      "id": "s4a_asd_facility_005",
+      "code": "S4A5",
+      "name": "Onyx Facility S4A5",
+      "bodyId": "stanton4a",
+      "x": 54002.1,
+      "y": 197775.5,
+      "z": -125600.2
+    },
+    {
+      "id": "s4a_asd_facility_006",
+      "code": "S4A6",
+      "name": "Onyx Facility S4A6",
+      "bodyId": "stanton4a",
+      "x": 175373.5,
+      "y": 157196.3,
+      "z": 46203.4
+    },
+    {
+      "id": "s4a_asd_facility_007",
+      "code": "S4A7",
+      "name": "Onyx Facility S4A7",
+      "bodyId": "stanton4a",
+      "x": 123779.5,
+      "y": 22665.1,
+      "z": -204403.7
+    },
+    {
+      "id": "s4a_asd_facility_008",
+      "code": "S4A8",
+      "name": "Onyx Facility S4A8",
+      "bodyId": "stanton4a",
+      "x": -168851.6,
+      "y": 94709.5,
+      "z": 141893
+    },
+    {
+      "id": "s4a_asd_facility_009",
+      "code": "S4A9",
+      "name": "Onyx Facility S4A9",
+      "bodyId": "stanton4a",
+      "x": -70647.5,
+      "y": 215374.4,
+      "z": 79466.4
+    },
+    {
+      "id": "s4a_asd_facility_010",
+      "code": "S4A10",
+      "name": "Onyx Facility S4A10",
+      "bodyId": "stanton4a",
+      "x": 58206.9,
+      "y": -116375.6,
+      "z": 201692.8
+    },
+    {
+      "id": "s4b_asd_facility_001",
+      "code": "S4B1",
+      "name": "Onyx Facility S4B1",
+      "bodyId": "stanton4b",
+      "x": 282771.8,
+      "y": -56655.9,
+      "z": 175755.7
+    },
+    {
+      "id": "s4b_asd_facility_002",
+      "code": "S4B2",
+      "name": "Onyx Facility S4B2",
+      "bodyId": "stanton4b",
+      "x": 236654.7,
+      "y": 198819.6,
+      "z": -136119.1
+    },
+    {
+      "id": "s4b_asd_facility_003",
+      "code": "S4B3",
+      "name": "Onyx Facility S4B3",
+      "bodyId": "stanton4b",
+      "x": -45021.8,
+      "y": 171130.9,
+      "z": -287405.3
+    },
+    {
+      "id": "s4b_asd_facility_004",
+      "code": "S4B4",
+      "name": "Onyx Facility S4B4",
+      "bodyId": "stanton4b",
+      "x": 22635.8,
+      "y": -312541.4,
+      "z": -125977
+    },
+    {
+      "id": "s4b_asd_facility_005",
+      "code": "S4B5",
+      "name": "Onyx Facility S4B5",
+      "bodyId": "stanton4b",
+      "x": -322132.7,
+      "y": 7142.2,
+      "z": 100787
+    },
+    {
+      "id": "s4b_asd_facility_006",
+      "code": "S4B6",
+      "name": "Onyx Facility S4B6",
+      "bodyId": "stanton4b",
+      "x": -219398.9,
+      "y": -243638.7,
+      "z": 78755.9
+    },
+    {
+      "id": "s4b_asd_facility_007",
+      "code": "S4B7",
+      "name": "Onyx Facility S4B7",
+      "bodyId": "stanton4b",
+      "x": -223533,
+      "y": -187640.5,
+      "z": 168903.3
+    },
+    {
+      "id": "s4b_asd_facility_008",
+      "code": "S4B8",
+      "name": "Onyx Facility S4B8",
+      "bodyId": "stanton4b",
+      "x": 8435.2,
+      "y": -310111.6,
+      "z": 132982.2
+    },
+    {
+      "id": "s4b_asd_facility_009",
+      "code": "S4B9",
+      "name": "Onyx Facility S4B9",
+      "bodyId": "stanton4b",
+      "x": 212356.5,
+      "y": -150513.6,
+      "z": -214498.3
+    },
+    {
+      "id": "s4b_asd_facility_010",
+      "code": "S4B10",
+      "name": "Onyx Facility S4B10",
+      "bodyId": "stanton4b",
+      "x": 141889.6,
+      "y": 253517.6,
+      "z": -171125.7
+    },
+    {
+      "id": "s4c_asd_facility_001",
+      "code": "S4C1",
+      "name": "Onyx Facility S4C1",
+      "bodyId": "stanton4c",
+      "x": 160522.7,
+      "y": 91377.4,
+      "z": 106406.4
+    },
+    {
+      "id": "s4c_asd_facility_002",
+      "code": "S4C2",
+      "name": "Onyx Facility S4C2",
+      "bodyId": "stanton4c",
+      "x": 173244.7,
+      "y": -115866.6,
+      "z": 44539.3
+    },
+    {
+      "id": "s4c_asd_facility_003",
+      "code": "S4C3",
+      "name": "Onyx Facility S4C3",
+      "bodyId": "stanton4c",
+      "x": -181436.8,
+      "y": -18239.3,
+      "z": 110768.4
+    },
+    {
+      "id": "s4c_asd_facility_004",
+      "code": "S4C4",
+      "name": "Onyx Facility S4C4",
+      "bodyId": "stanton4c",
+      "x": -105107,
+      "y": 171991.2,
+      "z": -69198.2
+    },
+    {
+      "id": "s4c_asd_facility_005",
+      "code": "S4C5",
+      "name": "Onyx Facility S4C5",
+      "bodyId": "stanton4c",
+      "x": -14829,
+      "y": -177808.2,
+      "z": -117055.2
+    },
+    {
+      "id": "s4c_asd_facility_006",
+      "code": "S4C6",
+      "name": "Onyx Facility S4C6",
+      "bodyId": "stanton4c",
+      "x": 187483.4,
+      "y": 100234.5,
+      "z": 16972.2
+    },
+    {
+      "id": "s4c_asd_facility_007",
+      "code": "S4C7",
+      "name": "Onyx Facility S4C7",
+      "bodyId": "stanton4c",
+      "x": 25725.2,
+      "y": 148921.7,
+      "z": -150201.9
+    },
+    {
+      "id": "s4c_asd_facility_008",
+      "code": "S4C8",
+      "name": "Onyx Facility S4C8",
+      "bodyId": "stanton4c",
+      "x": -128180.6,
+      "y": 122719.9,
+      "z": -118613.9
+    },
+    {
+      "id": "s4c_asd_facility_009",
+      "code": "S4C9",
+      "name": "Onyx Facility S4C9",
+      "bodyId": "stanton4c",
+      "x": -56776.5,
+      "y": 22985.3,
+      "z": 204417.6
+    },
+    {
+      "id": "s4c_asd_facility_010",
+      "code": "S4C10",
+      "name": "Onyx Facility S4C10",
+      "bodyId": "stanton4c",
+      "x": 8843.2,
+      "y": -210520.7,
+      "z": -33737.8
+    }
+  ]
+}

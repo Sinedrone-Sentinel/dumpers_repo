@@ -2,7 +2,7 @@ import { findBrowseMissionEntry } from './blueprintMissionRewards'
 
 const STORAGE_KEY = 'dumpers_repo_mission_tracker_ui_v1'
 
-export type MissionTrackerTopView = 'tracker' | 'browse'
+export type MissionTrackerTopView = 'tracker' | 'browse' | 'asd'
 export type BrowseSystem = 'stanton' | 'pyro' | 'nyx' | 'unknown'
 /** `rep`: highest rep award first, then title. `title`: A–Z, then rep award. */
 export type BrowseSortMode = 'rep' | 'title'
@@ -57,7 +57,7 @@ export function readMissionTrackerUiState(): MissionTrackerUiState {
   const browse = (parsed.browse && typeof parsed.browse === 'object' ? parsed.browse : {}) as Partial<BrowseMissionNavState>
 
   return {
-    topView: parsed.topView === 'browse' ? 'browse' : 'tracker',
+    topView: parsed.topView === 'browse' || parsed.topView === 'asd' ? parsed.topView : 'tracker',
     collapsedBlueprintIds: Array.isArray(parsed.collapsedBlueprintIds)
       ? parsed.collapsedBlueprintIds.filter((id): id is string => typeof id === 'string')
       : [],

@@ -16,6 +16,7 @@ import {
   getPoolsForBlueprint,
 } from '../lib/missionAcquisition'
 import BrowseMissionsView from '../components/BrowseMissionsView'
+import AsdFinderTab from '../components/missions/AsdFinderTab'
 import BpDumperCallout from '../components/bpDumper/BpDumperCallout'
 import MissionListingTags, { RewardSplitChips } from '../components/MissionListingTags'
 import { collectRewardSplitKinds } from '../lib/missionSplits'
@@ -23,7 +24,7 @@ import { readMissionTrackerUiState, writeMissionTrackerUiState, makeBrowseMissio
 import { setAnalyticsSubTool } from '../lib/analytics'
 import SiteTooltip from '../components/SiteTooltip'
 
-type ViewMode = 'tracker' | 'browse'
+type ViewMode = 'tracker' | 'browse' | 'asd'
 
 function MissionMetaLine({
   mission,
@@ -254,7 +255,7 @@ export default function TargetsRoute() {
   }, [viewMode, collapsedIds])
 
   useEffect(() => {
-    setAnalyticsSubTool(viewMode === 'browse' ? 'browse_missions' : 'my_tracker')
+    setAnalyticsSubTool(viewMode === 'browse' ? 'browse_missions' : viewMode === 'asd' ? 'asd_finder' : 'my_tracker')
   }, [viewMode])
 
   const toggleCollapsed = useCallback((id: string) => {
@@ -426,9 +427,19 @@ export default function TargetsRoute() {
         >
           Browse Missions
         </button>
+        <button
+          onClick={() => setViewMode('asd')}
+          className={`px-4 py-2 text-sm font-medium rounded-lg transition-colors site-btn-shimmer ${
+            viewMode === 'asd'
+              ? 'site-filter-selected-orange'
+              : 'text-slate-400 hover:text-white'
+          }`}
+        >
+          ASD Finder
+        </button>
       </div>
 
-      <BpDumperCallout />
+      {viewMode !== 'asd' && <BpDumperCallout />}
 
       {isGuest && viewMode === 'tracker' && (
         <div className="mb-4 site-banner-warn text-xs text-amber-200/90">
@@ -457,6 +468,8 @@ export default function TargetsRoute() {
           isOnTargetList={isOnTargetList}
         />
       )}
+
+      {viewMode === 'asd' && <AsdFinderTab />}
 
       {/* Tracker View */}
       {viewMode === 'tracker' && (

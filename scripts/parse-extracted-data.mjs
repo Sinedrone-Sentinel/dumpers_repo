@@ -25,6 +25,8 @@ import { parseSiteLoot } from './lib/parseSiteLoot.mjs'
 import { extractShipItemStats } from './lib/shipItemStats.mjs'
 import { parseNavSystems } from './lib/parseNavSystems.mjs'
 import { writeStarMaps } from './lib/parseStarMaps.mjs'
+import { writeOnyxFacilities } from './lib/parseOnyxFacilities.mjs'
+import { writePlaceSecurity } from './lib/parsePlaceSecurity.mjs'
 import {
   buildGuideToSpawnKeys,
   buildLocationAliases,
@@ -5509,6 +5511,33 @@ async function main() {
         )
       } catch (starErr) {
         console.log(`  ⚠ Star maps skipped: ${starErr instanceof Error ? starErr.message : starErr}`)
+      }
+      let onyxPlaces = []
+      try {
+        const onyx = writeOnyxFacilities({
+          extractedRoot: EXTRACTED_DATA,
+          localization,
+          outFile: join(OUTPUT_DIR, 'game-onyx-facilities.json'),
+        })
+        onyxPlaces = onyx.places
+        console.log(`  Onyx facilities: ${onyx.count}`)
+        if (onyx.unnamed.length) console.log(`  ⚠ Onyx slots with no name: ${onyx.unnamed.join(', ')}`)
+      } catch (onyxErr) {
+        console.log(`  ⚠ Onyx facilities skipped: ${onyxErr instanceof Error ? onyxErr.message : onyxErr}`)
+      }
+      try {
+        const caves = JSON.parse(readFileSync(join(OUTPUT_DIR, 'game-caves.json'), 'utf8'))
+        const security = writePlaceSecurity({
+          extractedRoot: EXTRACTED_DATA,
+          localization,
+          anchorNames: [...caves.places, ...onyxPlaces].map((place) => place.name),
+          outFile: join(OUTPUT_DIR, 'game-place-security.json'),
+        })
+        console.log(
+          `  Place security: ${security.hostileCount} hostile anchors, ${security.unmatched.length} with no security network`
+        )
+      } catch (secErr) {
+        console.log(`  ⚠ Place security skipped: ${secErr instanceof Error ? secErr.message : secErr}`)
       }
     } catch (err) {
       console.log(`  ⚠ Nav map skipped: ${err instanceof Error ? err.message : err}`)
