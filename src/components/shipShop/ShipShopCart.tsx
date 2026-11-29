@@ -148,6 +148,7 @@ export function ShopBuyButtons({
   icons,
   hideWhere,
   onWhere,
+  onRent,
   onAdd,
   onAddBuild,
   onViewCart,
@@ -162,6 +163,7 @@ export function ShopBuyButtons({
   /** Unsold point-defense parts have no shop page to open. */
   hideWhere?: boolean
   onWhere: () => void
+  onRent?: () => void
   onAdd: () => void
   onAddBuild?: () => void
   onViewCart?: () => void
@@ -173,6 +175,11 @@ export function ShopBuyButtons({
       {!hideWhere && (
         <SiteTooltip content={forSale ? 'Where to buy' : 'Not sold in a shop'}><button type="button" className={icons ? `${LINE_ICON} text-xs font-bold text-red-400` : `${CHIP} site-filter-selected-red`} disabled={!forSale} aria-label="Where to buy" onClick={onWhere}>
           {icons ? '$$$' : 'Where to Buy'}
+        </button></SiteTooltip>
+      )}
+      {onRent && !icons && (
+        <SiteTooltip content="Rental counters by system, with each ship's rental price"><button type="button" className={`${CHIP} site-filter-selected-orange`} aria-label="Where to rent" onClick={onRent}>
+          Where to Rent
         </button></SiteTooltip>
       )}
       <SiteTooltip content={canAdd ? 'Add to cart' : 'Not sold in a shop'}><button type="button" className={icons ? `${LINE_ICON} text-green-400` : `${CHIP} site-filter-selected-green`} disabled={!canAdd} aria-label="Add to cart" onClick={onAdd}>

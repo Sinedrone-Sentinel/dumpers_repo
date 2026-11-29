@@ -71,6 +71,7 @@ import { supabase } from '../../lib/supabase'
 import { defaultShipShopLoadouts, deleteShipShopFrakenFit, fetchFrakenCanSave, fetchShipShopFrakenFit, fetchShipShopFrakenShipIds, fetchShipShopLoadouts, readGuestShipShopStore, saveShipShopFrakenFit, saveShipShopLoadouts, shipShopStoreHasShip, clearGuestShipShopStore, writeGuestShipShopStore, type FrakenFit } from '../../lib/shipShopOps'
 import { isForSale, listingsFor, partListings, shipListings, showPartWhereToBuy, type ShopListing } from '../../lib/shipShopShops'
 import { ShopBuyButtons, ShopCartModal, ShopModalFrame, ShopQtyModal, ShopWhereModal } from './ShipShopCart'
+import ShipRentalsModal from './ShipRentalsModal'
 import BlueprintLootLocations from '../BlueprintLootLocations'
 import SiteTooltip from '../SiteTooltip'
 import WebhookCue from '../WebhookCue'
@@ -624,6 +625,7 @@ export default function ShipShopPage() {
     | { mode: 'where'; title: string; listings: ShopListing[]; entityClass?: string }
     | { mode: 'qty'; title: string; id: string; lineKind: 'ship' | 'part'; crafted?: boolean; qualities?: Record<number, number> }
     | { mode: 'cart' }
+    | { mode: 'rent' }
   >(null)
   const [expanded, setExpanded] = useState<Set<string>>(() => new Set())
   const [viewingFraken, setViewingFraken] = useState(false)
@@ -1098,6 +1100,7 @@ export default function ShipShopPage() {
                 showBuild
                 cartCount={shopCart.reduce((sum, line) => sum + line.qty, 0)}
                 onWhere={() => setShopModal({ mode: 'where', title: ship.displayName, listings: shipListings(ship.id) })}
+                onRent={() => setShopModal({ mode: 'rent' })}
                 onAdd={() => setShopModal({ mode: 'qty', title: ship.displayName, id: ship.id, lineKind: 'ship' })}
                 onAddBuild={() => {
                   const cart: ShopCartLine[] = []
@@ -1536,6 +1539,7 @@ export default function ShipShopPage() {
           onClose={() => setShopModal(null)}
         />
       )}
+      {shopModal?.mode === 'rent' && <ShipRentalsModal onClose={() => setShopModal(null)} />}
       {shopModal?.mode === 'qty' && (
         <ShopQtyModal
           title={shopModal.title}

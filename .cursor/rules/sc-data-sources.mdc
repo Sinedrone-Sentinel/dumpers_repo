@@ -50,6 +50,7 @@ Crowdsourced. Always **baked** by a script — never called at runtime, with one
 - UEX Lookup guns, armor, clothing, medpens, food, drinks, and plushies (Where to buy / cart) — `npm run fetch-shop-item-index` every patch, with the loot bake and the ship-shop bake
 - Smart Cracker Advisor mining-gear buy locations — `npm run fetch-mining-gear-shops`
 - Fuzy's Ship Shop Where to Buy (ships, components, weapons, racks, ordnance, gimbals) — `npm run fetch-ship-shop-shops` after `npm run parse-game-data` on patch day
+- Fuzy's Ship Shop Where to Rent (rental counters, rented ships, and rental prices) — `npm run fetch-ship-rentals` every patch, after `npm run parse-game-data`, next to the ship-shop bake. The game files have the rental kiosks but not the list or the prices. Never ticker a rental refresh.
 
 The gear bake is **mining heads, modules and gadgets only** (UEX categories 28/29/30, all flagged `is_mining`). Do not widen it to armour, ammo, food, personal weapons or ships — the Advisor is a mining loadout tool and must have no data to answer those. Join to game data on **Star Citizen uuid**; uuids are stripped before the Advisor prompt.
 
