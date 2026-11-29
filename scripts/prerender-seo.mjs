@@ -105,14 +105,13 @@ async function prerenderPath(browser, baseUrl, urlPath) {
   const target = `${baseUrl}${urlPath === '/' ? '/' : urlPath}`
   await page.goto(target, { waitUntil: 'networkidle', timeout: 120_000 })
 
-  // Mining Tracker has no intro paragraph, so it uses the generic body-text wait below.
+  // Mining Tracker and Fuzy's Ship Shop have no intro paragraph, so they use the generic body-text wait below.
   const toolIntroPaths = new Set([
     '/wikelo',
     '/targets',
     '/resources',
     '/commodity-lookup',
     '/shop-cart',
-    '/ship-shop',
     '/loot-finder',
     '/executive-hangar',
     '/archive',
