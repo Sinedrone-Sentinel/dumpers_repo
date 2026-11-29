@@ -1,5 +1,10 @@
 import { AMMO_CRAFT_MATERIAL_QUALITY } from '../config/dfp'
-import { DEFAULT_QUALITY, getDefaultBandQuality, getResourceBands } from './qualityBands'
+import {
+  DEFAULT_QUALITY,
+  getDefaultBandQuality,
+  getResourceBands,
+  PURCHASED_STOCK_QUALITY,
+} from './qualityBands'
 import type { BlueprintSlot, BlueprintWithSlots } from './blueprintResources'
 
 interface SlotWithMinQuality {
@@ -43,6 +48,22 @@ export function slotQualitiesBelowMin(
     if (min && typeof q === 'number' && q < min) below.push(idx)
   })
   return below
+}
+
+/** Slot indexes saved at Purchased (Q0) on a refined material. Purchased stock cannot be crafted with. */
+export function slotQualitiesPurchased(
+  blueprint: BlueprintWithSlots | null | undefined,
+  slotQualities: Record<number, number> | null | undefined,
+): number[] {
+  if (!blueprint?.slots || !slotQualities || blueprint.categoryName === 'Ammo') return []
+  const purchased: number[] = []
+  blueprint.slots.forEach((slot, idx) => {
+    const option = slot.options?.[0] as { type?: string } | undefined
+    if (option?.type === 'item') return
+    if (slotQualities[idx] !== PURCHASED_STOCK_QUALITY) return
+    if (getResourceBands(resolveSlotResourceName(slot))) purchased.push(idx)
+  })
+  return purchased
 }
 
 export function resolveSlotResourceName(slot: BlueprintSlot | undefined): string {

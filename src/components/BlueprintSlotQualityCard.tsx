@@ -11,6 +11,8 @@ import {
   getQualityTier,
   getQualityTierColor,
   isBandedStockQuality,
+  isCraftableStockQuality,
+  PURCHASED_STOCK_QUALITY,
   stockByBand,
 } from '../lib/qualityBands'
 import type { OwnedResourceStock } from '../lib/craftFromStock'
@@ -92,13 +94,16 @@ export default function BlueprintSlotQualityCard({
   const craftUnit = resourceQuantityUnitLabel(craftResKey)
   const minQuality = slotMinQuality(slot)
   const craftQualityOptions = (craftAvailableQualities ?? [])
-    .filter((q) => q >= minQuality)
+    .filter((q) => q >= minQuality && isCraftableStockQuality(craftResKey, q))
     .sort(
       (a, b) =>
         Number(b === DISMANTLED_STOCK_QUALITY) - Number(a === DISMANTLED_STOCK_QUALITY) || a - b
     )
   const showDismantled = minQuality <= DISMANTLED_STOCK_QUALITY
   const dismantledStock = ownedStock?.byQuality.get(DISMANTLED_STOCK_QUALITY)
+  const onlyPurchasedStock =
+    !isCraftableStockQuality(craftResKey, PURCHASED_STOCK_QUALITY) &&
+    (ownedStock?.byQuality.get(PURCHASED_STOCK_QUALITY) ?? 0) > 0
   const bandStock = ownedStock && bands ? stockByBand(resourceName, ownedStock.byQuality) : null
   const indexedBands = (bands ?? []).map((bandValue, idx) => ({ bandValue, idx }))
   const allowedBands = indexedBands.filter(({ bandValue }) => bandValue >= minQuality)
@@ -197,7 +202,11 @@ export default function BlueprintSlotQualityCard({
               />
             ) : (
               <span className="text-xs text-red-400 font-medium">
-                {minQuality ? `None in stock at Q${minQuality}+` : 'None in stock'}
+                {onlyPurchasedStock
+                  ? "Purchased (Q0) can't be crafted with"
+                  : minQuality
+                    ? `None in stock at Q${minQuality}+`
+                    : 'None in stock'}
               </span>
             )}
           </div>

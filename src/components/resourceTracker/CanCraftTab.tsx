@@ -211,7 +211,7 @@ export default function CanCraftTab({
   )
 
   const quantityByKey = React.useMemo(
-    () => buildStockTotalsByResource(scopedStockCards),
+    () => buildStockTotalsByResource(scopedStockCards, { craftableOnly: true }),
     [scopedStockCards]
   )
 
@@ -821,8 +821,8 @@ export default function CanCraftTab({
     <>
       <p className="mb-4 text-sm text-slate-400 leading-relaxed">
         Acquired blueprints you can craft right now from your tracked{' '}
-        <span className="text-slate-300">My Resources</span> stock (any quality tier counts
-        toward the total). Use a note chip below to limit craftability and deductions to one
+        <span className="text-slate-300">My Resources</span> stock (any quality tier at or above
+        the recipe minimum counts; Purchased (Q0) stock cannot be crafted with). Use a note chip below to limit craftability and deductions to one
         location; <span className="text-slate-300">ALL</span> uses every stock card.
       </p>
 

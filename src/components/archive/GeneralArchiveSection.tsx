@@ -72,7 +72,7 @@ const TIPS: { title: string; content: string }[] = [
   },
   {
     title: 'Quality Tiers',
-    content: 'Resource quality ranges from 500 (base) to 1000 (perfect). Higher quality resources have exponentially higher DFP values, especially at Q850 and above.',
+    content: 'Resource quality runs from Q1 to Q1000. Purchased (Q0) materials are valued like Q500 but cannot be used for crafting; Dismantled: Q500 materials are exactly Q500. Higher quality resources have exponentially higher DFP values, especially at Q850 and above.',
   },
   {
     title: 'Standing Progression',

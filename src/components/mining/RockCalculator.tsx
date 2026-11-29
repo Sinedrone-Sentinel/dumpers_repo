@@ -38,7 +38,7 @@ import {
 } from '../../lib/rockCalculator'
 import {
   getDefaultBandQuality,
-  getLedgerQualityOptions,
+  getOreBandQualityOptions,
   getResourceBands,
   PURCHASED_STOCK_QUALITY,
   resolveLedgerQuality,
@@ -1025,7 +1025,7 @@ function MaterialQualitySelect({
 
   const canonicalElement = resolveOcrOreName(elementName).name
   const resourceKey = oreResourceKeyFromElementName(canonicalElement)
-  const qualityOptions = getLedgerQualityOptions(resourceKey, canonicalElement)
+  const qualityOptions = getOreBandQualityOptions(resourceKey, canonicalElement)
   const parsed = Number.parseInt(value, 10)
   const resolvedQuality = Number.isFinite(parsed)
     ? resolveLedgerQuality(resourceKey, canonicalElement, parsed)

@@ -1,6 +1,7 @@
 import { EXTRA_CATALOG_RESOURCES } from '../config/extraResources'
 import { getResourceType, isGemResource } from '../config/resourceTypes'
 import { pricingForResourceLine } from './orderPricing'
+import { resolveLedgerQuality } from './qualityBands'
 import type { BlueprintResourceRow } from './operations'
 
 export const MINING_LEDGER_SCHEMA_VERSION = 1 as const
@@ -429,7 +430,7 @@ export function computeMiningLedger(data: MiningLedgerData): MiningLedgerCompute
         id: row.id,
         resourceKey: row.resourceKey,
         resourceLabel: row.resourceLabel,
-        quality: row.quality,
+        quality: resolveLedgerQuality(row.resourceKey, row.resourceLabel, row.quality),
         isGem,
         unrefinedCscu: count,
         yieldEstimate: count,
@@ -446,7 +447,7 @@ export function computeMiningLedger(data: MiningLedgerData): MiningLedgerCompute
       id: row.id,
       resourceKey: row.resourceKey,
       resourceLabel: row.resourceLabel,
-      quality: row.quality,
+      quality: resolveLedgerQuality(row.resourceKey, row.resourceLabel, row.quality),
       isGem,
       unrefinedCscu: row.unrefinedCscu,
       yieldEstimate: yieldEst,

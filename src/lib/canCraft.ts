@@ -9,6 +9,7 @@ import {
   craftMaterialResourceKey,
 } from './blueprintResources'
 import type { OwnedStockIndex } from './craftFromStock'
+import { isCraftableStockQuality } from './qualityBands'
 import { fromMilliScu, toMilliScu } from './resourceQuantity'
 
 /** Minimum stock ratio (have ÷ need) to count as "within 30% of enough". */
@@ -45,21 +46,26 @@ function stockRatio(resourceKey: string, need: number, have: number): number {
   return have / need
 }
 
-/** Stock usable for an option: everything, or only tiers at/above the recipe floor when one exists. */
+/**
+ * Stock usable for an option: craftable tiers at/above the recipe floor.
+ * Purchased (Q0) stock never counts. `quantityByKey` is only a fallback when no
+ * stock index is available and must already be craftable-only.
+ */
 function haveForOption(
   option: BlueprintRequirementOption,
   resourceKey: string,
+  label: string,
   quantityByKey: Record<string, number>,
   owned?: OwnedStockIndex | null
 ): number {
   const min = (option.minQuality ?? 0) > 1 ? option.minQuality ?? 0 : 0
-  if (!min || !owned) return quantityByKey[resourceKey] ?? 0
+  if (!owned) return quantityByKey[resourceKey] ?? 0
   const stock = owned.get(resourceKey)
   if (!stock) return 0
   const whole = isWholeUnitResource(resourceKey)
   let total = 0
   for (const [quality, qty] of stock.byQuality) {
-    if (quality < min || !(qty > 0)) continue
+    if (quality < min || !(qty > 0) || !isCraftableStockQuality(resourceKey, quality, label)) continue
     total += whole ? Math.trunc(qty) : toMilliScu(qty)
   }
   return whole ? total : fromMilliScu(total)
@@ -93,7 +99,7 @@ function aggregateBestSlotRequirements(
       if (!resourceKey) continue
 
       const need = quantityPerCraftForOption(option, slotCount, resourceKey) * craftQty
-      const have = haveForOption(option, resourceKey, quantityByKey, owned)
+      const have = haveForOption(option, resourceKey, label, quantityByKey, owned)
       const ratio = stockRatio(resourceKey, need, have)
 
       if (

@@ -9,6 +9,7 @@ import {
   craftMaterialOptionsForSlot,
   craftMaterialResourceKey,
 } from './blueprintResources'
+import { isCraftableStockQuality } from './qualityBands'
 import { fromMilliScu, toMilliScu } from './resourceQuantity'
 
 /**
@@ -124,7 +125,7 @@ export interface CraftSlotRequirement {
   wholeUnit: boolean
   /** Recipe floor for this slot; 0 when there is none. */
   minQuality: number
-  /** quality tiers the member holds for this resource at/above the floor (ascending). */
+  /** craftable quality tiers the member holds at/above the floor (ascending). Never Purchased (Q0). */
   availableQualities: number[]
 }
 
@@ -155,7 +156,9 @@ export function buildCraftSlotRequirements(
       needed: neededForOption(option, slotCount, resourceKey),
       wholeUnit: isWholeUnitResource(resourceKey),
       minQuality,
-      availableQualities: (owned.get(resourceKey)?.qualities ?? []).filter((q) => q >= minQuality),
+      availableQualities: (owned.get(resourceKey)?.qualities ?? []).filter(
+        (q) => q >= minQuality && isCraftableStockQuality(resourceKey, q, label)
+      ),
     })
   })
 

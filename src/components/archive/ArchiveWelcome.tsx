@@ -509,7 +509,7 @@ export default function ArchiveWelcome({ onNavigate }: ArchiveWelcomeProps) {
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="text-orange-400">•</span>
-                  Quality tier (500-1000 scale, with exponential value curves)
+                  Quality tier (Q1-1000 scale with exponential value curves; Purchased (Q0) is valued like Q500)
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="text-orange-400">•</span>

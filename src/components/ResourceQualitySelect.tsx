@@ -17,6 +17,8 @@ interface ResourceQualitySelectProps {
   resourceLabel: string
   quality: string
   onQualityChange: (quality: string) => void
+  /** Mined ore: game bands only, no Dismantled or Purchased. */
+  bandsOnly?: boolean
 }
 
 export default function ResourceQualitySelect({
@@ -24,12 +26,13 @@ export default function ResourceQualitySelect({
   resourceLabel,
   quality,
   onQualityChange,
+  bandsOnly = false,
 }: ResourceQualitySelectProps) {
   const qualityTiers = stockQualityTiersForResource(resourceKey, resourceLabel)
   const selectedIsSalvage =
     qualityTiers.length === 1 && qualityTiers[0] === SALVAGE_ORDER_MIN_QUALITY
   const resourceBands = !selectedIsSalvage ? getResourceBands(resourceLabel) : undefined
-  const showPurchased = supportsPurchasedQuality(resourceKey, resourceLabel)
+  const showPurchased = !bandsOnly && supportsPurchasedQuality(resourceKey, resourceLabel)
 
   if (selectedIsSalvage) {
     return (

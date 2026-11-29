@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { isWholeUnitResource } from '../../config/resourceTypes'
 import { formatDfpAuec } from '../../lib/dfp'
+import { formatInventoryQualityLabel } from '../../lib/qualityBands'
 import { useDfpEngineReady } from '../../hooks/useDfpEngineReady'
 import { useBlueprintCraftTracker } from '../../hooks/useBlueprintCraftTracker'
 import type { CraftStockCardLite } from '../../lib/craftFromStock'
@@ -249,11 +250,11 @@ function WishlistPanel({
                   : 'bg-red-950/50 border border-red-500/40 text-red-300'
               const have = stockAtQuality(owned, row.resourceKey, row.quality)
               const title = useTracked
-                ? `You have ${formatWishlistAmount(row.resourceKey, have, row.wholeUnit)} of ${formatWishlistAmount(row.resourceKey, row.amount, row.wholeUnit)} at Q${row.quality}`
+                ? `You have ${formatWishlistAmount(row.resourceKey, have, row.wholeUnit)} of ${formatWishlistAmount(row.resourceKey, row.amount, row.wholeUnit)} at ${formatInventoryQualityLabel(row.resourceKey, row.quality)}`
                 : "Dumper's Fair-Value Price to buy this resource"
               return (
                 <SiteTooltip content={title}><span key={row.key} className={`${tone} px-2 py-0.5 rounded text-xs font-mono`}>
-                  {row.label} Q{row.quality} {formatWishlistAmount(row.resourceKey, row.amount, row.wholeUnit)}
+                  {row.label} {formatInventoryQualityLabel(row.resourceKey, row.quality)} {formatWishlistAmount(row.resourceKey, row.amount, row.wholeUnit)}
                   {' · '}
                   {formatDfpAuec(row.dfp)}
                 </span></SiteTooltip>
@@ -394,7 +395,7 @@ function RecipeRow({
               ? useTracked
                 ? 'Marks one craft done and removes those materials from My Resources'
                 : 'Lowers this blueprint by one'
-              : 'Every material needs enough of that exact quality in My Resources for one craft'
+              : 'Every material needs enough of that exact quality in My Resources for one craft. Purchased (Q0) stock cannot be crafted with'
           }><button
           type="button"
           className={`px-3 py-1 text-xs rounded-lg ${
@@ -419,7 +420,7 @@ function RecipeRow({
               : 'bg-red-950/50 border border-red-500/40 text-red-300'
           return (
             <SiteTooltip content="Dumper's Fair-Value Price to buy this resource"><span key={`${material.slotIndex}-${key}`} className={`${tone} px-2 py-0.5 rounded text-xs font-mono`}>
-              {material.label} {formatWishlistAmount(material.resourceKey, shown, material.wholeUnit)} Q{material.quality}
+              {material.label} {formatWishlistAmount(material.resourceKey, shown, material.wholeUnit)} {formatInventoryQualityLabel(material.resourceKey, material.quality)}
               {' · '}
               {formatDfpAuec(wishlistResourceBuyDfp(material.resourceKey, material.label, material.quality, shown))}
             </span></SiteTooltip>
