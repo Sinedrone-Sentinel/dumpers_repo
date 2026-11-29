@@ -1,0 +1,23 @@
+---
+description: Developer site map at docs/SITE_MAP.md
+alwaysApply: true
+---
+
+# Site map
+
+`docs/SITE_MAP.md` lists every route, tab, analytics id, shared concept (material quality first), data file, table, RPC and Edge Function.
+
+## Before
+
+Read the relevant section before changing a feature. It names the files and shared rules that feature touches.
+
+## Same PR
+
+Update `docs/SITE_MAP.md` in the same PR when you add, rename, move or remove:
+
+- a route, tab or analytics `tool_id` / `sub_tool_id`
+- a `src/data/` file or the script that produces it
+- a Supabase table, a client RPC, or an Edge Function
+- a shared rule every page must follow (quality, DFP, resource types)
+
+Developers only. Never link it from member UI, the Archive, or the ticker.

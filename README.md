@@ -36,6 +36,8 @@ Member-facing how-tos live in the in-app **Info Archive** (`/archive`) and the p
 
 ## Site map
 
+Full developer map (every route, tab, analytics id, data file, table, RPC, Edge Function and the shared quality rules): [docs/SITE_MAP.md](docs/SITE_MAP.md).
+
 | Route | Page | Access |
 |-------|------|--------|
 | `/` (signed out) | Public SEO landing | Everyone — Sign in or Browse tools offline |
@@ -120,8 +122,8 @@ Header (signed-in): **?** Help, **Friends**, **Request Services** (RSI verified)
 - **Cards** view (edit quantities) and **List** view (read-only overview)
 - Location filter chips appear automatically from stock notes (case/punctuation-insensitive; refresh when cards change)
 - **WTS / WTB** on My Resources cards (signed-in, RSI verified): Finish posts that resource + quality at exact DFP, prefilling SCU on hand; an existing line is **set** to that qty (not added). WTS enables deduct-from-Tracked-Resources on ready
-- Mined/refined ore uses bands Q500–Q1000; salvage and trade goods use fixed **Purchased (Q0)** tiers
-- **Dismantled: Q500** sits at the top of every refined-material quality picker for materials returned by dismantling a standard item (saved as `500`; Purchased is saved as `0` since migration `227`)
+- Mined/refined ore uses the game's quality bands; salvage, harvest and trade goods use a single fixed Q0 tier
+- **Dismantled: Q500** sits at the top of every refined-material quality picker for materials returned by dismantling a standard item (saved as exactly `500`; Purchased is saved as `0` since migration `227`). **Purchased (Q0)** is valued like Q500 for DFP and listings but never counts for crafting: Can Craft, Craft, craft pickers, wishlist coverage, Got it, RS Track Missing and blueprint stock deductions all skip it
 - **Friends Resources** tab (when you have friends) — read-only list of a friend’s My Resources stock
 - **Can Craft** tab lists acquired blueprints you can make from tracked stock (with optional *Close, no Cigar*); note chips plus **ALL** scope craftability and Craft deductions to one location; ready recipes get a **Craft** button in the blueprint modal that deducts materials at the quality tiers you pick (only owned tiers shown), with a short anti-double-click cooldown; never uses friend stock
 - **Crafting Wishlist** (signed in) sits after Can Craft: up to 10 named lists, 20 unique recipes each. **Add to Crafting Wishlist** on a blueprint saves that blueprint with the material qualities selected and a quantity. The aUEC shown is the Dumper's Fair-Value Price of those resources, the cost to buy them. Each list shows an overview tag per resource and quality (red/green against My Resources when **Use My Tracked Resources** is on). **Got it** lowers one; with **Use My Tracked Resources** it also deducts one craft from My Resources at those exact qualities. **RS Track ALL** / **RS Track Missing** (list header and per blueprint) add those ores to Mining Tracker → RS Tracker; Missing only adds ores My Resources can't cover
@@ -171,7 +173,7 @@ Four tabs — **RS Tracker**, **Mining Guide**, **Ledgers** (RSI-verified), and 
 - **RS signature** field next to the ore search matches a scanner reading only to cluster sizes the game files actually spawn (skipped sizes such as 2-rock Aluminum are excluded). Surface and Asteroid are separate hits when both can produce that reading; choosing one fills the ore search and clears the signature box
 - **Anomaly Override** (unchecked, not saved) lists every ship ore whose base signature divides the typed number evenly, including cluster sizes the files never spawn. Gems are never offered — their rock entities share a placeholder signature, not a ship scanner value
 - Click a tracked card to load ore, location, and expected composition into the **Rock Calculator** sidebar
-- **Rock Calculator** — enter HUD mass, resistance, instability, SCU, and material %; pick the one mining gadget on the rock (the game allows one; it modifies the rock's base stats before head/module math); inert auto-fills; Q bands per row for ledger export; DFP shown at purchased (Q0)
+- **Rock Calculator** — enter HUD mass, resistance, instability, SCU, and material %; pick the one mining gadget on the rock (the game allows one; it modifies the rock's base stats before head/module math); inert auto-fills; Q bands per row for ledger export (game bands only, same as Ledgers); DFP shown at purchased (Q0)
 - **Smart Cracker** — sign-in required. Automated crack advisor using the rock in your calculator: breakability warnings, throttle/head suggestions (solo or Mole crew), gadget recommendations; saved loadouts per ship sync across devices (RSI verification not required). Signed-in members can optionally open **Advisor** (own Gemini key: paste each visit, or save a client-encrypted copy unlocked with a lock phrase; clear from Settings). A question about what to change must name a keep, swap, add, or drop; reprinting the current kit is not the answer. Advisor also answers **where to buy** a mining head, module, or gadget from a baked UEX shop index (`npm run fetch-mining-gear-shops`) — mining gear only, and it declines shopping questions about anything else. Limited to 20 asks/hour with a live counter in the Advisor header; the saved key is shared with the site **Help** chat
 
 **Mining Guide**
@@ -582,6 +584,7 @@ Host `dist/` with SPA fallback (`index.html` for unknown paths). GitHub Actions 
 | [docs/SECURITY_ASSURANCE.md](docs/SECURITY_ASSURANCE.md) | Contributors | Threat model / security assessment notes |
 | [docs/VERIFY_RELEASE.md](docs/VERIFY_RELEASE.md) | Everyone | Verify Dumper Apps release hashes + cosign |
 | [docs/TRUST_AND_SIGNING.md](docs/TRUST_AND_SIGNING.md) | Maintainers | Scorecard, VirusTotal gate, release checksums |
+| [docs/SITE_MAP.md](docs/SITE_MAP.md) | Contributors | Every route, tab, data file, table, RPC, Edge Function and shared rule |
 | [docs/SUPABASE_SETUP.md](docs/SUPABASE_SETUP.md) | Maintainers | Migrations, Edge Functions, OAuth, BP Dumper API |
 | [docs/SELF_HOSTING.md](docs/SELF_HOSTING.md) | Maintainers | Deploy `dist/`, branding, env secrets |
 | [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md) | Maintainers | Game extraction paths and generated JSON |

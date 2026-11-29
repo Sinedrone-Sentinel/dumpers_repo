@@ -1,5 +1,6 @@
 import type { ResourceInventoryRow } from './operations'
 import { isWholeUnitResource } from '../config/resourceTypes'
+import { isCraftableStockQuality } from './qualityBands'
 import { addResourceQuantities } from './resourceQuantity'
 
 /** Case-insensitive note identity for stock card merge / lookup. */
@@ -119,11 +120,14 @@ export function sumStockQuantityTotals(
   return { totalScu, totalUnits }
 }
 
+/** Total held per resource. `craftableOnly` leaves out Purchased (Q0) refined stock. */
 export function buildStockTotalsByResource(
-  rows: Pick<ResourceInventoryRow, 'resource_key' | 'quantity'>[]
+  rows: Pick<ResourceInventoryRow, 'resource_key' | 'quantity' | 'quality'>[],
+  options: { craftableOnly?: boolean } = {}
 ): Record<string, number> {
   const totals: Record<string, number> = {}
   for (const row of rows) {
+    if (options.craftableOnly && !isCraftableStockQuality(row.resource_key, Number(row.quality))) continue
     totals[row.resource_key] = addResourceQuantities(
       totals[row.resource_key] ?? 0,
       Number(row.quantity)

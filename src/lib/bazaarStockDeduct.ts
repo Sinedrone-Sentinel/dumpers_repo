@@ -7,6 +7,7 @@ import {
   type BlueprintWithSlots,
 } from './blueprintResources'
 import { formatResourceOrderQualityLabel } from './dfp'
+import { isCraftableStockQuality } from './qualityBands'
 import { formatQuantityForResource, fromMilliScu, toMilliScu } from './resourceQuantity'
 
 export interface StockDeductNeed {
@@ -61,7 +62,10 @@ function slotQualityAt(
   return Math.round(minQuality)
 }
 
-/** Expand one blueprint x craft count into per-slot (resource, quality, qty) demand. */
+/**
+ * Expand one blueprint x craft count into per-slot (resource, quality, qty) demand.
+ * Empty when any slot is saved at Purchased (Q0): that stock cannot be crafted with.
+ */
 export function blueprintLineDeductPlan(
   blueprint: BlueprintWithSlots,
   craftQuantity: number,
@@ -70,6 +74,7 @@ export function blueprintLineDeductPlan(
 ): StockDeductNeed[] {
   const craftQty = Math.max(1, Math.trunc(craftQuantity) || 1)
   const merged = new Map<string, StockDeductNeed>()
+  let uncraftable = false
 
   ;(blueprint.slots ?? []).forEach((slot, slotIndex) => {
     const option = craftMaterialOptionsForSlot(slot)[0]
@@ -80,6 +85,10 @@ export function blueprintLineDeductPlan(
     if (!resourceKey) return
 
     const quality = slotQualityAt(slotIndex, slotQualities, minQuality)
+    if (!isCraftableStockQuality(resourceKey, quality, label)) {
+      uncraftable = true
+      return
+    }
     const perCraft = quantityPerCraft(
       resourceKey,
       option.standardCargoUnits,
@@ -100,7 +109,7 @@ export function blueprintLineDeductPlan(
     }
   })
 
-  return [...merged.values()]
+  return uncraftable ? [] : [...merged.values()]
 }
 
 export function resourceLineDeductPlan(

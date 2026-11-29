@@ -413,7 +413,8 @@ function LedgerMiningRunsTable({
                       <ResourceQualitySelect
                         resourceKey={row.resourceKey}
                         resourceLabel={row.resourceLabel}
-                        quality={String(row.quality)}
+                        quality={String(resolveLedgerQuality(row.resourceKey, row.resourceLabel, row.quality))}
+                        bandsOnly
                         onQualityChange={(q) =>
                           onPatchRow(row.id, {
                             quality: resolveLedgerQuality(

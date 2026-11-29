@@ -896,6 +896,14 @@ check(
   ])) === false,
   'CQ7 plan rejects aluminum at the wrong quality'
 )
+check(
+  bazaarDeduct.blueprintLineDeductPlan(cq7, 1, { 0: 700, 1: 0, 2: 800 }, 500).length === 0,
+  'craft deduct: a slot saved at Purchased (Q0) leaves no plan to deduct',
+)
+check(
+  bazaarDeduct.resourceLineDeductPlan('aluminum', 0, 1)[0]?.quality === 0,
+  'commodity deduct: Purchased (Q0) lines still deduct Purchased stock',
+)
 
 const evalLines = bazaarDeduct.evaluateDeductCheckboxes(
   [
@@ -2127,7 +2135,7 @@ check(
   'band ranges resolve through the same name aliases as band values',
 )
 check(qualityBandsLib.PURCHASED_STOCK_QUALITY === 0, 'Purchased stock is saved as Q0')
-check(qualityBandsLib.DISMANTLED_STOCK_QUALITY === 500, 'Dismantled stock is saved as a real Q500')
+check(qualityBandsLib.DISMANTLED_STOCK_QUALITY === 500, 'Dismantled stock is saved as exactly Q500')
 check(
   qualityBandsLib.formatInventoryQualityLabel('riccite', 0) === 'Purchased (Q0)' &&
     qualityBandsLib.formatInventoryQualityLabel('riccite', 500) === 'Dismantled: Q500' &&
@@ -2138,14 +2146,29 @@ check(
   qualityBandsLib.formatInventoryQualityLabel('rmc', 0) === 'Q0 (salvage)',
   'salvage Q0 keeps its own label',
 )
-const ricciteLedgerOptions = qualityBandsLib.getLedgerQualityOptions('riccite', 'Riccite')
+const ricciteOreOptions = qualityBandsLib.getOreBandQualityOptions('riccite', 'Riccite')
 check(
-  ricciteLedgerOptions[0] === 500 && ricciteLedgerOptions[1] === 0,
-  'quality options list Dismantled: Q500 first, then Purchased (Q0), then bands',
+  ricciteOreOptions.length > 0 && !ricciteOreOptions.includes(0) && !ricciteOreOptions.includes(500),
+  'ore pickers: Mining Ledger and Rock Calculator offer game bands only',
 )
+check(
+  qualityBandsLib.getOreBandQualityOptions('rmc', 'RMC').join(',') === '0',
+  'ore pickers: salvage keeps its single Q0',
+)
+check(
+  !qualityBandsLib.isCraftableStockQuality('riccite', 0) &&
+    qualityBandsLib.isCraftableStockQuality('riccite', 500) &&
+    qualityBandsLib.isCraftableStockQuality('riccite', 912),
+  'craft: Purchased (Q0) never crafts; Dismantled Q500 and mined bands do',
+)
+check(qualityBandsLib.isCraftableStockQuality('rmc', 0), 'craft: salvage Q0 still crafts')
 check(!qualityBandsLib.isBandedStockQuality(500), 'Dismantled Q500 is not a band')
 check(!qualityBandsLib.isBandedStockQuality(0), 'Purchased Q0 is not a band')
-check(qualityBandsLib.resolveLedgerQuality('riccite', 'Riccite', 500) === 500, 'ledger keeps an exact Dismantled Q500')
+check(
+  ricciteOreOptions.includes(qualityBandsLib.resolveLedgerQuality('riccite', 'Riccite', 500)) &&
+    ricciteOreOptions.includes(qualityBandsLib.resolveLedgerQuality('riccite', 'Riccite', 0)),
+  'ledger snaps saved Dismantled or Purchased rows onto a band',
+)
 const guestCache = await import(pathToFileURL(path.join(outDir, 'localGuestCache.mjs')).href)
 const guestQualityFixed = guestCache.purchasedQualityToZero([
   { resource_key: 'riccite', quantity: 3, quality: 500, note: 'Area18' },
@@ -2198,6 +2221,17 @@ check(
 check(
   wishlistDemand.missingOverviewRows(wlOverview, new Map()).length === 3,
   'wishlist missing: nothing tracked means every row is missing',
+)
+const wlPurchasedOwned = new Map([
+  ['tungsten', { byQuality: new Map([[0, 50]]), qualities: [0], cardsByQuality: new Map() }],
+])
+check(
+  wishlistDemand.missingRecipeMaterials({ materials: [wlMat('tungsten', 'Tungsten', 0, 0.08)] }, wlPurchasedOwned).length === 1,
+  'wishlist missing: Purchased (Q0) stock never covers a recipe',
+)
+check(
+  wishlistDemand.missingRecipeMaterials({ materials: [wlMat('tungsten', 'Tungsten', 500, 4)] }, wlOwned).length === 0,
+  'wishlist missing: Dismantled Q500 stock covers a Q500 recipe',
 )
 
 const titleTemplate = await import(pathToFileURL(path.join(root, 'scripts/lib/missionTitleTemplate.mjs')).href)
@@ -2395,6 +2429,10 @@ const highOwned = craftStock.buildOwnedStockIndex(lowCards.map((card) => ({ ...c
 check(
   canCraftLib.canCraftBlueprint(clearcut, lowTotals, 1, highOwned),
   'min quality: Can Craft counts stock at or above the floor',
+)
+check(
+  craftStock.buildCraftSlotRequirements(clearcut, lowOwned).every((req) => !req.availableQualities.includes(500)),
+  'min quality: Dismantled Q500 cannot fill a Q800 slot',
 )
 const noFloorBp = gameBps.find(
   (bp) => bp.categoryName !== 'Ammo' && (bp.slots ?? []).length > 0 && bp.slots.every((slot) => bpQuality.slotMinQuality(slot) === 0) &&

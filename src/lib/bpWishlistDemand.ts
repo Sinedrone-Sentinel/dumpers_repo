@@ -1,5 +1,6 @@
 import { isWholeUnitResource } from '../config/resourceTypes'
 import { hasEnough, type OwnedStockIndex } from './craftFromStock'
+import { isCraftableStockQuality } from './qualityBands'
 import { fromMilliScu, toMilliScu } from './resourceQuantity'
 import type { WishlistItem, WishlistQualityTotal } from './bpWishlist'
 
@@ -25,7 +26,9 @@ export function oneCraftDemand(
   return map
 }
 
+/** Craftable stock at exactly this quality. Purchased (Q0) refined stock never covers a recipe. */
 export function stockAtQuality(owned: OwnedStockIndex, resourceKey: string, quality: number): number {
+  if (!isCraftableStockQuality(resourceKey, quality)) return 0
   return owned.get(resourceKey)?.byQuality.get(quality) ?? 0
 }
 

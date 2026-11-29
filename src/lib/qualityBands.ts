@@ -222,32 +222,33 @@ export function supportsPurchasedQuality(resourceKey: string, label?: string): b
   return stockQualityTiersForResource(resourceKey, label).length > 1
 }
 
-/** Valid ledger/calculator quality values for a resource (Dismantled Q500 + Purchased Q0 + bands, or stock tiers). */
-export function getLedgerQualityOptions(resourceKey: string, resourceLabel: string): number[] {
-  const tiers = stockQualityTiersForResource(resourceKey, resourceLabel)
-  const selectedIsSalvage = tiers.length === 1 && tiers[0] === SALVAGE_ORDER_MIN_QUALITY
-  if (selectedIsSalvage) return [SALVAGE_ORDER_MIN_QUALITY]
-
-  const bands = getResourceBands(resourceLabel)
-  const showPurchased = supportsPurchasedQuality(resourceKey, resourceLabel)
-  if (bands && bands.length > 0) {
-    return [
-      ...(showPurchased ? [DISMANTLED_STOCK_QUALITY, PURCHASED_STOCK_QUALITY] : []),
-      ...bands,
-    ]
-  }
-  return [...tiers]
+/**
+ * Purchased (Q0) refined stock is worth Q500 but can never be used to craft.
+ * Salvage, harvest and other Q0-only resources stay craftable at Q0.
+ */
+export function isCraftableStockQuality(resourceKey: string, quality: number, label?: string): boolean {
+  return !(quality === PURCHASED_STOCK_QUALITY && supportsPurchasedQuality(resourceKey, label))
 }
 
-/** Snap quality to a known band tier (Q0 + game bands, or stock tiers) for ledger storage. */
+/** Mined ore quality choices: game bands only (or stock tiers for unbanded resources). */
+export function getOreBandQualityOptions(resourceKey: string, resourceLabel: string): number[] {
+  const tiers = stockQualityTiersForResource(resourceKey, resourceLabel)
+  if (tiers.length === 1 && tiers[0] === SALVAGE_ORDER_MIN_QUALITY) return [SALVAGE_ORDER_MIN_QUALITY]
+  const bands = getResourceBands(resourceLabel)
+  if (bands && bands.length > 0) return [...bands]
+  return tiers.filter(
+    (tier) => tier !== PURCHASED_STOCK_QUALITY || !supportsPurchasedQuality(resourceKey, resourceLabel)
+  )
+}
+
+/** Snap a mined-ore quality to a game band (or stock tier) for Mining Ledger and Rock Calculator rows. */
 export function resolveLedgerQuality(
   resourceKey: string,
   resourceLabel: string,
   quality: number
 ): number {
-  const options = getLedgerQualityOptions(resourceKey, resourceLabel)
+  const options = getOreBandQualityOptions(resourceKey, resourceLabel)
   if (options.includes(quality)) return quality
-
 
   const bands = getResourceBands(resourceLabel)
   if (bands && bands.length > 0) {

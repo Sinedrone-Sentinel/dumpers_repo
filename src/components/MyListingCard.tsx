@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import ListingTypeBadge from './ListingTypeBadge'
-import { formatDfpAuec } from '../lib/dfp'
+import { formatDfpAuec, formatResourceOrderQualityLabel } from '../lib/dfp'
 import { formatSlotQualitySummary, isUniformSlotQuality } from '../lib/blueprintQuality'
 import { orderListingType } from '../lib/listingType'
 import { orderTotalDfp } from '../lib/orderPricing'
@@ -234,7 +234,7 @@ export default function MyListingCard({
       <div className="min-w-0 flex-1">
         <p className="text-white text-sm truncate">{line.resource_label}</p>
         <p className="text-slate-500 text-xs">
-          Q{line.min_quality} ·{' '}
+          {formatResourceOrderQualityLabel(line.resource_key, line.resource_label, line.min_quality)} ·{' '}
           {formatListingQuantity(
             line.resource_key,
             Number(line.quantity_scu),
