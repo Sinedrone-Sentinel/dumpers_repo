@@ -98,6 +98,13 @@ const FEATURES: FeatureCard[] = [
     cta: "Open Fuzy's Ship Shop offline →",
   },
   {
+    title: 'Ship Rentals',
+    body: 'Every ship rental counter in Stanton, Pyro, and Nyx, the ships each one rents, and the rental price.',
+    href: '/ship-rentals',
+    action: 'offline',
+    cta: 'Open Ship Rentals offline →',
+  },
+  {
     title: 'UEX Lookup',
     body: 'Where to buy guns, ammo, ship components, armor, clothing, ships, commodities, food, drinks, medpens, and plushies, and where to sell commodities. Add a shop to the Shopping Cart.',
     href: '/commodity-lookup',

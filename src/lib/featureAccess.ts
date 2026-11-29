@@ -21,6 +21,7 @@ export type FeatureId =
   | 'commodity_lookup'
   | 'shop_cart'
   | 'ship_shop'
+  | 'ship_rentals'
   | 'executive_hangar'
   | 'loot_finder'
   | 'partnership'
@@ -76,6 +77,7 @@ export function canUseFeature(featureId: FeatureId, ctx: VisibilityContext): boo
       featureId === 'commodity_lookup' ||
       featureId === 'shop_cart' ||
       featureId === 'ship_shop' ||
+      featureId === 'ship_rentals' ||
       featureId === 'executive_hangar' ||
       featureId === 'loot_finder' ||
       featureId === 'dumper_apps' ||
@@ -139,6 +141,9 @@ export function canUseFeature(featureId: FeatureId, ctx: VisibilityContext): boo
       return true
 
     case 'ship_shop':
+      return true
+
+    case 'ship_rentals':
       return true
 
     case 'executive_hangar':

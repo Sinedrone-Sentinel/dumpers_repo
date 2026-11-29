@@ -299,6 +299,18 @@ export const PAGE_GUIDES: ArchivePageGuide[] = [
     relatesTo: ['UEX Lookup', 'Resource Tracker', 'Loot Finder'],
   },
   {
+    id: 'ship-rentals',
+    title: 'Ship Rentals',
+    description: 'See every ship rental counter, the ships it rents, and what each rental costs.',
+    details: [
+      'Counters are grouped by system: Stanton, Pyro, and Nyx',
+      'Open a counter to see each ship it rents and the rental price',
+      'Search a ship name to see every counter that rents it, with each price',
+      'Works in Offline Mode',
+    ],
+    relatesTo: ["Fuzy's Ship Shop", 'Star Map'],
+  },
+  {
     id: 'loot-finder',
     title: 'Loot Finder',
     description: 'Search what can drop at named site loot locations, or browse a site for its loot list.',

@@ -125,6 +125,13 @@ export const APP_NAV_ITEMS: AppNavItem[] = [
     featureId: 'ship_shop',
   },
   {
+    id: 'ship-rentals',
+    label: 'Ship Rentals',
+    path: '/ship-rentals',
+    icon: 'ship',
+    featureId: 'ship_rentals',
+  },
+  {
     id: 'star-map',
     label: 'Star Map',
     path: '/star-map',
@@ -161,6 +168,7 @@ export const NAV_GROUPS: { id: string; label: string; itemIds: string[] }[] = [
     itemIds: [
       'star-map',
       'ship-shop',
+      'ship-rentals',
       'fulfillment',
       'custom-orders',
       'commodity-lookup',

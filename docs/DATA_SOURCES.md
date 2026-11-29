@@ -59,7 +59,7 @@ The parser validates expected data paths exist. If the game data structure chang
 
 **API:** [https://uexcorp.space/api/documentation](https://uexcorp.space/api/documentation)
 
-Crowdsourced prices and shop locations. Three separate bakes, all offline-first — nothing calls UEX at runtime:
+Crowdsourced prices and shop locations. Separate bakes, all offline-first — nothing calls UEX at runtime:
 
 | Command | Output | Used by |
 |---|---|---|
@@ -68,6 +68,7 @@ Crowdsourced prices and shop locations. Three separate bakes, all offline-first 
 | `npm run fetch-shop-item-index` | `shop-item-index.json` | UEX Lookup guns, armor, clothing, medpens, food, drinks, and plushies |
 | `npm run fetch-mining-gear-shops` | `mining-gear-shops.json` | Smart Cracker Advisor "where can I buy this head/module/gadget" |
 | `npm run fetch-ship-shop-shops` | `ship-shop-shops.json` | Fuzy's Ship Shop Where to Buy and cart (ships, components, weapons, racks, ordnance, gimbals) |
+| `npm run fetch-ship-rentals` | `ship-rentals.json` | Ship Rentals counters by system, the ships each rents, and rental prices |
 
 ### Mining gear buy locations
 
@@ -94,6 +95,12 @@ Redeploy after a refresh: `npx supabase functions deploy mining-loadout-advisor`
 Run it **every patch, after** `npm run parse-game-data`. The join reads the catalogs that parse just wrote, plus `extracted-data/` record ids. Shot-sequence waits and those record ids are written by the parse itself (`game-ships.json`, `game-ship-item-stats.json`). There is no second script for them on patch day.
 
 These refreshes are **never** announced on the Updates ticker — prices and stock move constantly.
+
+### Ship rentals
+
+`fetch-ship-rentals.mjs` writes `src/data/ship-rentals.json`, grouped by system, then rental counter, then ship. The game files have the rental kiosks but not which ships each counter rents or the price, so this comes from UEX: `vehicles_rentals_prices_all` for prices and `terminals?type=vehicle_rent` for each counter's name and system. Ships join to `game-ships.json` the same way as the ship-shop bake. A ground vehicle with no game-ship match keeps its UEX name.
+
+Run it **every patch, after** `npm run parse-game-data`, next to `fetch-ship-shop-shops`. The bake fails if Stanton, Pyro, or Nyx comes back with no counters. Rental price refreshes are never announced on the Updates ticker.
 
 Shop socpaks and ShopInventories are extracted locally with `.\scripts\extract-game-data.ps1 -IncludeShopData` into `extracted-data/` for a future separate project — not synced to this app.
 
@@ -150,6 +157,7 @@ Located in `/scripts/`:
 | `fetch-shop-item-index.mjs` | Refresh UEX buy locations for personal guns, armor, clothing, medpens, food, drinks, and plushies → `shop-item-index.json` (`npm run fetch-shop-item-index`) |
 | `fetch-mining-gear-shops.mjs` | Refresh UEX buy locations for mining heads/modules/gadgets → `mining-gear-shops.json` (`npm run fetch-mining-gear-shops`) |
 | `fetch-ship-shop-shops.mjs` | Refresh UEX buy locations for ships and ship-shop parts → `ship-shop-shops.json` (`npm run fetch-ship-shop-shops`). Every patch, after parse |
+| `fetch-ship-rentals.mjs` | Refresh UEX ship rental counters and prices → `ship-rentals.json` (`npm run fetch-ship-rentals`). Every patch, after parse |
 | `validate-blueprints.mjs` | Sanity-check `game-blueprints.json` after parse |
 | `audit-blueprint-missions.mjs` | Fail if any mission faction is Unknown / unresolved; also system + title checks |
 | `verify-dfp-spotcheck.mjs` | Spot-check DFP engine output against catalog |
@@ -185,13 +193,14 @@ When a new Star Citizen patch drops, follow these steps locally. The super-admin
    verifiers, and the patch diff
    - New CIG misspellings surface here — add corrections to the typo handlers in
      `parse-extracted-data.mjs` (component names) or `src/data/mining-ore-aliases.json` (ores)
-6. **UEX refresh (Dumpers Repo):** the first three are optional price refreshes. The last two run every patch with the loot table from step 2, so Where to buy, Add to cart, and the gold chest stay together.
+6. **UEX refresh (Dumpers Repo):** the first three are optional price refreshes. The last three run every patch with the loot table from step 2, so Where to buy, Add to cart, and the gold chest stay together.
    - Optional: `npm run fetch-commodity-bases` — DFP Q0 bases → `dfp-commodity-bases.json`. Run before step 7 when refreshing commodity bases.
    - Optional: `npm run fetch-shop-data` — UEX Lookup commodity terminals/listings → `shop-commodity-index.json`
    - Optional: `npm run fetch-mining-gear-shops` — Advisor mining-gear buy locations → `mining-gear-shops.json`,
      then `npm run copy-mining-advisor-catalog` and
      `npx supabase functions deploy mining-loadout-advisor`
    - **Every patch, after parse:** `npm run fetch-ship-shop-shops` — Fuzy's Ship Shop buy locations → `ship-shop-shops.json`. It must see the catalogs from step 2.
+   - **Every patch, after parse:** `npm run fetch-ship-rentals` — Ship Rentals counters and rental prices → `ship-rentals.json`. It joins to `game-ships.json` from step 2.
    - **Every patch:** `npm run fetch-shop-item-index` — personal guns, armor, clothing, medpens, food, drinks, and plushies → `shop-item-index.json`. This feeds Where to buy and Add to cart.
 7. **DFP engine (required when blueprints changed):** in sibling **`dfp-engine-private`** → `npm run build`
    - Regenerates acquisition premiums for every reward blueprint, component metadata, commodity bases, and Wikelo ammo pricing from the parsed `game-blueprints.json`
@@ -215,7 +224,7 @@ When a new Star Citizen patch drops, follow these steps locally. The super-admin
      redeploying the Edge Function, so new blueprint names ship automatically. Only if you
      need it out-of-band: `npx supabase functions deploy log-watcher-webhook --no-verify-jwt`
 9. **Sync resource catalog:** once the new build is deployed (step 10), use **DB Actions → Sync from Blueprints** in the super-admin panel when new craft materials or `game-commodities.json` cargo appeared after parse (the sync uploads the list bundled in the deployed site)
-10. **Deploy:** Commit updated `game-*.json`, DFP bundle, `ship-shop-shops.json`, and any other UEX/lookup JSON; `npm run build`, deploy `dist/`
+10. **Deploy:** Commit updated `game-*.json`, DFP bundle, `ship-shop-shops.json`, `ship-rentals.json`, and any other UEX/lookup JSON; `npm run build`, deploy `dist/`
 11. **Relink acquired marks (after the rest):** `npm run relink-acquired-blueprint-ids -- --apply`
     - Runs last so it uses the just-parsed catalog
     - Auto-remaps only exact mechanical aliases (`_scitem` suffix, unique `bp_` prefix, legacy `bp_craft_` paths)
