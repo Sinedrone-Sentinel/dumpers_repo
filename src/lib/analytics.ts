@@ -295,6 +295,7 @@ export const ANALYTICS_TOOL_LABELS: Record<string, string> = {
 export const ANALYTICS_SUB_TOOL_LABELS: Record<string, string> = {
   my_tracker: 'My Tracker',
   browse_missions: 'Browse Missions',
+  asd_finder: 'ASD Finder',
   live_tracker: 'Live Tracker',
   my_resources: 'My Resources',
   friends_resources: 'Friends Resources',

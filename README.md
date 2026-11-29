@@ -97,6 +97,7 @@ Header (signed-in): **?** Help, **Friends**, **Request Services** (RSI verified)
 - **My Tracker** — personal wishlist of blueprints you are grinding toward
 - **Browse Missions** — pick a faction, browse mission pools with location/rep/category tags and X/X progress per location. A title with several locations starts collapsed; expand it to see the rows. My Tracker checklist groups by faction and starts collapsed
 - **In-game titles** — `~mission(...)` title blanks are filled from contract properties (rank, cargo grade, objects) or shown as `[Location]` / `[Ship]` / `[Target]` stand-ins (`scripts/lib/missionTitleTemplate.mjs`); search matches a pasted in-game title against them
+- **ASD Finder** — every Onyx facility (unmarked in game) by moon, with search and a route from a starting location. Shares the Caves routing in `src/lib/caveNav.ts`; data from `game-onyx-facilities.json` (see `docs/ASD_FACILITY_FINDER_PLAN.md`)
 - **System filter** — narrow Browse Missions to Stanton / Pyro / Nyx (faction cards + mission lists follow the filter); every blueprint-reward contract stays visible even after all its blueprints are collected
 - **Rep effect tags** — completion gains plus any cross-faction losses per mission (from game contract data)
 - **🔒 Prerequisite chips** — gated contracts link to the intro/starter missions that unlock them
@@ -185,6 +186,7 @@ Four tabs — **RS Tracker**, **Mining Guide**, **Ledgers** (RSI-verified), and 
 
 - Every placed cave from the game containers, in a system → planet or moon → Cave tree. Each cave has a catalog name such as Stanton 1b Sand Cave 023
 - Starting location is the same place list Smart Hauler uses. Picking a cave shows the jump path. The route uses the nearest named surface location when that flight is shorter than flying from the nearest orbital marker down to the surface and then across to the cave. Otherwise it sends you to that orbital marker, then toward the middle of the planet (not a quantum trip to the planet), and gives an approximate heading and distance from the surface
+- Headings use the body's +Z pole as north. When the nearest marked place is hostile (`game-place-security.json`: security manifests that allow no trespass, plus reported HDMS outposts), the route quantums to an orbital marker, then toward that place, stops 15 km short, and gives heading, nose-down angle, and ground distance from there. Every route ends with an arrival heading
 - Cave names are colored by surface travel: green under 100 km from a marked location, yellow over 100 km, and red when the route flies down from an orbital marker. Hover a cave for the reason
 
 **Ledgers** (RSI-verified members)

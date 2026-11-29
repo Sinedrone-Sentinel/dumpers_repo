@@ -1,0 +1,1205 @@
+{
+  "generatedAt": "2026-11-29T19:44:11.673Z",
+  "hostile": {
+    "\"The Pit\"": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_ninetails",
+      "source": "game"
+    },
+    "\"Wheeler's\"": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_ninetails",
+      "source": "game"
+    },
+    "Adair's Retreat": {
+      "clearance": null,
+      "manifest": "snm_fob_abandoned_default",
+      "source": "game"
+    },
+    "Afterlife": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_ninetails",
+      "source": "game"
+    },
+    "Ako's Return": {
+      "clearance": null,
+      "manifest": "snm_fob_abandoned_default",
+      "source": "game"
+    },
+    "ArcCorp Processing Center 115": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_arccorp",
+      "source": "game"
+    },
+    "ArcCorp Processing Center 123": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_arccorp",
+      "source": "game"
+    },
+    "ArcCorp Security Post 011": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_arccorp",
+      "source": "game"
+    },
+    "ArcCorp Security Post 024": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_arccorp",
+      "source": "game"
+    },
+    "ArcCorp Security Post 029": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_arccorp",
+      "source": "game"
+    },
+    "ArcCorp Security Post 033": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_arccorp",
+      "source": "game"
+    },
+    "ArcCorp Security Post 038": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_arccorp",
+      "source": "game"
+    },
+    "ArcCorp Security Post 042": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_arccorp",
+      "source": "game"
+    },
+    "ArcCorp Security Post 045": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_arccorp",
+      "source": "game"
+    },
+    "ArcCorp Security Post 052": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_arccorp",
+      "source": "game"
+    },
+    "ArcCorp Security Post 059": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_arccorp",
+      "source": "game"
+    },
+    "ArcCorp Security Post 060": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_arccorp",
+      "source": "game"
+    },
+    "ArcCorp Security Post 066": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_arccorp",
+      "source": "game"
+    },
+    "ArcCorp Security Post 074": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_arccorp",
+      "source": "game"
+    },
+    "ArcCorp Security Post 078": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_arccorp",
+      "source": "game"
+    },
+    "ArcCorp Security Post 087": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_arccorp",
+      "source": "game"
+    },
+    "ArcCorp Security Post 089": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_arccorp",
+      "source": "game"
+    },
+    "ArcCorp Security Post 092": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_arccorp",
+      "source": "game"
+    },
+    "ArcCorp Security Post 094": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_arccorp",
+      "source": "game"
+    },
+    "ArcCorp Security Post 101": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_arccorp",
+      "source": "game"
+    },
+    "ArcCorp Security Post 108": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_arccorp",
+      "source": "game"
+    },
+    "ArcCorp Security Post 111": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_arccorp",
+      "source": "game"
+    },
+    "Arid Reach": {
+      "clearance": "reputation",
+      "manifest": "snm_col_outpost_outlaw_hh",
+      "source": "game"
+    },
+    "Ashland": {
+      "clearance": "reputation",
+      "manifest": "snm_col_outpost_outlaw_hh",
+      "source": "game"
+    },
+    "Blackrock Exchange": {
+      "clearance": "reputation",
+      "manifest": "snm_col_outpost_indy_cfp",
+      "source": "game"
+    },
+    "Boondoggle": {
+      "clearance": null,
+      "manifest": "snm_fob_abandoned_default",
+      "source": "game"
+    },
+    "Broken Patch": {
+      "clearance": null,
+      "manifest": "snm_fob_abandoned_default",
+      "source": "game"
+    },
+    "Bueno Ravine": {
+      "clearance": "reputation",
+      "manifest": "snm_col_outpost_indy_cfp",
+      "source": "game"
+    },
+    "Bullock's Reach": {
+      "clearance": "reputation",
+      "manifest": "snm_col_outpost_indy_cfp",
+      "source": "game"
+    },
+    "Canard View": {
+      "clearance": "reputation",
+      "manifest": "snm_col_outpost_indy_cfp",
+      "source": "game"
+    },
+    "Carver's Ridge": {
+      "clearance": "reputation",
+      "manifest": "snm_col_outpost_outlaw_hh",
+      "source": "game"
+    },
+    "Chawla's Beach": {
+      "clearance": "reputation",
+      "manifest": "snm_col_outpost_indy_cfp",
+      "source": "game"
+    },
+    "Connor's": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_ninetails",
+      "source": "game"
+    },
+    "Consumption": {
+      "clearance": null,
+      "manifest": "snm_fob_abandoned_default",
+      "source": "game"
+    },
+    "Coven": {
+      "clearance": null,
+      "manifest": "snm_fob_abandoned_default",
+      "source": "game"
+    },
+    "Cry-Astro Processing Plant 19-02": {
+      "clearance": null,
+      "manifest": "snm_dc_cryastro_plant19-02",
+      "source": "game"
+    },
+    "Cry-Astro Processing Plant 34-12": {
+      "clearance": null,
+      "manifest": "snm_dc_cryastro_plant34-12",
+      "source": "game"
+    },
+    "Drifters": {
+      "clearance": null,
+      "manifest": "snm_fob_abandoned_default",
+      "source": "game"
+    },
+    "Dupree Industrial Manufacturing Facility": {
+      "clearance": null,
+      "manifest": "snm_dc_abandoned_dupreeindmanufacility",
+      "source": "game"
+    },
+    "Fallow Field": {
+      "clearance": "reputation",
+      "manifest": "snm_col_outpost_outlaw_hh",
+      "source": "game"
+    },
+    "Farro Data Center I": {
+      "clearance": null,
+      "manifest": "snm_asd_sidebuilding",
+      "source": "game"
+    },
+    "Farro Data Center II": {
+      "clearance": null,
+      "manifest": "snm_asd_sidebuilding",
+      "source": "game"
+    },
+    "Farro Data Center III": {
+      "clearance": null,
+      "manifest": "snm_asd_sidebuilding",
+      "source": "game"
+    },
+    "Farro Data Center IV": {
+      "clearance": null,
+      "manifest": "snm_asd_sidebuilding",
+      "source": "game"
+    },
+    "Farro Data Center IX": {
+      "clearance": null,
+      "manifest": "snm_asd_sidebuilding",
+      "source": "game"
+    },
+    "Farro Data Center V": {
+      "clearance": null,
+      "manifest": "snm_asd_sidebuilding",
+      "source": "game"
+    },
+    "Farro Data Center VI": {
+      "clearance": null,
+      "manifest": "snm_asd_sidebuilding",
+      "source": "game"
+    },
+    "Farro Data Center VII": {
+      "clearance": null,
+      "manifest": "snm_asd_sidebuilding",
+      "source": "game"
+    },
+    "Farro Data Center VIII": {
+      "clearance": null,
+      "manifest": "snm_asd_sidebuilding",
+      "source": "game"
+    },
+    "Farro Data Center X": {
+      "clearance": null,
+      "manifest": "snm_asd_sidebuilding",
+      "source": "game"
+    },
+    "Fetch": {
+      "clearance": null,
+      "manifest": "snm_fob_abandoned_default",
+      "source": "game"
+    },
+    "Frigid Knot": {
+      "clearance": "reputation",
+      "manifest": "snm_col_outpost_indy_cfp",
+      "source": "game"
+    },
+    "Goner's Deal": {
+      "clearance": "reputation",
+      "manifest": "snm_col_outpost_outlaw_hh",
+      "source": "game"
+    },
+    "Gonzo": {
+      "clearance": null,
+      "manifest": "snm_fob_abandoned_default",
+      "source": "game"
+    },
+    "Good Times Temple": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_ninetails",
+      "source": "game"
+    },
+    "Greycat Stanton I Production Complex-B": {
+      "clearance": null,
+      "manifest": "snm_dc_greycat_s1complexb",
+      "source": "game"
+    },
+    "Greycat Stanton IV Production Complex-A": {
+      "clearance": "contract",
+      "manifest": "snm_dc_greycat_s4complexa",
+      "source": "game"
+    },
+    "HDMS-Anderson": {
+      "clearance": "contract",
+      "manifest": null,
+      "source": "reported"
+    },
+    "HDMS-Bezdek": {
+      "clearance": "contract",
+      "manifest": null,
+      "source": "reported"
+    },
+    "HDMS-Edmond": {
+      "clearance": "contract",
+      "manifest": null,
+      "source": "reported"
+    },
+    "HDMS-Hadley": {
+      "clearance": "contract",
+      "manifest": null,
+      "source": "reported"
+    },
+    "HDMS-Hahn": {
+      "clearance": "contract",
+      "manifest": null,
+      "source": "reported"
+    },
+    "HDMS-Lathan": {
+      "clearance": "contract",
+      "manifest": null,
+      "source": "reported"
+    },
+    "HDMS-Norgaard": {
+      "clearance": "contract",
+      "manifest": null,
+      "source": "reported"
+    },
+    "HDMS-Oparei": {
+      "clearance": "contract",
+      "manifest": null,
+      "source": "reported"
+    },
+    "HDMS-Perlman": {
+      "clearance": "contract",
+      "manifest": null,
+      "source": "reported"
+    },
+    "HDMS-Pinewood": {
+      "clearance": "contract",
+      "manifest": null,
+      "source": "reported"
+    },
+    "HDMS-Ryder": {
+      "clearance": "contract",
+      "manifest": null,
+      "source": "reported"
+    },
+    "HDMS-Stanhope": {
+      "clearance": "contract",
+      "manifest": null,
+      "source": "reported"
+    },
+    "HDMS-Thedus": {
+      "clearance": "contract",
+      "manifest": null,
+      "source": "reported"
+    },
+    "HDMS-Woodruff": {
+      "clearance": "contract",
+      "manifest": null,
+      "source": "reported"
+    },
+    "HDPC-Cassillo": {
+      "clearance": "contract",
+      "manifest": "snm_dc_hurston_cassillo",
+      "source": "game"
+    },
+    "HDPC-Farnesway": {
+      "clearance": "contract",
+      "manifest": "snm_dc_hurston_farnesway",
+      "source": "game"
+    },
+    "HDRSO-Baier": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_hurstondynamics",
+      "source": "game"
+    },
+    "HDRSO-Bardie": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_hurstondynamics",
+      "source": "game"
+    },
+    "HDRSO-Bersch": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_hurstondynamics",
+      "source": "game"
+    },
+    "HDRSO-Bowes": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_hurstondynamics",
+      "source": "game"
+    },
+    "HDRSO-Brel": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_hurstondynamics",
+      "source": "game"
+    },
+    "HDRSO-Cronshaw": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_hurstondynamics",
+      "source": "game"
+    },
+    "HDRSO-Foster": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_hurstondynamics",
+      "source": "game"
+    },
+    "HDRSO-Franz": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_hurstondynamics",
+      "source": "game"
+    },
+    "HDRSO-Giblin": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_hurstondynamics",
+      "source": "game"
+    },
+    "HDRSO-Hosley": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_hurstondynamics",
+      "source": "game"
+    },
+    "HDRSO-Malloy": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_hurstondynamics",
+      "source": "game"
+    },
+    "HDRSO-Marling": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_hurstondynamics",
+      "source": "game"
+    },
+    "HDRSO-McKuen": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_hurstondynamics",
+      "source": "game"
+    },
+    "HDRSO-Newman": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_hurstondynamics",
+      "source": "game"
+    },
+    "HDRSO-Olliff": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_hurstondynamics",
+      "source": "game"
+    },
+    "HDRSO-Pearce": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_hurstondynamics",
+      "source": "game"
+    },
+    "HDRSO-Sheppard": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_hurstondynamics",
+      "source": "game"
+    },
+    "HDRSO-Sims": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_hurstondynamics",
+      "source": "game"
+    },
+    "HDRSO-Stott": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_hurstondynamics",
+      "source": "game"
+    },
+    "HDRSO-Tillman": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_hurstondynamics",
+      "source": "game"
+    },
+    "HDRSO-Walker": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_hurstondynamics",
+      "source": "game"
+    },
+    "HDRSO-Wyatt": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_hurstondynamics",
+      "source": "game"
+    },
+    "HDSF-Adlai": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_ninetails",
+      "source": "game"
+    },
+    "HDSF-Barnabas": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_hurstondynamics",
+      "source": "game"
+    },
+    "HDSF-Breckinridge": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_ninetails",
+      "source": "game"
+    },
+    "HDSF-Colfax": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_hurstondynamics",
+      "source": "game"
+    },
+    "HDSF-Damaris": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_ninetails",
+      "source": "game"
+    },
+    "HDSF-Elbridge": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_ninetails",
+      "source": "game"
+    },
+    "HDSF-Hendricks": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_ninetails",
+      "source": "game"
+    },
+    "HDSF-Hiram": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_hurstondynamics",
+      "source": "game"
+    },
+    "HDSF-Hobart": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_ninetails",
+      "source": "game"
+    },
+    "HDSF-Ishmael": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_ninetails",
+      "source": "game"
+    },
+    "HDSF-Millerand": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_hurstondynamics",
+      "source": "game"
+    },
+    "HDSF-Rufus": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_hurstondynamics",
+      "source": "game"
+    },
+    "HDSF-Sherman": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_hurstondynamics",
+      "source": "game"
+    },
+    "HDSF-Tamar": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_hurstondynamics",
+      "source": "game"
+    },
+    "HDSF-Tompkins": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_hurstondynamics",
+      "source": "game"
+    },
+    "HDSF-Zacharias": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_ninetails",
+      "source": "game"
+    },
+    "Hela's Regret": {
+      "clearance": null,
+      "manifest": "snm_fob_abandoned_default",
+      "source": "game"
+    },
+    "Hospice": {
+      "clearance": null,
+      "manifest": "snm_fob_abandoned_default",
+      "source": "game"
+    },
+    "Jackson's Swap": {
+      "clearance": "reputation",
+      "manifest": "snm_col_outpost_indy_cfp",
+      "source": "game"
+    },
+    "Kabir's Post": {
+      "clearance": "reputation",
+      "manifest": "snm_col_outpost_indy_cfp",
+      "source": "game"
+    },
+    "Kelo Bottom": {
+      "clearance": null,
+      "manifest": "snm_fob_abandoned_default",
+      "source": "game"
+    },
+    "Kinder Plots": {
+      "clearance": "reputation",
+      "manifest": "snm_col_outpost_outlaw_hh",
+      "source": "game"
+    },
+    "Last Ditch": {
+      "clearance": null,
+      "manifest": "snm_col_outpost_outlaw_xt",
+      "source": "game"
+    },
+    "Last Landings": {
+      "clearance": "reputation",
+      "manifest": "snm_col_outpost_outlaw_hh",
+      "source": "game"
+    },
+    "Lazarus Transport Hub Phoenix-I": {
+      "clearance": "contract",
+      "manifest": "snm_asd_monorailcompound",
+      "source": "game"
+    },
+    "Lazarus Transport Hub Phoenix-II": {
+      "clearance": "contract",
+      "manifest": "snm_asd_monorailcompound",
+      "source": "game"
+    },
+    "Lazarus Transport Hub Phoenix-III": {
+      "clearance": "contract",
+      "manifest": "snm_asd_monorailcompound",
+      "source": "game"
+    },
+    "Lazarus Transport Hub Tithonus-I": {
+      "clearance": "contract",
+      "manifest": "snm_asd_monorailcompound",
+      "source": "game"
+    },
+    "Lazarus Transport Hub Tithonus-II": {
+      "clearance": "contract",
+      "manifest": "snm_asd_monorailcompound",
+      "source": "game"
+    },
+    "Lazarus Transport Hub Tithonus-III": {
+      "clearance": "contract",
+      "manifest": "snm_asd_monorailcompound",
+      "source": "game"
+    },
+    "Lowdown": {
+      "clearance": null,
+      "manifest": "snm_fob_abandoned_default",
+      "source": "game"
+    },
+    "MT DataCenter 2UB-RB9-5": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_microtech",
+      "source": "game"
+    },
+    "MT DataCenter 4HJ-LVE-A": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_microtech",
+      "source": "game"
+    },
+    "MT DataCenter 5WQ-R2V-C": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_ninetails",
+      "source": "game"
+    },
+    "MT DataCenter 8FK-Q2X-K": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_microtech",
+      "source": "game"
+    },
+    "MT DataCenter D79-ECG-R": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_ninetails",
+      "source": "game"
+    },
+    "MT DataCenter E2Q-NSG-Y": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_ninetails",
+      "source": "game"
+    },
+    "MT DataCenter KH3-AAE-L": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_microtech",
+      "source": "game"
+    },
+    "MT DataCenter QVX-J88-J": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_microtech",
+      "source": "game"
+    },
+    "MT DataCenter TMG-XEV-2": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_microtech",
+      "source": "game"
+    },
+    "MT OpCenter TLI-4": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_microtech",
+      "source": "game"
+    },
+    "MT SecurityCenter 4HJ-LVE-A": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_microtech",
+      "source": "game"
+    },
+    "MT SecurityCenter 6EE-GVH-9": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_microtech",
+      "source": "game"
+    },
+    "MT SecurityCenter 9PL-Q42-K": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_microtech",
+      "source": "game"
+    },
+    "MT SecurityCenter 9WB-HV7-P": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_microtech",
+      "source": "game"
+    },
+    "MT SecurityCenter BH5-KEH-6": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_microtech",
+      "source": "game"
+    },
+    "MT SecurityCenter CTB-B3U-1": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_microtech",
+      "source": "game"
+    },
+    "MT SecurityCenter D66-CRW-F": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_microtech",
+      "source": "game"
+    },
+    "MT SecurityCenter DRC-F2S-6": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_microtech",
+      "source": "game"
+    },
+    "MT SecurityCenter E6C-BRT-M": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_microtech",
+      "source": "game"
+    },
+    "MT SecurityCenter FQ5-URX-8": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_microtech",
+      "source": "game"
+    },
+    "MT SecurityCenter GSW-NM3-E": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_microtech",
+      "source": "game"
+    },
+    "MT SecurityCenter H36-YBG-R": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_microtech",
+      "source": "game"
+    },
+    "MT SecurityCenter JWB-D9L-4": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_microtech",
+      "source": "game"
+    },
+    "MT SecurityCenter KWS-GPZ-5": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_microtech",
+      "source": "game"
+    },
+    "MT SecurityCenter OEE-5RG-5": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_microtech",
+      "source": "game"
+    },
+    "MT SecurityCenter PLM-9YW-Q": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_microtech",
+      "source": "game"
+    },
+    "MT SecurityCenter SLP-VC3-W": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_microtech",
+      "source": "game"
+    },
+    "MT SecurityCenter UDB-Z4W-2": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_microtech",
+      "source": "game"
+    },
+    "MT SecurityCenter VD9-87R-P": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_microtech",
+      "source": "game"
+    },
+    "MT SecurityCenter XGT-33W-7": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_microtech",
+      "source": "game"
+    },
+    "Minlo Spire": {
+      "clearance": null,
+      "manifest": "snm_fob_abandoned_default",
+      "source": "game"
+    },
+    "NT-999-XV": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_ninetails",
+      "source": "game"
+    },
+    "NT-999-XVI": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_ninetails",
+      "source": "game"
+    },
+    "NT-999-XXII": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_ninetails",
+      "source": "game"
+    },
+    "Narena's Rest": {
+      "clearance": "reputation",
+      "manifest": "snm_col_outpost_indy_cfp",
+      "source": "game"
+    },
+    "Nevermind": {
+      "clearance": null,
+      "manifest": "snm_fob_abandoned_default",
+      "source": "game"
+    },
+    "Ostler's Claim": {
+      "clearance": "reputation",
+      "manifest": "snm_col_outpost_outlaw_hh",
+      "source": "game"
+    },
+    "Prophet's Peak": {
+      "clearance": "reputation",
+      "manifest": "snm_col_outpost_indy_cfp",
+      "source": "game"
+    },
+    "Rico's Remains": {
+      "clearance": null,
+      "manifest": "snm_fob_abandoned_default",
+      "source": "game"
+    },
+    "Rough Landing": {
+      "clearance": "reputation",
+      "manifest": "snm_col_outpost_outlaw_hh",
+      "source": "game"
+    },
+    "Rustville": {
+      "clearance": "reputation",
+      "manifest": "snm_col_outpost_outlaw_hh",
+      "source": "game"
+    },
+    "Sacren's Plot": {
+      "clearance": "reputation",
+      "manifest": "snm_col_outpost_indy_cfp",
+      "source": "game"
+    },
+    "Scuttle": {
+      "clearance": null,
+      "manifest": "snm_fob_abandoned_default",
+      "source": "game"
+    },
+    "Security Post Awala": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_crusaderindustries",
+      "source": "game"
+    },
+    "Security Post Birbari": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_crusaderindustries",
+      "source": "game"
+    },
+    "Security Post Chilad": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_crusaderindustries",
+      "source": "game"
+    },
+    "Security Post Criska": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_crusaderindustries",
+      "source": "game"
+    },
+    "Security Post Dawu": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_crusaderindustries",
+      "source": "game"
+    },
+    "Security Post Dipur": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_crusaderindustries",
+      "source": "game"
+    },
+    "Security Post Erden": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_crusaderindustries",
+      "source": "game"
+    },
+    "Security Post Gandan": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_crusaderindustries",
+      "source": "game"
+    },
+    "Security Post Hasik": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_crusaderindustries",
+      "source": "game"
+    },
+    "Security Post Iteke": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_crusaderindustries",
+      "source": "game"
+    },
+    "Security Post Klipra": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_crusaderindustries",
+      "source": "game"
+    },
+    "Security Post Kota": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_crusaderindustries",
+      "source": "game"
+    },
+    "Security Post Lespin": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_crusaderindustries",
+      "source": "game"
+    },
+    "Security Post Menian": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_crusaderindustries",
+      "source": "game"
+    },
+    "Security Post Moka": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_crusaderindustries",
+      "source": "game"
+    },
+    "Security Post Moluto": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_crusaderindustries",
+      "source": "game"
+    },
+    "Security Post Opal": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_crusaderindustries",
+      "source": "game"
+    },
+    "Security Post Pakote": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_crusaderindustries",
+      "source": "game"
+    },
+    "Security Post Peska": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_crusaderindustries",
+      "source": "game"
+    },
+    "Security Post Prashad": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_crusaderindustries",
+      "source": "game"
+    },
+    "Security Post Reawick": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_crusaderindustries",
+      "source": "game"
+    },
+    "Security Post Saktigar": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_crusaderindustries",
+      "source": "game"
+    },
+    "Security Post Sharga": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_crusaderindustries",
+      "source": "game"
+    },
+    "Security Post Tavan": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_crusaderindustries",
+      "source": "game"
+    },
+    "Security Post Thaquray": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_crusaderindustries",
+      "source": "game"
+    },
+    "Security Post Triolet": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_crusaderindustries",
+      "source": "game"
+    },
+    "Security Post Ulaga": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_crusaderindustries",
+      "source": "game"
+    },
+    "Security Post Walvis": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_crusaderindustries",
+      "source": "game"
+    },
+    "Security Post Wan": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_crusaderindustries",
+      "source": "game"
+    },
+    "Security Post Yafa": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_crusaderindustries",
+      "source": "game"
+    },
+    "Seer's Canyon": {
+      "clearance": "reputation",
+      "manifest": "snm_col_outpost_outlaw_hh",
+      "source": "game"
+    },
+    "Shadowfall": {
+      "clearance": null,
+      "manifest": "snm_col_outpost_outlaw_xt",
+      "source": "game"
+    },
+    "Shanks": {
+      "clearance": null,
+      "manifest": "snm_fob_abandoned_default",
+      "source": "game"
+    },
+    "Shepherd's Rest": {
+      "clearance": "reputation",
+      "manifest": "snm_col_outpost_indy_cfp",
+      "source": "game"
+    },
+    "Shubin Processing Facility SPAL-12": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_arccorp",
+      "source": "game"
+    },
+    "Shubin Processing Facility SPAL-16": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_arccorp",
+      "source": "game"
+    },
+    "Shubin Processing Facility SPAL-21": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_arccorp",
+      "source": "game"
+    },
+    "Shubin Processing Facility SPAL-3": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_arccorp",
+      "source": "game"
+    },
+    "Shubin Processing Facility SPAL-7": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_arccorp",
+      "source": "game"
+    },
+    "Shubin Processing Facility SPAL-9": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_arccorp",
+      "source": "game"
+    },
+    "Shubin Processing Facility SPMC-10": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_microtech",
+      "source": "game"
+    },
+    "Shubin Processing Facility SPMC-11": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_microtech",
+      "source": "game"
+    },
+    "Shubin Processing Facility SPMC-14": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_microtech",
+      "source": "game"
+    },
+    "Shubin Processing Facility SPMC-3": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_microtech",
+      "source": "game"
+    },
+    "Shubin Processing Facility SPMC-5": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_microtech",
+      "source": "game"
+    },
+    "Smokestack": {
+      "clearance": null,
+      "manifest": "snm_fob_abandoned_default",
+      "source": "game"
+    },
+    "Stag's Rut": {
+      "clearance": "reputation",
+      "manifest": "snm_col_outpost_indy_cfp",
+      "source": "game"
+    },
+    "Stone's Throw": {
+      "clearance": null,
+      "manifest": "snm_fob_abandoned_default",
+      "source": "game"
+    },
+    "Stonetree": {
+      "clearance": null,
+      "manifest": "snm_col_outpost_outlaw_xt",
+      "source": "game"
+    },
+    "Sunset Mesa": {
+      "clearance": "reputation",
+      "manifest": "snm_col_outpost_indy_cfp",
+      "source": "game"
+    },
+    "TPF": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_ninetails",
+      "source": "game"
+    },
+    "Teddy's Playhouse": {
+      "clearance": "contract",
+      "manifest": "snm_ugf_ninetails",
+      "source": "game"
+    },
+    "The Barrens": {
+      "clearance": null,
+      "manifest": "snm_fob_abandoned_default",
+      "source": "game"
+    },
+    "The Dregs": {
+      "clearance": null,
+      "manifest": "snm_fob_abandoned_default",
+      "source": "game"
+    },
+    "The Golden Riviera": {
+      "clearance": "reputation",
+      "manifest": "snm_col_outpost_outlaw_hh",
+      "source": "game"
+    },
+    "The Grove": {
+      "clearance": null,
+      "manifest": "snm_fob_abandoned_default",
+      "source": "game"
+    },
+    "The Hollows": {
+      "clearance": null,
+      "manifest": "snm_fob_abandoned_default",
+      "source": "game"
+    },
+    "The Shades": {
+      "clearance": null,
+      "manifest": "snm_fob_abandoned_default",
+      "source": "game"
+    },
+    "The Yard": {
+      "clearance": "reputation",
+      "manifest": "snm_col_outpost_outlaw_hh",
+      "source": "game"
+    },
+    "Thimblerig": {
+      "clearance": null,
+      "manifest": "snm_fob_abandoned_default",
+      "source": "game"
+    },
+    "Trilo": {
+      "clearance": null,
+      "manifest": "snm_fob_abandoned_default",
+      "source": "game"
+    },
+    "Wailing Rock": {
+      "clearance": null,
+      "manifest": "snm_fob_abandoned_default",
+      "source": "game"
+    },
+    "Washout": {
+      "clearance": null,
+      "manifest": "snm_fob_abandoned_default",
+      "source": "game"
+    },
+    "Wiley Flats": {
+      "clearance": null,
+      "manifest": "snm_fob_abandoned_default",
+      "source": "game"
+    },
+    "Windfall": {
+      "clearance": null,
+      "manifest": "snm_col_outpost_outlaw_xt",
+      "source": "game"
+    },
+    "Yang's Place": {
+      "clearance": "reputation",
+      "manifest": "snm_col_outpost_indy_cfp",
+      "source": "game"
+    }
+  }
+}
