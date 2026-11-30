@@ -15,12 +15,20 @@ function hostileReason(hold: CaveHold): string {
   return 'fires on ships on sight'
 }
 
-/** Numbered directions from the chosen start to a spot on a planet or moon surface. */
-export default function SurfaceRouteSteps({ route, target }: { route: CaveSmartRoute; target: string }) {
+/** Numbered directions to a spot on a planet or moon surface. `onBody` starts on that body and skips the jump legs. */
+export default function SurfaceRouteSteps({
+  route,
+  target,
+  onBody = false,
+}: {
+  route: CaveSmartRoute
+  target: string
+  onBody?: boolean
+}) {
   const { surface } = route
   const place = surface.place
   const hold = !surface.useOmDescent ? place?.hold ?? null : null
-  const jumps = route.alreadyThere ? (
+  const jumps = onBody ? null : route.alreadyThere ? (
     <li>You are already at {route.bodyName}.</li>
   ) : (
     route.jumps.map((jump) => <li key={jump}>{jump}.</li>)
@@ -70,7 +78,7 @@ export default function SurfaceRouteSteps({ route, target }: { route: CaveSmartR
 
   return (
     <ol className="list-decimal space-y-2 pl-5">
-      {route.alreadyThere ? (
+      {onBody ? null : route.alreadyThere ? (
         <li>You are already at {route.bodyName}.</li>
       ) : (
         <>

@@ -1,16 +1,14 @@
 import React, { useMemo, useState } from 'react'
 import SiteTooltip from '../SiteTooltip'
 import SurfaceRouteSteps from '../SurfaceRouteSteps'
-import NavStartPicker from '../NavStartPicker'
-import { NAV_STARTS } from '../../lib/navStarts'
 import {
   caveBody,
   caveListNote,
   caveListTone,
   onyxFacilities,
-  smartCaveRoute,
   surfaceRoute,
   type CaveListTone,
+  type CaveSmartRoute,
   type OnyxFacility,
 } from '../../lib/caveNav'
 
@@ -25,7 +23,6 @@ function facilityOrder(a: OnyxFacility, b: OnyxFacility): number {
 }
 
 export default function AsdFinderTab() {
-  const [startId, setStartId] = useState(NAV_STARTS[0]?.id ?? '')
   const [search, setSearch] = useState('')
   const [openBodies, setOpenBodies] = useState<Set<string>>(() => new Set())
   const [selectedId, setSelectedId] = useState<string | null>(null)
@@ -48,7 +45,9 @@ export default function AsdFinderTab() {
 
   const selected = onyxFacilities.find((facility) => facility.id === selectedId) ?? null
   const body = selected ? caveBody(selected.bodyId) : null
-  const route = selected && startId ? smartCaveRoute(startId, selected) : null
+  const route: CaveSmartRoute | null = selected && body
+    ? { reachable: true, jumps: [], alreadyThere: true, bodyName: body.name, surface: surfaceRoute(selected) }
+    : null
 
   function toggleBody(id: string) {
     setOpenBodies((current) => {
@@ -63,12 +62,7 @@ export default function AsdFinderTab() {
     <div className="grid gap-4 lg:grid-cols-[minmax(18rem,24rem)_minmax(0,1fr)] items-start">
       <section className="site-section min-w-0">
         <div className="site-section-header space-y-3">
-          <NavStartPicker
-            startId={startId}
-            onChange={setStartId}
-            tooltip="Where you are now. Type to search. The route uses the same system jumps as Smart Hauler, then the markers on the facility's moon."
-          />
-          <SiteTooltip side="top" content="Search by facility code (S2A3), name, or moon.">
+          <SiteTooltip side="top" content="Search by facility code (S2A3), name, moon, or planet.">
             <label className="block">
               <span className="site-label">Find a facility</span>
               <input
@@ -128,16 +122,14 @@ export default function AsdFinderTab() {
         </div>
         <div className="site-section-body">
           {!selected || !body || !route ? (
-            <p className="site-empty">Pick a facility. The route starts from the location selected on the left.</p>
-          ) : !route.reachable ? (
-            <p className="site-empty">No jump path from that starting location to {body.name}.</p>
+            <p className="site-empty">Pick a facility. Directions start on its planet or moon.</p>
           ) : (
             <div className="space-y-4 text-sm text-slate-200">
               <p>
                 <span className="text-white">{selected.name}</span>
                 <span className="site-hint"> on {body.name}</span>
               </p>
-              <SurfaceRouteSteps route={route} target="facility" />
+              <SurfaceRouteSteps route={route} target="facility" onBody />
             </div>
           )}
         </div>
