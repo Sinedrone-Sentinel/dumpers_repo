@@ -67,7 +67,7 @@ export const PAGE_GUIDES: ArchivePageGuide[] = [
     details: [
       'Track blueprints from the main Blueprints page',
       'Browse Missions: pick a faction, then browse its mission pools',
-      '**ASD Finder** lists every Onyx facility (they are not marked on the in-game map). Search by code such as S2A3 or by moon, pick a starting location, and get a route: jumps, the orbital marker or marked place to quantum to, then a compass heading and distance across the surface. Facility names are colored green, yellow, or red the same way as caves on Mining Tracker',
+      '**ASD Finder** lists every Stanton Onyx facility and the Lazarus complexes on Pyro I. None of these are marked on the in-game map. Search by code such as S2A3, by name, or by moon or planet. The route starts on that moon or planet: the orbital marker or marked place to quantum to, then a compass heading and distance across the surface. Facility names are colored green, yellow, or red the same way as caves on Mining Tracker',
       'Mission titles follow the in-game Contracts wording. Words in brackets, like **[Location]**, **[Ship]** or **[Target]**, are filled in by the game when the contract spawns (e.g. Keep [Location] Safe). Paste the title you see in-game into search to find its mission',
       'Open a contract to expand Mission text (collapsed by default) — violet chips mark values the game fills in when you take the contract',
       'Ship-combat contracts can be expanded under Enemies to expect to see how many of each enemy ship to expect. The box stays hidden when that contract has no enemy ships',

@@ -114,7 +114,7 @@ Prerendered for crawlers at build (`scripts/prerender-seo.mjs`): every path in `
 |---|---|---|
 | `game-blueprints.json`, `blueprint-name-lookup.json` | `npm run parse-game-data` | Blueprints, crafting, BP Dumper lookup |
 | `game-blueprint-missions.json`, `game-mission-rewards.json`, `game-mission-enemies.json`, `game-mission-splits.json`, `game-reputation.json` | parse | Mission Tracker, standings |
-| `game-onyx-facilities.json` | parse | ASD Finder |
+| `game-onyx-facilities.json` | parse | ASD Finder (Stanton Onyx facilities and Pyro I Lazarus complexes) |
 | `game-components.json`, `game-ordnance.json`, `game-fps-weapons.json`, `game-ship-item-stats.json`, `game-ships.json`, `game-manufacturers.json`, `ship-weapon-regen.json`, `component-metadata.json` | parse | Archive, Fuzy's Ship Shop, DFP metadata |
 | `game-mining.json`, `game-mining-spawns.json`, `game-mining-locations.json`, `game-mining-vessels.json`, `mining-ore-aliases.json`, `mining-preferred-builds.json`, `game-caves.json` | parse (+ hand-kept builds and aliases) | Mining Tracker, Smart Cracker |
 | `game-quality-bands.json` | parse | Quality bands everywhere |

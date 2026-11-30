@@ -45,7 +45,7 @@ All blueprint, component, mining, ordnance, reputation, and Archive lore data co
 | `dfp-commodity-bases.json` | Q0 commodity/salvage DFP bases (UEX-backed) | `fetch-commodity-dfp-bases.mjs` |
 | `component-metadata.json` | Component wiki metadata (DFP engine build input) | Star Citizen Wiki API |
 | `nav-systems.json` | Planets, moons, stations, cities, and jump gateways, plus the gateway links between systems | PU system containers |
-| `game-onyx-facilities.json` | ASD Onyx facility positions (120 slots), plus each Stanton moon's size, orbital-marker radius, and named places for routing (Mission Tracker ASD Finder) | Moon containers `system/stanton/stanton*.socpak` + localization |
+| `game-onyx-facilities.json` | Unmarked ASD sites (120 Stanton Onyx facilities and 6 Pyro I Lazarus complexes), plus each body's size, orbital-marker radius, and named places for routing (Mission Tracker ASD Finder). Farro data centers and Lazarus transport hubs are quantum destinations and are places, not facilities | Moon containers `system/stanton/stanton*.socpak`, `system/pyro/pyro1.socpak`, star-map records + localization |
 | `game-place-security.json` | Named places that fire on visitors and whether a contract or standing clears them (Caves and ASD Finder stop 15 km short) | `missiondata/pu_locations` security hosts → security network manifests (`trespass`); reported HDMS override in `parsePlaceSecurity.mjs` |
 | `_extraction-validation.json` | Validation issues (if any) | Generated |
 

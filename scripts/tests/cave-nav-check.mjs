@@ -52,8 +52,14 @@ assert.match(cave.caveListNote(surface), /^Green\. Stop 15 km short of HDMS-Bezd
 
 // Onyx Facility S2A3 on Cellin, checked in game: about 320° from Security Post Kota.
 const onyx = JSON.parse(readFileSync(path.join(root, 'src/data/game-onyx-facilities.json'), 'utf8'))
-assert.equal(onyx.facilities.length, 120)
-assert.equal(onyx.bodies.length, 12)
+assert.equal(onyx.facilities.length, 126)
+assert.equal(onyx.bodies.length, 13)
+assert.equal(onyx.facilities.filter((entry) => /Farro Data Center|Lazarus Transport Hub/.test(entry.name)).length, 0)
+const phoenix = onyx.facilities.find((entry) => entry.name === 'Lazarus Complex Phoenix-I')
+assert.equal(phoenix?.bodyId, 'pyro1')
+assert.equal(cave.caveBody(phoenix.bodyId)?.name, 'Pyro I')
+assert.ok(cave.surfaceRoute(phoenix).place, 'Phoenix-I routes from a marked place on Pyro I')
+assert.ok(onyx.places.some((entry) => entry.bodyId === 'pyro1' && entry.name.startsWith('Lazarus Transport Hub')))
 const s2a3 = onyx.facilities.find((entry) => entry.code === 'S2A3')
 assert.equal(s2a3?.name, 'Onyx Facility S2A3')
 const kota = cave.cavePlaces.find((entry) => entry.name === 'Security Post Kota')

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T19:44:09.382Z",
+  "generatedAt": "2026-11-30T00:24:20.955Z",
   "bodies": [
     {
       "id": "stanton1a",
@@ -120,6 +120,16 @@
       "navPointId": "stanton:euterpe",
       "radiusM": 212833,
       "omRadiusM": 313366
+    },
+    {
+      "id": "pyro1",
+      "name": "Pyro I",
+      "label": "Pyro 1",
+      "systemId": "pyro",
+      "systemName": "Pyro",
+      "navPointId": "pyro:pyro-i",
+      "radiusM": 411700,
+      "omRadiusM": 597528
     }
   ],
   "places": [
@@ -138,11 +148,88 @@
       "z": 251505.2
     },
     {
+      "bodyId": "stanton1a",
+      "name": "Coven",
+      "x": 134643.5,
+      "y": 285357,
+      "z": -139694.7
+    },
+    {
+      "bodyId": "stanton1a",
+      "name": "Smokestack",
+      "x": -311896,
+      "y": -147411,
+      "z": -10654.9
+    },
+    {
+      "bodyId": "stanton1a",
+      "name": "The Dregs",
+      "x": 143734.8,
+      "y": -232741.2,
+      "z": 210212.2
+    },
+    {
+      "bodyId": "stanton1b",
+      "name": "Vivere PAF-II",
+      "x": 190768.5,
+      "y": 89321.6,
+      "z": -177233
+    },
+    {
+      "bodyId": "stanton1b",
+      "name": "Ruptura PAF-I",
+      "x": -135103,
+      "y": 69994.6,
+      "z": 229332.6
+    },
+    {
+      "bodyId": "stanton1b",
+      "name": "Ruptura PAF-III",
+      "x": -138451.9,
+      "y": 75932.4,
+      "z": 224922.7
+    },
+    {
+      "bodyId": "stanton1b",
+      "name": "Vivere PAF-III",
+      "x": 187699.7,
+      "y": 97786.4,
+      "z": -176090.6
+    },
+    {
+      "bodyId": "stanton1b",
+      "name": "Vivere OLP",
+      "x": 199730.6,
+      "y": 98277.6,
+      "z": -182205
+    },
+    {
+      "bodyId": "stanton1b",
+      "name": "Vivere PAF-I",
+      "x": 194315.7,
+      "y": 95552,
+      "z": -169696.8
+    },
+    {
       "bodyId": "stanton1b",
       "name": "HDMS-Anderson",
       "x": -26950.1,
       "y": 180220.8,
       "z": 206879.1
+    },
+    {
+      "bodyId": "stanton1b",
+      "name": "Ruptura PAF-II",
+      "x": -141271,
+      "y": 69075.6,
+      "z": 226036.7
+    },
+    {
+      "bodyId": "stanton1b",
+      "name": "The Grove",
+      "x": -187075.4,
+      "y": 169927.1,
+      "z": -108364.4
     },
     {
       "bodyId": "stanton1b",
@@ -153,10 +240,45 @@
     },
     {
       "bodyId": "stanton1b",
+      "name": "Ruptura OLP",
+      "x": -143762.8,
+      "y": 75499.3,
+      "z": 237375.4
+    },
+    {
+      "bodyId": "stanton1b",
+      "name": "Boondoggle",
+      "x": 134848.6,
+      "y": -191270.1,
+      "z": -144286.9
+    },
+    {
+      "bodyId": "stanton1b",
+      "name": "Klescher Rehabilitation Facility",
+      "x": 44975.8,
+      "y": 221563.9,
+      "z": -156583.8
+    },
+    {
+      "bodyId": "stanton1b",
       "name": "HDMS-Norgaard",
       "x": -141571.9,
       "y": 195318.2,
       "z": 132097.6
+    },
+    {
+      "bodyId": "stanton1c",
+      "name": "Gonzo",
+      "x": 315109.3,
+      "y": -86768.5,
+      "z": -96936.4
+    },
+    {
+      "bodyId": "stanton1c",
+      "name": "Nevermind",
+      "x": -214093.9,
+      "y": -180366.3,
+      "z": 194506.4
     },
     {
       "bodyId": "stanton1c",
@@ -185,6 +307,20 @@
       "x": 114792,
       "y": 219661.1,
       "z": 210466.6
+    },
+    {
+      "bodyId": "stanton1d",
+      "name": "The Shades",
+      "x": 167705,
+      "y": 231211.4,
+      "z": -155323.8
+    },
+    {
+      "bodyId": "stanton1d",
+      "name": "Thimblerig",
+      "x": -215660.5,
+      "y": -147318.3,
+      "z": -193858.9
     },
     {
       "bodyId": "stanton2a",
@@ -251,10 +387,24 @@
     },
     {
       "bodyId": "stanton2a",
+      "name": "Stone's Throw",
+      "x": -187392.8,
+      "y": -71584.6,
+      "z": -166115.1
+    },
+    {
+      "bodyId": "stanton2a",
       "name": "Security Post Pakote",
       "x": 94224.2,
       "y": -71326.6,
       "z": 232358.8
+    },
+    {
+      "bodyId": "stanton2a",
+      "name": "Consumption",
+      "x": 64287.5,
+      "y": -237508.6,
+      "z": 85093.1
     },
     {
       "bodyId": "stanton2a",
@@ -293,6 +443,20 @@
     },
     {
       "bodyId": "stanton2a",
+      "name": "Fetch",
+      "x": 241760.7,
+      "y": -47093.9,
+      "z": -84846.4
+    },
+    {
+      "bodyId": "stanton2a",
+      "name": "PRIVATE PROPERTY",
+      "x": 97748.9,
+      "y": -173764,
+      "z": 167078.5
+    },
+    {
+      "bodyId": "stanton2a",
       "name": "Hickes Research Outpost",
       "x": 3270.1,
       "y": 13090.7,
@@ -327,6 +491,20 @@
       "z": -228949.6
     },
     {
+      "bodyId": "stanton2a",
+      "name": "The Hollows",
+      "x": 2938.4,
+      "y": 201303.5,
+      "z": 165520.3
+    },
+    {
+      "bodyId": "stanton2b",
+      "name": "Jumptown",
+      "x": 80439.1,
+      "y": 242715.6,
+      "z": -147633.5
+    },
+    {
       "bodyId": "stanton2b",
       "name": "The Garden",
       "x": -175970.1,
@@ -356,10 +534,24 @@
     },
     {
       "bodyId": "stanton2b",
+      "name": "Attritus PAF-I",
+      "x": -65555.4,
+      "y": 129835.9,
+      "z": 256574.6
+    },
+    {
+      "bodyId": "stanton2b",
       "name": "Security Post Moluto",
       "x": 188858.1,
       "y": 33746.4,
       "z": -224162.9
+    },
+    {
+      "bodyId": "stanton2b",
+      "name": "Attritus PAF-II",
+      "x": -57973,
+      "y": 131036.1,
+      "z": 257945.6
     },
     {
       "bodyId": "stanton2b",
@@ -391,6 +583,13 @@
     },
     {
       "bodyId": "stanton2b",
+      "name": "Lamina PAF-I",
+      "x": -71073.5,
+      "y": -262046.9,
+      "z": -115642.4
+    },
+    {
+      "bodyId": "stanton2b",
       "name": "Security Post Erden",
       "x": 114598,
       "y": -269977.6,
@@ -398,10 +597,38 @@
     },
     {
       "bodyId": "stanton2b",
+      "name": "Lamina PAF-III",
+      "x": -81511,
+      "y": -259065,
+      "z": -116456.8
+    },
+    {
+      "bodyId": "stanton2b",
+      "name": "Lamina PAF-II",
+      "x": -78987.1,
+      "y": -263370.7,
+      "z": -107230.1
+    },
+    {
+      "bodyId": "stanton2b",
+      "name": "Attritus PAF-III",
+      "x": -60601.4,
+      "y": 122899,
+      "z": 261369.3
+    },
+    {
+      "bodyId": "stanton2b",
       "name": "Security Post Reawick",
       "x": 105286.6,
       "y": -262019.4,
       "z": -87861.6
+    },
+    {
+      "bodyId": "stanton2b",
+      "name": "Nuen Waste Management",
+      "x": -18943.3,
+      "y": 293340.9,
+      "z": 25478.4
     },
     {
       "bodyId": "stanton2b",
@@ -472,6 +699,55 @@
       "x": 154634.7,
       "y": -238234.2,
       "z": -82130.8
+    },
+    {
+      "bodyId": "stanton2b",
+      "name": "Attritus OLP",
+      "x": -63544.7,
+      "y": 132860.4,
+      "z": 269974.4
+    },
+    {
+      "bodyId": "stanton2b",
+      "name": "Brio's Breaker Yard",
+      "x": -176973.5,
+      "y": -160953.2,
+      "z": 173849.4
+    },
+    {
+      "bodyId": "stanton2b",
+      "name": "Wailing Rock",
+      "x": 291270.8,
+      "y": 14331.5,
+      "z": 44391.4
+    },
+    {
+      "bodyId": "stanton2b",
+      "name": "Lamina OLP",
+      "x": -80372.1,
+      "y": -272418.7,
+      "z": -118206.9
+    },
+    {
+      "bodyId": "stanton2b",
+      "name": "Hospice",
+      "x": -9001.1,
+      "y": 71718.2,
+      "z": -286519.9
+    },
+    {
+      "bodyId": "stanton2b",
+      "name": "Minlo Spire",
+      "x": 32018.7,
+      "y": -203543.9,
+      "z": 211215
+    },
+    {
+      "bodyId": "stanton2c",
+      "name": "NT-999-XX",
+      "x": -205658.6,
+      "y": -73987.8,
+      "z": 224324.6
     },
     {
       "bodyId": "stanton2c",
@@ -566,10 +842,31 @@
     },
     {
       "bodyId": "stanton2c",
+      "name": "Mainline",
+      "x": -68610.5,
+      "y": 302162.1,
+      "z": -46108.8
+    },
+    {
+      "bodyId": "stanton2c",
       "name": "Security Post Moka",
       "x": 187694.6,
       "y": 136652.7,
       "z": 210118.2
+    },
+    {
+      "bodyId": "stanton2c",
+      "name": "Rolo's Crater",
+      "x": -124437.5,
+      "y": -191254.8,
+      "z": -214861.1
+    },
+    {
+      "bodyId": "stanton2c",
+      "name": "Half Stack",
+      "x": 241300.6,
+      "y": -10195.7,
+      "z": -199122.5
     },
     {
       "bodyId": "stanton2c",
@@ -619,6 +916,13 @@
       "x": -40101.4,
       "y": -66263.1,
       "z": 209891.7
+    },
+    {
+      "bodyId": "stanton3a",
+      "name": "Rock Bottom",
+      "x": 81649.7,
+      "y": 139798.1,
+      "z": 154660.2
     },
     {
       "bodyId": "stanton3a",
@@ -699,6 +1003,13 @@
     },
     {
       "bodyId": "stanton3a",
+      "name": "Balto's Blind",
+      "x": -80960.1,
+      "y": -208719,
+      "z": 596.2
+    },
+    {
+      "bodyId": "stanton3a",
       "name": "Shubin Processing Facility SPAL-12",
       "x": -173502.8,
       "y": 124810.4,
@@ -762,6 +1073,13 @@
     },
     {
       "bodyId": "stanton3a",
+      "name": "The Orphanage",
+      "x": -91990.1,
+      "y": 92484.3,
+      "z": 182182
+    },
+    {
+      "bodyId": "stanton3a",
       "name": "ArcCorp Security Post 033",
       "x": -168833.2,
       "y": 30067.7,
@@ -794,6 +1112,41 @@
       "x": 5310.7,
       "y": -193818.5,
       "z": -112544.8
+    },
+    {
+      "bodyId": "stanton3a",
+      "name": "Burnout",
+      "x": -213527.8,
+      "y": 1117.5,
+      "z": 68088.9
+    },
+    {
+      "bodyId": "stanton3a",
+      "name": "Last Day",
+      "x": -95228.7,
+      "y": 94386.9,
+      "z": -179593.8
+    },
+    {
+      "bodyId": "stanton3a",
+      "name": "Downlow",
+      "x": 216315.7,
+      "y": -50930.1,
+      "z": -28836.4
+    },
+    {
+      "bodyId": "stanton3a",
+      "name": "World's End",
+      "x": 82349.6,
+      "y": -155838.7,
+      "z": 138587.6
+    },
+    {
+      "bodyId": "stanton3b",
+      "name": "Paradise Cove",
+      "x": 79975.4,
+      "y": -217911.2,
+      "z": 162334.8
     },
     {
       "bodyId": "stanton3b",
@@ -850,6 +1203,13 @@
       "x": 104306.8,
       "y": 262594.8,
       "z": 7222.8
+    },
+    {
+      "bodyId": "stanton3b",
+      "name": "Samson & Son's Salvage Center",
+      "x": -42600,
+      "y": 279055.2,
+      "z": 19230.1
     },
     {
       "bodyId": "stanton3b",
@@ -927,6 +1287,34 @@
       "x": -282798.4,
       "y": 14108,
       "z": 10620.4
+    },
+    {
+      "bodyId": "stanton3b",
+      "name": "Wiley Flats",
+      "x": -231254,
+      "y": -64899.2,
+      "z": -150276
+    },
+    {
+      "bodyId": "stanton3b",
+      "name": "Washout",
+      "x": -200343.6,
+      "y": 179033.1,
+      "z": 90388.3
+    },
+    {
+      "bodyId": "stanton3b",
+      "name": "Scuttle",
+      "x": 10026.2,
+      "y": -280775.4,
+      "z": -26625.2
+    },
+    {
+      "bodyId": "stanton3b",
+      "name": "Ako's Return",
+      "x": 227662.2,
+      "y": 78831.1,
+      "z": 147019.8
     },
     {
       "bodyId": "stanton4a",
@@ -1007,6 +1395,13 @@
     },
     {
       "bodyId": "stanton4a",
+      "name": "Regiment Downs",
+      "x": -60059.1,
+      "y": 226417.6,
+      "z": -52740.3
+    },
+    {
+      "bodyId": "stanton4a",
       "name": "MT SecurityCenter JWB-D9L-4",
       "x": -45161.1,
       "y": 215401.4,
@@ -1042,6 +1437,20 @@
     },
     {
       "bodyId": "stanton4a",
+      "name": "Blighter's Run",
+      "x": 206787.8,
+      "y": -51687,
+      "z": 110564.4
+    },
+    {
+      "bodyId": "stanton4a",
+      "name": "Hasbin Hall",
+      "x": 181913.5,
+      "y": -149785.4,
+      "z": -46792.1
+    },
+    {
+      "bodyId": "stanton4a",
       "name": "Rayari Kaltag Research Outpost",
       "x": 205267,
       "y": 6260.8,
@@ -1053,6 +1462,13 @@
       "x": 160165.8,
       "y": 168986.6,
       "z": -58400.3
+    },
+    {
+      "bodyId": "stanton4a",
+      "name": "Hard Knocks",
+      "x": -218837.3,
+      "y": -52591.1,
+      "z": 84530.5
     },
     {
       "bodyId": "stanton4b",
@@ -1069,14 +1485,146 @@
       "z": 142842.3
     },
     {
+      "bodyId": "stanton4b",
+      "name": "Tremonte",
+      "x": 170602.9,
+      "y": -270456.9,
+      "z": 107534.8
+    },
+    {
+      "bodyId": "stanton4b",
+      "name": "Kant's Peak",
+      "x": -63761.3,
+      "y": 220298.1,
+      "z": 247966.1
+    },
+    {
+      "bodyId": "stanton4c",
+      "name": "Adair's Retreat",
+      "x": -165447.3,
+      "y": 134814.3,
+      "z": -4200
+    },
+    {
+      "bodyId": "stanton4c",
+      "name": "Shanks",
+      "x": 212586,
+      "y": -4557.8,
+      "z": 18228.6
+    },
+    {
+      "bodyId": "stanton4c",
+      "name": "Devlin Scrap & Salvage",
+      "x": 14886.5,
+      "y": 211191.6,
+      "z": 25984.6
+    },
+    {
+      "bodyId": "stanton4c",
+      "name": "The Icebreaker",
+      "x": -42104,
+      "y": 198137.9,
+      "z": 66610.6
+    },
+    {
       "bodyId": "stanton4c",
       "name": "Bud's Growery",
       "x": 50173.3,
       "y": -172259.2,
       "z": 115270.9
+    },
+    {
+      "bodyId": "pyro1",
+      "name": "Stag's Rut",
+      "x": -383465.8,
+      "y": 106779.8,
+      "z": -103639.2
+    },
+    {
+      "bodyId": "pyro1",
+      "name": "Rustville",
+      "x": -195851.1,
+      "y": -319059.5,
+      "z": 170820.2
+    },
+    {
+      "bodyId": "pyro1",
+      "name": "Lazarus Transport Hub Tithonus-III",
+      "x": 199110.3,
+      "y": -330692.6,
+      "z": -143833.7
+    },
+    {
+      "bodyId": "pyro1",
+      "name": "Lazarus Transport Hub Phoenix-III",
+      "x": -268240.1,
+      "y": 273048.2,
+      "z": 151651.3
+    },
+    {
+      "bodyId": "pyro1",
+      "name": "Gray Gardens Depot",
+      "x": -380334.7,
+      "y": 120556.9,
+      "z": -101323
+    },
+    {
+      "bodyId": "pyro1",
+      "name": "Lazarus Transport Hub Tithonus-I",
+      "x": 98459.9,
+      "y": -339139.7,
+      "z": -211926.9
+    },
+    {
+      "bodyId": "pyro1",
+      "name": "Lazarus Transport Hub Phoenix-I",
+      "x": -141000.9,
+      "y": 311698.7,
+      "z": 229268.7
+    },
+    {
+      "bodyId": "pyro1",
+      "name": "Lazarus Transport Hub Phoenix-II",
+      "x": -139636.3,
+      "y": 368426.4,
+      "z": 120664.2
+    },
+    {
+      "bodyId": "pyro1",
+      "name": "Lazarus Transport Hub Tithonus-II",
+      "x": 229527.5,
+      "y": -265424.3,
+      "z": -216913.5
     }
   ],
   "facilities": [
+    {
+      "id": "stmgn_researchlab_01_rastarle",
+      "code": "Phoenix-I",
+      "name": "Lazarus Complex Phoenix-I",
+      "bodyId": "pyro1",
+      "x": -159957.3,
+      "y": 313653.7,
+      "z": 214542.3
+    },
+    {
+      "id": "stmgn_researchlab_02_rastarle",
+      "code": "Phoenix-II",
+      "name": "Lazarus Complex Phoenix-II",
+      "bodyId": "pyro1",
+      "x": -160225.5,
+      "y": 355637.2,
+      "z": 133023.1
+    },
+    {
+      "id": "stmgn_researchlab_03_rastarle",
+      "code": "Phoenix-III",
+      "name": "Lazarus Complex Phoenix-III",
+      "bodyId": "pyro1",
+      "x": -245390.9,
+      "y": 293825.1,
+      "z": 151715.3
+    },
     {
       "id": "s1a_asd_facility_001",
       "code": "S1A1",
@@ -2156,6 +2704,33 @@
       "x": 8843.2,
       "y": -210520.7,
       "z": -33737.8
+    },
+    {
+      "id": "stmgn_researchlab_04_rastarle",
+      "code": "Tithonus-I",
+      "name": "Lazarus Complex Tithonus-I",
+      "bodyId": "pyro1",
+      "x": 123189.1,
+      "y": -332024.1,
+      "z": -211553.7
+    },
+    {
+      "id": "stmgn_researchlab_05_rastarle",
+      "code": "Tithonus-II",
+      "name": "Lazarus Complex Tithonus-II",
+      "bodyId": "pyro1",
+      "x": 210992.2,
+      "y": -282799.8,
+      "z": -212216.8
+    },
+    {
+      "id": "stmgn_researchlab_06_rastarle",
+      "code": "Tithonus-III",
+      "name": "Lazarus Complex Tithonus-III",
+      "bodyId": "pyro1",
+      "x": 183052.8,
+      "y": -330520.3,
+      "z": -162460.4
     }
   ]
 }
