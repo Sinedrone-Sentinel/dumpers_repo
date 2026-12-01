@@ -515,8 +515,12 @@ check(
     recipeHtml.includes('Recoil Smoothness') &&
     recipeHtml.includes('600') &&
     recipeHtml.includes('Deadbolt I Cannon') &&
+    recipeHtml.includes('Acquireable') &&
+    recipeHtml.includes('class="toc-card"') &&
+    recipeHtml.includes('<details class="sec" id="blueprints">') &&
+    !recipeHtml.includes(' open') &&
     !recipeHtml.includes('asad_rifle_energy_01'),
-  'What\'s New page uses display names, stat labels, and minimum quality'
+  'What\'s New page uses display names, stat labels, minimum quality, and collapsed section cards'
 )
 
 const taxonomy = await import(pathToFileURL(path.join(outDir, 'blueprintTaxonomy.mjs')).href)
