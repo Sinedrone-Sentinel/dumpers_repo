@@ -460,6 +460,8 @@ npm run copy-blueprint-lookup
 npx supabase functions deploy log-watcher-webhook --no-verify-jwt
 ```
 
+**Drop-offs (migration 228):** `dumper_active_missions.dropoff` stores the current turn-in (kind, place, deliver text, body-local coordinates) from BP Dumper. Members can only select their own rows. Apply 228, then redeploy `log-watcher-webhook`.
+
 **Abuse guard (migration 174, Edge):** malformed/`Invalid API key` traffic is counted per client IP; after ~25 fails in ~60s the IP is blocked with **429** (~10 min) and staff get a Discord/Notify alert (30 min cooldown). Accepted traffic with a **valid** key is classified (`ping` / `get_sync` / `blueprint` / `other`); bursts above normal dumper rates alert super-admins with **user id + RSI/email** (alert only — does not 429 bulk blueprint import). Thresholds: ping >10/min, GET sync >30/min, other >120/min, blueprint >900/min.
 
 **Base URL:** `https://dcyugmcvlmhlfmillzma.supabase.co/functions/v1/log-watcher-webhook` (hardcoded in BP Dumper; members only need their API key)

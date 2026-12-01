@@ -1,14 +1,36 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import FeaturePageLayout from '../components/layout/FeaturePageLayout'
+import DropoffGlyph from '../components/missions/DropoffGlyph'
+import DropoffRouteModals from '../components/missions/DropoffRouteModals'
 import { setAnalyticsSubTool } from '../lib/analytics'
 import { DUMPER_APPS_DISPLAY_NAME } from '../config/bpDumper'
 import { useLiveMissionTracker } from '../hooks/useLiveMissionTracker'
+import {
+  collectRoutedDropoffs,
+  DROPOFF_KIND_LABEL,
+  groupDropoffStops,
+  isDropoffKind,
+  type DropoffKind,
+  type MissionDropoff,
+} from '../lib/missionDropoff'
 import SiteTooltip from '../components/SiteTooltip'
 
 export default function TargetsLiveRoute() {
-  const { loading, refreshing, error, isConnected, statusBar, hideMissionLists, missions, remaining, refresh } =
+  const { loading, refreshing, error, isConnected, statusBar, hideMissionLists, missions, remaining, activeMissions, refresh } =
     useLiveMissionTracker()
+  const [routeOpen, setRouteOpen] = useState(false)
+  const dropoffs = useMemo(() => {
+    if (hideMissionLists) return []
+    const rows = activeMissions.flatMap((mission) => {
+      const dropoff = mission.dropoff
+      if (!dropoff || !isDropoffKind(dropoff.kind)) return []
+      return [{ missionGuid: mission.mission_guid, dropoff: dropoff as MissionDropoff }]
+    })
+    return groupDropoffStops(collectRoutedDropoffs(rows))
+  }, [activeMissions, hideMissionLists])
+  const dropoffCount = dropoffs.reduce((sum, stop) => sum + stop.items.length, 0)
+  const kinds = [...new Set(dropoffs.flatMap((stop) => stop.items.map((item) => item.kind)))] as DropoffKind[]
 
   useEffect(() => {
     setAnalyticsSubTool('live_tracker')
@@ -49,26 +71,50 @@ export default function TargetsLiveRoute() {
         <p className="text-sm text-slate-400">Loading live tracker…</p>
       ) : isConnected ? (
         <>
-          <div
-            className={`mb-6 flex items-start gap-3 rounded-lg border px-4 py-3 ${statusBar.barClass}`}
-            role="status"
-            aria-live="polite"
-          >
-            <span
-              className={`mt-1.5 inline-block h-2.5 w-2.5 shrink-0 rounded-full ${statusBar.dotClass}`}
-              aria-hidden
-            />
-            <div className="min-w-0 flex-1">
-              <p className={`text-sm font-medium leading-snug ${statusBar.textClass}`}>
-                {statusBar.message}
-              </p>
-              {statusBar.subMessage && (
-                <p className={`mt-1 text-xs leading-relaxed opacity-90 ${statusBar.textClass}`}>
-                  {statusBar.subMessage}
+          <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div
+              className={`flex items-start gap-3 rounded-lg border px-4 py-3 ${statusBar.barClass}`}
+              role="status"
+              aria-live="polite"
+            >
+              <span
+                className={`mt-1.5 inline-block h-2.5 w-2.5 shrink-0 rounded-full ${statusBar.dotClass}`}
+                aria-hidden
+              />
+              <div className="min-w-0 flex-1">
+                <p className={`text-sm font-medium leading-snug ${statusBar.textClass}`}>
+                  {statusBar.message}
                 </p>
-              )}
+                {statusBar.subMessage && (
+                  <p className={`mt-1 text-xs leading-relaxed opacity-90 ${statusBar.textClass}`}>
+                    {statusBar.subMessage}
+                  </p>
+                )}
+              </div>
             </div>
+            {dropoffCount >= 2 ? (
+              <div className="flex items-center gap-3 rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-3" role="status">
+                <span className="flex shrink-0 items-center gap-1 text-amber-200">
+                  {kinds.map((kind) => (
+                    <SiteTooltip key={kind} content={DROPOFF_KIND_LABEL[kind]}>
+                      <DropoffGlyph kind={kind} />
+                    </SiteTooltip>
+                  ))}
+                </span>
+                <p className="min-w-0 flex-1 text-sm font-medium text-amber-100">
+                  {dropoffCount} drop-offs
+                </p>
+                <button type="button" className="site-btn-primary shrink-0 px-3 py-1.5 text-sm" onClick={() => setRouteOpen(true)}>
+                  Route
+                </button>
+              </div>
+            ) : (
+              <div />
+            )}
           </div>
+          {routeOpen && dropoffCount >= 2 && (
+            <DropoffRouteModals stops={dropoffs} onClose={() => setRouteOpen(false)} />
+          )}
 
           {hideMissionLists ? (
             <div className="site-empty px-6 py-12">

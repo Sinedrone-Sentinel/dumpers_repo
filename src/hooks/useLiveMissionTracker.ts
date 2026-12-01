@@ -88,7 +88,7 @@ export function useLiveMissionTracker() {
           .maybeSingle(),
         supabase
           .from('dumper_active_missions')
-          .select('user_id, mission_guid, contract_definition_id, debug_name, started_at')
+          .select('user_id, mission_guid, contract_definition_id, debug_name, started_at, dropoff')
           .eq('user_id', user.id)
           .order('started_at', { ascending: true }),
       ])
@@ -229,6 +229,7 @@ export function useLiveMissionTracker() {
     hideMissionLists,
     missions: view.missions,
     remaining: view.remaining,
+    activeMissions,
     refresh: loadInitial,
   }
 }
