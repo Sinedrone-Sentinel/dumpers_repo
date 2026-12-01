@@ -5,7 +5,7 @@ import { STAR_MAP_WINDOW, publishStarMapHandoff, type StarMapPayload } from '../
 import { startStarMapSession } from '../../lib/starMapSession'
 
 /** Opens the Star Map with a shopping run. Hidden until the Star Map is available. */
-export default function StarMapViewButton({ payload }: { payload: StarMapPayload }) {
+export default function StarMapViewButton({ payload, label = 'View Map' }: { payload: StarMapPayload; label?: string }) {
   const { canUseFeature } = useAuth()
   const navigate = useNavigate()
   if (!canUseFeature('star_map')) return null
@@ -32,7 +32,7 @@ export default function StarMapViewButton({ payload }: { payload: StarMapPayload
           void navigate({ to: '/star-map', search: { handoff: id } })
         }}
       >
-        View Map
+        {label}
       </button>
     </SiteTooltip>
   )

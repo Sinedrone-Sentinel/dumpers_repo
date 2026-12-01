@@ -92,10 +92,18 @@ const SHOPPING_ICON =
 const HAULER_ICON =
   'M3 7h11v9H3zM14 10h4l3 3v3h-7M7.5 19a1.5 1.5 0 100-3 1.5 1.5 0 000 3zm10 0a1.5 1.5 0 100-3 1.5 1.5 0 000 3z'
 
+const HARVEST_ICON = 'M12 3v13M7 12l5 7 5-7'
+const ENVELOPE_ICON = 'M3 7h18v11H3zM3 7l9 7 9-7'
+const PACKAGE_ICON = 'M12 3l8 4v10l-8 4-8-4V7zM12 3v8M4 7l8 4 8-4'
+
 /** Glyph only. Size, green, shimmer, and the gold link do not change per tool. */
 const TELEMETRY_GLYPHS = {
   shopping: SHOPPING_ICON,
   hauler: HAULER_ICON,
+  dropoff: HARVEST_ICON,
+  harvestable: HARVEST_ICON,
+  courier: ENVELOPE_ICON,
+  delivery: PACKAGE_ICON,
 } as const
 
 /** Gold line from a jump to the "continue shopping" label. Not a hit target. */

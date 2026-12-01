@@ -477,7 +477,8 @@ export default function StarMapSystemView({
         if (!anchor) return
         const at = placeCallout(anchor.sx, anchor.sy, anchor.fromR, iconBox, iconBox, boxes, size.w, size.h)
         strokeTelemetryLink(ctx, anchor.sx, anchor.sy, anchor.fromR, at.x, at.y)
-        drawTelemetryIcon(ctx, at.x, at.y, t, telemetry)
+        const glyph = pin.kind === 'hauling' ? 'hauler' : pin.kind ?? telemetry
+        drawTelemetryIcon(ctx, at.x, at.y, t, glyph)
         shopHits.push({ index, sx: at.x, sy: at.y })
         boxes.push({ x: at.x - iconBox / 2, y: at.y - iconBox / 2, w: iconBox, h: iconBox, owner: pin.markerId })
       })

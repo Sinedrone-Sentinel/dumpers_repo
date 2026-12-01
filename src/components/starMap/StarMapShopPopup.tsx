@@ -32,7 +32,7 @@ export default function StarMapShopPopup({ stop, telemetry, anchor, bounds, zInd
         <div className="min-w-0">
           <div className="text-sm font-semibold text-slate-100">{stop.title}</div>
           <div className="text-[11px] uppercase tracking-wide text-amber-300">
-            {telemetry === 'hauler' ? 'Smart Hauler' : 'Shopping'}
+            {telemetry === 'hauler' ? 'Smart Hauler' : telemetry === 'dropoff' || stop.kind ? 'Mission Drop-Offs' : 'Shopping'}
           </div>
         </div>
         <button type="button" className="site-btn-icon !p-1" aria-label="Close" onClick={onClose}>
@@ -44,7 +44,13 @@ export default function StarMapShopPopup({ stop, telemetry, anchor, bounds, zInd
       <ul className="mt-2 space-y-1">
         {stop.lines.map((line, index) => (
           <li key={`${index}:${line.action}:${line.label}:${line.where || ''}`} className="text-sm text-slate-200">
-            <span className="text-amber-300">{line.action === 'buy' ? 'Buy' : 'Sell'}</span> {line.label}
+            {line.action === 'drop' ? (
+              line.label
+            ) : (
+              <>
+                <span className="text-amber-300">{line.action === 'buy' ? 'Buy' : 'Sell'}</span> {line.label}
+              </>
+            )}
             {line.where ? <span className="text-slate-400"> at {line.where}</span> : null}
           </li>
         ))}

@@ -842,6 +842,25 @@ PATTERN_ACCEPTED_FALLBACK = re.compile(
 PATTERN_END_MISSION = re.compile(
     r"<EndMission>.*MissionId\[([^\]]+)\].*CompletionType\[(\w+)\].*Reason\[([^\]]+)\]"
 )
+PATTERN_OBJECTIVE_ID = re.compile(r"objectiveId \[([^\]]+)\]")
+PATTERN_MARKER_POS = re.compile(
+    r"position \[x:\s*([+0-9.eE-]+),\s*y:\s*([+0-9.eE-]+),\s*z:\s*([+0-9.eE-]+)\]"
+)
+PATTERN_DELIVER = re.compile(
+    r'New Objective: (?P<text>Deliver .+?) to (?P<place>[^:"]+):\s*".*MissionId:\s*\[(?P<guid>[^\]]+)\].*ObjectiveId:\s*\[(?P<obj>dropoff_[^\]]+)\]'
+)
+PATTERN_DROPOFF_DONE = re.compile(
+    r"ObjectiveUpserted>.*mission_id ([0-9a-fA-F-]+) - objective_id (dropoff_[^ ]+) - state MISSION_OBJECTIVE_STATE_COMPLETED"
+)
+
+DROPOFF_KINDS = {
+    "Rayari_RecoverItem": "harvestable",
+    "Covalex_Hauling": "hauling",
+    "RedWind_Hauling": "hauling",
+    "LingFamilyHauling_Hauling": "hauling",
+    "FTL_Courier": "courier",
+    "Covalex_DeliveryPilot": "delivery",
+}
 PATTERN_CLIENT_SPAWNED = re.compile(r"\[CSessionManager::OnClientSpawned\]\s+Spawned!")
 ZERO_MISSION_GUID = "00000000-0000-0000-0000-000000000000"
 # After spawn, CIG re-emits Contract Accepted / CreateMarker for missions still
@@ -899,14 +918,16 @@ class MissionEntry:
         self.debug_name = debug_name
         self.generator = generator
         self.contract_definition_id = contract_definition_id
+        self.dropoff = None
 
 class ActiveMission:
-    def __init__(self, guid: str, debug_name: str, generator: str, start_ts: float, contract_definition_id=None):
+    def __init__(self, guid: str, debug_name: str, generator: str, start_ts: float, contract_definition_id=None, dropoff=None):
         self.guid = guid
         self.debug_name = debug_name
         self.generator = generator
         self.start_ts = start_ts
         self.contract_definition_id = contract_definition_id
+        self.dropoff = dict(dropoff) if dropoff else None
 
 class MissionLifecycleEvent:
     def __init__(self, trigger: str, guid: str, debug_name: str, ts: float, contract_definition_id=None):
@@ -1003,6 +1024,7 @@ class WatcherState:
         self.active = {}
         self.recent_lifecycle = deque(maxlen=32)
         self.spawn_confirm = SpawnConfirmTracker()
+        self.dropoff_sync = False
 
     def record_marker(self, guid: str, generator: str, contract: str, contract_definition_id=None) -> None:
         existing = self.guid_map.get(guid)
@@ -1038,6 +1060,7 @@ class WatcherState:
             generator=generator,
             start_ts=ts,
             contract_definition_id=def_id,
+            dropoff=entry.dropoff if entry else None,
         )
         self.active[guid] = active
         self.recent_lifecycle.append(
@@ -1549,8 +1572,74 @@ def save_cache_file(cache_path: Path, cache_set: set):
     except Exception:
         pass
 
+def _apply_dropoff_line(line: str, state: WatcherState) -> None:
+    if m := PATTERN_DROPOFF_DONE.search(line):
+        guid, objective = m.group(1), m.group(2)
+        entry = state.guid_map.get(guid)
+        if entry and entry.dropoff and entry.dropoff.get("objectiveId") == objective:
+            entry.dropoff = None
+        active = state.active.get(guid)
+        if active and active.dropoff and active.dropoff.get("objectiveId") == objective:
+            active.dropoff = None
+            state.dropoff_sync = True
+        return
+    if m := PATTERN_DELIVER.search(line):
+        guid, objective = m.group("guid").strip(), m.group("obj").strip()
+        entry = state.guid_map.get(guid)
+        if not entry or not entry.dropoff or entry.dropoff.get("objectiveId") != objective:
+            return
+        text, place = m.group("text").strip(), m.group("place").strip()
+        changed = False
+        if text and entry.dropoff.get("text") != text:
+            entry.dropoff["text"] = text
+            changed = True
+        if place and entry.dropoff.get("place") != place:
+            entry.dropoff["place"] = place
+            changed = True
+        active = state.active.get(guid)
+        if active and active.dropoff:
+            active.dropoff = dict(entry.dropoff)
+            if changed:
+                state.dropoff_sync = True
+        return
+    obj = PATTERN_OBJECTIVE_ID.search(line)
+    if not obj or not obj.group(1).startswith("dropoff_"):
+        return
+    contract = PATTERN_MISSION_CONTRACT.search(line)
+    if not contract:
+        return
+    gen_match = PATTERN_MISSION_GENERATOR.search(line)
+    generator = gen_match.group(1) if gen_match else ""
+    kind = DROPOFF_KINDS.get(generator)
+    if not kind:
+        return
+    pos = PATTERN_MARKER_POS.search(line)
+    if not pos:
+        return
+    dropoff = {
+        "x": float(pos.group(1)),
+        "y": float(pos.group(2)),
+        "z": float(pos.group(3)),
+        "generator": generator,
+        "kind": kind,
+        "contract": contract.group(2),
+        "objectiveId": obj.group(1),
+    }
+    guid = contract.group(1)
+    entry = state.guid_map.get(guid)
+    if entry is None:
+        entry = MissionEntry(debug_name=contract.group(2), generator=generator)
+        state.guid_map[guid] = entry
+    entry.dropoff = dict(dropoff)
+    active = state.active.get(guid)
+    if active:
+        active.dropoff = dict(dropoff)
+        state.dropoff_sync = True
+
+
 def apply_mission_log_line(line: str, state: WatcherState, ts: float) -> ActiveMission | None:
     """Parse mission marker / accept / end lines. Returns active mission when accepted."""
+    _apply_dropoff_line(line, state)
     if m := PATTERN_MISSION_CONTRACT.search(line):
         gen_match = PATTERN_MISSION_GENERATOR.search(line)
         generator = gen_match.group(1) if gen_match else ""
@@ -1802,14 +1891,16 @@ def sync_blueprints_from_log(
 
 
 def sync_active_missions_to_server(session, url: str, state: WatcherState) -> None:
-    missions = [
-        {
+    missions = []
+    for active in state.active.values():
+        row = {
             "missionGuid": active.guid,
             "contractDefinitionId": active.contract_definition_id or "",
             "debugName": active.debug_name,
         }
-        for active in state.active.values()
-    ]
+        if active.dropoff:
+            row["dropoff"] = active.dropoff
+        missions.append(row)
     post_dumper_event(session, url, "missions_snapshot", {"missions": missions})
     if missions:
         print(f"{Colors.CYAN}Synced {len(missions)} active mission(s) from Game.log{Colors.RESET}")
@@ -2029,6 +2120,13 @@ def watch_log_file(
                                     print(f"  [Live] {Colors.RED}✗ Game status sync failed:{Colors.RESET} {e}")
 
                             active, spawn_dropped = ingest_mission_line(line, state, ts)
+                            if state.dropoff_sync and session and not args.dry_run and is_live_mission_sync_ready(session_tracker):
+                                state.dropoff_sync = False
+                                try:
+                                    sync_active_missions_to_server(session, args.url, state)
+                                    note_mission_activity()
+                                except Exception as e:
+                                    print(f"  [Live] {Colors.RED}✗ Drop-off sync failed:{Colors.RESET} {e}")
                             mission_end = PATTERN_END_MISSION.search(line)
                             blueprint_hit = PATTERN_BLUEPRINT.search(line)
 
@@ -2049,11 +2147,14 @@ def watch_log_file(
                                 print(f"  [{ts_str}] [{path.name}] {Colors.GREEN}Mission started: {active.debug_name} ({active.guid}){Colors.RESET}")
                                 if session and not args.dry_run and is_live_mission_sync_ready(session_tracker):
                                     try:
-                                        post_dumper_event(session, args.url, "mission_started", {
+                                        started = {
                                             "missionGuid": active.guid,
                                             "contractDefinitionId": active.contract_definition_id or "",
                                             "debugName": active.debug_name,
-                                        })
+                                        }
+                                        if active.dropoff:
+                                            started["dropoff"] = active.dropoff
+                                        post_dumper_event(session, args.url, "mission_started", started)
                                         ping_ctrl.resume("mission activity")
                                         note_mission_activity()
                                     except Exception as e:

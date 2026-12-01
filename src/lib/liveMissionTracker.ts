@@ -25,6 +25,17 @@ export interface DumperActiveMission {
   contract_definition_id: string | null
   debug_name: string
   started_at: string
+  dropoff?: {
+    x: number
+    y: number
+    z: number
+    generator?: string
+    kind: string
+    contract?: string
+    place?: string
+    text?: string
+    objectiveId?: string
+  } | null
 }
 
 export interface LiveMissionRow {

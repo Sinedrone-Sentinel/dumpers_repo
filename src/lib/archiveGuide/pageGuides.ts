@@ -118,6 +118,7 @@ export const PAGE_GUIDES: ArchivePageGuide[] = [
       'Updates instantly when you accept missions, finish them, or receive blueprints',
       'ReSync button (header, shown while connected) re-pulls your active missions if the page shows connected but a mission is missing',
       'Color-coded status bar: connected in the PU, quit to menu, game closed, crash recovery, or back online',
+      'When two or more accepted missions have a drop-off, the bar beside it shows a down arrow (harvestable), truck (hauling), envelope (courier), or package (delivery), and a Route button. Pick where you are, then GO for the jump order. Map opens those stops on the star map',
       'Quitting to the menu or closing Star Citizen clears active missions (the game abandons them); they return when you load back into the PU',
       'After a crash, the bar waits for reconnect — missions may restore only if you rejoin within 30 minutes',
       'When those 30 minutes have passed, tracking returns to normal while BP Dumper keeps watching your log',

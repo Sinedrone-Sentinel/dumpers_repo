@@ -16,6 +16,14 @@ var (
 	PatternEndMission = regexp.MustCompile(
 		`<EndMission>.*MissionId\[([^\]]+)\].*CompletionType\[(\w+)\].*Reason\[([^\]]+)\]`,
 	)
+	PatternObjectiveID = regexp.MustCompile(`objectiveId \[([^\]]+)\]`)
+	PatternMarkerPos   = regexp.MustCompile(`position \[x:\s*([+0-9.eE-]+),\s*y:\s*([+0-9.eE-]+),\s*z:\s*([+0-9.eE-]+)\]`)
+	PatternDeliver     = regexp.MustCompile(
+		`New Objective: (?P<text>Deliver .+?) to (?P<place>[^:"]+):\s*".*MissionId:\s*\[(?P<guid>[^\]]+)\].*ObjectiveId:\s*\[(?P<obj>dropoff_[^\]]+)\]`,
+	)
+	PatternDropoffDone = regexp.MustCompile(
+		`ObjectiveUpserted>.*mission_id ([0-9a-fA-F-]+) - objective_id (dropoff_[^ ]+) - state MISSION_OBJECTIVE_STATE_COMPLETED`,
+	)
 	PatternClientSpawned = regexp.MustCompile(`\[CSessionManager::OnClientSpawned\]\s+Spawned!`)
 	PatternBlueprint = regexp.MustCompile(`Added notification "Received Blueprint: ([^:]+):`)
 	PatternExitMenu  = regexp.MustCompile(`Requesting game mode Frontend_Main/SC_Frontend`)

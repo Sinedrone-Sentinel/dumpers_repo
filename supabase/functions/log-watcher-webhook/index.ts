@@ -39,6 +39,34 @@ function burstKindFromEventType(eventType: string): BurstKind {
   return 'other'
 }
 
+const DROPOFF_KINDS = new Set(['harvestable', 'hauling', 'courier', 'delivery'])
+
+/** `undefined` means the client did not send a drop-off. `null` clears one. */
+function readDropoff(raw: unknown): { present: boolean; value: Record<string, unknown> | null } | { error: string } {
+  if (raw === undefined) return { present: false, value: null }
+  if (raw === null) return { present: true, value: null }
+  if (!raw || typeof raw !== 'object') return { error: 'Invalid dropoff' }
+  const row = raw as Record<string, unknown>
+  const kind = typeof row.kind === 'string' ? row.kind : ''
+  if (!DROPOFF_KINDS.has(kind)) return { error: 'Invalid dropoff kind' }
+  const x = Number(row.x)
+  const y = Number(row.y)
+  const z = Number(row.z)
+  if (![x, y, z].every(Number.isFinite)) return { error: 'Invalid dropoff position' }
+  const clip = (value: unknown, max: number) => (typeof value === 'string' ? value.trim().slice(0, max) : '')
+  return {
+    present: true,
+    value: {
+      x, y, z, kind,
+      generator: clip(row.generator, 80),
+      contract: clip(row.contract, 160),
+      place: clip(row.place, 120),
+      text: clip(row.text, 240),
+      objectiveId: clip(row.objectiveId, 80),
+    },
+  }
+}
+
 async function checkAuthFailGate(supabase: SupabaseAdmin, clientKey: string): Promise<Response | null> {
   const { data, error } = await supabase.rpc('dumper_check_auth_fail_gate', {
     p_client_key: clientKey,
@@ -604,12 +632,15 @@ serve(async (req) => {
             'debugName' in entry && entry.debugName
               ? String(entry.debugName).trim().slice(0, 500)
               : 'Unknown'
+          const dropoff = readDropoff('dropoff' in entry ? entry.dropoff : undefined)
+          const dropoffValue = 'error' in dropoff || !dropoff.present ? undefined : dropoff.value
           return {
             user_id: userId,
             mission_guid: missionGuid,
             contract_definition_id: contractDefinitionId,
             debug_name: debugName || 'Unknown',
             started_at: new Date().toISOString(),
+            ...(dropoffValue !== undefined ? { dropoff: dropoffValue } : {}),
           }
         })
         .filter((row): row is NonNullable<typeof row> => row !== null)
@@ -649,6 +680,10 @@ serve(async (req) => {
       const debugName = payload.debugName
         ? String(payload.debugName).trim().slice(0, 500)
         : 'Unknown'
+      const dropoff = readDropoff('dropoff' in payload ? payload.dropoff : undefined)
+      if ('error' in dropoff) {
+        return jsonResponse({ error: dropoff.error }, 400)
+      }
 
       const { error: upsertError } = await supabase.from('dumper_active_missions').upsert(
         {
@@ -657,6 +692,7 @@ serve(async (req) => {
           contract_definition_id: contractDefinitionId,
           debug_name: debugName || 'Unknown',
           started_at: new Date().toISOString(),
+          ...(dropoff.present ? { dropoff: dropoff.value } : {}),
         },
         { onConflict: 'user_id,mission_guid' }
       )

@@ -103,10 +103,12 @@ function shopRouteName(place: string, systems?: StarMapSystems): string {
 // ── Payload (search params) ────────────────────────────────────────────────
 
 /** Which tool sent the pins. The glyph is that tool's menu icon. The frame is shared. */
-export type StarMapTelemetry = 'shopping' | 'hauler'
+export type StarMapTelemetry = 'shopping' | 'hauler' | 'dropoff'
+
+export type DropoffPinKind = 'harvestable' | 'hauling' | 'courier' | 'delivery'
 
 export interface StarMapShopLine {
-  action: 'buy' | 'sell'
+  action: 'buy' | 'sell' | 'drop'
   label: string
 }
 
@@ -114,6 +116,7 @@ export interface StarMapShopLine {
 export interface StarMapShopStop {
   place: string
   lines: StarMapShopLine[]
+  kind?: DropoffPinKind
 }
 
 export interface StarMapPayload {
@@ -137,7 +140,11 @@ export interface StarMapPayload {
  */
 function cleanStops(stops: StarMapShopStop[]): StarMapShopStop[] {
   return stops
-    .map((stop) => ({ place: stop.place.trim(), lines: stop.lines.filter((line) => line.label.trim()) }))
+    .map((stop) => ({
+      place: stop.place.trim(),
+      kind: stop.kind,
+      lines: stop.lines.filter((line) => line.label.trim()),
+    }))
     .filter((stop) => stop.place)
 }
 
@@ -212,7 +219,8 @@ export interface StarMapShopPin {
   markerId: string
   /** The place, or the body several places share. */
   title: string
-  lines: { action: 'buy' | 'sell'; label: string; where?: string }[]
+  kind?: DropoffPinKind
+  lines: { action: 'buy' | 'sell' | 'drop'; label: string; where?: string }[]
 }
 
 /**
@@ -221,26 +229,28 @@ export interface StarMapShopPin {
  */
 export function groupShopPins(shops: StarMapShopStop[], systems: StarMapSystems, systemId: string): StarMapShopPin[] {
   const order: string[] = []
-  const pins = new Map<string, { markerName: string; lines: { action: 'buy' | 'sell'; label: string; where: string }[] }>()
+  const pins = new Map<string, { markerId: string; markerName: string; kind?: DropoffPinKind; lines: { action: 'buy' | 'sell' | 'drop'; label: string; where: string }[] }>()
   for (const shop of shops) {
     const marker = resolveShopMarker(shop.place, systems)
     if (!marker || marker.systemId !== systemId) continue
-    let pin = pins.get(marker.id)
+    const key = shop.kind ? `${marker.id}\0${shop.kind}` : marker.id
+    let pin = pins.get(key)
     if (!pin) {
-      pin = { markerName: marker.name, lines: [] }
-      pins.set(marker.id, pin)
-      order.push(marker.id)
+      pin = { markerId: marker.id, markerName: marker.name, kind: shop.kind, lines: [] }
+      pins.set(key, pin)
+      order.push(key)
     }
     for (const line of shop.lines) {
       pin.lines.push({ action: line.action, label: line.label, where: shop.place })
     }
   }
-  return order.map((id) => {
-    const pin = pins.get(id) as { markerName: string; lines: { action: 'buy' | 'sell'; label: string; where: string }[] }
+  return order.map((key) => {
+    const pin = pins.get(key) as { markerId: string; markerName: string; kind?: DropoffPinKind; lines: { action: 'buy' | 'sell' | 'drop'; label: string; where: string }[] }
     const places = [...new Set(pin.lines.map((line) => line.where))]
     const shared = places.length === 1
     return {
-      markerId: id,
+      markerId: pin.markerId,
+      kind: pin.kind,
       title: shared ? places[0] : pin.markerName,
       lines: pin.lines.map((line) => ({
         action: line.action,

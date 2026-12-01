@@ -5,10 +5,24 @@ import (
 	"time"
 )
 
+// Dropoff is a turn-in the member still has to fly. Kind is harvestable, hauling, courier, or delivery.
+type Dropoff struct {
+	X           float64 `json:"x"`
+	Y           float64 `json:"y"`
+	Z           float64 `json:"z"`
+	Generator   string  `json:"generator"`
+	Kind        string  `json:"kind"`
+	Contract    string  `json:"contract,omitempty"`
+	Place       string  `json:"place,omitempty"`
+	Text        string  `json:"text,omitempty"`
+	ObjectiveID string  `json:"objectiveId"`
+}
+
 type MissionEntry struct {
 	DebugName            string
 	Generator            string
 	ContractDefinitionID string
+	Dropoff              *Dropoff
 }
 
 type ActiveMission struct {
@@ -17,6 +31,7 @@ type ActiveMission struct {
 	Generator            string
 	StartTS              float64
 	ContractDefinitionID string
+	Dropoff              *Dropoff
 }
 
 type MissionLifecycleEvent struct {
@@ -32,6 +47,8 @@ type WatcherState struct {
 	Active          map[string]*ActiveMission
 	RecentLifecycle []*MissionLifecycleEvent
 	SpawnConfirm    *SpawnConfirmTracker
+	// DropoffSync is set when an active mission's drop-off changed and the snapshot should be sent again.
+	DropoffSync bool
 }
 
 func NewWatcherState() *WatcherState {
@@ -102,6 +119,10 @@ func (s *WatcherState) RecordAccepted(guid string, ts float64, title string) *Ac
 		Generator:            generator,
 		StartTS:              ts,
 		ContractDefinitionID: defID,
+	}
+	if entry != nil && entry.Dropoff != nil {
+		cp := *entry.Dropoff
+		active.Dropoff = &cp
 	}
 	s.Active[guid] = active
 	s.recordLifecycle(&MissionLifecycleEvent{
@@ -208,6 +229,7 @@ func ParseLogTimestamp(line string) (float64, bool) {
 // ApplyMissionLogLine parses marker/accept/end. Returns active mission when accepted.
 // Note: EndMission is recorded here (same as Python).
 func ApplyMissionLogLine(line string, state *WatcherState, ts float64) *ActiveMission {
+	applyDropoffLine(line, state)
 	if m := PatternMissionContract.FindStringSubmatch(line); m != nil {
 		generator := ""
 		if g := PatternMissionGenerator.FindStringSubmatch(line); g != nil {
