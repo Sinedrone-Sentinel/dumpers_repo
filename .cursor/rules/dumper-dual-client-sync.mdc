@@ -14,8 +14,8 @@ and as the behavioral source of truth when changing parse/webhook rules).
 
 | Client | Status | FS discovery |
 |---|---|---|
-| Microsoft Store | **Recommended member Windows install** | User picks the LIVE folder. Package source is not in this repo |
-| Native Go Windows exe | GitHub Releases alternate (unsigned) | Drive auto-scan / path prompt OK |
+| Microsoft Store | Not listed on Dumper Apps. Package source is not in this repo | User picks the LIVE folder |
+| Native Go Windows exe | **Recommended member Windows install** (unsigned) | Drive auto-scan / path prompt OK |
 | Standalone Python | Scripts / non-Windows; keep in sync with Go for protocol | Drive auto-scan / path prompt OK |
 | Store WinUI (`apps/bp-dumper-store/`) | **Parked** — not the live Store package | Do not invest in that tree |
 

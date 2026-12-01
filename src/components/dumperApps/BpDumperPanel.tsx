@@ -23,7 +23,7 @@ function SetupHowTo() {
         <span>
           <span className="text-sm font-semibold text-white">How to set up</span>
           <span className="mt-0.5 block text-xs text-slate-500">
-            Pick one path — Microsoft Store, Windows exe, or Python scripts (not more than one at a time)
+            Pick one path — Windows exe or Python scripts (not more than one at a time)
           </span>
         </span>
         <span className="shrink-0 text-slate-400" aria-hidden>
@@ -34,36 +34,9 @@ function SetupHowTo() {
       {open && (
         <div className="space-y-5 border-t border-slate-700/60 px-4 py-4">
           <div className="space-y-2">
-            <h4 className="text-sm font-semibold text-amber-300">Option A — Microsoft Store</h4>
-            <p className="text-xs text-slate-500">Recommended on Windows. Updates come from the Store.</p>
-            <SetupStepList>
-              <li>
-                Under Downloads, open <strong className="text-slate-300">Microsoft Store (Windows)</strong>{' '}
-                and install BP Dumper.
-              </li>
-              <li>Open the app. It stays idle until you press Start.</li>
-              <li>
-                <strong className="text-slate-300">File → Path to SC</strong> — choose the LIVE folder
-                that contains Game.log. The app does not scan your drives.
-              </li>
-              <li>
-                Paste your <strong className="text-slate-300">API key</strong> from this page into the
-                header (or <strong className="text-slate-300">File → Load Settings</strong> if you
-                already have a settings file).
-              </li>
-              <li>
-                Turn on <strong className="text-slate-300">Watch mode</strong>. Use{' '}
-                <strong className="text-slate-300">Full history import</strong> if you want older logs
-                scanned once. Then press <strong className="text-slate-300">Start</strong>.
-              </li>
-              <li>Leave the window running while you play.</li>
-            </SetupStepList>
-          </div>
-
-          <div className="space-y-2 border-t border-slate-700/50 pt-5">
-            <h4 className="text-sm font-semibold text-slate-200">Option B — Windows exe</h4>
+            <h4 className="text-sm font-semibold text-amber-300">Option A — Windows exe</h4>
             <p className="text-xs text-slate-500">
-              Unsigned alternate. Defender / SmartScreen often block this file (false positive).
+              Recommended on Windows. Unsigned: Defender / SmartScreen often block this file (false positive).
             </p>
             <SetupStepList>
               <li>
@@ -91,7 +64,7 @@ function SetupHowTo() {
           </div>
 
           <div className="space-y-2 border-t border-slate-700/50 pt-5">
-            <h4 className="text-sm font-semibold text-sky-300">Option C — Python scripts</h4>
+            <h4 className="text-sm font-semibold text-sky-300">Option B — Python scripts</h4>
             <p className="text-xs text-slate-500">
               macOS / Linux / advanced Windows. You must install Python first.
             </p>
@@ -215,16 +188,14 @@ export default function BpDumperPanel() {
   return (
     <div className="space-y-6">
       <p className="text-sm text-slate-400 leading-relaxed">
-        Microsoft Store on Windows (recommended) — choose your LIVE folder, sync unlocks, power Live
-        Mission Tracker.
+        Windows exe (recommended) — sync unlocks from your LIVE folder and power Live Mission Tracker.
       </p>
       <section className="space-y-2">
           <h3 className="text-sm font-semibold text-white">What you get</h3>
           <ul className="list-disc list-inside space-y-1 text-sm text-slate-400">
             <li>
-              <strong className="text-slate-300">Your LIVE folder</strong> — Microsoft Store
-              (recommended): you choose the folder that contains Game.log. The Windows exe and Python
-              scripts can search for that folder, or you can paste a path.
+              <strong className="text-slate-300">Your LIVE folder</strong> — the Windows exe and Python
+              scripts can search for the folder that contains Game.log, or you can paste a path.
             </li>
             <li>
               <strong className="text-slate-300">Blueprint sync</strong> — reads unlock lines from your
@@ -258,7 +229,7 @@ export default function BpDumperPanel() {
           <div>
             <h3 className="text-sm font-semibold text-white">Your API key</h3>
             <p className="text-xs text-slate-500 mt-1">
-              Paste this into Dumper Apps. The Store app has an API key field; the exe and Python scripts ask on first run. One key per account.
+              Paste this into Dumper Apps when the exe or Python scripts ask on first run. One key per account.
             </p>
           </div>
 

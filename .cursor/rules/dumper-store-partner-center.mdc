@@ -1,29 +1,29 @@
 ---
-description: Microsoft Store is the recommended Windows Dumper Apps download; package source stays out of this public repo
+description: DumperApps.exe is the recommended Windows download; Store package source stays out of this public repo
 alwaysApply: true
 ---
 
-# BP Dumper — Microsoft Store is the recommended Windows download
+# BP Dumper — DumperApps.exe is the recommended Windows download
 
 Member Dumper Apps downloads:
 
-1. **Microsoft Store** (`windows-store` in `BP_DUMPER_DOWNLOADS`) — **Recommended** on Windows
-2. GitHub Releases `DumperApps.exe` — unsigned alternate
-3. Python scripts zip — macOS / Linux / advanced
+1. GitHub Releases `DumperApps.exe` — **Recommended** on Windows (unsigned)
+2. Python scripts zip — macOS / Linux / advanced
+
+The Microsoft Store build is **not** listed.
 
 ## Do not
 
-- Remove the Store download or its Recommended badge
+- Add the Microsoft Store download back to `BP_DUMPER_DOWNLOADS` or mark it Recommended
 - Point members at Partner Center / the upload dashboard
 - Commit the GUI source, MSIX manifest, pack script, or Store package to this public repo
-- Remove `BP_DUMPER_STORE_VERSION` from Dumper Apps — members need that Store version number on the download card
 - Attach a Store package to GitHub Releases
-- Treat `apps/bp-dumper-store/` as the live Store app (that WinUI tree is parked)
+- Treat `apps/bp-dumper-store/` as a live member download (that WinUI tree is parked)
 
 Store packaging stays in the private store repository. Do not copy it into this public repo.
 
-A real BP Dumper code change bumps the private GUI, ships an MSIX, and sets `BP_DUMPER_STORE_VERSION` in `src/config/bpDumper.ts` to that same version (`bp-dumper-version-sync.mdc`). Do not reuse `BP_DUMPER_VERSION` for the Store card — that number is the GitHub exe.
+`BP_DUMPER_STORE_VERSION` in `src/config/bpDumper.ts` tracks the private package. It is not shown on Dumper Apps. Do not reuse `BP_DUMPER_VERSION` for that constant — that number is the GitHub exe.
 
 ## Portable exe note
 
-The unsigned `DumperApps.exe` description may warn that Windows Defender / SmartScreen often block it (false positive). That card stays the alternate, not the recommended Windows path.
+The unsigned `DumperApps.exe` description should say that Windows Defender / SmartScreen often block it (false positive). That card is the recommended Windows path.

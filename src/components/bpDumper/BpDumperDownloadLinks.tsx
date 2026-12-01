@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react'
 import {
   BP_DUMPER_DOWNLOADS,
   BP_DUMPER_RECOMMENDED_DOWNLOAD_ID,
-  BP_DUMPER_STORE_VERSION,
   BP_DUMPER_VERSION,
 } from '../../config/bpDumper'
 import { getDumperTrustLinks } from '../../config/trustBadges'
@@ -120,12 +119,7 @@ export default function BpDumperDownloadLinks({
       <div className="space-y-2">
         {BP_DUMPER_DOWNLOADS.map((opt) => {
           const isPrimary = opt.id === BP_DUMPER_RECOMMENDED_DOWNLOAD_ID
-          const version =
-            opt.id === 'windows-store'
-              ? BP_DUMPER_STORE_VERSION
-              : opt.id === 'windows-exe'
-                ? BP_DUMPER_VERSION
-                : null
+          const version = opt.id === 'windows-exe' ? BP_DUMPER_VERSION : null
           return (
             <AppDownloadCard
               key={opt.id}
@@ -142,10 +136,9 @@ export default function BpDumperDownloadLinks({
       {afterDownloads}
 
       <p className="text-xs text-slate-500 leading-relaxed">
-        The Microsoft Store app (recommended on Windows) asks you to choose the LIVE folder that
-        contains Game.log. It does not scan your drives, and updates install from the Store. The
-        Windows exe and Python scripts <strong className="text-slate-400">auto-detect</strong> your Star
-        Citizen install (or you can paste a path). When a new exe build is required, download{' '}
+        <strong className="text-slate-400">DumperApps.exe</strong> (recommended on Windows) and the
+        Python scripts <strong className="text-slate-400">auto-detect</strong> your Star Citizen install
+        (or you can paste a path). When a new exe build is required, download{' '}
         <strong className="text-slate-400">DumperApps.exe</strong> from GitHub Releases and replace the
         old file yourself. New exe builds only go live after the
         VirusTotal CI gate: <strong className="text-slate-400">named malware-family</strong> hits block
