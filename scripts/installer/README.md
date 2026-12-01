@@ -4,8 +4,7 @@
 
 | Path | Project | Notes |
 |---|---|---|
-| **Member Windows (recommended)** | Microsoft Store | Listed in the Dumper Apps modal. Package source is not in this repo |
-| **Windows exe (alternate)** | [`scripts/bp-dumper-go/`](../bp-dumper-go/) + this folder | Auto-detects Star Citizen install; CI publishes `DumperApps.exe` |
+| **Windows exe (recommended)** | [`scripts/bp-dumper-go/`](../bp-dumper-go/) + this folder | Auto-detects Star Citizen install; CI publishes `DumperApps.exe`. Listed on Dumper Apps |
 | **Python reference** | [`scripts/bp-dumper-py/`](../bp-dumper-py/) | Protocol/behavior source; macOS/Linux scripts |
 
 Trust / OpenSSF / VirusTotal / checksums: [`docs/TRUST_AND_SIGNING.md`](../../docs/TRUST_AND_SIGNING.md)
