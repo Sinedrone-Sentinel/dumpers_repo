@@ -380,6 +380,13 @@ func Run(opts Options) {
 				}
 
 				active, spawnDropped := parse.IngestMissionLine(line, state, ts)
+				if state.ConsumeDropoffSync() && opts.Client != nil && !opts.DryRun && parse.IsLiveMissionSyncReady(session) {
+					if err := opts.Client.SyncActiveMissions(state); err != nil {
+						fmt.Printf("  [Live] %s✗ Drop-off sync failed:%s %v\n", colors.Red, colors.Reset, err)
+					} else {
+						noteMissionActivity()
+					}
+				}
 				missionEnd := parse.PatternEndMission.FindStringSubmatch(line)
 				blueprintHit := parse.PatternBlueprint.FindStringSubmatch(line)
 
@@ -396,11 +403,15 @@ func Run(opts Options) {
 					session.OnMissionAccepted()
 					fmt.Printf("  [%s] [%s] %sMission started: %s (%s)%s\n", tsStr, filepathBase(path), colors.Green, active.DebugName, active.GUID, colors.Reset)
 					if opts.Client != nil && !opts.DryRun && parse.IsLiveMissionSyncReady(session) {
-						_ = opts.Client.PostEvent("mission_started", map[string]any{
+						started := map[string]any{
 							"missionGuid":          active.GUID,
 							"contractDefinitionId": active.ContractDefinitionID,
 							"debugName":            active.DebugName,
-						})
+						}
+						if active.Dropoff != nil {
+							started["dropoff"] = active.Dropoff
+						}
+						_ = opts.Client.PostEvent("mission_started", started)
 						pingCtrl.Resume("mission activity")
 						noteMissionActivity()
 					} else if pingCtrl.IsPaused() && parse.IsLiveMissionSyncReady(session) {

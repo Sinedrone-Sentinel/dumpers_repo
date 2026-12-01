@@ -172,14 +172,22 @@ func (c *Client) PostBlueprint(blueprintInput, contractDefinitionID string) (sta
 	return status, duplicate, internalName, errMsg, nil
 }
 
+func missionSnapshotRow(active *parse.ActiveMission) map[string]any {
+	row := map[string]any{
+		"missionGuid":          active.GUID,
+		"contractDefinitionId": active.ContractDefinitionID,
+		"debugName":            active.DebugName,
+	}
+	if active.Dropoff != nil {
+		row["dropoff"] = active.Dropoff
+	}
+	return row
+}
+
 func (c *Client) SyncActiveMissions(state *parse.WatcherState) error {
-	missions := make([]map[string]string, 0, len(state.Active))
+	missions := make([]map[string]any, 0, len(state.Active))
 	for _, active := range state.Active {
-		missions = append(missions, map[string]string{
-			"missionGuid":          active.GUID,
-			"contractDefinitionId": active.ContractDefinitionID,
-			"debugName":            active.DebugName,
-		})
+		missions = append(missions, missionSnapshotRow(active))
 	}
 	return c.PostEvent("missions_snapshot", map[string]any{"missions": missions})
 }
