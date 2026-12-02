@@ -22,12 +22,13 @@ export default function NavStartPicker({
   const selectedStart = NAV_STARTS.find((point) => point.id === startId) ?? null
   const [startText, setStartText] = useState(selectedStart?.name ?? '')
   const [startOpen, setStartOpen] = useState(false)
+  const [narrowed, setNarrowed] = useState(false)
 
   const startChoices = useMemo(() => {
     const term = startText.trim().toLowerCase()
-    const showingAll = term.length === 0 || term === (selectedStart?.name ?? '').toLowerCase()
+    const showingAll = !narrowed || term.length === 0
     return NAV_STARTS.filter((point) => showingAll || startMatches(point, term))
-  }, [startText, selectedStart])
+  }, [startText, narrowed])
 
   const field = (
       <label className="relative block">
@@ -36,12 +37,14 @@ export default function NavStartPicker({
           className="site-input mt-1 w-full px-3 py-2"
           value={startText}
           onFocus={(event) => {
+            setNarrowed(false)
             setStartOpen(true)
             event.currentTarget.select()
           }}
           onChange={(event) => {
             const value = event.target.value
             setStartText(value)
+            setNarrowed(true)
             setStartOpen(true)
             const exact = NAV_STARTS.find((point) => point.name.toLowerCase() === value.trim().toLowerCase())
             if (exact) onChange(exact.id)
@@ -73,6 +76,7 @@ export default function NavStartPicker({
                       onClick={() => {
                         onChange(point.id)
                         setStartText(point.name)
+                        setNarrowed(false)
                         setStartOpen(false)
                       }}
                     >

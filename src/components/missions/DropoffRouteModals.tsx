@@ -36,7 +36,14 @@ export default function DropoffRouteModals({
 }) {
   const [startId, setStartId] = useState(NAV_STARTS[0]?.id ?? '')
   const [planned, setPlanned] = useState(false)
-  const ordered = useMemo(() => (planned ? orderDropoffStops(stops, startId) : []), [planned, stops, startId])
+  const [removed, setRemoved] = useState<Set<string>>(() => new Set())
+  const kept = useMemo(
+    () => stops
+      .map((stop) => ({ ...stop, items: stop.items.filter((item) => !removed.has(item.missionGuid)) }))
+      .filter((stop) => stop.items.length > 0),
+    [stops, removed],
+  )
+  const ordered = useMemo(() => (planned ? orderDropoffStops(kept, startId) : []), [planned, kept, startId])
   const payload = useMemo(() => {
     if (!planned) return null
     const shopStops: StarMapShopStop[] = []
@@ -82,10 +89,13 @@ export default function DropoffRouteModals({
       <div className="mb-4 flex items-start justify-between gap-3">
         <h3 className="text-base font-semibold text-white">Drop-off route</h3>
         <div className="flex items-center gap-2">
-          {payload ? <StarMapViewButton payload={payload} label="Map" /> : null}
+          {payload && ordered.length > 0 ? <StarMapViewButton payload={payload} label="Map" /> : null}
           <button type="button" className="site-btn-ghost px-3 py-1 text-sm" onClick={onClose}>Close</button>
         </div>
       </div>
+      {ordered.length === 0 ? (
+        <p className="text-sm text-slate-400">No drop-offs left on this route.</p>
+      ) : (
       <ol className="space-y-3 text-sm text-slate-200">
         {ordered.map((stop, index) => {
           const previous = index === 0 ? startId : ordered[index - 1].navId
@@ -103,6 +113,18 @@ export default function DropoffRouteModals({
               <ul className="mt-1 space-y-1">
                 {stop.items.map((item) => (
                   <li key={item.missionGuid} className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      className="shrink-0 text-base font-bold leading-none text-red-400 hover:text-red-300"
+                      aria-label={`Remove ${item.label}`}
+                      onClick={() => setRemoved((current) => {
+                        const next = new Set(current)
+                        next.add(item.missionGuid)
+                        return next
+                      })}
+                    >
+                      ×
+                    </button>
                     <DropoffGlyph kind={item.kind as DropoffKind} />
                     <span>{DROPOFF_KIND_LABEL[item.kind]}</span>
                     <span className="text-slate-300">{item.label}</span>
@@ -113,6 +135,7 @@ export default function DropoffRouteModals({
           )
         })}
       </ol>
+      )}
     </Frame>
   )
 }
