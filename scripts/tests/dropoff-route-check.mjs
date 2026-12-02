@@ -36,6 +36,7 @@ const deakins = drop.resolveDropoffPlace({
   place: 'Rayari',
 })
 assert.equal(deakins?.place, 'Deakins Research Outpost')
+assert.equal(deakins?.bodyName, 'Yela')
 assert.equal(drop.resolveDropoffPlace({ x: 37.75, y: -68, z: 0, kind: 'delivery' }), null)
 assert.equal(
   drop.dropoffItemLabel({ text: 'Deliver 0/15 Heart of the Woods to Rayari Kaltag Research Outpost', kind: 'harvestable' }),
@@ -43,9 +44,9 @@ assert.equal(
 )
 
 const stops = drop.groupDropoffStops([
-  { missionGuid: 'a', kind: 'harvestable', label: 'Heart of the Woods', place: 'Rayari McGrath Research Outpost', navId: 'body-a' },
-  { missionGuid: 'b', kind: 'harvestable', label: 'Prota', place: 'Rayari McGrath Research Outpost', navId: 'body-a' },
-  { missionGuid: 'c', kind: 'hauling', label: '8 SCU of Agricium', place: 'Hickes Research Outpost', navId: 'body-b' },
+  { missionGuid: 'a', kind: 'harvestable', label: 'Heart of the Woods', place: 'Rayari McGrath Research Outpost', bodyName: 'Clio', navId: 'body-a', surfaceM: 1 },
+  { missionGuid: 'b', kind: 'harvestable', label: 'Prota', place: 'Rayari McGrath Research Outpost', bodyName: 'Clio', navId: 'body-a', surfaceM: 1 },
+  { missionGuid: 'c', kind: 'hauling', label: '8 SCU of Agricium', place: 'Hickes Research Outpost', bodyName: 'Cellin', navId: 'body-b', surfaceM: 1 },
 ])
 assert.equal(stops.length, 2)
 assert.equal(stops[0].items.length, 2)
@@ -59,5 +60,18 @@ const ordered = drop.orderDropoffStops(stops, 'start', (from, to) => {
 assert.equal(ordered[0].place, 'Hickes Research Outpost')
 assert.equal(ordered[1].place, 'Rayari McGrath Research Outpost')
 assert.equal(ordered[1].items.length, 2)
+
+const fromAberdeen = drop.orderDropoffStops([
+  drop.resolveDropoffPlace({ x: -184632.3, y: -127794.3, z: 84723.9, kind: 'harvestable' }),
+  drop.resolveDropoffPlace({ x: -693910, y: -648298.8, z: 316681.4, kind: 'harvestable' }),
+  drop.resolveDropoffPlace({ x: 231587, y: -210279.3, z: 13277.5, kind: 'harvestable' }),
+  drop.resolveDropoffPlace({ x: -217174.8, y: 215278.4, z: 142842.3, kind: 'harvestable' }),
+].map((where) => ({ ...where, items: [] })), 'stanton:aberdeen')
+assert.deepEqual(fromAberdeen.map((stop) => stop.place), [
+  'Deakins Research Outpost',
+  'Rayari Cantwell Research Outpost',
+  'Rayari Anvik Research Outpost',
+  'Rayari Deltana Research Outpost',
+])
 
 console.log('dropoff route ok')

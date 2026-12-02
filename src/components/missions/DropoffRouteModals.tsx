@@ -93,7 +93,9 @@ export default function DropoffRouteModals({
               {jumps.length > 0 && (
                 <p className="mb-1 text-xs text-slate-400">{jumps.join('. ')}.</p>
               )}
-              <p className="font-medium text-white">{index + 1}. {stop.place}</p>
+              <p className="font-medium text-white">
+                {index + 1}. {stop.place}{stop.bodyName ? ` on ${stop.bodyName}` : ''}
+              </p>
               <ul className="mt-1 space-y-1">
                 {stop.items.map((item) => (
                   <li key={item.missionGuid} className="flex items-center gap-2">
