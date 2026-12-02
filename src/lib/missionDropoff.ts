@@ -18,7 +18,13 @@ export interface MissionDropoff {
 
 export interface DropoffStop {
   place: string
+  bodyName: string | null
   navId: string | null
+  /** Metres from the body centre. Breaks a tie between stops on one moon. */
+  surfaceM: number | null
+  x: number | null
+  y: number | null
+  z: number | null
   items: { kind: DropoffKind; label: string; missionGuid: string }[]
 }
 
@@ -38,10 +44,12 @@ const places: PlaceRow[] = [
 ]
 
 const navByBody = new Map<string, string>()
+const bodyNameById = new Map<string, string>()
 for (const body of [
-  ...((cavesData as { bodies?: { id: string; navPointId?: string }[] }).bodies ?? []),
-  ...((onyxData as { bodies?: { id: string; navPointId?: string }[] }).bodies ?? []),
+  ...((cavesData as { bodies?: { id: string; name?: string; navPointId?: string }[] }).bodies ?? []),
+  ...((onyxData as { bodies?: { id: string; name?: string; navPointId?: string }[] }).bodies ?? []),
 ]) {
+  if (body.name && !bodyNameById.has(body.id)) bodyNameById.set(body.id, body.name)
   if (body.navPointId && !navByBody.has(body.id)) navByBody.set(body.id, body.navPointId)
 }
 
@@ -82,9 +90,37 @@ function humanizeToken(token: string): string {
     .trim()
 }
 
-export function resolveDropoffPlace(dropoff: MissionDropoff): { place: string; navId: string | null } | null {
-  const named = dropoff.place?.trim()
-  if (named) return { place: named, navId: navIdForPlace(named) }
+function placeKey(name: string): string {
+  return name.toLowerCase().replace(/[^a-z0-9]+/g, '')
+}
+
+function knownPlace(name: string): PlaceRow | null {
+  const key = placeKey(name)
+  if (!key) return null
+  return places.find((place) => placeKey(place.name) === key) ?? null
+}
+
+function placeResult(place: PlaceRow): {
+  place: string
+  navId: string | null
+  bodyName: string | null
+  surfaceM: number
+  x: number
+  y: number
+  z: number
+} {
+  return {
+    place: place.name,
+    navId: navByBody.get(place.bodyId) ?? navIdForPlace(place.name),
+    bodyName: bodyNameById.get(place.bodyId) ?? null,
+    surfaceM: Math.hypot(place.x, place.y, place.z),
+    x: place.x,
+    y: place.y,
+    z: place.z,
+  }
+}
+
+function nearestPlace(dropoff: MissionDropoff): PlaceRow | null {
   if (!isSurfaceDropoff(dropoff)) return null
   let best: { place: PlaceRow; dist: number } | null = null
   for (const place of places) {
@@ -92,12 +128,27 @@ export function resolveDropoffPlace(dropoff: MissionDropoff): { place: string; n
     if (dist > 2000) continue
     if (!best || dist < best.dist) best = { place, dist }
   }
-  if (!best) return null
-  return { place: best.place.name, navId: navByBody.get(best.place.bodyId) ?? navIdForPlace(best.place.name) }
+  return best?.place ?? null
+}
+
+export function resolveDropoffPlace(
+  dropoff: MissionDropoff,
+): { place: string; navId: string | null; bodyName: string | null; surfaceM: number | null } | null {
+  const named = dropoff.place?.trim()
+  if (named) {
+    const hit = knownPlace(named)
+    if (hit) return placeResult(hit)
+    const navId = navIdForPlace(named)
+    if (navId) return { place: named, navId, bodyName: null, surfaceM: null, x: null, y: null, z: null }
+  }
+  const near = nearestPlace(dropoff)
+  if (near) return placeResult(near)
+  if (named) return { place: named, navId: null, bodyName: null, surfaceM: null, x: null, y: null, z: null }
+  return null
 }
 
 function navIdForPlace(name: string): string | null {
-  const key = name.toLowerCase().replace(/[^a-z0-9]+/g, '')
+  const key = placeKey(name)
   if (!key) return null
   const point = navMap.points.find((row) => {
     const names = [row.name, ...row.aliases]
@@ -111,7 +162,12 @@ export interface RoutedDropoff {
   kind: DropoffKind
   label: string
   place: string
+  bodyName: string | null
   navId: string | null
+  surfaceM: number | null
+  x: number | null
+  y: number | null
+  z: number | null
 }
 
 export function collectRoutedDropoffs(
@@ -127,7 +183,12 @@ export function collectRoutedDropoffs(
       kind: row.dropoff.kind,
       label: dropoffItemLabel(row.dropoff),
       place: where.place,
+      bodyName: where.bodyName,
       navId: where.navId,
+      surfaceM: where.surfaceM,
+      x: where.x,
+      y: where.y,
+      z: where.z,
     })
   }
   return out
@@ -140,7 +201,16 @@ export function groupDropoffStops(rows: RoutedDropoff[]): DropoffStop[] {
     const key = row.place.toLowerCase()
     let stop = groups.get(key)
     if (!stop) {
-      stop = { place: row.place, navId: row.navId, items: [] }
+      stop = {
+        place: row.place,
+        bodyName: row.bodyName,
+        navId: row.navId,
+        surfaceM: row.surfaceM,
+        x: row.x,
+        y: row.y,
+        z: row.z,
+        items: [],
+      }
       groups.set(key, stop)
       order.push(key)
     }
@@ -149,29 +219,64 @@ export function groupDropoffStops(rows: RoutedDropoff[]): DropoffStop[] {
   return order.map((key) => groups.get(key) as DropoffStop)
 }
 
-/** Nearest-neighbor on jump distance. Unreachable stops go last, in place-name order. */
+interface RouteCursor {
+  navId: string | null
+  x: number | null
+  y: number | null
+  z: number | null
+}
+
+/** Jump between moons. On the same moon, the straight-line distance between outposts. */
+function travelKm(from: RouteCursor, to: DropoffStop, km: (from: string, to: string) => number): number {
+  if (
+    from.navId &&
+    from.navId === to.navId &&
+    from.x != null &&
+    from.y != null &&
+    from.z != null &&
+    to.x != null &&
+    to.y != null &&
+    to.z != null
+  ) {
+    return Math.hypot(to.x - from.x, to.y - from.y, to.z - from.z) / 1000
+  }
+  if (!from.navId || !to.navId) return Number.POSITIVE_INFINITY
+  return km(from.navId, to.navId)
+}
+
+/**
+ * First stop is the closest to where you are. Each stop after that is the
+ * closest to the one before it.
+ */
 export function orderDropoffStops(
   stops: DropoffStop[],
   startId: string,
-  km: (from: string, to: string) => number = (from, to) => pathBetween(navMap, from, to).km,
+  km: (from: string, to: string) => number = (from, to) => jumpKm(navMap, from, to),
 ): DropoffStop[] {
   const remaining = [...stops]
   const ordered: DropoffStop[] = []
-  let cursor = startId
+  let cursor: RouteCursor = { navId: startId, x: null, y: null, z: null }
   while (remaining.length) {
     let best = 0
     let bestKm = Number.POSITIVE_INFINITY
     for (let i = 0; i < remaining.length; i++) {
-      const id = remaining[i].navId
-      const distance = id ? km(cursor, id) : Number.POSITIVE_INFINITY
-      if (distance < bestKm || (distance === bestKm && remaining[i].place.localeCompare(remaining[best].place) < 0)) {
+      const distance = travelKm(cursor, remaining[i], km)
+      if (distance < bestKm) {
         best = i
         bestKm = distance
+        continue
+      }
+      if (distance !== bestKm) continue
+      const surfaceGap =
+        (remaining[i].surfaceM ?? Number.POSITIVE_INFINITY) -
+        (remaining[best].surfaceM ?? Number.POSITIVE_INFINITY)
+      if (surfaceGap < 0 || (surfaceGap === 0 && remaining[i].place.localeCompare(remaining[best].place) < 0)) {
+        best = i
       }
     }
     const [next] = remaining.splice(best, 1)
     ordered.push(next)
-    if (next.navId && Number.isFinite(bestKm)) cursor = next.navId
+    cursor = { navId: next.navId, x: next.x, y: next.y, z: next.z }
   }
   return ordered
 }
