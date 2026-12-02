@@ -98,6 +98,10 @@
     transform: translateZ(0);
   }
 
+  .site-modal-shell.overflow-visible {
+    overflow: visible;
+  }
+
   .site-modal-shell::before {
     content: '';
     position: absolute;

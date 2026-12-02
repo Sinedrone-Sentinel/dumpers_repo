@@ -82,9 +82,21 @@ function humanizeToken(token: string): string {
     .trim()
 }
 
-export function resolveDropoffPlace(dropoff: MissionDropoff): { place: string; navId: string | null } | null {
-  const named = dropoff.place?.trim()
-  if (named) return { place: named, navId: navIdForPlace(named) }
+function placeKey(name: string): string {
+  return name.toLowerCase().replace(/[^a-z0-9]+/g, '')
+}
+
+function knownPlace(name: string): PlaceRow | null {
+  const key = placeKey(name)
+  if (!key) return null
+  return places.find((place) => placeKey(place.name) === key) ?? null
+}
+
+function placeResult(place: PlaceRow): { place: string; navId: string | null } {
+  return { place: place.name, navId: navByBody.get(place.bodyId) ?? navIdForPlace(place.name) }
+}
+
+function nearestPlace(dropoff: MissionDropoff): PlaceRow | null {
   if (!isSurfaceDropoff(dropoff)) return null
   let best: { place: PlaceRow; dist: number } | null = null
   for (const place of places) {
@@ -92,12 +104,25 @@ export function resolveDropoffPlace(dropoff: MissionDropoff): { place: string; n
     if (dist > 2000) continue
     if (!best || dist < best.dist) best = { place, dist }
   }
-  if (!best) return null
-  return { place: best.place.name, navId: navByBody.get(best.place.bodyId) ?? navIdForPlace(best.place.name) }
+  return best?.place ?? null
+}
+
+export function resolveDropoffPlace(dropoff: MissionDropoff): { place: string; navId: string | null } | null {
+  const named = dropoff.place?.trim()
+  if (named) {
+    const hit = knownPlace(named)
+    if (hit) return placeResult(hit)
+    const navId = navIdForPlace(named)
+    if (navId) return { place: named, navId }
+  }
+  const near = nearestPlace(dropoff)
+  if (near) return placeResult(near)
+  if (named) return { place: named, navId: null }
+  return null
 }
 
 function navIdForPlace(name: string): string | null {
-  const key = name.toLowerCase().replace(/[^a-z0-9]+/g, '')
+  const key = placeKey(name)
   if (!key) return null
   const point = navMap.points.find((row) => {
     const names = [row.name, ...row.aliases]

@@ -19,7 +19,7 @@ function Frame({ label, children, onClose }: { label: string; children: React.Re
   return (
     <div className="site-modal-backdrop z-50" onClick={onClose}>
       <div className="flex min-h-full items-start justify-center p-4" onClick={(event) => event.stopPropagation()}>
-        <div className="site-modal-shell mt-16 w-full max-w-lg p-4" role="dialog" aria-modal="true" aria-label={label}>
+        <div className="site-modal-shell mt-16 w-full max-w-lg overflow-visible p-4" role="dialog" aria-modal="true" aria-label={label}>
           {children}
         </div>
       </div>
@@ -65,11 +65,7 @@ export default function DropoffRouteModals({
           <h3 className="text-base font-semibold text-white">Where are you?</h3>
           <button type="button" className="site-btn-ghost px-3 py-1 text-sm" onClick={onClose}>Close</button>
         </div>
-        <NavStartPicker
-          startId={startId}
-          onChange={setStartId}
-          tooltip="Where you are now. The route orders drop-offs by the jump distance from here."
-        />
+        <NavStartPicker startId={startId} onChange={setStartId} />
         <button type="button" className="site-btn-primary mt-4 px-4 py-2 text-sm" onClick={() => setPlanned(true)}>
           GO
         </button>

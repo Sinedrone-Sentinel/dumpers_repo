@@ -17,7 +17,7 @@ export default function NavStartPicker({
 }: {
   startId: string
   onChange: (id: string) => void
-  tooltip: string
+  tooltip?: string
 }) {
   const selectedStart = NAV_STARTS.find((point) => point.id === startId) ?? null
   const [startText, setStartText] = useState(selectedStart?.name ?? '')
@@ -29,8 +29,7 @@ export default function NavStartPicker({
     return NAV_STARTS.filter((point) => showingAll || startMatches(point, term))
   }, [startText, selectedStart])
 
-  return (
-    <SiteTooltip side="top" content={tooltip}>
+  const field = (
       <label className="relative block">
         <span className="site-label">Starting location</span>
         <input
@@ -55,7 +54,7 @@ export default function NavStartPicker({
           }}
         />
         {startOpen && (
-          <div className="site-dropdown-list left-0 right-0 top-full z-40 max-h-72 overflow-y-auto">
+          <div className="site-dropdown-list left-0 right-0 top-full z-50 max-h-72 overflow-y-auto">
             {startChoices.length === 0 ? (
               <p className="site-hint px-3 py-2">No matching location.</p>
             ) : NAV_SYSTEM_ORDER.map((systemId) => {
@@ -86,6 +85,12 @@ export default function NavStartPicker({
           </div>
         )}
       </label>
+  )
+
+  if (!tooltip) return field
+  return (
+    <SiteTooltip side="top" content={tooltip}>
+      {field}
     </SiteTooltip>
   )
 }

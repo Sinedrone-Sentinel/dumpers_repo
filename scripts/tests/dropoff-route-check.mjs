@@ -28,6 +28,14 @@ const kaltag = drop.resolveDropoffPlace({
   kind: 'harvestable',
 })
 assert.equal(kaltag?.place, 'Rayari Kaltag Research Outpost')
+const deakins = drop.resolveDropoffPlace({
+  x: 231587,
+  y: -210279.3,
+  z: 13277.5,
+  kind: 'harvestable',
+  place: 'Rayari',
+})
+assert.equal(deakins?.place, 'Deakins Research Outpost')
 assert.equal(drop.resolveDropoffPlace({ x: 37.75, y: -68, z: 0, kind: 'delivery' }), null)
 assert.equal(
   drop.dropoffItemLabel({ text: 'Deliver 0/15 Heart of the Woods to Rayari Kaltag Research Outpost', kind: 'harvestable' }),
