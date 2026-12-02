@@ -71,7 +71,7 @@ export default function StarMapSystemRoute() {
             markedIds={markedIds}
             routePoints={routePoints}
             shops={payload.shops}
-            telemetry={payload.category === 'hauler' ? 'hauler' : 'shopping'}
+            telemetry={payload.category === 'hauler' ? 'hauler' : payload.category === 'dropoff' ? 'dropoff' : 'shopping'}
             active={payload.active}
             wholeSystem={wholeSystem}
             focusId={session?.focusId ?? 0}

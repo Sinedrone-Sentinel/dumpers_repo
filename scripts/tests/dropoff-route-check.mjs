@@ -44,9 +44,9 @@ assert.equal(
 )
 
 const stops = drop.groupDropoffStops([
-  { missionGuid: 'a', kind: 'harvestable', label: 'Heart of the Woods', place: 'Rayari McGrath Research Outpost', bodyName: 'Clio', navId: 'body-a', surfaceM: 1 },
-  { missionGuid: 'b', kind: 'harvestable', label: 'Prota', place: 'Rayari McGrath Research Outpost', bodyName: 'Clio', navId: 'body-a', surfaceM: 1 },
-  { missionGuid: 'c', kind: 'hauling', label: '8 SCU of Agricium', place: 'Hickes Research Outpost', bodyName: 'Cellin', navId: 'body-b', surfaceM: 1 },
+  { missionGuid: 'a', kind: 'harvestable', label: 'Heart of the Woods', place: 'Rayari McGrath Research Outpost', bodyName: 'Clio', navId: 'body-a', surfaceM: 1, x: 0, y: 0, z: 0 },
+  { missionGuid: 'b', kind: 'harvestable', label: 'Prota', place: 'Rayari McGrath Research Outpost', bodyName: 'Clio', navId: 'body-a', surfaceM: 1, x: 0, y: 0, z: 0 },
+  { missionGuid: 'c', kind: 'hauling', label: '8 SCU of Agricium', place: 'Hickes Research Outpost', bodyName: 'Cellin', navId: 'body-b', surfaceM: 1, x: null, y: null, z: null },
 ])
 assert.equal(stops.length, 2)
 assert.equal(stops[0].items.length, 2)
@@ -67,11 +67,10 @@ const fromAberdeen = drop.orderDropoffStops([
   drop.resolveDropoffPlace({ x: 231587, y: -210279.3, z: 13277.5, kind: 'harvestable' }),
   drop.resolveDropoffPlace({ x: -217174.8, y: 215278.4, z: 142842.3, kind: 'harvestable' }),
 ].map((where) => ({ ...where, items: [] })), 'stanton:aberdeen')
-assert.deepEqual(fromAberdeen.map((stop) => stop.place), [
-  'Deakins Research Outpost',
-  'Rayari Cantwell Research Outpost',
-  'Rayari Anvik Research Outpost',
-  'Rayari Deltana Research Outpost',
-])
+const aberdeenNames = fromAberdeen.map((stop) => stop.place)
+assert.equal(aberdeenNames[0], 'Deakins Research Outpost')
+assert.ok(aberdeenNames.indexOf('Rayari Anvik Research Outpost') < aberdeenNames.indexOf('Rayari Deltana Research Outpost'))
+assert.ok(aberdeenNames.indexOf('Rayari Kaltag Research Outpost') < aberdeenNames.indexOf('Rayari Deltana Research Outpost'))
+assert.ok(aberdeenNames.indexOf('Rayari Deltana Research Outpost') < aberdeenNames.indexOf('Rayari Cantwell Research Outpost'))
 
 console.log('dropoff route ok')

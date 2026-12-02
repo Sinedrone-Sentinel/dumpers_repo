@@ -10,7 +10,7 @@ export default function StarMapViewButton({ payload, label = 'View Map' }: { pay
   const navigate = useNavigate()
   if (!canUseFeature('star_map')) return null
   return (
-    <SiteTooltip side="top" content="Open the Star Map with these stops. Each stop shows what to buy or sell.">
+    <SiteTooltip side="top" content="Open the Star Map with these stops.">
       <button
         type="button"
         className="site-btn-secondary rounded-md !px-2 !py-0.5 text-[11px]"

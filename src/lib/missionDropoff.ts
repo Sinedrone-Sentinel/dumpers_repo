@@ -20,8 +20,11 @@ export interface DropoffStop {
   place: string
   bodyName: string | null
   navId: string | null
-  /** Metres from the body centre. Breaks ties when two stops share a jump. */
+  /** Metres from the body centre. Breaks a tie between stops on one moon. */
   surfaceM: number | null
+  x: number | null
+  y: number | null
+  z: number | null
   items: { kind: DropoffKind; label: string; missionGuid: string }[]
 }
 
@@ -97,12 +100,23 @@ function knownPlace(name: string): PlaceRow | null {
   return places.find((place) => placeKey(place.name) === key) ?? null
 }
 
-function placeResult(place: PlaceRow): { place: string; navId: string | null; bodyName: string | null; surfaceM: number } {
+function placeResult(place: PlaceRow): {
+  place: string
+  navId: string | null
+  bodyName: string | null
+  surfaceM: number
+  x: number
+  y: number
+  z: number
+} {
   return {
     place: place.name,
     navId: navByBody.get(place.bodyId) ?? navIdForPlace(place.name),
     bodyName: bodyNameById.get(place.bodyId) ?? null,
     surfaceM: Math.hypot(place.x, place.y, place.z),
+    x: place.x,
+    y: place.y,
+    z: place.z,
   }
 }
 
@@ -125,11 +139,11 @@ export function resolveDropoffPlace(
     const hit = knownPlace(named)
     if (hit) return placeResult(hit)
     const navId = navIdForPlace(named)
-    if (navId) return { place: named, navId, bodyName: null, surfaceM: null }
+    if (navId) return { place: named, navId, bodyName: null, surfaceM: null, x: null, y: null, z: null }
   }
   const near = nearestPlace(dropoff)
   if (near) return placeResult(near)
-  if (named) return { place: named, navId: null, bodyName: null, surfaceM: null }
+  if (named) return { place: named, navId: null, bodyName: null, surfaceM: null, x: null, y: null, z: null }
   return null
 }
 
@@ -151,6 +165,9 @@ export interface RoutedDropoff {
   bodyName: string | null
   navId: string | null
   surfaceM: number | null
+  x: number | null
+  y: number | null
+  z: number | null
 }
 
 export function collectRoutedDropoffs(
@@ -169,6 +186,9 @@ export function collectRoutedDropoffs(
       bodyName: where.bodyName,
       navId: where.navId,
       surfaceM: where.surfaceM,
+      x: where.x,
+      y: where.y,
+      z: where.z,
     })
   }
   return out
@@ -181,7 +201,16 @@ export function groupDropoffStops(rows: RoutedDropoff[]): DropoffStop[] {
     const key = row.place.toLowerCase()
     let stop = groups.get(key)
     if (!stop) {
-      stop = { place: row.place, bodyName: row.bodyName, navId: row.navId, surfaceM: row.surfaceM, items: [] }
+      stop = {
+        place: row.place,
+        bodyName: row.bodyName,
+        navId: row.navId,
+        surfaceM: row.surfaceM,
+        x: row.x,
+        y: row.y,
+        z: row.z,
+        items: [],
+      }
       groups.set(key, stop)
       order.push(key)
     }
@@ -190,22 +219,66 @@ export function groupDropoffStops(rows: RoutedDropoff[]): DropoffStop[] {
   return order.map((key) => groups.get(key) as DropoffStop)
 }
 
-/** Closest to the selected start, not the order the contracts were accepted. */
+interface RouteCursor {
+  navId: string | null
+  x: number | null
+  y: number | null
+  z: number | null
+}
+
+/** Jump between moons. On the same moon, the straight-line distance between outposts. */
+function travelKm(from: RouteCursor, to: DropoffStop, km: (from: string, to: string) => number): number {
+  if (
+    from.navId &&
+    from.navId === to.navId &&
+    from.x != null &&
+    from.y != null &&
+    from.z != null &&
+    to.x != null &&
+    to.y != null &&
+    to.z != null
+  ) {
+    return Math.hypot(to.x - from.x, to.y - from.y, to.z - from.z) / 1000
+  }
+  if (!from.navId || !to.navId) return Number.POSITIVE_INFINITY
+  return km(from.navId, to.navId)
+}
+
+/**
+ * First stop is the closest to where you are. Each stop after that is the
+ * closest to the one before it.
+ */
 export function orderDropoffStops(
   stops: DropoffStop[],
   startId: string,
   km: (from: string, to: string) => number = (from, to) => jumpKm(navMap, from, to),
 ): DropoffStop[] {
-  const distance = (stop: DropoffStop) => (stop.navId ? km(startId, stop.navId) : Number.POSITIVE_INFINITY)
-  return [...stops].sort((a, b) => {
-    const gap = distance(a) - distance(b)
-    if (gap !== 0 && Number.isFinite(gap)) return gap
-    if (!Number.isFinite(distance(a)) && Number.isFinite(distance(b))) return 1
-    if (Number.isFinite(distance(a)) && !Number.isFinite(distance(b))) return -1
-    const surface = (a.surfaceM ?? Number.POSITIVE_INFINITY) - (b.surfaceM ?? Number.POSITIVE_INFINITY)
-    if (surface !== 0 && Number.isFinite(surface)) return surface
-    return a.place.localeCompare(b.place)
-  })
+  const remaining = [...stops]
+  const ordered: DropoffStop[] = []
+  let cursor: RouteCursor = { navId: startId, x: null, y: null, z: null }
+  while (remaining.length) {
+    let best = 0
+    let bestKm = Number.POSITIVE_INFINITY
+    for (let i = 0; i < remaining.length; i++) {
+      const distance = travelKm(cursor, remaining[i], km)
+      if (distance < bestKm) {
+        best = i
+        bestKm = distance
+        continue
+      }
+      if (distance !== bestKm) continue
+      const surfaceGap =
+        (remaining[i].surfaceM ?? Number.POSITIVE_INFINITY) -
+        (remaining[best].surfaceM ?? Number.POSITIVE_INFINITY)
+      if (surfaceGap < 0 || (surfaceGap === 0 && remaining[i].place.localeCompare(remaining[best].place) < 0)) {
+        best = i
+      }
+    }
+    const [next] = remaining.splice(best, 1)
+    ordered.push(next)
+    cursor = { navId: next.navId, x: next.x, y: next.y, z: next.z }
+  }
+  return ordered
 }
 
 export function jumpKm(nav: NavMap, from: string, to: string): number {

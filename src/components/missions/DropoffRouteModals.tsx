@@ -43,12 +43,16 @@ export default function DropoffRouteModals({
     for (const stop of ordered) {
       const kinds = [...new Set(stop.items.map((item) => item.kind))]
       for (const kind of kinds) {
+        const where = stop.bodyName && stop.bodyName !== stop.place ? stop.bodyName : stop.place
         shopStops.push({
-          place: stop.place,
+          place: where,
           kind,
           lines: stop.items
             .filter((item) => item.kind === kind)
-            .map((item) => ({ action: 'drop' as const, label: item.label })),
+            .map((item) => ({
+              action: 'drop' as const,
+              label: where === stop.place ? item.label : `${stop.place} — ${item.label}`,
+            })),
         })
       }
     }
