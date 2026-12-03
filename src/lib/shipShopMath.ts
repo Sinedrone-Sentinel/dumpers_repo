@@ -428,6 +428,12 @@ export function flightRole(item: ShipItemStats, stock: ShipItemStats | null | un
   return 'Alternate'
 }
 
+/** Freight-grid capacity. Same number Smart Hauler uses. None when the hold is not above 0. */
+export function formatCargoCapacity(scu: number | null | undefined): string {
+  if (scu == null || !Number.isFinite(scu) || scu <= 0) return 'None'
+  return formatShopNumber(scu)
+}
+
 /** Quantum drive speed is stored in metres per second. Large drives read as megametres per second. */
 export function formatQuantumSpeed(value: number | null | undefined): string {
   if (value == null || !Number.isFinite(value)) return '—'
@@ -456,6 +462,7 @@ export interface ShipSnapshotNumbers {
   signalCs: number | null
   damageReduction: number | null
   hullHp: number | null
+  cargoScu: number
   noise: number
   decoy: number
   quantumSpeed: number | null
@@ -479,6 +486,7 @@ export interface ShipSnapshotNumbers {
 export function emptySnapshot(ship?: {
   damageReduction?: number | null
   hullHp?: number | null
+  cargoScu?: number | null
   noise?: number | null
   decoy?: number | null
   crossSection?: number | null
@@ -506,6 +514,7 @@ export function emptySnapshot(ship?: {
     signalCs: null,
     damageReduction: ship?.damageReduction ?? null,
     hullHp: ship?.hullHp ?? null,
+    cargoScu: ship?.cargoScu ?? 0,
     noise: ship?.noise ?? 0,
     decoy: ship?.decoy ?? 0,
     quantumSpeed: null,

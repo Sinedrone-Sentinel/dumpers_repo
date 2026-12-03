@@ -47,6 +47,7 @@ import {
   coolantBarPercent,
   weaponEfficiencyPercent,
   flightRole,
+  formatCargoCapacity,
   formatQuantumSpeed,
   formatShopNumber,
   missileTypeLine,
@@ -302,6 +303,7 @@ function ShipSnapshot({ snapshot, efficiencyPercent }: { snapshot: ShipSnapshotN
       title: 'Hull',
       lines: [
         ['Hull HP', formatNumber(snapshot.hullHp), 'same'],
+        ['SCU Capacity', formatCargoCapacity(snapshot.cargoScu), 'same'],
       ],
     },
     {
