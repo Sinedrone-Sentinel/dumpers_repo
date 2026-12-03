@@ -2739,6 +2739,10 @@ check(
   'ship shop: parts with no firing stats stay out of the lists',
 )
 check(
+  shipShopMath.formatCargoCapacity(512) === '512' &&
+    shipShopMath.formatCargoCapacity(0) === 'None' &&
+    shipShopMath.formatCargoCapacity(null) === 'None' &&
+    shipShopMath.emptySnapshot({ cargoScu: 64 }).cargoScu === 64 &&
   shipShopMath.formatQuantumSpeed(161410900) === '161.4 Mm/s' &&
     shipShopMath.formatQuantumSpeed(161460000) === '161.4 Mm/s' &&
     shipShopMath.partStatLine('weapon', { Weapon_Damage: 10, Weapon_Firerate: 60 }).includes('sustained') &&
