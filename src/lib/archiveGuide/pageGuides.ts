@@ -27,7 +27,7 @@ export const PAGE_GUIDES: ArchivePageGuide[] = [
       'Missions on reward blueprints lists every contract that drops it and opens Browse Missions',
       'View the resources and components required to craft each item',
       'Click any blueprint to see detailed crafting requirements and DFP values',
-      'Each material lists its quality steps. A flat step is one value, such as Q900–1000: +2. A slope keeps its own ends. The ore ranges beside a step are the ones that land in it. The quality control still previews the result for the band you pick',
+      'Use the quality sliders to preview how resource quality affects final stats and DFP pricing',
       'Mining module and mining head blueprints list what the item actually does under Base Specifications (resistance, charge window, range, and so on). Only stats that change something are shown',
       'Recoil Kick, Handling and Smoothness read the way the game shows them: the base is 0% and the final is the change from the gun\'s own recoil. Higher quality lowers Kick and raises Handling and Smoothness, and both show in green. Min Temperature shows red when the limit drops and green when it rises',
       'Ore pod blueprints show how many SCU the pod holds, and fuel nozzle blueprints show their hydrogen and quantum fuel flow per second, under Base Specifications',

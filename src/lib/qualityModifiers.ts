@@ -3,8 +3,6 @@
  * Allows users to see how resource quality affects final item stats.
  */
 
-import { getResourceBandDetails } from './qualityBands'
-
 export interface Modifier {
   gameplayProperty: string
   startQuality: number
@@ -108,68 +106,6 @@ export function normalizeModifiers(
   return modifiers
     .map(normalizeModifier)
     .filter((mod): mod is Modifier => mod !== null)
-}
-
-export interface QualityStepLine {
-  key: string
-  text: string
-  active: boolean
-}
-
-function formatStepNumber(value: number, additive: boolean): string {
-  if (additive) {
-    const rounded = Math.round(value)
-    return rounded > 0 ? `+${rounded}` : String(rounded)
-  }
-  const rounded = Math.round(value * 1000) / 1000
-  return `x${rounded}`
-}
-
-function formatStepValue(mod: Modifier): string {
-  const flat = Math.abs(mod.modifierAtStart - mod.modifierAtEnd) < 0.0001
-  const start = formatStepNumber(mod.modifierAtStart, !!mod.isIntegerAdditive)
-  if (flat) return start
-  const end = formatStepNumber(mod.modifierAtEnd, !!mod.isIntegerAdditive)
-  return `${start} → ${end}`
-}
-
-function oreBandsForStep(resourceName: string | undefined, start: number, end: number): string {
-  if (!resourceName) return ''
-  const bands = getResourceBandDetails(resourceName)
-  if (!bands?.length) return ''
-  const hits = bands.filter((band) => band.mappedValue >= start && band.mappedValue <= end)
-  if (!hits.length) return ''
-  return ` · ${hits.map((band) => `${band.start}–${band.end}`).join(', ')}`
-}
-
-/** Every crafting range for a material. A flat step is one value. A slope keeps its own ends. */
-export function formatQualityStepLines(
-  modifiers: Array<RawModifier | Modifier> | undefined,
-  resourceName?: string,
-  quality?: number,
-): QualityStepLine[] {
-  const normalized = normalizeModifiers(modifiers)
-  const byProperty = new Map<string, Modifier[]>()
-  for (const mod of normalized) {
-    const key = mod.gameplayProperty.toLowerCase()
-    const list = byProperty.get(key) ?? []
-    list.push(mod)
-    byProperty.set(key, list)
-  }
-  const lines: QualityStepLine[] = []
-  for (const mods of byProperty.values()) {
-    const ordered = [...mods].sort((a, b) => a.startQuality - b.startQuality || a.endQuality - b.endQuality)
-    const label = getPropertyLabel(ordered[0].gameplayProperty)
-    for (const mod of ordered) {
-      const active = quality != null && quality >= mod.startQuality && quality <= mod.endQuality
-      lines.push({
-        key: `${mod.gameplayProperty}:${mod.startQuality}-${mod.endQuality}`,
-        text: `${label} Q${mod.startQuality}–${mod.endQuality}: ${formatStepValue(mod)}${oreBandsForStep(resourceName, mod.startQuality, mod.endQuality)}`,
-        active,
-      })
-    }
-  }
-  return lines
 }
 
 export interface SlotModifierResult {
