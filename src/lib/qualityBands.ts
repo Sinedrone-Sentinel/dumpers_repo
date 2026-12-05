@@ -84,6 +84,18 @@ function resolveBandKey(resourceName: string): string | undefined {
   return variations.find((v) => RESOURCE_QUALITY_BANDS[v])
 }
 
+/** Ore band start, end, and the crafting quality that band produces. */
+export function getResourceBandDetails(
+  resourceName: string
+): { start: number; end: number; mappedValue: number }[] | undefined {
+  const key = resolveBandKey(resourceName)
+  if (!key) return undefined
+  const full = RESOURCE_QUALITY_BANDS_FULL[key as keyof typeof RESOURCE_QUALITY_BANDS_FULL] as
+    | { bands?: { start: number; end: number; mappedValue: number }[] }
+    | undefined
+  return full?.bands?.map(({ start, end, mappedValue }) => ({ start, end, mappedValue }))
+}
+
 /** Quality start/end per band (same order as getResourceBands). */
 export function getResourceBandRanges(
   resourceName: string

@@ -1930,6 +1930,27 @@ check(
     quality.getSlotModifierColorClass(kickQ1000) === 'text-green-400',
   'Q1000 recoil kick reads -20% in green, as in game',
 )
+const powerSteps = [
+  { property: 'itemresource_powergeneration', startQuality: 0, endQuality: 249, additiveAtStart: -2, additiveAtEnd: -2, isIntegerAdditive: true },
+  { property: 'itemresource_powergeneration', startQuality: 250, endQuality: 499, additiveAtStart: -1, additiveAtEnd: -1, isIntegerAdditive: true },
+  { property: 'itemresource_powergeneration', startQuality: 500, endQuality: 699, additiveAtStart: 0, additiveAtEnd: 0, isIntegerAdditive: true },
+  { property: 'itemresource_powergeneration', startQuality: 700, endQuality: 899, additiveAtStart: 1, additiveAtEnd: 1, isIntegerAdditive: true },
+  { property: 'itemresource_powergeneration', startQuality: 900, endQuality: 1000, additiveAtStart: 2, additiveAtEnd: 2, isIntegerAdditive: true },
+]
+check(
+  quality.calculateSlotModifiers(878, powerSteps)[0].additiveAmount === 1,
+  'Savrilium 800–899 (Q878) stays on the +1 power step',
+)
+check(
+  quality.calculateSlotModifiers(905, powerSteps)[0].additiveAmount === 2,
+  'Savrilium 900–949 (Q905) is inside the +2 power step',
+)
+const savriliumSteps = quality.formatQualityStepLines(powerSteps, 'Savrilium', 878)
+check(
+  savriliumSteps.some((line) => line.text.includes('Q700–899: +1') && line.text.includes('800–899') && line.active) &&
+    savriliumSteps.some((line) => line.text.includes('Q900–1000: +2') && line.text.includes('900–949') && !line.text.includes('800–899')),
+  'a power ingredient lists each flat step and the ore ranges that land in it',
+)
 check(quality.getModifierColorClass(1.2, 'Weapon_Recoil_Smoothness') === 'text-red-400', 'low quality smoothness (factor 1.2) is red')
 check(
   quality.formatStatValue(0.8, 'Weapon_Recoil_Handling') === '+20.0%' &&
