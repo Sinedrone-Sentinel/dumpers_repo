@@ -356,6 +356,150 @@ function withAmount(row, resolve) {
   return amt ? `${name} x${formatNumber(amt)}` : name
 }
 
+function roundStep(n) {
+  return Math.round(Number(n) * 10000) / 10000
+}
+
+function signedStep(n) {
+  const rounded = roundStep(n)
+  if (rounded > 0) return `+${formatNumber(rounded)}`
+  return formatNumber(rounded)
+}
+
+function multiplierStep(n) {
+  return `x${formatNumber(roundStep(n))}`
+}
+
+function stepEnds(mod) {
+  if (mod?.isIntegerAdditive) {
+    const start = Number(mod.additiveAtStart ?? 0)
+    const end = Number(mod.additiveAtEnd ?? start)
+    return { start, end, additive: true }
+  }
+  const startQuality = Number(mod?.startQuality ?? 0)
+  const endQuality = Number(mod?.endQuality ?? 1000)
+  const span = endQuality - startQuality
+  const start = Number(mod?.baseAmount ?? mod?.modifierAtStart ?? 1)
+  const end = mod?.perQuality != null ? start + Number(mod.perQuality) * (span || 0) : Number(mod?.modifierAtEnd ?? start)
+  return { start, end, additive: false }
+}
+
+function formatStepValue(mod) {
+  const { start, end, additive } = stepEnds(mod)
+  const flat = roundStep(start) === roundStep(end)
+  if (additive) return flat ? signedStep(start) : `${signedStep(start)} → ${signedStep(end)}`
+  return flat ? multiplierStep(start) : `${multiplierStep(start)} → ${multiplierStep(end)}`
+}
+
+function formatQualityStep(mod) {
+  const start = mod?.startQuality ?? 0
+  const end = mod?.endQuality ?? 1000
+  return `Q${start}–${end}: ${formatStepValue(mod)}`
+}
+
+function stepStatName(property) {
+  const key = String(property || '').toLowerCase()
+  if (key.includes('powergeneration')) return 'Power pips'
+  if (key === 'health_maxhealth') return 'Health'
+  return humanizeStatName(property)
+}
+
+function ingredientName(slot, option) {
+  const slotName = slot?.slotDisplayName || slot?.slotDebugName || 'Slot'
+  const material = option?.resourceName || option?.displayName || option?.itemName
+  if (!material) return slotName
+  return `${slotName} (${humanizeToken(String(material).replace(/_/g, ' '))})`
+}
+
+function slotKey(slot, index) {
+  return String(slot?.slotDebugName || slot?.slotDisplayName || index).toLowerCase()
+}
+
+function optionKey(option, index) {
+  return String(option?.resourceName || option?.itemName || option?.displayName || index).toLowerCase()
+}
+
+function rangeOverlap(a, b) {
+  const start = Math.max(Number(a?.startQuality ?? 0), Number(b?.startQuality ?? 0))
+  const end = Math.min(Number(a?.endQuality ?? 1000), Number(b?.endQuality ?? 1000))
+  return end - start
+}
+
+function diffQualitySteps(oldMods, newMods) {
+  const phrases = []
+  const properties = new Set(
+    [...(oldMods || []), ...(newMods || [])].map((mod) => String(mod?.property || '').toLowerCase()),
+  )
+  for (const property of properties) {
+    const before = (oldMods || []).filter((mod) => String(mod?.property || '').toLowerCase() === property)
+    const after = (newMods || []).filter((mod) => String(mod?.property || '').toLowerCase() === property)
+    const used = new Set()
+    for (const oldMod of before) {
+      let best = -1
+      let bestOverlap = -Infinity
+      after.forEach((mod, index) => {
+        if (used.has(index)) return
+        const overlap = rangeOverlap(oldMod, mod)
+        if (overlap > bestOverlap) {
+          best = index
+          bestOverlap = overlap
+        }
+      })
+      if (best < 0 || bestOverlap < 0) {
+        phrases.push(`${stepStatName(oldMod.property)} ${formatQualityStep(oldMod)} removed`)
+        continue
+      }
+      used.add(best)
+      const newMod = after[best]
+      if (formatQualityStep(oldMod) !== formatQualityStep(newMod)) {
+        phrases.push(`${stepStatName(oldMod.property)} ${formatQualityStep(oldMod)} became ${formatQualityStep(newMod)}`)
+      }
+    }
+    after.forEach((mod, index) => {
+      if (!used.has(index)) phrases.push(`${stepStatName(mod.property)} ${formatQualityStep(mod)} added`)
+    })
+  }
+  return phrases
+}
+
+function describeBlueprintSlots(oldSlots, newSlots) {
+  const before = Array.isArray(oldSlots) ? oldSlots : []
+  const after = Array.isArray(newSlots) ? newSlots : []
+  const oldBySlot = new Map(before.map((slot, index) => [slotKey(slot, index), slot]))
+  const newBySlot = new Map(after.map((slot, index) => [slotKey(slot, index), slot]))
+  const phrases = []
+  const keys = new Set([...oldBySlot.keys(), ...newBySlot.keys()])
+  for (const key of keys) {
+    const oldSlot = oldBySlot.get(key)
+    const newSlot = newBySlot.get(key)
+    const oldOptions = new Map((oldSlot?.options || []).map((option, index) => [optionKey(option, index), option]))
+    const newOptions = new Map((newSlot?.options || []).map((option, index) => [optionKey(option, index), option]))
+    const optionKeys = new Set([...oldOptions.keys(), ...newOptions.keys()])
+    for (const optionId of optionKeys) {
+      const oldOption = oldOptions.get(optionId)
+      const newOption = newOptions.get(optionId)
+      const name = ingredientName(newSlot || oldSlot, newOption || oldOption)
+      if (!oldOption || !newOption) {
+        const mods = (newOption || oldOption)?.modifiers || []
+        const verb = newOption ? 'added' : 'removed'
+        if (!mods.length) {
+          phrases.push(`${name} ${verb}`)
+          continue
+        }
+        for (const mod of mods) phrases.push(`${name}: ${stepStatName(mod.property)} ${formatQualityStep(mod)} ${verb}`)
+        continue
+      }
+      phrases.push(...diffQualitySteps(oldOption.modifiers, newOption.modifiers).map((phrase) => `${name}: ${phrase}`))
+      const oldQty = oldOption.standardCargoUnits
+      const newQty = newOption.standardCargoUnits
+      if (oldQty != null && newQty != null && roundStep(oldQty) !== roundStep(newQty)) {
+        phrases.push(`${name}: ${formatNumber(oldQty)} SCU → ${formatNumber(newQty)} SCU`)
+      }
+    }
+  }
+  return phrases.length ? phrases.join('; ') : null
+}
+
 function joinNames(names) {
   if (names.length <= MAX_LIST_NAMES) return names.join(', ')
   return `${names.slice(0, MAX_LIST_NAMES).join(', ')} +${names.length - MAX_LIST_NAMES} more`
@@ -447,6 +591,10 @@ export function describeField(field, resolve, options = {}) {
   // A blueprint gains its entityClass when CIG finishes wiring the item up.
   if (root === 'entityClass') {
     return isBlank(oldVal) && !isBlank(newVal) ? 'Now available in-game' : null
+  }
+
+  if (root === 'slots') {
+    return describeBlueprintSlots(oldVal, newVal)
   }
 
   if (isBlank(oldVal) && isAllZero(newVal)) return null

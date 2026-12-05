@@ -3110,6 +3110,17 @@ function parseBlueprintDefinitions(localization = {}) {
                     additiveAtEnd: end,
                     isIntegerAdditive: true,
                   })
+                } else if (range && typeof range === 'object') {
+                  // Live files currently use only Linear and LinearIntegerAdditive.
+                  // Keep any new range type so a later patch cannot drop it.
+                  slotModifiers.push({
+                    property,
+                    startQuality: range.startQuality ?? 0,
+                    endQuality: range.endQuality ?? 1000,
+                    baseAmount: range.modifierAtStart ?? range.additiveModifierAtStart ?? null,
+                    perQuality: 0,
+                    rangeType: range._Type_ || 'unknown',
+                  })
                 }
               }
             }
