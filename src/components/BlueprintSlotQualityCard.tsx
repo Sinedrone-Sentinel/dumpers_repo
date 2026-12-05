@@ -19,7 +19,6 @@ import type { OwnedResourceStock } from '../lib/craftFromStock'
 import { formatQuantityForResource } from '../lib/resourceQuantity'
 import QualityBandSelect from './QualityBandSelect'
 import {
-  formatQualityStepLines,
   formatSlotModifierDisplay,
   getSlotModifierColorClass,
   type SlotModifierResult,
@@ -124,18 +123,6 @@ export default function BlueprintSlotQualityCard({
 
   const minHint = minQuality ? (
     <p className="site-hint text-xs text-amber-400 mt-1">Min Q{minQuality} required by this recipe</p>
-  ) : null
-  const stepLines = hasModifiers
-    ? formatQualityStepLines(option?.modifiers, resourceName, quality)
-    : []
-  const stepList = stepLines.length > 0 ? (
-    <ul className="mt-2 space-y-0.5 text-[11px] font-mono">
-      {stepLines.map((line) => (
-        <li key={line.key} className={line.active ? 'text-orange-300' : 'text-slate-400'}>
-          {line.text}
-        </li>
-      ))}
-    </ul>
   ) : null
   const modifierRows =
     hasModifiers && modifierResults.length > 0 ? (
@@ -302,7 +289,6 @@ export default function BlueprintSlotQualityCard({
           {modifierRows}
         </div>
       )}
-      {stepList}
     </div>
   )
 }
