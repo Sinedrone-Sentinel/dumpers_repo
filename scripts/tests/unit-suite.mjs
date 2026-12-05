@@ -4472,4 +4472,29 @@ for (const [input, internalName] of [
   check(result.ok && result.internalName === internalName, `blueprint resolver maps ${input}`)
 }
 
+const tickerLanguage = await import(pathToFileURL(path.join(root, 'scripts/lib/tickerLanguage.mjs')).href)
+const pipStep = (start, end, value) => ({
+  property: 'itemresource_powergeneration',
+  startQuality: start,
+  endQuality: end,
+  additiveAtStart: value,
+  additiveAtEnd: value,
+  isIntegerAdditive: true,
+})
+const powerSlot = (mods) => [{
+  slotDisplayName: 'Voltage Regulator',
+  options: [{ type: 'resource', resourceName: 'Beryl', standardCargoUnits: 0.5, modifiers: mods }],
+}]
+const unchangedSteps = [pipStep(0, 249, -2), pipStep(900, 1000, 2)]
+check(
+  tickerLanguage.describeChangedFields([{ path: 'slots', old: powerSlot(unchangedSteps), new: powerSlot(unchangedSteps) }]) == null,
+  'unchanged quality steps stay off the patch list',
+)
+const movedTopStep = [pipStep(0, 249, -2), pipStep(1000, 1000, 2)]
+const stepText = tickerLanguage.describeChangedFields([{ path: 'slots', old: powerSlot(unchangedSteps), new: powerSlot(movedTopStep) }])
+check(
+  stepText === 'Voltage Regulator (Beryl): Power pips Q900–1000: +2 became Q1000–1000: +2',
+  'only a quality step that moved is listed',
+)
+
 console.log(`Unit tests: ${pass} passed`)

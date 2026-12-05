@@ -105,14 +105,19 @@ function modifierEnds(mod) {
   return { start, end, additive: false }
 }
 
+function signedNum(value) {
+  const text = num(value)
+  return Number(value) > 0 ? `+${text}` : text
+}
+
 function modifierText(mod, statNames) {
   const { start, end, additive } = modifierEnds(mod)
-  const range =
-    (mod.startQuality ?? 0) === 0 && (mod.endQuality ?? 1000) === 1000
-      ? ''
-      : ` (Q${mod.startQuality ?? 0}–${mod.endQuality ?? 1000})`
-  const values = additive ? `${num(start)} → ${num(end)}` : `x${num(start)} → x${num(end)}`
-  return `${esc(statLabel(mod.property, statNames))}: ${values}${range}`
+  const flat = Math.abs(start - end) < 0.0001
+  const values = additive
+    ? (flat ? signedNum(start) : `${signedNum(start)} → ${signedNum(end)}`)
+    : (flat ? `x${num(start)}` : `x${num(start)} → ${num(end)}`)
+  const range = `Q${mod.startQuality ?? 0}–${mod.endQuality ?? 1000}`
+  return `${esc(statLabel(mod.property, statNames))}: ${range}: ${values}`
 }
 
 function slotModifiers(slot) {
@@ -120,8 +125,19 @@ function slotModifiers(slot) {
   const mods = []
   for (const option of slot?.options ?? []) {
     for (const mod of option?.modifiers ?? []) {
-      if (!mod?.property || seen.has(mod.property)) continue
-      seen.add(mod.property)
+      if (!mod?.property) continue
+      const key = [
+        mod.property,
+        mod.startQuality,
+        mod.endQuality,
+        mod.baseAmount,
+        mod.perQuality,
+        mod.additiveAtStart,
+        mod.additiveAtEnd,
+        mod.isIntegerAdditive,
+      ].join('|')
+      if (seen.has(key)) continue
+      seen.add(key)
       mods.push(mod)
     }
   }
