@@ -415,13 +415,13 @@ function listedPart(item: { displayName: string }) {
   return name.length > 0 && !/placeholder/i.test(name) && !name.startsWith('<=')
 }
 
-function partInfo(item: ShipItemStats, stats: Record<string, number>, scale = 1): string {
+function partInfo(item: ShipItemStats, stats: Record<string, number>, scale = 1, magazineScale = 1): string {
   if (item.kind === 'module' && item.feature) return item.feature
   if (item.kind === 'missileRack') return rackLoadLine(item.mounts)
   if (item.kind === 'missile' && item.ordnance !== 'bomb' && item.ordnance !== 'torpedo') {
     return missileTypeLine(stats, item.guidance)
   }
-  return partStatLine(item.kind, stats, scale)
+  return partStatLine(item.kind, stats, scale, magazineScale)
 }
 
 function StatLead({ ammo, rest, className }: { ammo: string | null; rest: string; className?: string }) {
@@ -499,11 +499,11 @@ function textColumn(label: string, read: (item: ShipItemStats) => string | null 
   }
 }
 
-function pickerColumns(kind: string, assignment: number, magazineScale: number, powerShare: number): PickerColumn[] {
+function pickerColumns(kind: string, assignment: number, magazineScale: number): PickerColumn[] {
   if (kind === 'weapon') {
     return [
       numberColumn('DPS', (item) => weaponBurstDps(item.stats)),
-      numberColumn('Sustained', (item) => weaponSustainedDps(item.stats, powerShare)),
+      numberColumn('Sustained', (item) => weaponSustainedDps(item.stats, assignment, magazineScale)),
       numberColumn('Alpha', (item) => item.stats.Weapon_Damage),
       numberColumn('Pen', (item) => item.stats.Weapon_Penetration),
       numberColumn('Rate', (item) => item.stats.Weapon_Firerate),
@@ -595,7 +595,6 @@ function PartPicker({
   fitted,
   weaponAssignment,
   magazineScale,
-  powerShare,
   onClose,
   onSelect,
 }: {
@@ -604,7 +603,6 @@ function PartPicker({
   fitted: FittedPart | undefined
   weaponAssignment: number
   magazineScale: number
-  powerShare: number
   onClose: () => void
   onSelect: (entityClass: string | null) => void
 }) {
@@ -633,10 +631,10 @@ function PartPicker({
   }, [pool, query, chip, damage, port.kind, port.defaultEntityClass])
   const columns = useMemo(() => {
     const kind = options[0]?.kind || pool[0]?.kind || port.kind
-    return pickerColumns(kind, weaponAssignment, magazineScale, powerShare).filter((column) =>
+    return pickerColumns(kind, weaponAssignment, magazineScale).filter((column) =>
       options.some((item) => column.cell(item) !== '—'),
     )
-  }, [options, pool, port.kind, weaponAssignment, magazineScale, powerShare])
+  }, [options, pool, port.kind, weaponAssignment, magazineScale])
   const rows = useMemo(() => {
     if (!sort) return options
     const column = columns.find((entry) => entry.label === sort.label)
@@ -1016,8 +1014,6 @@ export default function ShipShopPage() {
   const weaponSelected = weaponColumn ? (power[weaponColumn.id] || 0) : 0
   const weaponRegen = weaponRegenFor(ship)
   const weaponAssignment = weaponColumn ? weaponShotEfficiency(weaponSelected, powerParts, weaponRegen.power) : 1
-  const weaponFull = weaponColumn?.fullPower || 0
-  const weaponShare = !weaponColumn ? 1 : weaponFull > 0 ? Math.min(weaponSelected, weaponFull) / weaponFull : 0
   const remaining = Math.max(0, generated - powerUsed(columns, power))
   const snapshot = snapshotForBuild(ship, build.ports, build.power)
   const shopCart = store.cart || []
@@ -1408,7 +1404,8 @@ export default function ShipShopPage() {
               ? partInfo(
                 fitted.item,
                 fitted.stats,
-                port.kind === 'shield' ? shieldScale(port.id) : fitted.item.kind === 'weapon' ? weaponShare : 1,
+                port.kind === 'shield' ? shieldScale(port.id) : fitted.item.kind === 'weapon' ? weaponAssignment : 1,
+                fitted.item.kind === 'weapon' ? weaponRegen.ammo : 1,
               )
               : ''
             const ammo = fitted?.item.kind === 'weapon' ? weaponAmmoLabel(fitted.stats, weaponAssignment, weaponRegen.ammo) : null
@@ -1647,7 +1644,6 @@ export default function ShipShopPage() {
             fitted={build.ports[port.id]}
             weaponAssignment={weaponAssignment}
             magazineScale={weaponRegen.ammo}
-            powerShare={weaponShare}
             onClose={() => setPickerPortId(null)}
             onSelect={(entityClass) => {
               if (!entityClass) setFitted(port, null)

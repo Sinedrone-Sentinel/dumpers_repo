@@ -30,6 +30,7 @@ import {
   segmentScale,
   shieldPowerFactor,
   weaponBurstDps,
+  weaponShotEfficiency,
   weaponSustainedDps,
   type FittedPart,
   type MissileMount,
@@ -1531,8 +1532,10 @@ export function snapshotForBuild(
   const pipCounts = new Map<string, number>()
   const weaponColumn = columns.find((column) => column.id === 'weapons')
   const weaponSelected = weaponColumn ? (assignedPower[weaponColumn.id] || 0) : 0
-  const weaponFull = weaponColumn?.fullPower || 0
-  const weaponFraction = weaponFull > 0 ? Math.min(weaponSelected, weaponFull) / weaponFull : 0
+  const weaponRegen = weaponRegenFor(ship)
+  const weaponEfficiency = weaponColumn
+    ? weaponShotEfficiency(weaponSelected, parts, weaponRegen.power)
+    : 1
   const poweredPorts = new Set(columns.flatMap((column) => column.blocks.map((block) => block.portId).filter((portId): portId is string => Boolean(portId))))
   for (const column of columns) {
     if (column.id === 'weapons') continue
@@ -1547,17 +1550,17 @@ export function snapshotForBuild(
     }
   }
   const scaleFor = (part: PowerPart) => {
-    if (part.kind === 'weapon') return weaponColumn ? weaponFraction : 1
+    if (part.kind === 'weapon') return weaponEfficiency
     if (scales.has(part.portId)) return scales.get(part.portId) || 0
     return poweredPorts.has(part.portId) ? 0 : 1
   }
   for (const part of parts) {
     const pips = pipCounts.get(part.portId) || 0
     const scale = part.kind === 'shield' ? shieldPowerFactor(part.stats, pips) : scaleFor(part)
-    addPartToSnapshot(snapshot, part.kind, part.stats, scale)
+    addPartToSnapshot(snapshot, part.kind, part.stats, scale, part.kind === 'weapon' ? weaponRegen.ammo : 1)
     if (part.kind === 'weapon' && portIsPilotWeapon(ship, part.portId)) {
       snapshot.pilotDps += weaponBurstDps(part.stats) * (scale > 0 ? 1 : 0)
-      snapshot.pilotSustainedDps += Math.round(weaponSustainedDps(part.stats, scale))
+      snapshot.pilotSustainedDps += Math.round(weaponSustainedDps(part.stats, scale, weaponRegen.ammo))
     }
     if (part.kind === 'radar') {
       const range = radarRangeForPips(part.stats, pips)

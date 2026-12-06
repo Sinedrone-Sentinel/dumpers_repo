@@ -2878,10 +2878,31 @@ check(
   ) === 'Speed',
   'ship shop: a faster blade with less pitch reads as a speed blade',
 )
+const pantherCycle = {
+  Weapon_Damage: 43.65,
+  Weapon_Firerate: 750,
+  Weapon_Damage_Energy: 43.65,
+  Weapon_CapacitorShots: 75,
+  Weapon_RegenPerSec: 15,
+  Weapon_RegenCooldown: 0.74,
+}
+const pantherBurst = shipShopMath.weaponBurstDps(pantherCycle)
+const pantherFull = shipShopMath.weaponSustainedDps(pantherCycle, 1)
+const pantherHalf = shipShopMath.weaponSustainedDps(pantherCycle, 0.5)
 check(
-  shipShopMath.weaponSustainedDps({ Weapon_Damage: 10, Weapon_Firerate: 6000, Weapon_Damage_Energy: 10, Weapon_RegenPerSec: 20 }, 1) === 200 &&
-    shipShopMath.weaponSustainedDps({ Weapon_Damage: 10, Weapon_Firerate: 6000, Weapon_Damage_Energy: 10, Weapon_RegenPerSec: 20 }, 0.5) === 100,
-  'ship shop: energy sustained DPS follows capacitor regen at the weapon power share',
+  pantherFull < pantherBurst && pantherHalf > 0 && pantherHalf < pantherFull,
+  'ship shop: a repeater fires its capacitor dry, then waits, so sustained stays under burst',
+)
+check(
+  shipShopMath.weaponSustainedDps({
+    Weapon_Damage: 950,
+    Weapon_Firerate: 100,
+    Weapon_HeatPerShot: 6,
+    Weapon_Overheat: 100,
+    Weapon_Cooling: 18.3,
+    Weapon_OverheatFix: 3.59,
+  }) < shipShopMath.weaponBurstDps({ Weapon_Damage: 950, Weapon_Firerate: 100 }),
+  'ship shop: a ballistic cannon does not cool while it is firing',
 )
 check(
   shipShopMath.weaponBurstDps({ Weapon_Damage: 10, Weapon_Firerate: 60 }) === 10 &&
