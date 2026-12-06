@@ -1343,8 +1343,6 @@ export default function ShipShopPage() {
             </button>
             <WebhookCue collectionId="franken" />
             </span>
-          </div>
-          <div className="site-chip-strip w-fit max-w-full">
             <span className="px-2 text-sm text-slate-400">Damage Sim</span>
             <SiteTooltip side="bottom" content="See if a fitted gun gets through another ship's shield and armor.">
               <button
