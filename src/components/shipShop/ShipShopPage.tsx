@@ -23,6 +23,7 @@ import {
   effectivePortKind,
   emptyBuild,
   partsForPort,
+  portForPicker,
   portsForSection,
   weaponCopyGroups,
   weaponTree,
@@ -1636,7 +1637,7 @@ export default function ShipShopPage() {
         </div>
       </div>
       {pickerPortId && ship && !viewingFraken && (() => {
-        const port = findRenderedPort(ship, build.ports, pickerPortId)
+        const port = portForPicker(ship, build.ports, pickerPortId) || findRenderedPort(ship, build.ports, pickerPortId)
         if (!port || port.locked) return null
         return (
           <PartPicker

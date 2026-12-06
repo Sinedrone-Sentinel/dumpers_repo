@@ -346,9 +346,32 @@ assert.equal(addedTorpedo[0].kind, 'torpedo')
 assert.equal(addedTorpedo[0].locked, false)
 assert.ok(shop.partsForPort(addedTorpedo[0]).length > 0)
 assert.ok(shop.partsForPort(addedTorpedo[0]).every((item) => item.ordnance === 'torpedo'))
+const picked = shop.portForPicker(gladius, { [wingRack.id]: { entityClass: bombRack.entityClass, source: 'stock' } }, `${wingRack.id}/${bombRack.mounts[0].name}`)
+assert.equal(picked.kind, 'bomb')
+assert.ok(shop.partsForPort(picked, gladius).every((item) => item.ordnance === 'bomb'))
+assert.ok(shop.partsForPort(picked, gladius).some((item) => item.displayName === 'Thunderball Bomb'))
 const bombs = shop.partsForPort(bombSlots[0])
 assert.ok(bombs.length > 0)
 assert.ok(bombs.every((item) => item.ordnance === 'bomb'))
+for (const item of items) {
+  if (item.ordnance !== 'bomb' && item.ordnance !== 'missile' && item.ordnance !== 'torpedo') continue
+  if (item.requiredTags) continue
+  const subtype = item.attachSubType && item.attachSubType !== 'UNDEFINED' ? [item.attachSubType] : []
+  const port = {
+    id: 'plain',
+    label: 'plain',
+    section: 'missiles',
+    kind: item.ordnance,
+    size: item.size,
+    minSize: item.size,
+    maxSize: item.size,
+    accepts: item.attachType ? [{ type: item.attachType, subtypes: subtype }] : undefined,
+  }
+  assert.ok(
+    shop.partsForPort(port).some((row) => row.entityClass === item.entityClass),
+    `${item.displayName} fits a ${item.ordnance} tube of size ${item.size}`,
+  )
+}
 
 const scythe = shop.getShip('vncl_scythe')
 const scytheRack = scythe.ports.find((port) => port.id === 'hardpoint_missile_rack_left')
@@ -532,6 +555,11 @@ assert.equal(retaliatorTubes.length, 4)
 assert.ok(retaliatorTubes.every((slot) => slot.kind === 'torpedo' && slot.label.startsWith('Torpedo Slot')))
 assert.ok(shop.partsForPort(retaliatorTubes[0]).every((item) => item.ordnance === 'torpedo'))
 assert.ok(shop.partsForPort(retaliatorTubes[0]).some((item) => item.entityClass === 'misl_s09_cs_taln_argos'))
+const retaliatorLauncher = shop.portForPicker(shop.getShip('aegs_retaliator'), ordnanceFit, 'hardpoint_front_module/hardpoint_torpedo_launcher_fore')
+assert.ok(retaliatorLauncher, 'the ordnance module launcher can be selected')
+assert.ok(shop.partsForPort(retaliatorLauncher, shop.getShip('aegs_retaliator')).some((item) => item.entityClass === 'bmbrck_s03_aegs_retaliator_front'))
+const retaliatorTube = shop.portForPicker(shop.getShip('aegs_retaliator'), ordnanceFit, retaliatorTubes[0].id)
+assert.equal(retaliatorTube.kind, 'torpedo')
 
 for (const id of ['rsi_apollo_medivac', 'rsi_apollo_triage']) {
   const apollo = shop.getShip(id)
