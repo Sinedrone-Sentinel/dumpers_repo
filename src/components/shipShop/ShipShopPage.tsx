@@ -2,11 +2,10 @@ import { useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode }
 import { useNavigate } from '@tanstack/react-router'
 import { useOrderDraft } from '../../contexts/OrderDraftContext'
 import { pricingForBlueprintLine } from '../../lib/orderPricing'
-import BlueprintSlotQualityCard from '../BlueprintSlotQualityCard'
+import AppModal from '../layout/AppModal'
+import BlueprintDetailsModal from '../BlueprintDetailsModal'
 import { useAuth } from '../../contexts/AuthContext'
 import { useMyStockIndex } from '../../hooks/useMyStockIndex'
-import { craftMaterialOptionsForSlot, craftMaterialResourceKey } from '../../lib/blueprintResources'
-import { calculateSlotModifiers, dropUnbackedArmorModifiers } from '../../lib/qualityModifiers'
 import {
   SHIP_SECTIONS,
   SHIPS,
@@ -456,8 +455,6 @@ function PartPicker({
   magazineScale,
   onClose,
   onSelect,
-  onQualities,
-  onSource,
 }: {
   ship: GameShip | null
   port: ShipPort
@@ -466,8 +463,6 @@ function PartPicker({
   magazineScale: number
   onClose: () => void
   onSelect: (entityClass: string | null) => void
-  onQualities: (qualities: Record<number, number>) => void
-  onSource: (source: 'stock' | 'crafted') => void
 }) {
   const [query, setQuery] = useState('')
   const [chip, setChip] = useState<string | null>(null)
@@ -491,121 +486,65 @@ function PartPicker({
       .filter((item) => !needle || titled(item).toLowerCase().includes(needle))
       .sort((a, b) => (ranked ? a.displayName.localeCompare(b.displayName) : listScore(b) - listScore(a) || a.displayName.localeCompare(b.displayName)))
   }, [pool, query, chip, port.kind, port.defaultEntityClass])
-  const { user } = useAuth()
-  const current = statsForFitted(fitted)
-  const blueprint = fitted ? blueprintForEntity(fitted.entityClass) : null
-  const owned = useMyStockIndex(user?.id, Boolean(fitted?.source === 'crafted' && blueprint))
-  const detail = current?.item.kind === 'weapon' ? weaponStatBits(current.stats, weaponAssignment, magazineScale) : []
-  const detailAmmo = current?.item.kind === 'weapon' ? weaponAmmoLabel(current.stats, weaponAssignment, magazineScale) : null
 
   return (
-    <div className="relative mt-2 space-y-2" onClick={(event) => event.stopPropagation()}>
-      <input
-        className="site-input w-full px-3 py-2"
-        value={query}
-        placeholder="Search parts"
-        onChange={(event) => setQuery(event.target.value)}
-      />
-      {chips.length > 1 && (
-        <div className="site-chip-strip w-fit max-w-full">
-          <button type="button" className={`${CHIP} ${chip == null ? 'site-filter-selected-orange' : 'site-filter-idle'}`} onClick={() => setChip(null)}>
-            All
-          </button>
-          {chips.map((value) => (
-            <button key={value} type="button" className={`${CHIP} ${chip === value ? 'site-filter-selected-orange' : 'site-filter-idle'}`} onClick={() => setChip(value)}>
-              {value}
+    <AppModal title={port.label} onClose={onClose} size="xl" zIndex={80}>
+      <div className="space-y-3">
+        <input
+          className="site-input w-full px-3 py-2"
+          value={query}
+          placeholder="Search parts"
+          onChange={(event) => setQuery(event.target.value)}
+        />
+        {chips.length > 1 && (
+          <div className="site-chip-strip w-fit max-w-full">
+            <button type="button" className={`${CHIP} ${chip == null ? 'site-filter-selected-orange' : 'site-filter-idle'}`} onClick={() => setChip(null)}>
+              All
             </button>
-          ))}
-        </div>
-      )}
-      <div className="site-dropdown-list max-h-56" style={{ position: 'static' }}>
-        <button
-          type="button"
-          className="site-dropdown-item"
-          onClick={() => onSelect(null)}
-        >
-          Empty mount
-        </button>
-        {options.map((item) => {
-          const bits = item.kind === 'weapon' ? weaponStatBits(item.stats, weaponAssignment, magazineScale) : [partInfo(item, item.stats)].filter(Boolean)
-          const ammo = item.kind === 'weapon' ? weaponAmmoLabel(item.stats, weaponAssignment, magazineScale) : null
-          const restBits = ammo ? bits.slice(1) : bits
-          const inline = !stackedPartKind(port.kind)
-          return (
-            <div key={item.entityClass} className="flex items-center">
-              <button
-                type="button"
-                className={`site-dropdown-item min-w-0 flex-1 ${inline ? 'flex items-baseline gap-3' : ''} ${fitted?.entityClass === item.entityClass ? 'site-dropdown-item-active' : ''}`}
-                onClick={() => onSelect(item.entityClass)}
-              >
-                <span className={inline ? 'shrink-0 text-white' : 'block text-white'}>{titled(item)}</span>
-                {restBits.length > 0 || ammo ? (
-                  <StatLead
-                    ammo={ammo}
-                    rest={restBits.join(' · ')}
-                    className={inline ? 'truncate text-sm text-slate-200' : 'block text-sm text-slate-200'}
-                  />
-                ) : null}
+            {chips.map((value) => (
+              <button key={value} type="button" className={`${CHIP} ${chip === value ? 'site-filter-selected-orange' : 'site-filter-idle'}`} onClick={() => setChip(value)}>
+                {value}
               </button>
-              <BlueprintLootLocations entityClass={item.entityClass} label="Loot Chest" className="pr-2" />
-            </div>
-          )
-        })}
-        {options.length === 0 && <p className="site-empty px-3 py-2">No parts fit this mount.</p>}
-      </div>
-      {current && (
-        <div className="site-card rounded-xl p-3 space-y-3">
-          <div className="flex items-center gap-2">
-            <div className="site-chip-strip w-fit">
-              <button type="button" className={`${CHIP} ${fitted?.source !== 'crafted' ? 'site-filter-selected-orange' : 'site-filter-idle'}`} onClick={() => onSource('stock')}>
-                Stock
-              </button>
-              <button
-                type="button"
-                className={`${CHIP} ${fitted?.source === 'crafted' ? 'site-filter-selected-orange' : 'site-filter-idle'}`}
-                disabled={!blueprint}
-                onClick={() => blueprint && onSource('crafted')}
-              >
-                Crafted
-              </button>
-            </div>
-            <BlueprintLootLocations entityClass={current.item.entityClass} label="Loot Chest" />
+            ))}
           </div>
-          {!blueprint && <p className="site-hint text-sm">This part has no blueprint, so it stays stock.</p>}
-          {fitted?.source === 'crafted' && blueprint?.slots && blueprint.slots.length > 0 && (
-            <div className="space-y-3">
-              <h3 className="text-sm text-slate-400">Required Resources</h3>
-              {blueprint.slots.map((slot, index) => {
-                const quality = fitted.qualities?.[index] ?? defaultCraftQualities(fitted.entityClass)?.[index] ?? 0
-                const material = craftMaterialOptionsForSlot(slot)[0]
-                const slotStock = owned && material ? owned.get(craftMaterialResourceKey(material)) ?? null : null
-                return (
-                  <BlueprintSlotQualityCard
-                    key={index}
-                    slot={slot}
-                    slotIndex={index}
-                    quality={quality}
-                    onQualityChange={(slotIndex, next) => {
-                      onQualities({ ...(fitted.qualities ?? defaultCraftQualities(fitted.entityClass) ?? {}), [slotIndex]: next })
-                    }}
-                    modifierResults={dropUnbackedArmorModifiers(calculateSlotModifiers(quality, slot.options?.[0]?.modifiers), current?.stats ?? {})}
-                    ownedStock={slotStock}
-                  />
-                )
-              })}
-            </div>
-          )}
-          {detail.length > 0 && (
-            <StatLead
-              ammo={detailAmmo}
-              rest={(detailAmmo ? detail.slice(1) : detail).join(' · ')}
-              className="text-xs text-slate-400"
-            />
-          )}
-          <button type="button" className="site-btn-ghost" onClick={onClose}>Close</button>
+        )}
+        <div className="max-h-[min(60dvh,32rem)] space-y-1 overflow-y-auto">
+          <button
+            type="button"
+            className={`site-menu-item ${fitted ? '' : 'site-menu-item-active'}`}
+            onClick={() => onSelect(null)}
+          >
+            Empty mount
+          </button>
+          {options.map((item) => {
+            const bits = item.kind === 'weapon' ? weaponStatBits(item.stats, weaponAssignment, magazineScale) : [partInfo(item, item.stats)].filter(Boolean)
+            const ammo = item.kind === 'weapon' ? weaponAmmoLabel(item.stats, weaponAssignment, magazineScale) : null
+            const restBits = ammo ? bits.slice(1) : bits
+            const inline = !stackedPartKind(port.kind)
+            return (
+              <div key={item.entityClass} className="flex items-center gap-1">
+                <button
+                  type="button"
+                  className={`site-menu-item min-w-0 flex-1 ${inline ? '' : 'flex-wrap'} ${fitted?.entityClass === item.entityClass ? 'site-menu-item-active' : ''}`}
+                  onClick={() => onSelect(item.entityClass)}
+                >
+                  <span className={inline ? 'shrink-0 text-white' : 'block w-full text-white'}>{titled(item)}</span>
+                  {restBits.length > 0 || ammo ? (
+                    <StatLead
+                      ammo={ammo}
+                      rest={restBits.join(' · ')}
+                      className={inline ? 'min-w-0 truncate text-sm text-slate-200' : 'block w-full text-sm text-slate-200'}
+                    />
+                  ) : null}
+                </button>
+                <BlueprintLootLocations entityClass={item.entityClass} label="Loot Chest" />
+              </div>
+            )
+          })}
+          {options.length === 0 && <p className="site-empty px-3 py-2">No parts fit this mount.</p>}
         </div>
-      )}
-    </div>
+      </div>
+    </AppModal>
   )
 }
 
@@ -621,6 +560,7 @@ export default function ShipShopPage() {
   const [saveNote, setSaveNote] = useState<string | null>(null)
   const [shipQuery, setShipQuery] = useState('')
   const [pickerPortId, setPickerPortId] = useState<string | null>(null)
+  const [craftPortId, setCraftPortId] = useState<string | null>(null)
   const [copyWeapon, setCopyWeapon] = useState<{ portId: string; part: FittedPart } | null>(null)
   const [shopModal, setShopModal] = useState<
     | null
@@ -641,17 +581,6 @@ export default function ShipShopPage() {
   const [hangarOpen, setHangarOpen] = useState(false)
   const [hangarNote, setHangarNote] = useState<string | null>(null)
   const [hangarBusy, setHangarBusy] = useState(false)
-
-  useEffect(() => {
-    if (!pickerPortId) return
-    function onPointer(event: PointerEvent) {
-      const target = event.target
-      if (!(target instanceof Element) || target.closest('[data-ship-port], [data-quality-band-list]')) return
-      setPickerPortId(null)
-    }
-    document.addEventListener('pointerdown', onPointer)
-    return () => document.removeEventListener('pointerdown', onPointer)
-  }, [pickerPortId])
 
   useEffect(() => {
     if (authLoading) return
@@ -839,6 +768,9 @@ export default function ShipShopPage() {
   const publishedFraken = frakenLookupId ? frakenByShip[frakenLookupId] : undefined
   const frakenAvailable = Boolean(publishedFraken?.shipId)
   const ship = getShip(build?.shipId)
+  const craftPart = craftPortId && build ? build.ports[craftPortId] : undefined
+  const craftBlueprint = craftPart ? blueprintForEntity(craftPart.entityClass) : null
+  const ownedStock = useMyStockIndex(user?.id, Boolean(craftBlueprint))
   const shipChoices = useMemo(() => {
     const needle = shipQuery.trim().toLowerCase()
     return SHIPS.filter((entry) => {
@@ -1029,7 +961,6 @@ export default function ShipShopPage() {
       <div className="ship-shop-header site-surface-solid sticky top-[var(--site-header-height,3.5rem)] z-20 min-w-0 max-w-full p-4">
         <div className="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
           <div className="min-w-0 flex-1 space-y-3">
-          <h1 className="site-page-title">Fuzy's Ship Shop</h1>
           {saveNote && <p className="site-hint text-sm">{saveNote}</p>}
           {hangarNote && <p className="site-hint text-sm">{hangarNote}</p>}
           <div className="relative z-30 flex w-full items-end gap-2 xl:w-1/2">
@@ -1245,10 +1176,8 @@ export default function ShipShopPage() {
           const renderPort = (port: ShipPort, depth = 0) => {
             const fitted = statsForFitted(build.ports[port.id])
             const line = fitted ? partInfo(fitted.item, fitted.stats, port.kind === 'shield' ? shieldScale(port.id) : 1) : ''
-            const source = fitted ? (build.ports[port.id]?.source === 'crafted' ? 'Crafted' : 'Stock') : ''
             const ammo = fitted?.item.kind === 'weapon' ? weaponAmmoLabel(fitted.stats, weaponAssignment, weaponRegen.ammo) : null
-            const open = !viewingFraken && pickerPortId === port.id && !port.locked
-            const info = fitted ? [line, source].filter(Boolean).join(' · ') : 'Open port'
+            const info = fitted ? line : 'Open port'
             const sizeLabel = port.minSize && port.maxSize && port.minSize !== port.maxSize
               ? `S${port.minSize}–${port.maxSize}`
               : `S${port.size || port.maxSize || '—'}`
@@ -1263,42 +1192,58 @@ export default function ShipShopPage() {
                   ? 'Empty module'
                   : 'Empty mount'
             const attachment = port.kind === 'weaponMount' || port.kind === 'turret' || effectivePortKind(port) === 'weaponMount'
-            const picker = open ? (
-              <PartPicker
-                ship={ship}
-                port={port}
-                fitted={build.ports[port.id]}
-                weaponAssignment={weaponAssignment}
-                magazineScale={weaponRegen.ammo}
-                onClose={() => setPickerPortId(null)}
-                onSelect={(entityClass) => {
-                  if (!entityClass) {
-                    setFitted(port, null)
-                    return
-                  }
-                  setFitted(port, { entityClass, source: 'stock' })
-                }}
-                onSource={(source) => {
-                  const current = build.ports[port.id]
-                  if (!current) return
-                  setFitted(port, {
-                    ...current,
-                    source,
-                    qualities: source === 'crafted' ? (current.qualities ?? defaultCraftQualities(current.entityClass)) : current.qualities,
-                  })
-                }}
-                onQualities={(qualities) => {
-                  const current = build.ports[port.id]
-                  if (!current) return
-                  setFitted(port, { ...current, source: 'crafted', qualities })
-                }}
-              />
+            const fittedPart = build.ports[port.id]
+            const blueprint = fitted ? blueprintForEntity(fitted.item.entityClass) : null
+            const markStock = () => {
+              if (!fittedPart) return
+              setFitted(port, { ...fittedPart, source: 'stock' })
+              if (craftPortId === port.id) setCraftPortId(null)
+            }
+            const markCrafted = () => {
+              if (!fittedPart || !blueprint) return
+              setFitted(port, {
+                ...fittedPart,
+                source: 'crafted',
+                qualities: fittedPart.qualities ?? defaultCraftQualities(fittedPart.entityClass),
+              })
+              setCraftPortId(port.id)
+            }
+            const sourceLabel = fittedPart?.source === 'crafted' ? 'Crafted' : 'Stock'
+            const sourceChoice = fitted && !viewingFraken && !port.locked ? (
+              <span className="flex shrink-0 items-center gap-1">
+                <button
+                  type="button"
+                  className={`rounded-lg px-2 py-0.5 text-xs font-medium ${fittedPart?.source === 'crafted' ? 'site-filter-idle' : 'site-filter-selected-orange'}`}
+                  onClick={markStock}
+                >
+                  Stock
+                </button>
+                {blueprint ? (
+                  <button
+                    type="button"
+                    className={`rounded-lg px-2 py-0.5 text-xs font-medium ${fittedPart?.source === 'crafted' ? 'site-filter-selected-orange' : 'site-filter-idle'}`}
+                    onClick={markCrafted}
+                  >
+                    Crafted
+                  </button>
+                ) : (
+                  <SiteTooltip side="top" content="This part has no blueprint, so it stays stock.">
+                    <span>
+                      <button type="button" className="rounded-lg px-2 py-0.5 text-xs font-medium site-filter-idle" disabled>
+                        Crafted
+                      </button>
+                    </span>
+                  </SiteTooltip>
+                )}
+              </span>
+            ) : fitted ? (
+              <span className="shrink-0 text-xs text-slate-400">{sourceLabel}</span>
             ) : null
             const openPicker = (event: MouseEvent) => {
               if (viewingFraken || port.locked) return
               const target = event.target
               if (target instanceof Element && target.closest('button, input, a, label')) return
-              setPickerPortId(open ? null : port.id)
+              setPickerPortId(port.id)
             }
             const inline = !stackedPartKind(port.kind)
             const craftedFit = build.ports[port.id]?.source === 'crafted'
@@ -1362,6 +1307,7 @@ export default function ShipShopPage() {
                       {addToAll}
                     </span>
                     <span className="truncate text-sm font-medium text-white">{name}</span>
+                    {sourceChoice}
                     <StatLead ammo={ammo} rest={info} className="truncate text-sm text-slate-300" />
                     {buy}
                     {fitted ? <BlueprintLootLocations entityClass={fitted.item.entityClass} label="Loot Chest" /> : null}
@@ -1383,6 +1329,7 @@ export default function ShipShopPage() {
                     </div>
                     <div className={`mt-1 flex w-full gap-3 text-left ${inline ? 'flex-nowrap items-center' : 'flex-wrap items-baseline gap-y-1'}`}>
                       <span className="ship-shop-part-name min-w-0 truncate font-medium text-white">{name}</span>
+                      {sourceChoice}
                       <StatLead ammo={ammo} rest={info} className={`text-base text-slate-300 ${inline ? 'min-w-0 truncate' : ''}`} />
                       {buy}
                       {fitted ? <BlueprintLootLocations entityClass={fitted.item.entityClass} label="Loot Chest" /> : null}
@@ -1401,7 +1348,6 @@ export default function ShipShopPage() {
                     )}
                   </div>
                 )}
-                {picker}
               </div>
             )
           }
@@ -1456,6 +1402,45 @@ export default function ShipShopPage() {
           />
         </div>
       </div>
+      {pickerPortId && ship && !viewingFraken && (() => {
+        const port = findRenderedPort(ship, build.ports, pickerPortId)
+        if (!port || port.locked) return null
+        return (
+          <PartPicker
+            ship={ship}
+            port={port}
+            fitted={build.ports[port.id]}
+            weaponAssignment={weaponAssignment}
+            magazineScale={weaponRegen.ammo}
+            onClose={() => setPickerPortId(null)}
+            onSelect={(entityClass) => {
+              if (!entityClass) setFitted(port, null)
+              else setFitted(port, { entityClass, source: 'stock' })
+              setPickerPortId(null)
+              if (craftPortId === port.id) setCraftPortId(null)
+            }}
+          />
+        )
+      })()}
+      {craftBlueprint && craftPart && ship && craftPortId && (
+        <BlueprintDetailsModal
+          blueprint={craftBlueprint}
+          onClose={() => setCraftPortId(null)}
+          initialSlotQualities={craftPart.qualities}
+          onSlotQualitiesChange={(qualities) => {
+            const port = findRenderedPort(ship, build.ports, craftPortId)
+            const current = build.ports[craftPortId]
+            if (!port || !current) return
+            setFitted(port, { ...current, source: 'crafted', qualities })
+          }}
+          isApproved={false}
+          isGuest={!user}
+          isAcquired={false}
+          isOnTarget={false}
+          ownedStock={ownedStock}
+          modalZIndex={80}
+        />
+      )}
       {copyWeapon && !viewingFraken && (() => {
         const source = findRenderedPort(ship, build.ports, copyWeapon.portId)
         const part = copyWeapon.part

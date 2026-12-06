@@ -1,4 +1,5 @@
-import React, { useState, useMemo, useEffect } from 'react'
+import React, { useState, useMemo, useEffect, useRef } from 'react'
+import type { AppModalZIndex } from './layout/AppModal'
 import { Link, useNavigate } from '@tanstack/react-router'
 import {
   craftMaterialOptionsForSlot,
@@ -80,7 +81,7 @@ interface BlueprintSlot {
 }
 
 interface BlueprintRecord {
-  file: string
+  file?: string
   internalName?: string
   blueprintName?: string
   categoryName?: string
@@ -118,6 +119,11 @@ interface BlueprintDetailsModalProps {
   craftContext?: CraftContext
   /** Signed-in member's stock — quality dropdowns show how much is held per option. */
   ownedStock?: OwnedStockIndex | null
+  /** Qualities already chosen, such as a crafted ship part. */
+  initialSlotQualities?: Record<number, number>
+  /** Fires when a slot quality changes, with every slot filled in. */
+  onSlotQualitiesChange?: (qualities: Record<number, number>) => void
+  modalZIndex?: AppModalZIndex
 }
 
 interface CraftContext {
@@ -146,6 +152,9 @@ export default function BlueprintDetailsModal({
   showCraftTrackerControl = false,
   craftContext,
   ownedStock = null,
+  initialSlotQualities,
+  onSlotQualitiesChange,
+  modalZIndex = 60,
 }: BlueprintDetailsModalProps) {
   const navigate = useNavigate()
   const [slotQualities, setSlotQualities] = useState<Record<number, number>>({})
@@ -174,6 +183,9 @@ export default function BlueprintDetailsModal({
   const showActionFooter =
     showTargetControl || showMissionsControl || showCraftTrackerControl
 
+  const seededQualities = useRef(initialSlotQualities)
+  seededQualities.current = initialSlotQualities
+
   useEffect(() => {
     setCrafting(false)
     setCraftError(null)
@@ -186,7 +198,7 @@ export default function BlueprintDetailsModal({
       }
       setSlotQualities(init)
     } else {
-      setSlotQualities(buildDefaultSlotQualities(blueprintWithSlots))
+      setSlotQualities(seededQualities.current ?? buildDefaultSlotQualities(blueprintWithSlots))
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- reset only when blueprint identity / craft mode changes
   }, [blueprint.internalName, craftReady])
@@ -298,7 +310,9 @@ export default function BlueprintDetailsModal({
   }, [allSlotModifiers, mergedBaseStats, hasModifiers])
 
   const handleQualityChange = (slotIndex: number, quality: number) => {
-    setSlotQualities(prev => ({ ...prev, [slotIndex]: quality }))
+    const next = { ...slotQualities, [slotIndex]: quality }
+    setSlotQualities(next)
+    onSlotQualitiesChange?.(mergeSlotQualities(blueprintWithSlots, next))
   }
 
   const handleCraft = async () => {
@@ -354,7 +368,7 @@ export default function BlueprintDetailsModal({
       onClose={onClose}
       originRect={originRect}
       size="lg"
-      zIndex={60}
+      zIndex={modalZIndex}
     >
       <div className="space-y-4">
         <div className="flex flex-wrap gap-2 text-sm items-center">
