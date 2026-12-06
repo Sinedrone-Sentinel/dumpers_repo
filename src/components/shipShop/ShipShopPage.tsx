@@ -466,86 +466,125 @@ function shopCell(value: number | null | undefined): string {
 interface PickerColumn {
   label: string
   tone?: 'ammo'
+  /** Words sort A to Z first. Numbers sort high to low first. */
+  text?: boolean
   cell: (item: ShipItemStats) => string
+  sort: (item: ShipItemStats) => number | string | null
+}
+
+function numberColumn(
+  label: string,
+  read: (item: ShipItemStats) => number | null | undefined,
+  tone?: 'ammo',
+): PickerColumn {
+  return {
+    label,
+    tone,
+    cell: (item) => shopCell(read(item)),
+    sort: (item) => {
+      const value = read(item)
+      return value == null || !Number.isFinite(value) ? null : value
+    },
+  }
+}
+
+function textColumn(label: string, read: (item: ShipItemStats) => string | null | undefined): PickerColumn {
+  return {
+    label,
+    text: true,
+    cell: (item) => read(item) || '—',
+    sort: (item) => read(item) || null,
+  }
 }
 
 function pickerColumns(kind: string, assignment: number, magazineScale: number): PickerColumn[] {
   if (kind === 'weapon') {
     return [
-      { label: 'DPS', cell: (item) => shopCell(weaponBurstDps(item.stats)) },
-      { label: 'Sustained', cell: (item) => shopCell(weaponSustainedDps(item.stats)) },
-      { label: 'Alpha', cell: (item) => shopCell(item.stats.Weapon_Damage) },
-      { label: 'Pen', cell: (item) => shopCell(item.stats.Weapon_Penetration) },
-      { label: 'Rate', cell: (item) => shopCell(item.stats.Weapon_Firerate) },
-      { label: 'Range', cell: (item) => shopCell(item.stats.Weapon_Range) },
-      { label: 'Speed', cell: (item) => shopCell(item.stats.Weapon_Speed) },
-      { label: 'Spread', cell: (item) => shopCell(item.stats.Weapon_Spread) },
-      { label: 'Power', cell: (item) => shopCell(item.stats.Weapon_Power) },
-      { label: 'EM', cell: (item) => shopCell(item.stats.Weapon_Em) },
-      {
-        label: 'Ammo',
-        tone: 'ammo',
-        cell: (item) => {
-          const count = weaponAmmoCount(item.stats, assignment, magazineScale)
-          return count == null ? '—' : formatShopNumber(count)
-        },
-      },
-      { label: 'HP', cell: (item) => shopCell(item.stats.Health_Maxhealth) },
+      numberColumn('DPS', (item) => weaponBurstDps(item.stats)),
+      numberColumn('Sustained', (item) => weaponSustainedDps(item.stats)),
+      numberColumn('Alpha', (item) => item.stats.Weapon_Damage),
+      numberColumn('Pen', (item) => item.stats.Weapon_Penetration),
+      numberColumn('Rate', (item) => item.stats.Weapon_Firerate),
+      numberColumn('Range', (item) => item.stats.Weapon_Range),
+      numberColumn('Speed', (item) => item.stats.Weapon_Speed),
+      numberColumn('Spread', (item) => item.stats.Weapon_Spread),
+      numberColumn('Power', (item) => item.stats.Weapon_Power),
+      numberColumn('EM', (item) => item.stats.Weapon_Em),
+      numberColumn('Ammo', (item) => weaponAmmoCount(item.stats, assignment, magazineScale), 'ammo'),
+      numberColumn('HP', (item) => item.stats.Health_Maxhealth),
     ]
   }
   if (kind === 'missile' || kind === 'torpedo') {
     return [
-      { label: 'Damage', cell: (item) => shopCell(item.stats.Missile_Damage || item.stats.Weapon_Damage) },
-      { label: 'Speed', cell: (item) => shopCell(item.stats.Weapon_Speed) },
+      numberColumn('Damage', (item) => item.stats.Missile_Damage || item.stats.Weapon_Damage),
+      numberColumn('Speed', (item) => item.stats.Weapon_Speed),
     ]
   }
   if (kind === 'shield') {
     return [
-      { label: 'HP', cell: (item) => shopCell(item.stats.Shield_Maxhealth) },
-      { label: 'Regen', cell: (item) => shopCell(shieldRegenRate(item.stats)) },
-      { label: 'Full charge', cell: (item) => shopCell(shieldFullChargeSeconds(item.stats)) },
-      { label: 'Damaged', cell: (item) => shopCell(item.stats.Shield_DamagedRegenDelay) },
-      { label: 'Downed', cell: (item) => shopCell(item.stats.Shield_DownedRegenDelay) },
+      numberColumn('HP', (item) => item.stats.Shield_Maxhealth),
+      numberColumn('Regen', (item) => shieldRegenRate(item.stats)),
+      numberColumn('Full charge', (item) => shieldFullChargeSeconds(item.stats)),
+      numberColumn('Damaged', (item) => item.stats.Shield_DamagedRegenDelay),
+      numberColumn('Downed', (item) => item.stats.Shield_DownedRegenDelay),
     ]
   }
-  if (kind === 'power') return [{ label: 'Pips', cell: (item) => shopCell(item.stats.Itemresource_Powergeneration) }]
+  if (kind === 'power') return [numberColumn('Pips', (item) => item.stats.Itemresource_Powergeneration)]
   if (kind === 'cooler') {
     return [
-      { label: 'Coolant', cell: (item) => shopCell(item.stats.Itemresource_Coolantgeneration) },
-      { label: 'Min pips', cell: (item) => shopCell(item.stats.Power_Min || 1) },
-      { label: 'Max pips', cell: (item) => shopCell(item.stats.Power_Segments || item.stats.Power_Min || 1) },
+      numberColumn('Coolant', (item) => item.stats.Itemresource_Coolantgeneration),
+      numberColumn('Min pips', (item) => item.stats.Power_Min || 1),
+      numberColumn('Max pips', (item) => item.stats.Power_Segments || item.stats.Power_Min || 1),
     ]
   }
-  if (kind === 'quantum') return [{ label: 'Speed', cell: (item) => formatQuantumSpeed(item.stats.Quantum_Speed) }]
+  if (kind === 'quantum') {
+    return [{
+      label: 'Speed',
+      cell: (item) => formatQuantumSpeed(item.stats.Quantum_Speed),
+      sort: (item) => (Number.isFinite(item.stats.Quantum_Speed) ? item.stats.Quantum_Speed : null),
+    }]
+  }
   if (kind === 'flight') {
     return [
-      { label: 'SCM', cell: (item) => shopCell(item.stats.Flight_ScmSpeed) },
-      { label: 'Boost', cell: (item) => shopCell(item.stats.Flight_BoostSpeed) },
-      { label: 'Reverse', cell: (item) => shopCell(item.stats.Flight_BoostBackward) },
-      { label: 'NAV', cell: (item) => shopCell(item.stats.Flight_MaxSpeed) },
-      { label: 'Pitch', cell: (item) => shopCell(item.stats.Flight_Pitch) },
-      { label: 'Yaw', cell: (item) => shopCell(item.stats.Flight_Yaw) },
-      { label: 'Roll', cell: (item) => shopCell(item.stats.Flight_Roll) },
+      numberColumn('SCM', (item) => item.stats.Flight_ScmSpeed),
+      numberColumn('Boost', (item) => item.stats.Flight_BoostSpeed),
+      numberColumn('Reverse', (item) => item.stats.Flight_BoostBackward),
+      numberColumn('NAV', (item) => item.stats.Flight_MaxSpeed),
+      numberColumn('Pitch', (item) => item.stats.Flight_Pitch),
+      numberColumn('Yaw', (item) => item.stats.Flight_Yaw),
+      numberColumn('Roll', (item) => item.stats.Flight_Roll),
     ]
   }
   if (kind === 'radar') {
     return [
-      { label: 'Min', cell: (item) => shopCell(item.stats.Radar_DistanceMin || item.stats.Radar_DistanceMax) },
-      { label: 'Max', cell: (item) => shopCell(item.stats.Radar_DistanceMax) },
+      numberColumn('Min', (item) => item.stats.Radar_DistanceMin || item.stats.Radar_DistanceMax),
+      numberColumn('Max', (item) => item.stats.Radar_DistanceMax),
     ]
   }
   if (kind === 'emp') {
     return [
-      { label: 'Distortion', cell: (item) => shopCell(item.stats.Emp_Damage) },
-      { label: 'Radius', cell: (item) => shopCell(item.stats.Emp_Radius) },
-      { label: 'Charge', cell: (item) => shopCell(item.stats.Emp_Charge) },
-      { label: 'Power', cell: (item) => shopCell(item.stats.Weapon_Power) },
+      numberColumn('Distortion', (item) => item.stats.Emp_Damage),
+      numberColumn('Radius', (item) => item.stats.Emp_Radius),
+      numberColumn('Charge', (item) => item.stats.Emp_Charge),
+      numberColumn('Power', (item) => item.stats.Weapon_Power),
     ]
   }
-  if (kind === 'missileRack') return [{ label: 'Tubes', cell: (item) => rackLoadLine(item.mounts) || '—' }]
-  if (kind === 'module') return [{ label: 'Detail', cell: (item) => item.feature || '—' }]
-  if (kind === 'armor') return [{ label: 'HP', cell: (item) => shopCell(item.stats.Armor_Health || item.stats.Health_Maxhealth) }]
+  if (kind === 'missileRack') return [textColumn('Tubes', (item) => rackLoadLine(item.mounts))]
+  if (kind === 'module') return [textColumn('Detail', (item) => item.feature)]
+  if (kind === 'armor') return [numberColumn('HP', (item) => item.stats.Armor_Health || item.stats.Health_Maxhealth)]
   return []
+}
+
+type SortDir = 'asc' | 'desc'
+
+function compareSort(a: number | string | null, b: number | string | null, dir: SortDir): number {
+  const blank = (value: number | string | null) => value == null || value === ''
+  if (blank(a) && blank(b)) return 0
+  if (blank(a)) return 1
+  if (blank(b)) return -1
+  const flip = dir === 'asc' ? 1 : -1
+  if (typeof a === 'number' && typeof b === 'number') return (a - b) * flip
+  return String(a).localeCompare(String(b), undefined, { numeric: true, sensitivity: 'base' }) * flip
 }
 
 function PartPicker({
@@ -568,6 +607,8 @@ function PartPicker({
   const [query, setQuery] = useState('')
   const [chip, setChip] = useState<string | null>(null)
   const [damage, setDamage] = useState<string | null>(null)
+  const [sort, setSort] = useState<{ label: string; dir: SortDir } | null>(null)
+  useEffect(() => { setSort(null) }, [port.id])
   const pool = useMemo(() => partsForPort(port, ship).filter(listedPart), [port, ship])
   const chips = useMemo(() => {
     const values = pool.map(listChip).filter((value): value is string => Boolean(value))
@@ -592,7 +633,27 @@ function PartPicker({
       options.some((item) => column.cell(item) !== '—'),
     )
   }, [options, pool, port.kind, weaponAssignment, magazineScale])
+  const rows = useMemo(() => {
+    if (!sort) return options
+    const column = columns.find((entry) => entry.label === sort.label)
+    if (sort.label !== 'Name' && !column) return options
+    return options.slice().sort((a, b) => compareSort(
+      sort.label === 'Name' ? partLabel(a, pool, port.defaultEntityClass) : column!.sort(a),
+      sort.label === 'Name' ? partLabel(b, pool, port.defaultEntityClass) : column!.sort(b),
+      sort.dir,
+    ))
+  }, [options, sort, columns, pool, port.defaultEntityClass])
   const headCell = 'sticky top-0 z-10 bg-[#0b1018] px-2 py-2 text-[10px] font-semibold uppercase tracking-wide text-slate-400'
+  function pickSort(label: string, text: boolean) {
+    setSort((current) => {
+      if (current?.label === label) return { label, dir: current.dir === 'asc' ? 'desc' : 'asc' }
+      return { label, dir: text ? 'asc' : 'desc' }
+    })
+  }
+  function sortMark(label: string) {
+    if (sort?.label !== label) return ''
+    return sort.dir === 'asc' ? ' ▲' : ' ▼'
+  }
 
   return (
     <AppModal
@@ -648,20 +709,28 @@ function PartPicker({
         <table className="w-full border-collapse text-sm">
           <thead>
             <tr className="border-b border-orange-500/25">
-              <th className={`${headCell} px-3 text-left`}>Name</th>
+              <th className={`${headCell} px-3 text-left`} aria-sort={sort?.label === 'Name' ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none'}>
+                <button type="button" className={`w-full text-left hover:text-amber-200 ${sort?.label === 'Name' ? 'text-amber-300' : ''}`} onClick={() => pickSort('Name', true)}>
+                  Name{sortMark('Name')}
+                </button>
+              </th>
               {columns.map((column) => (
-                <th key={column.label} className={`${headCell} text-right`}>{column.label}</th>
+                <th key={column.label} className={`${headCell} text-right`} aria-sort={sort?.label === column.label ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none'}>
+                  <button type="button" className={`w-full text-right hover:text-amber-200 ${sort?.label === column.label ? 'text-amber-300' : ''}`} onClick={() => pickSort(column.label, Boolean(column.text))}>
+                    {column.label}{sortMark(column.label)}
+                  </button>
+                </th>
               ))}
               <th className={`${headCell} w-8`} />
             </tr>
           </thead>
           <tbody>
-            {options.length === 0 && (
+            {rows.length === 0 && (
               <tr>
                 <td colSpan={columns.length + 2} className="site-empty px-3 py-6">No parts fit this mount.</td>
               </tr>
             )}
-            {options.map((item) => {
+            {rows.map((item) => {
               const equipped = fitted?.entityClass === item.entityClass
               const subtitle = [item.manufacturer, item.damageType].filter(Boolean).join(' · ')
               return (
