@@ -21,6 +21,7 @@ When adding or restyling controls, **use theme tokens** — do not invent one-of
 | Text / select | `site-input` (+ `px-3 py-2` as needed) |
 | Textarea | `site-textarea` |
 | Label / hint / error | `site-label` / `site-hint` / `site-error-text` |
+| Required field | `site-required` on the label text (adds a red `*`); `aria-invalid="true"` on a `site-input` turns it red |
 | Primary CTA | `site-btn-primary` |
 | Secondary | `site-btn-secondary` |
 | Danger / success | `site-btn-danger` / `site-btn-success` |
