@@ -1138,7 +1138,7 @@ export function matchingCopyPorts(ship: GameShip, fitted: Record<string, FittedP
   const accepts = (port: ShipPort) => port.id !== source.id && !port.locked && partsForPort(port, ship).some((entry) => entry.entityClass === item.entityClass)
   if (source.kind === 'missile' || source.kind === 'torpedo' || source.kind === 'bomb') {
     const rackId = source.id.slice(0, source.id.lastIndexOf('/'))
-    const rack = rackId ? ship.ports.find((port) => port.id === rackId) : undefined
+    const rack = rackId ? (portForPicker(ship, fitted, rackId) || ship.ports.find((port) => port.id === rackId)) : undefined
     if (!rack) return []
     return missileSlotsForRack(ship, rack, fitted[rack.id]).filter(accepts)
   }
