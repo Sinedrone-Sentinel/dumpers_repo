@@ -660,6 +660,8 @@ const gladiusSnap = shop.snapshotForBuild(gladiusShip, shop.stockPorts(gladiusSh
 assert.ok(gladiusSnap.burstDps > 0)
 assert.equal(gladiusSnap.pilotDps, gladiusSnap.burstDps)
 assert.equal(gladiusSnap.pilotSustainedDps, gladiusSnap.sustainedDps)
+assert.ok(gladiusSnap.sustainedDps < gladiusSnap.burstDps)
+assert.ok(gladiusSnap.pilotSustainedDps < gladiusSnap.pilotDps)
 const cutlass = shop.getShip('drak_cutlass_black')
 const cutlassSnap = shop.snapshotForBuild(cutlass, shop.stockPorts(cutlass))
 assert.ok(cutlassSnap.pilotDps > 0)

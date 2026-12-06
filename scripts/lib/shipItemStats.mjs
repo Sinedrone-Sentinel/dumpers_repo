@@ -205,6 +205,7 @@ export function extractShipItemStats(json, options = {}) {
   if (regen) {
     setStat(stats, 'Weapon_CapacitorShots', regen.maxAmmoLoad)
     setStat(stats, 'Weapon_RegenPerSec', regen.maxRegenPerSec)
+    setStat(stats, 'Weapon_RegenCooldown', regen.regenerationCooldown)
     setStat(stats, 'Weapon_RequestedAmmo', regen.requestedAmmoLoad)
     setStat(stats, 'Weapon_RegenCost', regen.regenerationCostPerBullet)
   }
@@ -249,6 +250,7 @@ export function extractShipItemStats(json, options = {}) {
     setStat(stats, 'Weapon_Overheat', heatParams.overheatTemperature)
     setStat(stats, 'Weapon_Cooling', heatParams.coolingPerSecond)
     setStat(stats, 'Weapon_OverheatFix', heatParams.overheatFixTime)
+    setStat(stats, 'Weapon_OverheatResume', heatParams.temperatureAfterOverheatFix)
   }
 
   const ammo = firstOfType(root, 'SAmmoContainerComponentParams')

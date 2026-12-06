@@ -110,30 +110,50 @@ export function weaponBurstDps(stats: Record<string, number> | null | undefined)
   return (damage * pellets) / interval
 }
 
-/** Burst, reduced by the shots that land before the heat cap and the cool-down after. Energy guns also follow capacitor regen. */
-export function weaponSustainedDps(stats: Record<string, number> | null | undefined, powerFraction = 1): number {
+/**
+ * Damage per second if the trigger is held.
+ * Nothing recharges during the burst. A capacitor gun fires its magazine, waits out the
+ * recharge delay, then refills. A ballistic gun builds heat with no cooling, then sits
+ * through the overheat lock. `efficiency` is the Offense bar (0–1), and it scales a
+ * capacitor magazine and its refill rate. `magazineScale` is the hull ammo multiplier.
+ */
+export function weaponSustainedDps(
+  stats: Record<string, number> | null | undefined,
+  efficiency = 1,
+  magazineScale = 1,
+): number {
   const burst = weaponBurstDps(stats)
   if (!burst || !stats) return 0
-  const fraction = Math.max(0, Math.min(1, powerFraction))
+  const fraction = Math.max(0, Math.min(1, efficiency))
   if (fraction <= 0) return 0
+  const firing = roundsPerSecond(stats)
+  if (firing <= 0) return 0
   let sustained = burst
   const heat = stats.Weapon_HeatPerShot || 0
   const overheat = stats.Weapon_Overheat || 0
-  const firing = roundsPerSecond(stats)
-  if (heat && firing && overheat) {
+  if (heat && overheat) {
     const timeHot = overheat / (heat * firing)
-    const downtime = stats.Weapon_OverheatFix || (stats.Weapon_Cooling ? overheat / stats.Weapon_Cooling : 0)
+    const cooling = stats.Weapon_Cooling || 0
+    let downtime = stats.Weapon_OverheatFix || (cooling ? overheat / cooling : 0)
+    const resume = stats.Weapon_OverheatResume || 0
+    if (stats.Weapon_OverheatFix && resume > 0 && cooling > 0) downtime += resume / cooling
     if (downtime && timeHot > 0) {
       const shots = Math.ceil(overheat / heat - 1e-9)
       sustained = (burst * shots) / (firing * (timeHot + downtime))
     }
   }
+  const capacitor = stats.Weapon_CapacitorShots || 0
   const regenCap = stats.Weapon_RegenPerSec || 0
-  const energy = stats.Weapon_Damage_Energy || 0
-  if (regenCap > 0 && energy > 0) {
+  if (capacitor > 0 && regenCap > 0) {
+    const hull = Number.isFinite(magazineScale) && magazineScale > 0 ? magazineScale : 1
+    const magazine = capacitor * fraction * hull
     const regen = regenCap * fraction
-    const perShot = stats.Weapon_Damage || 0
-    sustained = Math.min(sustained, perShot * regen)
+    const cooldown = stats.Weapon_RegenCooldown || 0
+    if (magazine > 0 && regen > 0) {
+      const fireTime = magazine / firing
+      const cycle = fireTime + cooldown + magazine / regen
+      sustained = Math.min(sustained, (burst * fireTime) / cycle)
+    }
   }
   return sustained
 }
@@ -287,7 +307,7 @@ export function weaponStatBits(stats: Record<string, number>, assignment = 1, ma
   return bits
 }
 
-export function partStatLine(kind: string, stats: Record<string, number>, scale = 1): string {
+export function partStatLine(kind: string, stats: Record<string, number>, scale = 1, magazineScale = 1): string {
   const round = (value: number) => formatShopNumber(value)
   if (kind === 'weapon') {
     const burst = weaponBurstDps(stats)
@@ -296,7 +316,7 @@ export function partStatLine(kind: string, stats: Record<string, number>, scale 
     const parts = []
     if (burst > 0) {
       parts.push(`${round(burst)} burst`)
-      parts.push(`${round(weaponSustainedDps(stats, scale))} sustained`)
+      parts.push(`${round(weaponSustainedDps(stats, scale, magazineScale))} sustained`)
     }
     if (alpha > 0) parts.push(`${round(alpha)} alpha`)
     return parts.join(' · ')
@@ -545,10 +565,11 @@ export function addPartToSnapshot(
   kind: string,
   stats: Record<string, number>,
   scale = 1,
+  magazineScale = 1,
 ): void {
   if (kind === 'weapon') {
     snapshot.burstDps += weaponBurstDps(stats) * (scale > 0 ? 1 : 0)
-    snapshot.sustainedDps += Math.round(weaponSustainedDps(stats, scale))
+    snapshot.sustainedDps += Math.round(weaponSustainedDps(stats, scale, magazineScale))
   }
   if (kind === 'missile') snapshot.missileVolley += stats.Missile_Damage || stats.Weapon_Damage || 0
   if (kind === 'shield') {
