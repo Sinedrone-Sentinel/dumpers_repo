@@ -53,16 +53,19 @@ import {
   torpedoTitle,
   partStatLine,
   rackLoadLine,
+  shieldFullChargeSeconds,
+  shieldRegenRate,
   powerColumns,
   powerGenerated,
   powerUsed,
   resolvedPower,
   shieldPowerFactor,
   togglePowerColumn,
+  weaponAmmoCount,
   weaponAmmoLabel,
   weaponShotEfficiency,
   weaponBurstDps,
-  weaponStatBits,
+  weaponSustainedDps,
   wrapPipBlocks,
   type ShipItemStats,
 } from '../../lib/shipShopMath'
@@ -447,6 +450,104 @@ function listScore(item: { kind: string; stats: Record<string, number> }): numbe
   return 0
 }
 
+function partLabel(item: ShipItemStats, pool: ShipItemStats[], stockClass: string | null): string {
+  const stock = stockClass ? getShipItem(stockClass) : null
+  const base = item.kind === 'flight' ? `${item.displayName} - ${flightRole(item, stock)}` : itemTitle(item)
+  if (item.kind !== 'turret' || !item.manufacturer) return base
+  const shared = pool.some((other) => other.entityClass !== item.entityClass && other.displayName === item.displayName && other.manufacturer !== item.manufacturer)
+  return shared ? `${base} (${item.manufacturer})` : base
+}
+
+function shopCell(value: number | null | undefined): string {
+  if (value == null || !Number.isFinite(value)) return '—'
+  return formatShopNumber(value)
+}
+
+interface PickerColumn {
+  label: string
+  tone?: 'ammo'
+  cell: (item: ShipItemStats) => string
+}
+
+function pickerColumns(kind: string, assignment: number, magazineScale: number): PickerColumn[] {
+  if (kind === 'weapon') {
+    return [
+      { label: 'DPS', cell: (item) => shopCell(weaponBurstDps(item.stats)) },
+      { label: 'Sustained', cell: (item) => shopCell(weaponSustainedDps(item.stats)) },
+      { label: 'Alpha', cell: (item) => shopCell(item.stats.Weapon_Damage) },
+      { label: 'Pen', cell: (item) => shopCell(item.stats.Weapon_Penetration) },
+      { label: 'Rate', cell: (item) => shopCell(item.stats.Weapon_Firerate) },
+      { label: 'Range', cell: (item) => shopCell(item.stats.Weapon_Range) },
+      { label: 'Speed', cell: (item) => shopCell(item.stats.Weapon_Speed) },
+      { label: 'Spread', cell: (item) => shopCell(item.stats.Weapon_Spread) },
+      { label: 'Power', cell: (item) => shopCell(item.stats.Weapon_Power) },
+      { label: 'EM', cell: (item) => shopCell(item.stats.Weapon_Em) },
+      {
+        label: 'Ammo',
+        tone: 'ammo',
+        cell: (item) => {
+          const count = weaponAmmoCount(item.stats, assignment, magazineScale)
+          return count == null ? '—' : formatShopNumber(count)
+        },
+      },
+      { label: 'HP', cell: (item) => shopCell(item.stats.Health_Maxhealth) },
+    ]
+  }
+  if (kind === 'missile' || kind === 'torpedo') {
+    return [
+      { label: 'Damage', cell: (item) => shopCell(item.stats.Missile_Damage || item.stats.Weapon_Damage) },
+      { label: 'Speed', cell: (item) => shopCell(item.stats.Weapon_Speed) },
+    ]
+  }
+  if (kind === 'shield') {
+    return [
+      { label: 'HP', cell: (item) => shopCell(item.stats.Shield_Maxhealth) },
+      { label: 'Regen', cell: (item) => shopCell(shieldRegenRate(item.stats)) },
+      { label: 'Full charge', cell: (item) => shopCell(shieldFullChargeSeconds(item.stats)) },
+      { label: 'Damaged', cell: (item) => shopCell(item.stats.Shield_DamagedRegenDelay) },
+      { label: 'Downed', cell: (item) => shopCell(item.stats.Shield_DownedRegenDelay) },
+    ]
+  }
+  if (kind === 'power') return [{ label: 'Pips', cell: (item) => shopCell(item.stats.Itemresource_Powergeneration) }]
+  if (kind === 'cooler') {
+    return [
+      { label: 'Coolant', cell: (item) => shopCell(item.stats.Itemresource_Coolantgeneration) },
+      { label: 'Min pips', cell: (item) => shopCell(item.stats.Power_Min || 1) },
+      { label: 'Max pips', cell: (item) => shopCell(item.stats.Power_Segments || item.stats.Power_Min || 1) },
+    ]
+  }
+  if (kind === 'quantum') return [{ label: 'Speed', cell: (item) => formatQuantumSpeed(item.stats.Quantum_Speed) }]
+  if (kind === 'flight') {
+    return [
+      { label: 'SCM', cell: (item) => shopCell(item.stats.Flight_ScmSpeed) },
+      { label: 'Boost', cell: (item) => shopCell(item.stats.Flight_BoostSpeed) },
+      { label: 'Reverse', cell: (item) => shopCell(item.stats.Flight_BoostBackward) },
+      { label: 'NAV', cell: (item) => shopCell(item.stats.Flight_MaxSpeed) },
+      { label: 'Pitch', cell: (item) => shopCell(item.stats.Flight_Pitch) },
+      { label: 'Yaw', cell: (item) => shopCell(item.stats.Flight_Yaw) },
+      { label: 'Roll', cell: (item) => shopCell(item.stats.Flight_Roll) },
+    ]
+  }
+  if (kind === 'radar') {
+    return [
+      { label: 'Min', cell: (item) => shopCell(item.stats.Radar_DistanceMin || item.stats.Radar_DistanceMax) },
+      { label: 'Max', cell: (item) => shopCell(item.stats.Radar_DistanceMax) },
+    ]
+  }
+  if (kind === 'emp') {
+    return [
+      { label: 'Distortion', cell: (item) => shopCell(item.stats.Emp_Damage) },
+      { label: 'Radius', cell: (item) => shopCell(item.stats.Emp_Radius) },
+      { label: 'Charge', cell: (item) => shopCell(item.stats.Emp_Charge) },
+      { label: 'Power', cell: (item) => shopCell(item.stats.Weapon_Power) },
+    ]
+  }
+  if (kind === 'missileRack') return [{ label: 'Tubes', cell: (item) => rackLoadLine(item.mounts) || '—' }]
+  if (kind === 'module') return [{ label: 'Detail', cell: (item) => item.feature || '—' }]
+  if (kind === 'armor') return [{ label: 'HP', cell: (item) => shopCell(item.stats.Armor_Health || item.stats.Health_Maxhealth) }]
+  return []
+}
+
 function PartPicker({
   ship,
   port,
@@ -466,36 +567,70 @@ function PartPicker({
 }) {
   const [query, setQuery] = useState('')
   const [chip, setChip] = useState<string | null>(null)
+  const [damage, setDamage] = useState<string | null>(null)
   const pool = useMemo(() => partsForPort(port, ship).filter(listedPart), [port, ship])
   const chips = useMemo(() => {
     const values = pool.map(listChip).filter((value): value is string => Boolean(value))
     return [...new Set(values)]
   }, [pool])
-  const titled = (item: ShipItemStats) => {
-    const stock = port.defaultEntityClass ? getShipItem(port.defaultEntityClass) : null
-    const base = item.kind === 'flight' ? `${item.displayName} - ${flightRole(item, stock)}` : itemTitle(item)
-    if (item.kind !== 'turret' || !item.manufacturer) return base
-    const shared = pool.some((other) => other.entityClass !== item.entityClass && other.displayName === item.displayName && other.manufacturer !== item.manufacturer)
-    return shared ? `${base} (${item.manufacturer})` : base
-  }
+  const damageTypes = useMemo(() => {
+    const values = pool.map((item) => item.damageType).filter((value): value is string => Boolean(value))
+    return [...new Set(values)]
+  }, [pool])
   const options = useMemo(() => {
     const needle = query.trim().toLowerCase()
     const ranked = port.kind === 'missileRack'
     return pool
       .filter((item) => !chip || listChip(item) === chip)
-      .filter((item) => !needle || titled(item).toLowerCase().includes(needle))
+      .filter((item) => !damage || item.damageType === damage)
+      .filter((item) => !needle || partLabel(item, pool, port.defaultEntityClass).toLowerCase().includes(needle))
       .sort((a, b) => (ranked ? a.displayName.localeCompare(b.displayName) : listScore(b) - listScore(a) || a.displayName.localeCompare(b.displayName)))
-  }, [pool, query, chip, port.kind, port.defaultEntityClass])
+  }, [pool, query, chip, damage, port.kind, port.defaultEntityClass])
+  const columns = useMemo(() => {
+    const kind = options[0]?.kind || pool[0]?.kind || port.kind
+    return pickerColumns(kind, weaponAssignment, magazineScale).filter((column) =>
+      options.some((item) => column.cell(item) !== '—'),
+    )
+  }, [options, pool, port.kind, weaponAssignment, magazineScale])
+  const headCell = 'sticky top-0 z-10 bg-[#0b1018] px-2 py-2 text-[10px] font-semibold uppercase tracking-wide text-slate-400'
 
   return (
-    <AppModal title={port.label} onClose={onClose} size="md" zIndex={80}>
-      <div className="space-y-3">
+    <AppModal
+      title={port.label}
+      onClose={onClose}
+      size="xl"
+      zIndex={80}
+      bodyClassName="flex min-h-0 flex-col gap-3 !overflow-hidden"
+      footer={(
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-sm text-slate-300">
+            {options.length} {options.length === 1 ? 'part fits' : 'parts fit'} this mount
+          </p>
+          <button type="button" className="site-btn-secondary px-3 py-1.5 text-sm" onClick={() => onSelect(null)}>
+            Empty mount
+          </button>
+        </div>
+      )}
+    >
+      <div className="flex flex-wrap items-center gap-3">
         <input
-          className="site-input w-full px-3 py-2"
+          className="site-input min-w-[14rem] flex-1 px-3 py-2"
           value={query}
           placeholder="Search parts"
           onChange={(event) => setQuery(event.target.value)}
         />
+        {damageTypes.length > 1 && (
+          <div className="site-chip-strip w-fit max-w-full">
+            <button type="button" className={`${CHIP} ${damage == null ? 'site-filter-selected-orange' : 'site-filter-idle'}`} onClick={() => setDamage(null)}>
+              All
+            </button>
+            {damageTypes.map((value) => (
+              <button key={value} type="button" className={`${CHIP} ${damage === value ? 'site-filter-selected-orange' : 'site-filter-idle'}`} onClick={() => setDamage(value)}>
+                {value}
+              </button>
+            ))}
+          </div>
+        )}
         {chips.length > 1 && (
           <div className="site-chip-strip w-fit max-w-full">
             <button type="button" className={`${CHIP} ${chip == null ? 'site-filter-selected-orange' : 'site-filter-idle'}`} onClick={() => setChip(null)}>
@@ -508,41 +643,60 @@ function PartPicker({
             ))}
           </div>
         )}
-        <div className="max-h-[min(60dvh,32rem)] space-y-1 overflow-y-auto">
-          <button
-            type="button"
-            className={`site-menu-item ${fitted ? '' : 'site-menu-item-active'}`}
-            onClick={() => onSelect(null)}
-          >
-            Empty mount
-          </button>
-          {options.map((item) => {
-            const bits = item.kind === 'weapon' ? weaponStatBits(item.stats, weaponAssignment, magazineScale) : [partInfo(item, item.stats)].filter(Boolean)
-            const ammo = item.kind === 'weapon' ? weaponAmmoLabel(item.stats, weaponAssignment, magazineScale) : null
-            const restBits = ammo ? bits.slice(1) : bits
-            const inline = !stackedPartKind(port.kind)
-            return (
-              <div key={item.entityClass} className="flex items-center gap-1">
-                <button
-                  type="button"
-                  className={`site-menu-item min-w-0 flex-1 ${inline ? '' : 'flex-wrap'} ${fitted?.entityClass === item.entityClass ? 'site-menu-item-active' : ''}`}
+      </div>
+      <div className="min-h-0 max-h-[min(60dvh,36rem)] overflow-auto">
+        <table className="w-full border-collapse text-sm">
+          <thead>
+            <tr className="border-b border-orange-500/25">
+              <th className={`${headCell} px-3 text-left`}>Name</th>
+              {columns.map((column) => (
+                <th key={column.label} className={`${headCell} text-right`}>{column.label}</th>
+              ))}
+              <th className={`${headCell} w-8`} />
+            </tr>
+          </thead>
+          <tbody>
+            {options.length === 0 && (
+              <tr>
+                <td colSpan={columns.length + 2} className="site-empty px-3 py-6">No parts fit this mount.</td>
+              </tr>
+            )}
+            {options.map((item) => {
+              const equipped = fitted?.entityClass === item.entityClass
+              const subtitle = [item.manufacturer, item.damageType].filter(Boolean).join(' · ')
+              return (
+                <tr
+                  key={item.entityClass}
+                  tabIndex={0}
+                  className={`cursor-pointer border-b border-white/5 hover:bg-white/5 ${equipped ? 'bg-orange-950/45' : ''}`}
                   onClick={() => onSelect(item.entityClass)}
+                  onKeyDown={(event) => {
+                    if (event.key !== 'Enter' && event.key !== ' ') return
+                    event.preventDefault()
+                    onSelect(item.entityClass)
+                  }}
                 >
-                  <span className={inline ? 'shrink-0 text-white' : 'block w-full text-white'}>{titled(item)}</span>
-                  {restBits.length > 0 || ammo ? (
-                    <StatLead
-                      ammo={ammo}
-                      rest={restBits.join(' · ')}
-                      className={inline ? 'min-w-0 truncate text-sm text-slate-200' : 'block w-full text-sm text-slate-200'}
-                    />
-                  ) : null}
-                </button>
-                <BlueprintLootLocations entityClass={item.entityClass} label="Loot Chest" />
-              </div>
-            )
-          })}
-          {options.length === 0 && <p className="site-empty px-3 py-2">No parts fit this mount.</p>}
-        </div>
+                  <td className="min-w-[14rem] px-3 py-2">
+                    <div className="flex min-w-0 items-baseline gap-2">
+                      {item.size > 0 && <span className="shrink-0 text-xs font-semibold text-amber-400">S{item.size}</span>}
+                      <span className="truncate font-medium text-white">{partLabel(item, pool, port.defaultEntityClass)}</span>
+                      {equipped && <span className="shrink-0 text-[10px] font-semibold uppercase tracking-wide text-amber-300">Equipped</span>}
+                    </div>
+                    {subtitle && <p className="truncate text-xs text-slate-400">{subtitle}</p>}
+                  </td>
+                  {columns.map((column) => (
+                    <td key={column.label} className={`whitespace-nowrap px-2 py-2 text-right tabular-nums ${column.tone === 'ammo' ? 'text-green-400' : 'text-slate-200'}`}>
+                      {column.cell(item)}
+                    </td>
+                  ))}
+                  <td className="px-1" onClick={(event) => event.stopPropagation()}>
+                    <BlueprintLootLocations entityClass={item.entityClass} label="Loot Chest" />
+                  </td>
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
       </div>
     </AppModal>
   )
