@@ -36,6 +36,8 @@ Categories live in `ticker_categories` (label, accent hex, `entry_kind` for TTL)
 
 Headlines are **short titles** (a few words). Verbose explanation goes in `items[].label` / `items[].summary` (modal body only).
 
+**Name the page.** Every detail item must say which member-facing page or pages changed (the name in `src/config/appNav.ts`, such as Fuzy's Ship Shop, Blueprints, or Mining Tracker). If one change touches more than one page, name each page. Put the page in the item label so it shows in the ticker modal. Do not leave a candidate or an ingested item that only describes the change and not where the member finds it.
+
 **Do not** prefix headlines with `SITE UPDATE:` / `QUESTIONNAIRE:` — the badge carries the type.
 
 ## TTL
@@ -118,9 +120,9 @@ Exception: if the same commit also ships a **real member-facing workflow** (e.g.
 **Layout:** Site Update | Dumper Apps
 **Detail items (modal only):** …
 
-| # | Approve? | Item (detail row) | Why members care |
-|---|----------|-------------------|------------------|
-| 1 | [ ] | … | … |
+| # | Approve? | Page | Item (detail row) | Why members care |
+|---|----------|------|-------------------|------------------|
+| 1 | [ ] | … | … | … |
 
 **Not recommended:** …
 Reply with numbers to send (e.g. `1, 2`), `all`, or `none`.
@@ -135,7 +137,7 @@ Reply with numbers to send (e.g. `1, 2`), `all`, or `none`.
    - `kind`: `site`
    - `action`: `updated` / `added`
    - `headline`: **short title only**
-   - `items`: `{ key, label, summary? }[]` — approved verbose detail
+   - `items`: `{ key, label, summary? }[]` — approved verbose detail. `label` must name the page or pages.
 2. Ingest (service role / super-admin RPC). Do not leave secrets in the chat.
 3. Confirm inserted vs skipped.
 
