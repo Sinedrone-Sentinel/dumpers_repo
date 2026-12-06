@@ -30,6 +30,7 @@ import {
   segmentScale,
   shieldPowerFactor,
   weaponBurstDps,
+  weaponSustainedDps,
   type FittedPart,
   type MissileMount,
   type PortAccept,
@@ -1556,6 +1557,7 @@ export function snapshotForBuild(
     addPartToSnapshot(snapshot, part.kind, part.stats, scale)
     if (part.kind === 'weapon' && portIsPilotWeapon(ship, part.portId)) {
       snapshot.pilotDps += weaponBurstDps(part.stats) * (scale > 0 ? 1 : 0)
+      snapshot.pilotSustainedDps += Math.round(weaponSustainedDps(part.stats, scale))
     }
     if (part.kind === 'radar') {
       const range = radarRangeForPips(part.stats, pips)

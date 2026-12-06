@@ -449,6 +449,7 @@ export function formatQuantumSpeed(value: number | null | undefined): string {
 
 export interface ShipSnapshotNumbers {
   pilotDps: number
+  pilotSustainedDps: number
   burstDps: number
   sustainedDps: number
   missileVolley: number
@@ -501,6 +502,7 @@ export function emptySnapshot(ship?: {
 } | null): ShipSnapshotNumbers {
   return {
     pilotDps: 0,
+    pilotSustainedDps: 0,
     burstDps: 0,
     sustainedDps: 0,
     missileVolley: 0,
