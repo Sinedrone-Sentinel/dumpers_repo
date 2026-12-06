@@ -76,10 +76,24 @@ export default function SmartHaulerPanel({ rsiVerified }: { rsiVerified: boolean
   const [partialScu, setPartialScu] = useState('')
   const [routeNote, setRouteNote] = useState<string | null>(null)
   const [skipped, setSkipped] = useState<HaulAvoid[]>([])
+  const [submitted, setSubmitted] = useState(false)
   const ship = getShip(shipId)
   const start = pointById(navMap, startId)
   const canSetGoal = !!ship && (ship.cargoScu || 0) >= HAUL_PROFIT_GOAL_MIN_SCU
   const mode: GoalMode = ship && !canSetGoal ? 'trades' : goalMode
+  const fieldOk = {
+    ship: sellMode || (!!ship && (ship.cargoScu || 0) > 0 && (ship.maxCrateScu || 0) > 0),
+    start: !!startId,
+    cash: sellMode || Math.round(Number(cash)) > 0,
+    goal: sellMode || mode !== 'goal' || Math.round(Number(goal)) > 0,
+  }
+  const missing = {
+    ship: submitted && !fieldOk.ship,
+    start: submitted && !fieldOk.start,
+    cash: submitted && !fieldOk.cash,
+    goal: submitted && !fieldOk.goal,
+  }
+  const anyMissing = Object.values(missing).some(Boolean)
   const goalOptions = useMemo(() => (ship ? profitGoalOptions(ship.cargoScu || 0) : []), [ship])
   const shipChoices = useMemo(() => {
     const needle = shipQuery.trim().toLowerCase().replace(/\bmark\b/g, 'mk').replace(/\bmk\s*v\b/g, 'mk5').replace(/\s+/g, '')
@@ -128,6 +142,7 @@ export default function SmartHaulerPanel({ rsiVerified }: { rsiVerified: boolean
   function toggleSellMode(on: boolean) {
     setSellMode(on)
     setSellOpen(false)
+    setSubmitted(false)
     clearPlan()
     if (on) {
       setShipId(null)
@@ -147,20 +162,10 @@ export default function SmartHaulerPanel({ rsiVerified }: { rsiVerified: boolean
   }
 
   async function createRoute() {
-    if (!ship || !startId || (ship.cargoScu || 0) <= 0 || (ship.maxCrateScu || 0) <= 0) {
-      setNotice('Choose a cargo ship and a starting location.')
-      return
-    }
+    setSubmitted(true)
+    if (!ship || !startId || !fieldOk.ship || !fieldOk.cash || !fieldOk.goal) return
     const cashValue = Math.round(Number(cash))
-    if (!Number.isFinite(cashValue) || cashValue <= 0) {
-      setNotice('Enter the aUEC you have on hand.')
-      return
-    }
     const goalValue = Math.round(Number(goal))
-    if (mode === 'goal' && (!Number.isFinite(goalValue) || goalValue <= 0)) {
-      setNotice('Choose a profit goal.')
-      return
-    }
     setBusy(true)
     const loaded = await loadLiveOffers()
     setBusy(false)
@@ -390,9 +395,11 @@ export default function SmartHaulerPanel({ rsiVerified }: { rsiVerified: boolean
       <div className="grid items-end gap-x-4 gap-y-3 lg:grid-cols-2">
         <div className="relative z-30 flex items-end gap-2">
           <label className="block min-w-0 flex-1">
-            <span className="site-label">Ship</span>
+            <span className={`site-label${sellMode ? '' : ' site-required'}`}>Ship</span>
             <input
               className="site-input mt-1 w-full px-3 py-2"
+              aria-invalid={missing.ship}
+              aria-required={!sellMode}
               value={shipQuery}
               disabled={sellMode}
               placeholder={ship ? `${ship.displayName} · ${ship.cargoScu} SCU · ${ship.maxCrateScu} SCU crates` : 'Search cargo ships'}
@@ -419,9 +426,11 @@ export default function SmartHaulerPanel({ rsiVerified }: { rsiVerified: boolean
           )}
         </div>
         <label className="relative z-20 block">
-          <span className="site-label">Starting location</span>
+          <span className="site-label site-required">Starting location</span>
           <input
             className="site-input mt-1 w-full px-3 py-2"
+            aria-invalid={missing.start}
+            aria-required
             value={startQuery}
             placeholder={start?.name || 'Search a station, city, or planet'}
             onChange={(event) => {
@@ -482,9 +491,11 @@ export default function SmartHaulerPanel({ rsiVerified }: { rsiVerified: boolean
           </SiteTooltip>
           <SiteTooltip side="top" content="The aUEC you have when the run starts. It is not counted as profit.">
             <label className="inline-flex items-center gap-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">aUEC on hand</span>
+            <span className={`text-xs font-semibold uppercase tracking-wider text-slate-400${sellMode ? '' : ' site-required'}`}>aUEC on hand</span>
             <input
               aria-label="aUEC on hand"
+              aria-invalid={missing.cash}
+              aria-required={!sellMode}
               className="site-input w-[16ch] px-2 py-1 text-right tabular-nums"
               inputMode="numeric"
               maxLength={12}
@@ -512,7 +523,7 @@ export default function SmartHaulerPanel({ rsiVerified }: { rsiVerified: boolean
                   clearPlan()
                 }}
               />
-              Set a profit goal
+              <span className={mode === 'goal' && !sellMode ? 'site-required' : undefined}>Set a profit goal</span>
             </label>
           </SiteTooltip>
           <SiteTooltip side="top" content="A trade is one buy and one sell. Set 1 to 20. Each buy is chosen at random from the four best-paying commodities you can haul, at the closest shop for that commodity.">
@@ -534,6 +545,8 @@ export default function SmartHaulerPanel({ rsiVerified }: { rsiVerified: boolean
           {mode === 'goal' ? (
             <select
               aria-label="Profit goal"
+              aria-invalid={missing.goal}
+              aria-required={!sellMode}
               className="site-input w-[10.5rem] px-2 py-1 tabular-nums"
               value={goal}
               disabled={sellMode || !ship}
@@ -578,10 +591,8 @@ export default function SmartHaulerPanel({ rsiVerified }: { rsiVerified: boolean
           type="button"
           className="site-btn-primary px-4 py-2"
           onClick={() => {
-            if (!startId) {
-              setNotice('Choose a starting location.')
-              return
-            }
+            setSubmitted(true)
+            if (!startId) return
             setSellOpen(true)
           }}
         >
@@ -592,6 +603,7 @@ export default function SmartHaulerPanel({ rsiVerified }: { rsiVerified: boolean
           {busy ? 'Checking UEX stock…' : 'Create Route'}
         </button>
       )}
+      {anyMissing && <p className="site-error-text" role="alert">Fill in the fields marked in red.</p>}
       {sellMode && sellOpen && startId && (
         <SellCargoPanel
           startId={startId}

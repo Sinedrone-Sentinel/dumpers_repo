@@ -52,6 +52,7 @@ export const siteForm = {
   label: 'site-label',
   hint: 'site-hint',
   error: 'site-error-text',
+  required: 'site-required',
   checkbox: 'site-checkbox',
   radio: 'site-radio',
   range: 'site-range',

@@ -31,6 +31,8 @@ interface SellRow {
   status: 'edit' | 'found' | 'partial' | 'done' | 'none'
   partial: string
   note: string | null
+  /** Find buyer was pressed, so required fields show red until filled. */
+  submitted: boolean
 }
 
 let nextRowId = 1
@@ -52,6 +54,15 @@ function blankRow(): SellRow {
     status: 'edit',
     partial: '',
     note: null,
+    submitted: false,
+  }
+}
+
+function rowFieldsOk(row: SellRow) {
+  return {
+    commodity: !!row.commodity,
+    scu: Math.round(Number(row.scu)) > 0,
+    crates: row.minCrate <= row.maxCrate,
   }
 }
 
@@ -136,20 +147,12 @@ export default function SellCargoPanel({
   }
 
   function findBuyer(row: SellRow) {
-    const amount = Math.round(Number(row.scu))
-    if (!row.commodity) {
-      update(row.id, { note: 'Choose a commodity.' })
+    const ok = rowFieldsOk(row)
+    if (!ok.commodity || !ok.scu || !ok.crates) {
+      update(row.id, { submitted: true, note: null })
       return
     }
-    if (!Number.isFinite(amount) || amount <= 0) {
-      update(row.id, { note: 'Enter how many SCU you have.' })
-      return
-    }
-    if (row.minCrate > row.maxCrate) {
-      update(row.id, { note: 'The smallest crate cannot be larger than the largest crate.' })
-      return
-    }
-    void search(row, startId, [], amount, 0, 0)
+    void search(row, startId, [], Math.round(Number(row.scu)), 0, 0)
   }
 
   function confirmSale(row: SellRow, soldHere: number) {
@@ -175,13 +178,21 @@ export default function SellCargoPanel({
           : []
         const from = pointById(navMap, row.fromId)
         const travel = row.buyer && row.fromId ? haulTravelText(row.fromId, row.buyer.offer.pointId) : ''
+        const ok = rowFieldsOk(row)
+        const missing = {
+          commodity: row.submitted && !locked && !ok.commodity,
+          scu: row.submitted && !locked && !ok.scu,
+          crates: row.submitted && !locked && !ok.crates,
+        }
         return (
           <div key={row.id} className="site-surface space-y-3 p-3">
             <div className="grid gap-3 md:grid-cols-5">
               <label className="relative block md:col-span-2">
-                <span className="site-label">Commodity</span>
+                <span className="site-label site-required">Commodity</span>
                 <input
                   className="site-input mt-1 w-full px-3 py-2"
+                  aria-invalid={missing.commodity}
+                  aria-required
                   value={row.query}
                   disabled={locked}
                   placeholder={row.commodity || 'Search commodities with a buyer'}
@@ -205,9 +216,11 @@ export default function SellCargoPanel({
                 )}
               </label>
               <label className="block">
-                <span className="site-label">Total SCU</span>
+                <span className="site-label site-required">Total SCU</span>
                 <input
                   className="site-input mt-1 w-full px-3 py-2"
+                  aria-invalid={missing.scu}
+                  aria-required
                   inputMode="numeric"
                   value={row.scu}
                   disabled={locked}
@@ -218,6 +231,7 @@ export default function SellCargoPanel({
                 <span className="site-label">Smallest crate</span>
                 <select
                   className="site-input mt-1 w-full px-3 py-2"
+                  aria-invalid={missing.crates}
                   value={row.minCrate}
                   disabled={locked}
                   onChange={(event) => update(row.id, { minCrate: Number(event.target.value), note: null })}
@@ -229,6 +243,7 @@ export default function SellCargoPanel({
                 <span className="site-label">Largest crate</span>
                 <select
                   className="site-input mt-1 w-full px-3 py-2"
+                  aria-invalid={missing.crates}
                   value={row.maxCrate}
                   disabled={locked}
                   onChange={(event) => update(row.id, { maxCrate: Number(event.target.value), note: null })}
@@ -273,6 +288,8 @@ export default function SellCargoPanel({
               <p className="site-hint">Sold so far: {row.sold} SCU, about {money(row.earned)}. {row.left} SCU left.</p>
             )}
             {row.note && <p className="site-hint">{row.note}</p>}
+            {missing.crates && <p className="site-error-text">The smallest crate cannot be larger than the largest crate.</p>}
+            {(missing.commodity || missing.scu) && <p className="site-error-text" role="alert">Fill in the fields marked in red.</p>}
 
             <div className="flex flex-wrap justify-end gap-2">
               <button

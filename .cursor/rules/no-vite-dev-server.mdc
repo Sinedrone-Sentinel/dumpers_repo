@@ -1,0 +1,10 @@
+---
+description: Never start a Vite dev server in this workspace
+alwaysApply: true
+---
+
+# No Vite dev server
+
+Do **not** start Vite. That includes `npx vite`, `npm run dev`, `vite preview`, and `node node_modules/vite/bin/vite.js`, on any port.
+
+Verify UI changes with the type check, lint, and tests. Do not open a local dev server to look at a page.
