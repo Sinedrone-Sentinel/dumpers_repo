@@ -488,7 +488,7 @@ function PartPicker({
   }, [pool, query, chip, port.kind, port.defaultEntityClass])
 
   return (
-    <AppModal title={port.label} onClose={onClose} size="xl" zIndex={80}>
+    <AppModal title={port.label} onClose={onClose} size="md" zIndex={80}>
       <div className="space-y-3">
         <input
           className="site-input w-full px-3 py-2"
