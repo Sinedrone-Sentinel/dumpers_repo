@@ -577,12 +577,15 @@ function itemFitsPort(item: ShipItemStats, port: ShipPort): boolean {
     const shipLocked = item.entityClass.toLowerCase() !== stockClass && itemNeeds.length === 0 && !hasRawTag(item.tags, 'weaponMountUsable')
     if (shipLocked) return false
   }
-  if (port.kind === 'bomb' && item.ordnance !== 'bomb') return false
-  if (item.ordnance === 'bomb' && port.kind !== 'bomb') return false
-  if (!(port.accepts && port.accepts.length > 0)) {
-    if (port.kind === 'torpedo') return item.ordnance === 'torpedo'
-    if (port.kind === 'missile') return item.ordnance === 'missile' || (item.kind === 'missile' && item.ordnance == null)
-  }
+  if (!ordnanceMatchesPort(item, port)) return false
+  return true
+}
+
+function ordnanceMatchesPort(item: ShipItemStats, port: ShipPort): boolean {
+  if (port.kind === 'bomb') return item.ordnance === 'bomb'
+  if (port.kind === 'torpedo') return item.ordnance === 'torpedo'
+  if (port.kind === 'missile') return item.ordnance === 'missile' || (item.kind === 'missile' && item.ordnance == null)
+  if (item.ordnance === 'bomb' || item.ordnance === 'torpedo') return false
   return true
 }
 
@@ -781,12 +784,7 @@ function fitBlock(item: ShipItemStats, port: ShipPort): ShipListGapReason | null
     const shipLocked = item.entityClass.toLowerCase() !== stockClass && itemNeeds.length === 0 && !hasRawTag(item.tags, 'weaponMountUsable')
     if (shipLocked) return 'ship-locked'
   }
-  if (port.kind === 'bomb' && item.ordnance !== 'bomb') return 'ordnance'
-  if (item.ordnance === 'bomb' && port.kind !== 'bomb') return 'ordnance'
-  if (!(port.accepts && port.accepts.length > 0)) {
-    if (port.kind === 'torpedo' && item.ordnance !== 'torpedo') return 'ordnance'
-    if (port.kind === 'missile' && item.ordnance !== 'missile' && !(item.kind === 'missile' && item.ordnance == null)) return 'ordnance'
-  }
+  if (!ordnanceMatchesPort(item, port)) return 'ordnance'
   return null
 }
 
@@ -1593,6 +1591,31 @@ function moduleRackPorts(ship: GameShip, fitted: Record<string, FittedPart>): Sh
     }
   }
   return rows
+}
+
+/**
+ * The port the part list should use. A tube generated for the fitted rack wins
+ * over a ship port that reused the same name, such as missile_01_attach.
+ * A module launcher that exists only on the module is included too.
+ */
+export function portForPicker(ship: GameShip, fitted: Record<string, FittedPart> | null | undefined, portId: string): ShipPort | null {
+  const ports = fitted || {}
+  const generated = new Map<string, ShipPort>()
+  const visit = (port: ShipPort) => {
+    if (port.kind !== 'missileRack' && port.kind !== 'torpedo') return
+    if (!ship.ports.some((row) => row.id === port.id)) generated.set(port.id, port)
+    for (const slot of missileSlotsForRack(ship, port, ports[port.id])) generated.set(slot.id, slot)
+  }
+  for (const port of ship.ports) visit(port)
+  for (const port of moduleRackPorts(ship, ports)) visit(port)
+  const walk = (nodes: WeaponNode[]) => {
+    for (const node of nodes) {
+      visit(node.port)
+      walk(node.children)
+    }
+  }
+  walk(weaponTree(ship, ports))
+  return generated.get(portId) || ship.ports.find((port) => port.id === portId) || null
 }
 
 export function portsForSection(ship: GameShip, sectionId: string, fitted?: Record<string, FittedPart>): ShipPort[] {
