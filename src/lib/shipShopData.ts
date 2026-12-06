@@ -165,6 +165,14 @@ function humanMountName(name: string): string {
   return name.replace(/_/g, ' ').replace(/\b\w/g, (char) => char.toUpperCase())
 }
 
+/** A bomb tube is a bomb, even when the game file names the port missile_01_attach. */
+function tubeLabel(kind: string, name: string): string {
+  const word = kind === 'bomb' ? 'Bomb' : kind === 'torpedo' ? 'Torpedo' : kind === 'missile' ? 'Missile' : ''
+  if (!word) return humanMountName(name)
+  const num = String(name).match(/(\d+)/)
+  return num ? `${word} ${Number(num[1])}` : word
+}
+
 /** Mount + stock tags both count — hull tags (e.g. GAMA_Hyun) live on stock. */
 function mergePortTags(...parts: Array<string | undefined | null>): string | undefined {
   const seen = new Set<string>()
@@ -198,7 +206,7 @@ function slotFromMount(ship: GameShip, parentId: string, mount: MissileMount, fi
     : ordnance || (shown?.kind === 'weaponMount' || stock?.kind === 'weaponMount' ? 'weaponMount' : 'weapon')
   return {
     id,
-    label: stock?.label || humanMountName(mount.name),
+    label: ordnance ? tubeLabel(ordnance, mount.name) : (stock?.label || humanMountName(mount.name)),
     section: rack || ordnance ? 'missiles' : 'weapons',
     kind,
     size: mount.maxSize || mount.minSize,
@@ -557,9 +565,10 @@ function itemFitsPort(item: ShipItemStats, port: ShipPort): boolean {
     const shipLocked = item.entityClass.toLowerCase() !== stockClass && itemNeeds.length === 0 && !hasRawTag(item.tags, 'weaponMountUsable')
     if (shipLocked) return false
   }
+  if (port.kind === 'bomb' && item.ordnance !== 'bomb') return false
+  if (item.ordnance === 'bomb' && port.kind !== 'bomb') return false
   if (!(port.accepts && port.accepts.length > 0)) {
     if (port.kind === 'torpedo') return item.ordnance === 'torpedo'
-    if (port.kind === 'bomb') return item.ordnance === 'bomb'
     if (port.kind === 'missile') return item.ordnance === 'missile' || (item.kind === 'missile' && item.ordnance == null)
   }
   return true
@@ -760,9 +769,10 @@ function fitBlock(item: ShipItemStats, port: ShipPort): ShipListGapReason | null
     const shipLocked = item.entityClass.toLowerCase() !== stockClass && itemNeeds.length === 0 && !hasRawTag(item.tags, 'weaponMountUsable')
     if (shipLocked) return 'ship-locked'
   }
+  if (port.kind === 'bomb' && item.ordnance !== 'bomb') return 'ordnance'
+  if (item.ordnance === 'bomb' && port.kind !== 'bomb') return 'ordnance'
   if (!(port.accepts && port.accepts.length > 0)) {
     if (port.kind === 'torpedo' && item.ordnance !== 'torpedo') return 'ordnance'
-    if (port.kind === 'bomb' && item.ordnance !== 'bomb') return 'ordnance'
     if (port.kind === 'missile' && item.ordnance !== 'missile' && !(item.kind === 'missile' && item.ordnance == null)) return 'ordnance'
   }
   return null
@@ -902,19 +912,35 @@ export function missileSlotsForRack(ship: GameShip, rack: ShipPort, fitted: Fitt
   if (!fitted) return []
   const mounts: MissileMount[] = getShipItem(fitted.entityClass)?.mounts || []
   if (mounts.length === 0) {
-    return ship.ports.filter((port) => port.kind === 'missile' && port.id.startsWith(`${rack.id}/`))
+    return ship.ports
+      .filter((port) => (port.kind === 'missile' || port.kind === 'bomb' || port.kind === 'torpedo') && port.id.startsWith(`${rack.id}/`))
+      .map((port) => {
+        const stock = getShipItem(port.defaultEntityClass || '')
+        const acceptsBomb = (port.accepts || []).some((rule) => rule.type.toLowerCase() === 'bomb')
+        const kind = stock?.ordnance === 'bomb' || acceptsBomb || port.kind === 'bomb'
+          ? 'bomb'
+          : stock?.ordnance === 'torpedo' || port.kind === 'torpedo'
+            ? 'torpedo'
+            : 'missile'
+        const name = port.id.split('/').pop() || port.label
+        return { ...port, kind, label: tubeLabel(kind, name) }
+      })
   }
+  const rackItem = getShipItem(fitted.entityClass)
+  const bombRack = rackItem?.attachType === 'BombLauncher' || rackItem?.attachSubType === 'BombRack'
   return mounts.map((mount) => {
     const id = `${rack.id}/${mount.name}`
     const stock = ship.ports.find((port) => port.id === id)
     const maxSize = mount.maxSize || mount.minSize
     const minSize = mount.minSize || maxSize
-    const kind = mount.kind === 'bomb' || mount.kind === 'torpedo' || mount.kind === 'missile'
-      ? mount.kind
-      : rack.kind === 'torpedo' ? 'torpedo' : 'missile'
+    const kind = bombRack
+      ? 'bomb'
+      : mount.kind === 'bomb' || mount.kind === 'torpedo' || mount.kind === 'missile'
+        ? mount.kind
+        : rack.kind === 'torpedo' ? 'torpedo' : 'missile'
     return {
       id,
-      label: mount.name.replace(/_/g, ' ').replace(/\b\w/g, (char) => char.toUpperCase()),
+      label: tubeLabel(kind, mount.name),
       section: 'missiles',
       kind,
       locked: Boolean(mount.locked || stock?.locked), // the tube's own lock, never the rack's

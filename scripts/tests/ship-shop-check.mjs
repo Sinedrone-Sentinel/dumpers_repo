@@ -340,6 +340,8 @@ assert.ok(shop.partsForPort(quadSlots[0]).every((item) => item.ordnance === 'mis
 const bombRack = rackChoices.find((item) => item.attachType === 'BombLauncher')
 const bombSlots = shop.missileSlotsForRack(gladius, wingRack, { entityClass: bombRack.entityClass, source: 'stock' })
 assert.equal(bombSlots[0].kind, 'bomb')
+assert.equal(bombSlots[0].label, 'Bomb 1')
+assert.equal(dualSlots[0].label, 'Missile 1')
 const bombs = shop.partsForPort(bombSlots[0])
 assert.ok(bombs.length > 0)
 assert.ok(bombs.every((item) => item.ordnance === 'bomb'))
