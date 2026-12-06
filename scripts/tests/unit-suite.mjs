@@ -2753,6 +2753,60 @@ check(
     craftedRadar.Health_Maxhealth === 1150,
   'ship shop: crafted radar quality changes the min and max range',
 )
+const shimmerFace = {
+  absorb: {
+    physical: { min: 0, max: 0.45 },
+    energy: { min: 1, max: 1 },
+    distortion: { min: 1, max: 1 },
+  },
+  resist: {
+    physical: { min: 0, max: 0.25 },
+    energy: { min: 0, max: 0 },
+    distortion: { min: 0.75, max: 0.95 },
+  },
+}
+check(
+  shipShopMath.shieldPass(shimmerFace, 'energy', 1) === 0 &&
+    shipShopMath.shieldPass(shimmerFace, 'distortion', 1) === 0 &&
+    Math.abs(shipShopMath.shieldPass(shimmerFace, 'physical', 1) - 0.4125) < 1e-9,
+  'ship shop: a full Shimmer soaks energy and distortion, and lets part of a physical pellet through',
+)
+check(
+  shipShopMath.shotAgainstDefenses(
+    { physical: 100, energy: 0, distortion: 0 },
+    shimmerFace,
+    { physical: 10, energy: 10 },
+    1,
+    1,
+  ).verdict === 'pierces' &&
+    shipShopMath.shotAgainstDefenses(
+      { physical: 10, energy: 0, distortion: 0 },
+      shimmerFace,
+      { physical: 100, energy: 10 },
+      1,
+      1,
+    ).verdict === 'deflected' &&
+    shipShopMath.shotAgainstDefenses(
+      { physical: 0, energy: 80, distortion: 0 },
+      shimmerFace,
+      { physical: 1, energy: 1 },
+      1,
+      1,
+    ).verdict === 'absorbed' &&
+    shipShopMath.shotAgainstDefenses(
+      { physical: 0, energy: 0, distortion: 40 },
+      null,
+      { physical: 500, energy: 500 },
+      0,
+      1,
+    ).verdict === 'spreads',
+  'ship shop: alpha pierces, deflects, is absorbed, or spreads when armor cannot stop distortion',
+)
+check(
+  shipShopMath.isContinuousBeam({ Weapon_Damage: 15000, Weapon_Firerate: 0 }) === true &&
+    shipShopMath.isContinuousBeam({ Weapon_Damage: 43, Weapon_Firerate: 750 }) === false,
+  'ship shop: a beam with no fire rate is left out of the damage sim',
+)
 check(
   shipShopMath.compareToStock(13, 20, true) === 'up' && shipShopMath.compareToStock(20, 13, true) === 'down',
   'ship shop: a lower signature reads as better than stock',

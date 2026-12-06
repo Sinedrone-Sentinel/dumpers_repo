@@ -15,6 +15,7 @@ import {
   craftedDraftFields,
   craftedLinesFromPorts,
   defaultCraftQualities,
+  defensesFromFit,
   fitPartOnPorts,
   upsertCartLine,
   getShip,
@@ -74,6 +75,7 @@ import { getShipItem } from '../../lib/shipItemCatalog'
 import { supabase } from '../../lib/supabase'
 import { defaultShipShopLoadouts, deleteShipShopFrakenFit, fetchFrakenCanSave, fetchShipShopFrakenFit, fetchShipShopFrakenShipIds, fetchShipShopLoadouts, readGuestShipShopStore, saveShipShopFrakenFit, saveShipShopLoadouts, shipShopStoreHasShip, clearGuestShipShopStore, writeGuestShipShopStore, type FrakenFit } from '../../lib/shipShopOps'
 import { isForSale, listingsFor, partListings, shipListings, showPartWhereToBuy, type ShopListing } from '../../lib/shipShopShops'
+import { DeflectionModal, fittedGunOptions, PenetrationModal } from './DamageSimModals'
 import { ShopBuyButtons, ShopCartModal, ShopModalFrame, ShopQtyModal, ShopWhereModal } from './ShipShopCart'
 import ShipRentalsModal from './ShipRentalsModal'
 import BlueprintLootLocations from '../BlueprintLootLocations'
@@ -806,6 +808,7 @@ export default function ShipShopPage() {
   const [hangarOpen, setHangarOpen] = useState(false)
   const [hangarNote, setHangarNote] = useState<string | null>(null)
   const [hangarBusy, setHangarBusy] = useState(false)
+  const [damageSim, setDamageSim] = useState<null | 'penetration' | 'deflection'>(null)
 
   useEffect(() => {
     if (authLoading) return
@@ -1016,6 +1019,8 @@ export default function ShipShopPage() {
   const weaponAssignment = weaponColumn ? weaponShotEfficiency(weaponSelected, powerParts, weaponRegen.power) : 1
   const remaining = Math.max(0, generated - powerUsed(columns, power))
   const snapshot = snapshotForBuild(ship, build.ports, build.power)
+  const simGuns = fittedGunOptions(build.ports)
+  const simDefenses = defensesFromFit(build.ports)
   const shopCart = store.cart || []
   const signedIn = Boolean(user)
   const hangarFull = hangarShips.length >= hangarCap(Boolean(profile?.rsi_handle_verified))
@@ -1339,6 +1344,29 @@ export default function ShipShopPage() {
             <WebhookCue collectionId="franken" />
             </span>
           </div>
+          <div className="site-chip-strip w-fit max-w-full">
+            <span className="px-2 text-sm text-slate-400">Damage Sim</span>
+            <SiteTooltip side="bottom" content="See if a fitted gun gets through another ship's shield and armor.">
+              <button
+                type="button"
+                className={`${CHIP} site-filter-idle`}
+                disabled={!ship || simGuns.length === 0}
+                onClick={() => setDamageSim('penetration')}
+              >
+                Penetration
+              </button>
+            </SiteTooltip>
+            <SiteTooltip side="bottom" content="See which guns get through this ship's shield and armor.">
+              <button
+                type="button"
+                className={`${CHIP} site-filter-idle`}
+                disabled={!ship || (simDefenses.deflection.physical <= 0 && simDefenses.deflection.energy <= 0)}
+                onClick={() => setDamageSim('deflection')}
+              >
+                Deflection
+              </button>
+            </SiteTooltip>
+          </div>
           {ship && (
             <div className="site-chip-strip w-fit max-w-full">
               {SHIP_SECTIONS.filter((section) => sectionHasPorts(ship, section.id, build.ports)).map((section) => (
@@ -1654,6 +1682,20 @@ export default function ShipShopPage() {
           />
         )
       })()}
+      {damageSim === 'penetration' && simGuns.length > 0 ? (
+        <PenetrationModal
+          guns={simGuns}
+          currentShipId={ship?.id || null}
+          onClose={() => setDamageSim(null)}
+        />
+      ) : null}
+      {damageSim === 'deflection' ? (
+        <DeflectionModal
+          face={simDefenses.face}
+          deflection={simDefenses.deflection}
+          onClose={() => setDamageSim(null)}
+        />
+      ) : null}
       {craftBlueprint && craftPart && ship && craftPortId && (
         <BlueprintDetailsModal
           blueprint={craftBlueprint}
