@@ -19,6 +19,8 @@ export interface MissileMount {
   maxSize: number
   locked?: boolean
   kind?: 'missile' | 'torpedo' | 'bomb' | 'missileRack' | 'weapon'
+  /** Game slot name, such as Torpedo Slot 1. */
+  displayName?: string
   defaultEntityClass?: string
   child?: { name: string; defaultEntityClass: string }
   portTags?: string

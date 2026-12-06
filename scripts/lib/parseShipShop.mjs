@@ -580,15 +580,19 @@ function portAccepts(port) {
     .filter((entry) => entry.type)
 }
 
-/** Missile, torpedo, and bomb tubes are different port types. A torpedo is a Missile whose subtype is Torpedo. */
-function ordnanceKind(accepts) {
+/**
+ * One tube is one type. A file that lists both Missile and Torpedo is still a
+ * torpedo tube when the slot is named Torpedo Slot.
+ */
+function ordnanceKind(accepts, displayName = '') {
   const missile = accepts.filter((entry) => entry.type.toLowerCase() === 'missile')
   const bomb = accepts.some((entry) => entry.type.toLowerCase() === 'bomb')
   const torpedoType = accepts.some((entry) => entry.type.toLowerCase() === 'torpedo')
   const subtypes = missile.flatMap((entry) => entry.subtypes.map((value) => value.toLowerCase()))
   if (bomb && missile.length === 0 && !torpedoType) return 'bomb'
-  if (torpedoType && missile.length === 0 && !bomb) return 'torpedo'
-  if (subtypes.length > 0 && subtypes.every((value) => value === 'torpedo')) return 'torpedo'
+  const exclusiveTorpedo = (torpedoType && missile.length === 0 && !bomb)
+    || (subtypes.length > 0 && subtypes.every((value) => value === 'torpedo'))
+  if (exclusiveTorpedo || /torpedo/i.test(displayName)) return 'torpedo'
   if (missile.length > 0 || torpedoType) return 'missile'
   return null
 }
@@ -814,7 +818,7 @@ function moduleFitsPort(item, port) {
   return true
 }
 
-function missileMounts(json) {
+function missileMounts(json, localization = {}) {
   const container = firstComponent(json, 'SItemPortContainerComponentParams')
   const mounts = []
   for (const port of container?.Ports || []) {
@@ -825,13 +829,46 @@ function missileMounts(json) {
     if (!maxSize && !minSize) continue
     const row = { name, minSize: minSize || maxSize, maxSize: maxSize || minSize }
     const accepts = copyPortRules(row, port)
-    const ordnance = ordnanceKind(accepts)
+    const displayName = resolveName(port.DisplayName, localization)
+    const defaultRef = String(port.defaultItem?.entityClass || '')
+    const defaultEntity = defaultRef.split('/').pop()?.replace(/\.json$/i, '') || ''
+    if (displayName && !/^loc_(?:placeholder|empty)$/i.test(displayName)) row.displayName = displayName
+    if (defaultEntity) row.defaultEntityClass = defaultEntity
+    const ordnance = ordnanceKind(accepts, row.displayName || '')
     if (!ordnance) continue
     row.kind = ordnance
     if (/uneditable/i.test(String(port.Flags || ''))) row.locked = true
     mounts.push(row)
   }
   return mounts
+}
+
+/** A rack holds one ordnance type. An installed torpedo wins over a Missile word on the accept list. */
+function finishRackKinds(catalog, catalogByKey) {
+  for (const item of catalog) {
+    for (const mount of item.mounts || []) {
+      if (mount.kind === 'bomb' || mount.kind === 'missileRack' || mount.kind === 'weapon') continue
+      const loaded = mount.defaultEntityClass
+        ? catalogByKey.get(String(mount.defaultEntityClass).toLowerCase())
+        : null
+      if (loaded?.ordnance === 'torpedo' || /torpedo/i.test(mount.displayName || '')) mount.kind = 'torpedo'
+    }
+  }
+  for (const item of catalog) {
+    if (item.kind !== 'module') continue
+    let tubes = 0
+    let word = 'missiles'
+    for (const mount of item.mounts || []) {
+      if (mount.kind !== 'missileRack' || !mount.defaultEntityClass) continue
+      const rack = catalogByKey.get(String(mount.defaultEntityClass).toLowerCase())
+      const rackMounts = rack?.mounts || []
+      if (!rackMounts.length) continue
+      tubes += rackMounts.length
+      const tubeKind = rackMounts.find((row) => row.kind === 'bomb' || row.kind === 'torpedo' || row.kind === 'missile')?.kind
+      word = tubeKind === 'bomb' ? 'bombs' : tubeKind === 'torpedo' ? 'torpedoes' : 'missiles'
+    }
+    if (tubes > 0) item.feature = `${tubes} × ${word}`
+  }
 }
 
 /** Gun and missile slots that belong to a turret or mount, including locked guns. */
@@ -1028,7 +1065,7 @@ export function parseShipShop({ extractedRoot, localization }) {
   const seenFiles = new Set()
   const grids = cargoGrids(extractedRoot)
 
-  for (const [key, filePath] of byKey) {
+  for (const [, filePath] of byKey) {
     if (seenFiles.has(filePath)) continue
     const normalized = filePath.replace(/\\/g, '/').toLowerCase()
     if (normalized.includes('/ammoparams/') || normalized.includes('lowpoly') || normalized.includes('template') || normalized.includes('citcon')) continue
@@ -1082,7 +1119,7 @@ export function parseShipShop({ extractedRoot, localization }) {
     const manufacturerCode = String(def?.Manufacturer || '').match(/scitemmanufacturer\.(\w+)\.json/i)?.[1]?.toUpperCase() || null
     const tags = typeof def?.Tags === 'string' ? def.Tags.trim() : ''
     const requiredTags = typeof def?.RequiredTags === 'string' ? def.RequiredTags.trim() : ''
-    const mounts = kind === 'missileRack' ? missileMounts(json) : kind === 'weaponMount' || kind === 'turret' ? weaponMountPorts(json) : kind === 'module' ? moduleMounts(json) : []
+    const mounts = kind === 'missileRack' ? missileMounts(json, localization) : kind === 'weaponMount' || kind === 'turret' ? weaponMountPorts(json) : kind === 'module' ? moduleMounts(json) : []
     if (entityClass === 'mrck_s03_temp_bomb') {
       for (const mount of mounts) {
         mount.minSize = 3
@@ -1341,6 +1378,7 @@ export function parseShipShop({ extractedRoot, localization }) {
     catalogByKey.delete(item.entityClass)
   }
 
+  finishRackKinds(catalog, catalogByKey)
   ships.sort((a, b) => a.displayName.localeCompare(b.displayName))
   catalog.sort((a, b) => a.displayName.localeCompare(b.displayName))
   applyShipPartRules(ships, catalog)

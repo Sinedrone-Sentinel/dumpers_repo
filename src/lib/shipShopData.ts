@@ -173,6 +173,18 @@ function tubeLabel(kind: string, name: string): string {
   return num ? `${word} ${Number(num[1])}` : word
 }
 
+/** Use the game slot name only when it names the same ordnance as the tube. */
+function tubeHeading(kind: string, displayName: string | undefined, name: string): string {
+  const label = displayName || ''
+  const saysTorpedo = /torpedo/i.test(label)
+  const saysBomb = /bomb/i.test(label)
+  const saysMissile = /missile/i.test(label)
+  if (kind === 'torpedo' && saysTorpedo) return label
+  if (kind === 'bomb' && saysBomb && !saysMissile) return label
+  if (kind === 'missile' && saysMissile && !saysTorpedo && !saysBomb) return label
+  return tubeLabel(kind, name)
+}
+
 /** Mount + stock tags both count — hull tags (e.g. GAMA_Hyun) live on stock. */
 function mergePortTags(...parts: Array<string | undefined | null>): string | undefined {
   const seen = new Set<string>()
@@ -915,15 +927,8 @@ export function missileSlotsForRack(ship: GameShip, rack: ShipPort, fitted: Fitt
     return ship.ports
       .filter((port) => (port.kind === 'missile' || port.kind === 'bomb' || port.kind === 'torpedo') && port.id.startsWith(`${rack.id}/`))
       .map((port) => {
-        const stock = getShipItem(port.defaultEntityClass || '')
-        const acceptsBomb = (port.accepts || []).some((rule) => rule.type.toLowerCase() === 'bomb')
-        const kind = stock?.ordnance === 'bomb' || acceptsBomb || port.kind === 'bomb'
-          ? 'bomb'
-          : stock?.ordnance === 'torpedo' || port.kind === 'torpedo'
-            ? 'torpedo'
-            : 'missile'
         const name = port.id.split('/').pop() || port.label
-        return { ...port, kind, label: tubeLabel(kind, name) }
+        return { ...port, label: tubeLabel(port.kind, name) }
       })
   }
   const rackItem = getShipItem(fitted.entityClass)
@@ -931,26 +936,27 @@ export function missileSlotsForRack(ship: GameShip, rack: ShipPort, fitted: Fitt
   return mounts.map((mount) => {
     const id = `${rack.id}/${mount.name}`
     const stock = ship.ports.find((port) => port.id === id)
+    const sameRack = Boolean(stock && rack.defaultEntityClass && fitted.entityClass === rack.defaultEntityClass)
     const maxSize = mount.maxSize || mount.minSize
     const minSize = mount.minSize || maxSize
     const kind = bombRack
       ? 'bomb'
       : mount.kind === 'bomb' || mount.kind === 'torpedo' || mount.kind === 'missile'
         ? mount.kind
-        : rack.kind === 'torpedo' ? 'torpedo' : 'missile'
+        : 'missile'
     return {
       id,
-      label: tubeLabel(kind, mount.name),
+      label: tubeHeading(kind, mount.displayName, mount.name),
       section: 'missiles',
       kind,
-      locked: Boolean(mount.locked || stock?.locked), // the tube's own lock, never the rack's
+      locked: Boolean(mount.locked),
       size: maxSize,
       minSize,
       maxSize,
-      defaultEntityClass: stock?.defaultEntityClass ?? mount.defaultEntityClass ?? null,
-      requiredTags: mount.requiredTags || stock?.requiredTags,
-      portTags: mergePortTags(mount.portTags, stock?.portTags),
-      accepts: mount.accepts?.length ? mount.accepts : stock?.accepts,
+      defaultEntityClass: mount.defaultEntityClass ?? (sameRack ? stock?.defaultEntityClass : null) ?? null,
+      requiredTags: mount.requiredTags,
+      portTags: mount.portTags,
+      accepts: mount.accepts,
     }
   })
 }

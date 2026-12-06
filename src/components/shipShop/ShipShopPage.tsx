@@ -281,9 +281,9 @@ function ShipSnapshot({ snapshot, efficiencyPercent }: { snapshot: ShipSnapshotN
     {
       title: 'Offense',
       lines: [
-        ['Pilot DPS', formatNumber(snapshot.pilotDps), 'same'],
-        ['Burst DPS', formatNumber(snapshot.burstDps), 'same'],
-        ['Sustained DPS', formatNumber(snapshot.sustainedDps), 'same'],
+        ['Pilot Burst DPS', formatNumber(snapshot.pilotDps), 'same'],
+        ['Ship Burst DPS', formatNumber(snapshot.burstDps), 'same'],
+        ['Pilot Sustained DPS', formatNumber(snapshot.sustainedDps), 'same'],
         ['Missile volley', formatNumber(snapshot.missileVolley), 'same'],
         ['Radar', snapshot.radarRange ? `${formatNumber(snapshot.radarRange)} m` : '—', 'same'],
       ],
