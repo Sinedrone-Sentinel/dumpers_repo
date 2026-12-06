@@ -1,5 +1,9 @@
 import assert from 'node:assert/strict'
-import { alignContractStandings, playerFacingCareers } from '../lib/reputationStandingResolver.mjs'
+import {
+  addContractScopesToFactions,
+  alignContractStandings,
+  playerFacingCareers,
+} from '../lib/reputationStandingResolver.mjs'
 
 const contractor = [
   { displayName: 'Neutral', minReputation: 0 },
@@ -87,12 +91,23 @@ const foxwellMerc = alignContractStandings(
   { name: 'Contractor', minReputation: 2200 },
   { name: 'Elite Contractor', minReputation: 95250 },
   foxwell,
-  { category: 'Mercenary' },
+  { category: 'Mercenary', repScopeKey: 'FactionReputationScope', scopeLabel: 'Standing' },
 )
-assert.equal(foxwellMerc.minStanding.name, 'Security Trainee')
+assert.equal(foxwellMerc.minStanding.name, 'Contractor')
 assert.equal(foxwellMerc.minStanding.minReputation, 2200)
-assert.equal(foxwellMerc.maxStanding.name, 'Jr. Security Contractor')
-assert.equal(foxwellMerc.repCareerLabel, 'Security')
+assert.equal(foxwellMerc.maxStanding.name, 'Elite Contractor')
+assert.equal(foxwellMerc.maxStanding.minReputation, 95250)
+assert.equal(foxwellMerc.repCareerLabel, 'Standing')
+assert.equal(foxwellMerc.repScopeKey, 'FactionReputationScope')
+
+const foxwellSecurity = alignContractStandings(
+  { name: 'Jr. Security Contractor', minReputation: 5000 },
+  null,
+  foxwell,
+  { category: 'Mercenary', repScopeKey: 'ReputationScope_Security', scopeLabel: 'Security' },
+)
+assert.equal(foxwellSecurity.minStanding.name, 'Jr. Security Contractor')
+assert.equal(foxwellSecurity.repCareerLabel, 'Security')
 
 const guild = {
   careers: {
@@ -128,11 +143,47 @@ const refuel = alignContractStandings(
   { name: 'Neutral', minReputation: 0 },
   { name: 'Elite Contractor', minReputation: 95250 },
   wayfarers,
-  {},
+  { repScopeKey: 'FactionReputationScope', scopeLabel: 'Standing' },
 )
 assert.equal(refuel.minStanding.name, 'Neutral')
-assert.equal(refuel.maxStanding.name, 'Exalted')
+assert.equal(refuel.maxStanding.name, 'Elite Contractor')
 assert.equal(refuel.maxStanding.minReputation, 95250)
-assert.equal(refuel.repCareerLabel, 'Affinity')
+assert.equal(refuel.repCareerLabel, 'Standing')
+
+const rayariResearch = alignContractStandings(
+  { name: 'Sr. Contractor', minReputation: 5800 },
+  { name: 'Elite Contractor', minReputation: 95250 },
+  wayfarers,
+  { repScopeKey: 'FactionReputationScope', scopeLabel: 'Standing' },
+)
+assert.equal(rayariResearch.minStanding.name, 'Sr. Contractor')
+assert.equal(rayariResearch.maxStanding.name, 'Elite Contractor')
+
+const scopes = {
+  FactionReputationScope: { displayName: '@mobiGlas_Reputation_Standing', standings: contractor },
+  ReputationScope_Affinity: { displayName: '@RepScope_MissionGiver_Default_Name', standings: wayfarers.standings },
+}
+const localization = { mobiGlas_Reputation_Standing: 'Standing', RepScope_MissionGiver_Default_Name: 'Affinity' }
+const factionStandings = {}
+const added = addContractScopesToFactions(
+  factionStandings,
+  {
+    factionreputation_lawful_rayariinc: { name: 'Rayari Incorporated' },
+    factionreputation_ruto: { name: 'Ruto' },
+  },
+  [
+    { faction: 'Rayari Incorporated', factionKey: 'lawful_rayariinc', repScopeKey: 'FactionReputationScope' },
+    { faction: 'Ruto', factionKey: 'ruto', repScopeKey: 'ReputationScope_Affinity' },
+  ],
+  { scopes },
+  localization,
+)
+assert.equal(added, 1)
+assert.deepEqual(
+  factionStandings.factionreputation_lawful_rayariinc.standings.map((rank) => rank.displayName),
+  contractor.map((rank) => rank.displayName),
+)
+assert.equal(factionStandings.factionreputation_lawful_rayariinc.scopeName, 'FactionReputationScope')
+assert.equal(factionStandings.factionreputation_ruto, undefined)
 
 console.log('reputation standing checks passed')

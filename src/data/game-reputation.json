@@ -1,6 +1,6 @@
 {
   "_source": "Star Citizen Game Files (extracted)",
-  "_extracted": "2026-11-20T00:34:24.496Z",
+  "_extracted": "2026-12-06T14:22:01.419Z",
   "factions": {
     "factionreputation_aciedo": {
       "id": "f088575d-92ea-40e4-8d52-ce83884a11dd",
@@ -20748,70 +20748,6 @@
         }
       ]
     },
-    "factionreputation_cdf": {
-      "faction": "Civilian Defense Force",
-      "factionKey": "factionreputation_cdf",
-      "scopeName": "ReputationScope_Affinity",
-      "standings": [
-        {
-          "displayName": "Exalted",
-          "minReputation": 10000,
-          "gated": false
-        },
-        {
-          "displayName": "Liked",
-          "minReputation": 2500,
-          "gated": false
-        },
-        {
-          "displayName": "Neutral",
-          "minReputation": 0,
-          "gated": true
-        },
-        {
-          "displayName": "Disliked",
-          "minReputation": -5000,
-          "gated": false
-        },
-        {
-          "displayName": "Hated",
-          "minReputation": -10000,
-          "gated": false
-        }
-      ]
-    },
-    "factionreputation_clovusdarneely": {
-      "faction": "Clovus Darneely",
-      "factionKey": "factionreputation_clovusdarneely",
-      "scopeName": "ReputationScope_Affinity",
-      "standings": [
-        {
-          "displayName": "Exalted",
-          "minReputation": 10000,
-          "gated": false
-        },
-        {
-          "displayName": "Liked",
-          "minReputation": 2500,
-          "gated": false
-        },
-        {
-          "displayName": "Neutral",
-          "minReputation": 0,
-          "gated": true
-        },
-        {
-          "displayName": "Disliked",
-          "minReputation": -5000,
-          "gated": false
-        },
-        {
-          "displayName": "Hated",
-          "minReputation": -10000,
-          "gated": false
-        }
-      ]
-    },
     "factionreputation_crusaderindustries": {
       "faction": "Crusader Industries",
       "factionKey": "factionreputation_crusaderindustries",
@@ -21816,49 +21752,72 @@
               "gated": false
             }
           ]
+        },
+        "FactionReputationScope": {
+          "scopeKey": "FactionReputationScope",
+          "displayScopeKey": "FactionReputationScope",
+          "name": "Standing",
+          "standings": [
+            {
+              "displayName": "Neutral",
+              "minReputation": 0
+            },
+            {
+              "displayName": "Jr. Contractor",
+              "minReputation": 800
+            },
+            {
+              "displayName": "Contractor",
+              "minReputation": 2200
+            },
+            {
+              "displayName": "Sr. Contractor",
+              "minReputation": 5800
+            },
+            {
+              "displayName": "Veteran Contractor",
+              "minReputation": 15000
+            },
+            {
+              "displayName": "Head Contractor",
+              "minReputation": 38000
+            },
+            {
+              "displayName": "Elite Contractor",
+              "minReputation": 95250
+            }
+          ]
         }
       },
-      "scopeName": "ReputationScope_Bounty",
+      "scopeName": "FactionReputationScope",
       "standings": [
         {
-          "displayName": "Not Eligible",
-          "minReputation": -1000,
-          "gated": false
+          "displayName": "Neutral",
+          "minReputation": 0
         },
         {
-          "displayName": "Applicant",
-          "minReputation": 0,
-          "gated": true
+          "displayName": "Jr. Contractor",
+          "minReputation": 800
         },
         {
-          "displayName": "Tracker Trainee",
-          "minReputation": 1,
-          "gated": false
+          "displayName": "Contractor",
+          "minReputation": 2200
         },
         {
-          "displayName": "Associate Tracker",
-          "minReputation": 5000,
-          "gated": false
+          "displayName": "Sr. Contractor",
+          "minReputation": 5800
         },
         {
-          "displayName": "Tracker",
-          "minReputation": 30000,
-          "gated": false
+          "displayName": "Veteran Contractor",
+          "minReputation": 15000
         },
         {
-          "displayName": "Advanced Tracker",
-          "minReputation": 120000,
-          "gated": false
+          "displayName": "Head Contractor",
+          "minReputation": 38000
         },
         {
-          "displayName": "Senior Tracker",
-          "minReputation": 480000,
-          "gated": false
-        },
-        {
-          "displayName": "Master Tracker",
-          "minReputation": 1600000,
-          "gated": false
+          "displayName": "Elite Contractor",
+          "minReputation": 95250
         }
       ]
     },
@@ -22018,38 +21977,6 @@
         {
           "displayName": "Elite Contractor",
           "minReputation": 95250,
-          "gated": false
-        }
-      ]
-    },
-    "factionreputation_lawful_highpointwildernessspecialists": {
-      "faction": "Highpoint Wilderness Specialists",
-      "factionKey": "factionreputation_lawful_highpointwildernessspecialists",
-      "scopeName": "ReputationScope_Affinity",
-      "standings": [
-        {
-          "displayName": "Exalted",
-          "minReputation": 10000,
-          "gated": false
-        },
-        {
-          "displayName": "Liked",
-          "minReputation": 2500,
-          "gated": false
-        },
-        {
-          "displayName": "Neutral",
-          "minReputation": 0,
-          "gated": true
-        },
-        {
-          "displayName": "Disliked",
-          "minReputation": -5000,
-          "gated": false
-        },
-        {
-          "displayName": "Hated",
-          "minReputation": -10000,
           "gated": false
         }
       ]
@@ -22316,38 +22243,6 @@
         {
           "displayName": "Elite Contractor",
           "minReputation": 95250,
-          "gated": false
-        }
-      ]
-    },
-    "factionreputation_lawful_interstellarcartographycentre": {
-      "faction": "Interstellarcartographycentre",
-      "factionKey": "factionreputation_lawful_interstellarcartographycentre",
-      "scopeName": "ReputationScope_Affinity",
-      "standings": [
-        {
-          "displayName": "Exalted",
-          "minReputation": 10000,
-          "gated": false
-        },
-        {
-          "displayName": "Liked",
-          "minReputation": 2500,
-          "gated": false
-        },
-        {
-          "displayName": "Neutral",
-          "minReputation": 0,
-          "gated": true
-        },
-        {
-          "displayName": "Disliked",
-          "minReputation": -5000,
-          "gated": false
-        },
-        {
-          "displayName": "Hated",
-          "minReputation": -10000,
           "gated": false
         }
       ]
@@ -22702,38 +22597,6 @@
         }
       ]
     },
-    "factionreputation_lawful_rayariinc": {
-      "faction": "Rayari Incorporated",
-      "factionKey": "factionreputation_lawful_rayariinc",
-      "scopeName": "ReputationScope_Affinity",
-      "standings": [
-        {
-          "displayName": "Exalted",
-          "minReputation": 10000,
-          "gated": false
-        },
-        {
-          "displayName": "Liked",
-          "minReputation": 2500,
-          "gated": false
-        },
-        {
-          "displayName": "Neutral",
-          "minReputation": 0,
-          "gated": true
-        },
-        {
-          "displayName": "Disliked",
-          "minReputation": -5000,
-          "gated": false
-        },
-        {
-          "displayName": "Hated",
-          "minReputation": -10000,
-          "gated": false
-        }
-      ]
-    },
     "factionreputation_lawful_redwindlinehaul": {
       "faction": "Red Wind Linehaul",
       "factionKey": "factionreputation_lawful_redwindlinehaul",
@@ -22936,38 +22799,6 @@
         }
       ]
     },
-    "factionreputation_lawful_unitedwayfarersclub": {
-      "faction": "United Wayfarers Club",
-      "factionKey": "factionreputation_lawful_unitedwayfarersclub",
-      "scopeName": "ReputationScope_Affinity",
-      "standings": [
-        {
-          "displayName": "Exalted",
-          "minReputation": 10000,
-          "gated": false
-        },
-        {
-          "displayName": "Liked",
-          "minReputation": 2500,
-          "gated": false
-        },
-        {
-          "displayName": "Neutral",
-          "minReputation": 0,
-          "gated": true
-        },
-        {
-          "displayName": "Disliked",
-          "minReputation": -5000,
-          "gated": false
-        },
-        {
-          "displayName": "Hated",
-          "minReputation": -10000,
-          "gated": false
-        }
-      ]
-    },
     "factionreputation_lawful_wildstarracing": {
       "faction": "Wildstar Racing",
       "factionKey": "factionreputation_lawful_wildstarracing",
@@ -23159,38 +22990,6 @@
         {
           "displayName": "Master Tracker",
           "minReputation": 1600000,
-          "gated": false
-        }
-      ]
-    },
-    "factionreputation_ruto": {
-      "faction": "Ruto",
-      "factionKey": "factionreputation_ruto",
-      "scopeName": "ReputationScope_Affinity",
-      "standings": [
-        {
-          "displayName": "Exalted",
-          "minReputation": 10000,
-          "gated": false
-        },
-        {
-          "displayName": "Liked",
-          "minReputation": 2500,
-          "gated": false
-        },
-        {
-          "displayName": "Neutral",
-          "minReputation": 0,
-          "gated": true
-        },
-        {
-          "displayName": "Disliked",
-          "minReputation": -5000,
-          "gated": false
-        },
-        {
-          "displayName": "Hated",
-          "minReputation": -10000,
           "gated": false
         }
       ]
@@ -23986,38 +23785,6 @@
         }
       ]
     },
-    "factionreputation_unlawful_twitchgang": {
-      "faction": "Tecia \"Twitch\" Pacheco",
-      "factionKey": "factionreputation_unlawful_twitchgang",
-      "scopeName": "ReputationScope_Affinity",
-      "standings": [
-        {
-          "displayName": "Exalted",
-          "minReputation": 10000,
-          "gated": false
-        },
-        {
-          "displayName": "Liked",
-          "minReputation": 2500,
-          "gated": false
-        },
-        {
-          "displayName": "Neutral",
-          "minReputation": 0,
-          "gated": true
-        },
-        {
-          "displayName": "Disliked",
-          "minReputation": -5000,
-          "gated": false
-        },
-        {
-          "displayName": "Hated",
-          "minReputation": -10000,
-          "gated": false
-        }
-      ]
-    },
     "factionreputation_unlawful_vaughn": {
       "faction": "Vaughn",
       "factionKey": "factionreputation_unlawful_vaughn",
@@ -24147,38 +23914,6 @@
         {
           "displayName": "Elite Contractor",
           "minReputation": 95250,
-          "gated": false
-        }
-      ]
-    },
-    "factionreputation_wallaceklim": {
-      "faction": "Wallace Klim",
-      "factionKey": "factionreputation_wallaceklim",
-      "scopeName": "ReputationScope_Affinity",
-      "standings": [
-        {
-          "displayName": "Exalted",
-          "minReputation": 10000,
-          "gated": false
-        },
-        {
-          "displayName": "Liked",
-          "minReputation": 2500,
-          "gated": false
-        },
-        {
-          "displayName": "Neutral",
-          "minReputation": 0,
-          "gated": true
-        },
-        {
-          "displayName": "Disliked",
-          "minReputation": -5000,
-          "gated": false
-        },
-        {
-          "displayName": "Hated",
-          "minReputation": -10000,
           "gated": false
         }
       ]
@@ -24345,6 +24080,111 @@
           "displayName": "Elite Security Contractor",
           "minReputation": 1600000,
           "gated": false
+        }
+      ]
+    },
+    "factionreputation_lawful_highpointwildernessspecialists": {
+      "faction": "Highpoint Wilderness Specialists",
+      "factionKey": "factionreputation_lawful_highpointwildernessspecialists",
+      "scopeName": "FactionReputationScope",
+      "standings": [
+        {
+          "displayName": "Neutral",
+          "minReputation": 0
+        },
+        {
+          "displayName": "Jr. Contractor",
+          "minReputation": 800
+        },
+        {
+          "displayName": "Contractor",
+          "minReputation": 2200
+        },
+        {
+          "displayName": "Sr. Contractor",
+          "minReputation": 5800
+        },
+        {
+          "displayName": "Veteran Contractor",
+          "minReputation": 15000
+        },
+        {
+          "displayName": "Head Contractor",
+          "minReputation": 38000
+        },
+        {
+          "displayName": "Elite Contractor",
+          "minReputation": 95250
+        }
+      ]
+    },
+    "factionreputation_lawful_rayariinc": {
+      "faction": "Rayari Incorporated",
+      "factionKey": "factionreputation_lawful_rayariinc",
+      "scopeName": "FactionReputationScope",
+      "standings": [
+        {
+          "displayName": "Neutral",
+          "minReputation": 0
+        },
+        {
+          "displayName": "Jr. Contractor",
+          "minReputation": 800
+        },
+        {
+          "displayName": "Contractor",
+          "minReputation": 2200
+        },
+        {
+          "displayName": "Sr. Contractor",
+          "minReputation": 5800
+        },
+        {
+          "displayName": "Veteran Contractor",
+          "minReputation": 15000
+        },
+        {
+          "displayName": "Head Contractor",
+          "minReputation": 38000
+        },
+        {
+          "displayName": "Elite Contractor",
+          "minReputation": 95250
+        }
+      ]
+    },
+    "factionreputation_lawful_unitedwayfarersclub": {
+      "faction": "United Wayfarers Club",
+      "factionKey": "factionreputation_lawful_unitedwayfarersclub",
+      "scopeName": "FactionReputationScope",
+      "standings": [
+        {
+          "displayName": "Neutral",
+          "minReputation": 0
+        },
+        {
+          "displayName": "Jr. Contractor",
+          "minReputation": 800
+        },
+        {
+          "displayName": "Contractor",
+          "minReputation": 2200
+        },
+        {
+          "displayName": "Sr. Contractor",
+          "minReputation": 5800
+        },
+        {
+          "displayName": "Veteran Contractor",
+          "minReputation": 15000
+        },
+        {
+          "displayName": "Head Contractor",
+          "minReputation": 38000
+        },
+        {
+          "displayName": "Elite Contractor",
+          "minReputation": 95250
         }
       ]
     }
