@@ -35,6 +35,7 @@ import {
   SPAWN_CODE_GUIDE_NAMES,
 } from './lib/miningLocationAliases.mjs'
 import {
+  addContractScopesToFactions,
   enrichContractStandingFields,
   extractContractReputationPrerequisite,
   resolveScopeDisplayName,
@@ -4944,19 +4945,6 @@ function parseReputationSystem(localization = {}, reputationCaches = {}) {
         scopeName: defaultCareer?.displayScopeKey || defaultCareer?.scopeKey,
         standings: defaultCareer?.standings || [],
       }
-      continue
-    }
-
-    if (context.primaryScope?.standings?.length) {
-      const built = buildCareerStandingsFromScope(context.primaryScope.scopeKey, scopes, localization)
-      if (built) {
-        factionStandings[factionKey] = {
-          faction: faction.name,
-          factionKey,
-          scopeName: built.displayScopeKey || built.scopeKey,
-          standings: built.standings,
-        }
-      }
     }
   }
   
@@ -5077,6 +5065,14 @@ async function main() {
     contractData.repRewardAmounts
   )
   enrichContractStandingData(contractData, reputationSystem, localization)
+  const contractLadders = addContractScopesToFactions(
+    reputationSystem.factionStandings,
+    reputationSystem.factions,
+    contractData.contracts,
+    reputationSystem,
+    localization,
+  )
+  console.log(`  Added contract-backed rank ladders to ${contractLadders} faction(s)`)
 
   // Wikelo Emporium barter trades (TheCollector contracts)
   console.log('\n[WIKELO] Parsing Wikelo Emporium trades...')

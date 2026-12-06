@@ -247,7 +247,11 @@ export function enrichContractStandingFields(contract, reputationSystem, localiz
     minStanding ? { name: minStanding.name, minReputation: minStanding.minReputation } : null,
     maxStanding ? { name: maxStanding.name, minReputation: maxStanding.minReputation } : null,
     lookupFactionStanding(contract.factionKey, reputationSystem?.factionStandings),
-    { category: contract.category, repScopeKey },
+    {
+      category: contract.category,
+      repScopeKey,
+      scopeLabel: minStanding?.scopeLabel ?? maxStanding?.scopeLabel ?? null,
+    },
   )
 
   return {
@@ -310,27 +314,10 @@ export function careerForMissionType(careers, { category, repScopeKey } = {}) {
   return null
 }
 
-function placeOnCareer(standing, target, careers) {
-  if (!standing) return null
-  const targetRanks = sortedRanks(target)
-  const exactTarget = targetRanks.find((rank) => rank.minReputation === standing.minReputation)
-  if (exactTarget) {
-    return { name: exactTarget.displayName, minReputation: exactTarget.minReputation }
-  }
-
-  // This amount is a real rank on a different job line. Do not relabel it.
-  for (const career of careers) {
-    if (career === target) continue
-    if (sortedRanks(career).some((rank) => rank.minReputation === standing.minReputation)) return null
-  }
-
-  let best = null
-  for (const rank of targetRanks) {
-    if (rank.minReputation > standing.minReputation) continue
-    if (!best || rank.minReputation > best.minReputation) best = rank
-  }
-  if (!best) return { name: standing.name, minReputation: standing.minReputation }
-  return { name: best.displayName, minReputation: standing.minReputation }
+function careerHasRank(career, standing) {
+  return sortedRanks(career).some(
+    (rank) => rank.displayName === standing.name && rank.minReputation === standing.minReputation,
+  )
 }
 
 export function lookupFactionStanding(factionKey, factionStandings) {
@@ -372,77 +359,116 @@ function ladderCareersForFaction(factionRow) {
   }]
 }
 
-function careerOwningAmounts(careers, amounts) {
-  const numbers = amounts.filter((amount) => typeof amount === 'number')
-  const meaningful = numbers.filter((amount) => amount !== 0)
-  const pool = meaningful.length ? meaningful : numbers
-  let best = null
-  let bestScore = 0
-  for (const career of careers) {
-    const ranks = sortedRanks(career)
-    const score = pool.filter((amount) => ranks.some((rank) => rank.minReputation === amount)).length
-    const standingTie = score === bestScore && score > 0 && career.scopeKey === 'FactionReputationScope'
-    if (score > bestScore || standingTie) {
-      best = career
-      bestScore = score
-    }
-  }
-  return best
-}
-
-/** Put a contract on the job line that matches its mission type. */
-export function alignContractStandings(minStanding, maxStanding, factionRow, { category, repScopeKey } = {}) {
-  const careers = ladderCareersForFaction(factionRow)
-  const missionCareer = careerForMissionType(careers, { category, repScopeKey })
-
-  if (missionCareer) {
-    const placedMin = minStanding ? placeOnCareer(minStanding, missionCareer, careers) : null
-    const placedMax = maxStanding ? placeOnCareer(maxStanding, missionCareer, careers) : null
-    if ((!minStanding || placedMin) && (!maxStanding || placedMax)) {
-      return {
-        minStanding: placedMin,
-        maxStanding: placedMax,
-        repScopeKey: missionCareer.scopeKey || repScopeKey || null,
-        repCareerLabel: missionCareer.name || null,
-      }
-    }
-  }
-
-  const owner = careerOwningAmounts(careers, [minStanding?.minReputation, maxStanding?.minReputation])
-    || careers.find((career) => career.scopeKey === 'FactionReputationScope')
-    || (careers.length === 1 ? careers[0] : null)
-
-  if (!owner) {
-    return {
-      minStanding: minStanding ? { name: minStanding.name, minReputation: minStanding.minReputation } : null,
-      maxStanding: maxStanding ? { name: maxStanding.name, minReputation: maxStanding.minReputation } : null,
-      repScopeKey: repScopeKey || null,
-      repCareerLabel: null,
-    }
-  }
-
-  const ranks = sortedRanks(owner)
-  const snap = (standing) => {
-    if (!standing) return null
-    const exact = ranks.find((rank) => rank.minReputation === standing.minReputation)
-    if (exact) return { name: exact.displayName, minReputation: exact.minReputation }
-    let best = null
-    for (const rank of ranks) {
-      if (rank.minReputation > standing.minReputation) continue
-      if (!best || rank.minReputation > best.minReputation) best = rank
-    }
-    return {
-      name: best?.displayName || standing.name,
-      minReputation: standing.minReputation,
-    }
-  }
+/**
+ * Pick the job line a contract's ranks sit on. Rank names never change here:
+ * a contract shows the rank its own standing record names. A job line is only
+ * chosen when it has that exact rank name at that exact amount.
+ */
+export function alignContractStandings(
+  minStanding,
+  maxStanding,
+  factionRow,
+  { category, repScopeKey, scopeLabel } = {},
+) {
+  const given = [minStanding, maxStanding].filter(Boolean)
+  const keep = (standing) => (standing ? { name: standing.name, minReputation: standing.minReputation } : null)
+  const careers = ladderCareersForFaction(factionRow).filter((career) =>
+    given.every((standing) => careerHasRank(career, standing)),
+  )
+  const career =
+    careerForMissionType(careers, { category, repScopeKey })
+    || careers.find((row) => row.scopeKey === repScopeKey)
+    || careers.find((row) => row.scopeKey === 'FactionReputationScope')
+    || careers[0]
+    || null
 
   return {
-    minStanding: snap(minStanding),
-    maxStanding: snap(maxStanding),
-    repScopeKey: owner.scopeKey || repScopeKey || null,
-    repCareerLabel: owner.name || null,
+    minStanding: keep(minStanding),
+    maxStanding: keep(maxStanding),
+    repScopeKey: career?.scopeKey || repScopeKey || null,
+    repCareerLabel: career?.name || scopeLabel || null,
   }
+}
+
+/**
+ * The Affinity scope is the one-word relationship shown under a faction's name,
+ * not a rank ladder. Factions whose UI context lists no job lines still show a
+ * ladder in game once their contracts award it, so add each scope the
+ * faction's own contracts gate on. Factions with no such contract stay blank.
+ */
+export function addContractScopesToFactions(factionStandings, factions, contracts, reputationSystem, localization) {
+  const keyByName = {}
+  for (const [factionKey, faction] of Object.entries(factions || {})) {
+    if (faction?.name) keyByName[faction.name] = factionKey
+  }
+
+  const scopesByFaction = {}
+  for (const contract of contracts || []) {
+    const factionKey = contract.factionKey
+      ? (lookupFactionKey(contract.factionKey, factions) ?? keyByName[contract.faction])
+      : keyByName[contract.faction]
+    const scopeKey = contract.repScopeKey
+    if (!factionKey || !scopeKey || scopeKey === 'ReputationScope_Affinity') continue
+    ;(scopesByFaction[factionKey] ??= new Set()).add(scopeKey)
+  }
+
+  let added = 0
+  for (const [factionKey, scopeKeys] of Object.entries(scopesByFaction)) {
+    const faction = factions[factionKey]
+    const row = factionStandings[factionKey] ?? {
+      faction: faction?.name ?? factionKey,
+      factionKey,
+      scopeName: null,
+      standings: [],
+    }
+    const careers = { ...(row.careers || {}) }
+    if (!row.careers && row.scopeName && row.standings?.length) {
+      careers[row.scopeName] = {
+        scopeKey: row.scopeName,
+        displayScopeKey: row.scopeName,
+        name: resolveScopeDisplayName(row.scopeName, reputationSystem.scopes, localization),
+        standings: row.standings,
+      }
+    }
+    const hasScope = (scopeKey) => Object.values(careers).some(
+      (career) => career.scopeKey === scopeKey || career.displayScopeKey === scopeKey,
+    )
+
+    let changed = false
+    for (const scopeKey of scopeKeys) {
+      if (hasScope(scopeKey)) continue
+      const scope = reputationSystem.scopes[scopeKey]
+      const name = resolveScopeDisplayName(scopeKey, reputationSystem.scopes, localization)
+      const standings = usableRanks(scope?.standings, name).map((rank) => ({
+        displayName: rank.displayName,
+        minReputation: rank.minReputation,
+      }))
+      if (!name || name.startsWith('@') || standings.length === 0) continue
+      careers[scopeKey] = { scopeKey, displayScopeKey: scopeKey, name, standings }
+      changed = true
+    }
+    if (!changed) continue
+
+    const list = Object.values(careers)
+    const defaultCareer = list.find((career) => career.scopeKey === 'FactionReputationScope') || list[0]
+    factionStandings[factionKey] = {
+      faction: row.faction,
+      factionKey,
+      careers: list.length > 1 ? careers : undefined,
+      scopeName: defaultCareer.displayScopeKey || defaultCareer.scopeKey,
+      standings: defaultCareer.standings,
+    }
+    added++
+  }
+  return added
+}
+
+function lookupFactionKey(factionKey, factions) {
+  const key = String(factionKey)
+  for (const candidate of [key, `factionreputation_${key}`, key.toLowerCase(), `factionreputation_${key.toLowerCase()}`]) {
+    if (factions?.[candidate]) return candidate
+  }
+  return null
 }
 
 export function buildFactionContextMap(factions, factionContexts) {
