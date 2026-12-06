@@ -514,7 +514,7 @@ function pickerColumns(kind: string, assignment: number, magazineScale: number):
       numberColumn('HP', (item) => item.stats.Health_Maxhealth),
     ]
   }
-  if (kind === 'missile' || kind === 'torpedo') {
+  if (kind === 'missile' || kind === 'torpedo' || kind === 'bomb') {
     return [
       numberColumn('Damage', (item) => item.stats.Missile_Damage || item.stats.Weapon_Damage),
       numberColumn('Speed', (item) => item.stats.Weapon_Speed),
