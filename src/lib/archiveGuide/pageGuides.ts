@@ -82,7 +82,7 @@ export const PAGE_GUIDES: ArchivePageGuide[] = [
       'See X/X progress (owned vs total) for each mission location',
       'Add unowned blueprints to your tracker directly from the browse view',
       'Use Missions on a blueprint card to list every contract that rewards it and jump to that mission',
-      'My Tracker: view your tracked blueprints and build a mission checklist. A SPLITS chip on a tracked blueprint, or on a collapsed checklist faction, means a contract inside splits its rep or pay with your party, and that same chip is on the contract row',
+      'My Tracker: view your tracked blueprints and build a mission checklist. Contracts marked Not For Release are left off a tracked blueprint and off the checklist. Waiting on counts every blueprint in that mission reward pool you do not have yet, not only the blueprint you are tracking. A SPLITS chip on a tracked blueprint, or on a collapsed checklist faction, means a contract inside splits its rep or pay with your party, and that same chip is on the contract row',
       'Mission rows use color-coded tags — see the legend below when this section is expanded',
       'Location tags: violet system/region tags (e.g. Pyro A) plus the blue 📍 area tag that names where the contract shows up (e.g. Pyro region A, near Pyro I, Monox, and Bloom L3-L5) — the same area tag the blueprint Missions list uses',
       'System-wide missions show only the system name (e.g. Pyro); region missions add Pyro A/B/C/D. A green planet/moon tag only appears when a contract has no 📍 area tag',

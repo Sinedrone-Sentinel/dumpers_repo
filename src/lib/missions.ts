@@ -1,6 +1,7 @@
 import { formatScenarioPointsRequirement, getMissionRepInfo } from './missionAcquisition'
 import type { RewardSplit } from './missionSplits'
 import {
+  blueprintIdsInPool,
   getRewardMissionsForBlueprint,
   type MissionFrequency,
   type MissionLocality,
@@ -119,6 +120,7 @@ export function buildMissionList(
 ): MissionGiverGroup[] {
   const missionMap = new Map<string, MissionListEntry>()
   const missionLocations = new Map<string, Set<string>>()
+  const missionPools = new Map<string, Set<string>>()
 
   for (const bp of targetBlueprints) {
     const rewardMissions = getRewardMissionsForBlueprint(bp.blueprintId)
@@ -132,6 +134,8 @@ export function buildMissionList(
       if (!missionLocations.has(key)) {
         missionLocations.set(key, new Set())
       }
+      if (!missionPools.has(key)) missionPools.set(key, new Set())
+      if (reward.poolKey) missionPools.get(key)!.add(reward.poolKey)
       for (const loc of reward.locations ?? []) {
         missionLocations.get(key)!.add(loc)
       }
@@ -180,9 +184,12 @@ export function buildMissionList(
   const activeMissions: MissionListEntry[] = []
 
   for (const entry of missionMap.values()) {
-    entry.unacquiredBlueprintIds = entry.linkedBlueprintIds.filter(
-      (id) => !acquiredBlueprintIds.has(id)
-    )
+    const poolIds = new Set<string>()
+    for (const poolKey of missionPools.get(entry.missionKey) ?? []) {
+      for (const id of blueprintIdsInPool(poolKey)) poolIds.add(id)
+    }
+    const sourceIds = poolIds.size > 0 ? [...poolIds] : entry.linkedBlueprintIds
+    entry.unacquiredBlueprintIds = sourceIds.filter((id) => !acquiredBlueprintIds.has(id))
 
     if (entry.unacquiredBlueprintIds.length === 0) continue
 

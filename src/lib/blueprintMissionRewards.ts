@@ -377,6 +377,17 @@ function lookupContractByTitle(title: string | null | undefined): ContractEntry 
   return contractsByTitle.get(titleKey) ?? null
 }
 
+/** Blueprint ids in one mission reward pool. */
+export function blueprintIdsInPool(poolKey: string | null | undefined): string[] {
+  if (!poolKey) return []
+  const names = new Set<string>()
+  for (const item of missionBlueprints[poolKey] ?? []) {
+    const name = (item.name || '').toLowerCase()
+    if (name) names.add(name)
+  }
+  return [...names]
+}
+
 /** Unique pool blueprint ids for a catalog contract (same join Browse Missions uses). */
 export function getContractPoolInternalNames(contract: {
   blueprintPools?: ContractBlueprintPool[]
