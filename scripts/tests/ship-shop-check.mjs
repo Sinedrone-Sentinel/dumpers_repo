@@ -560,6 +560,15 @@ assert.ok(retaliatorLauncher, 'the ordnance module launcher can be selected')
 assert.ok(shop.partsForPort(retaliatorLauncher, shop.getShip('aegs_retaliator')).some((item) => item.entityClass === 'bmbrck_s03_aegs_retaliator_front'))
 const retaliatorTube = shop.portForPicker(shop.getShip('aegs_retaliator'), ordnanceFit, retaliatorTubes[0].id)
 assert.equal(retaliatorTube.kind, 'torpedo')
+const retaliatorShip = shop.getShip('aegs_retaliator')
+const withBombRack = shop.applyPortFit(retaliatorShip, ordnanceFit, retaliatorLauncher, { entityClass: 'bmbrck_s03_aegs_retaliator_front', source: 'stock' })
+const bombTubes = shop.missileSlotsForRack(retaliatorShip, retaliatorLauncher, withBombRack[retaliatorLauncher.id])
+const bombOnFirst = shop.partsForPort(bombTubes[0], retaliatorShip).find((item) => item.ordnance === 'bomb')
+assert.ok(bombOnFirst, 'a Retaliator bomb rack tube lists a bomb')
+const loadedBomb = { ...withBombRack, [bombTubes[0].id]: { entityClass: bombOnFirst.entityClass, source: 'stock' } }
+const bombCopies = shop.matchingCopyPorts(retaliatorShip, loadedBomb, bombTubes[0])
+assert.equal(bombCopies.length, bombTubes.length - 1)
+assert.ok(bombCopies.every((slot) => slot.kind === 'bomb'))
 
 for (const id of ['rsi_apollo_medivac', 'rsi_apollo_triage']) {
   const apollo = shop.getShip(id)
