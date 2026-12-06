@@ -294,7 +294,7 @@ export function partStatLine(kind: string, stats: Record<string, number>, scale 
     const parts = []
     if (burst > 0) {
       parts.push(`${round(burst)} burst`)
-      parts.push(`${round(weaponSustainedDps(stats))} sustained`)
+      parts.push(`${round(weaponSustainedDps(stats, scale))} sustained`)
     }
     if (alpha > 0) parts.push(`${round(alpha)} alpha`)
     return parts.join(' · ')
