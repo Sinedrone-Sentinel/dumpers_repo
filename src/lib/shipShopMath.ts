@@ -1184,3 +1184,133 @@ export function assignedSegments(column: PowerColumn, selected: number): Map<str
   }
   return counts
 }
+
+export type DamageTrack = 'physical' | 'energy' | 'distortion'
+
+export interface TrackBand {
+  min: number
+  max: number
+}
+
+export interface ShieldFace {
+  absorb: Record<DamageTrack, TrackBand>
+  resist: Record<DamageTrack, TrackBand>
+}
+
+export interface PelletAlpha {
+  physical: number
+  energy: number
+  distortion: number
+}
+
+export type ShotVerdict = 'pierces' | 'spreads' | 'absorbed' | 'deflected'
+
+export interface ShotResult {
+  verdict: ShotVerdict
+  track: DamageTrack | null
+  /** Alpha that reached armor on the deciding track. */
+  through: number
+  /** Armor deflection left on that track. */
+  threshold: number
+}
+
+const DAMAGE_TRACKS: DamageTrack[] = ['physical', 'energy', 'distortion']
+
+function clampHealth(value: number): number {
+  if (!Number.isFinite(value)) return 0
+  return Math.min(1, Math.max(0, value))
+}
+
+function bandValue(band: TrackBand, health: number): number {
+  const span = clampHealth(health)
+  return band.min + (band.max - band.min) * span
+}
+
+/** A continuous beam has damage and no fire rate. It is left out of these checks. */
+export function isContinuousBeam(stats: Record<string, number> | null | undefined): boolean {
+  if (!stats) return false
+  if ((stats.Weapon_Firerate || 0) > 0 || (stats.Weapon_CycleShots || 0) > 0) return false
+  return (stats.Weapon_Damage || 0) > 0
+}
+
+export function pelletAlpha(stats: Record<string, number> | null | undefined): PelletAlpha {
+  return {
+    physical: stats?.Weapon_Damage_Physical || 0,
+    energy: stats?.Weapon_Damage_Energy || 0,
+    distortion: stats?.Weapon_Damage_Distortion || 0,
+  }
+}
+
+function statBand(stats: Record<string, number>, minKey: string, maxKey: string): TrackBand {
+  const max = stats[maxKey]
+  const min = stats[minKey]
+  return {
+    min: typeof min === 'number' ? min : 0,
+    max: typeof max === 'number' ? max : 0,
+  }
+}
+
+export function shieldFaceFromStats(stats: Record<string, number> | null | undefined): ShieldFace | null {
+  if (!stats) return null
+  const hasAbsorb = ['Shield_PhysAbsorbMax', 'Shield_EnergyAbsorbMax', 'Shield_DistortAbsorbMax']
+    .some((key) => typeof stats[key] === 'number')
+  if (!hasAbsorb && !(stats.Shield_Maxhealth > 0)) return null
+  return {
+    absorb: {
+      physical: statBand(stats, 'Shield_PhysAbsorbMin', 'Shield_PhysAbsorbMax'),
+      energy: statBand(stats, 'Shield_EnergyAbsorbMin', 'Shield_EnergyAbsorbMax'),
+      distortion: statBand(stats, 'Shield_DistortAbsorbMin', 'Shield_DistortAbsorbMax'),
+    },
+    resist: {
+      physical: statBand(stats, 'Shield_PhysResistMin', 'Shield_PhysResistMax'),
+      energy: statBand(stats, 'Shield_EnergyResistMin', 'Shield_EnergyResistMax'),
+      distortion: statBand(stats, 'Shield_DistortResistMin', 'Shield_DistortResistMax'),
+    },
+  }
+}
+
+/** Share of one pellet that still reaches armor. A down shield lets the whole pellet through. */
+export function shieldPass(face: ShieldFace | null, track: DamageTrack, shieldHealth: number): number {
+  if (!face || shieldHealth <= 0) return 1
+  const absorb = bandValue(face.absorb[track], shieldHealth)
+  const resist = bandValue(face.resist[track], shieldHealth)
+  const pass = (1 - absorb) * (1 - resist)
+  return pass < 1e-9 ? 0 : pass
+}
+
+export function shotAgainstDefenses(
+  alpha: PelletAlpha,
+  face: ShieldFace | null,
+  deflection: { physical: number; energy: number },
+  shieldHealth: number,
+  armorHealth: number,
+): ShotResult {
+  const armor = clampHealth(armorHealth)
+  const rows = DAMAGE_TRACKS.filter((track) => alpha[track] > 0).map((track) => {
+    const pass = shieldPass(face, track, shieldHealth)
+    const through = alpha[track] * pass
+    const base = track === 'physical' ? deflection.physical : track === 'energy' ? deflection.energy : 0
+    const threshold = track === 'distortion' ? 0 : base * armor
+    return {
+      track,
+      through,
+      threshold,
+      absorbed: pass <= 0,
+      margin: pass <= 0 ? Number.NEGATIVE_INFINITY : through - threshold,
+    }
+  })
+  if (rows.length === 0) return { verdict: 'deflected', track: null, through: 0, threshold: 0 }
+  if (rows.every((row) => row.absorbed)) {
+    return { verdict: 'absorbed', track: null, through: 0, threshold: 0 }
+  }
+  const best = rows.filter((row) => !row.absorbed).reduce((top, row) => (row.margin > top.margin ? row : top))
+  if (best.margin > 0) {
+    return {
+      verdict: best.track === 'distortion' ? 'spreads' : 'pierces',
+      track: best.track,
+      through: best.through,
+      threshold: best.threshold,
+    }
+  }
+  return { verdict: 'deflected', track: best.track, through: best.through, threshold: best.threshold }
+}

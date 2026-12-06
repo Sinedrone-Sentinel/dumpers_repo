@@ -317,12 +317,22 @@ export function extractShipItemStats(json, options = {}) {
     if (typeof deflection?.DamageEnergy === 'number') stats.Armor_DeflectionEnergy = deflection.DamageEnergy
   }
 
-  const shieldResistance = firstOfType(root, 'SCItemShieldGeneratorParams')?.ShieldResistance
+  const shieldParams = firstOfType(root, 'SCItemShieldGeneratorParams')
+  const shieldResistance = shieldParams?.ShieldResistance
   if (Array.isArray(shieldResistance)) {
     const physical = shieldResistance[0]?.Max
     const energy = shieldResistance[1]?.Max
     if (typeof physical === 'number') stats.Shield_PhysicalReduction = physical * 100
     if (typeof energy === 'number') stats.Shield_EnergyReduction = energy * 100
+  }
+  const shieldTracks = [['Phys', 0], ['Energy', 1], ['Distort', 2]]
+  for (const [name, index] of shieldTracks) {
+    const resist = shieldResistance?.[index]
+    const absorb = shieldParams?.ShieldAbsorption?.[index]
+    if (typeof resist?.Min === 'number') stats[`Shield_${name}ResistMin`] = resist.Min
+    if (typeof resist?.Max === 'number') stats[`Shield_${name}ResistMax`] = resist.Max
+    if (typeof absorb?.Min === 'number') stats[`Shield_${name}AbsorbMin`] = absorb.Min
+    if (typeof absorb?.Max === 'number') stats[`Shield_${name}AbsorbMax`] = absorb.Max
   }
 
   let powerSegments

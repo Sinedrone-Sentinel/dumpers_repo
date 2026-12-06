@@ -28,6 +28,7 @@ import {
   radarRangeForPips,
   resolvedPower,
   segmentScale,
+  shieldFaceFromStats,
   shieldPowerFactor,
   weaponBurstDps,
   weaponShotEfficiency,
@@ -36,6 +37,7 @@ import {
   type MissileMount,
   type PortAccept,
   type PowerPart,
+  type ShieldFace,
   type ShipItemStats,
   type ShipSnapshotNumbers,
 } from './shipShopMath'
@@ -1456,6 +1458,34 @@ export function craftedDraftFields(
     slotQualities: qualities ?? defaultCraftQualities(entityClass) ?? {},
     quantity: Math.max(1, qty),
   }
+}
+
+export function defensesFromFit(
+  ports: Record<string, FittedPart> | null | undefined,
+): { face: ShieldFace | null; deflection: { physical: number; energy: number } } {
+  let face: ShieldFace | null = null
+  let shieldHp = -1
+  let deflection = { physical: 0, energy: 0 }
+  if (!ports) return { face, deflection }
+  for (const part of Object.values(ports)) {
+    const fitted = statsForFitted(part)
+    if (!fitted) continue
+    if (fitted.item.kind === 'shield') {
+      const hp = fitted.stats.Shield_Maxhealth || 0
+      if (hp >= shieldHp) {
+        shieldHp = hp
+        face = shieldFaceFromStats(fitted.stats)
+      }
+    }
+    if (fitted.item.kind === 'armor') {
+      const physical = fitted.stats.Armor_DeflectionPhysical || 0
+      const energy = fitted.stats.Armor_DeflectionEnergy || 0
+      if (physical + energy >= deflection.physical + deflection.energy) {
+        deflection = { physical, energy }
+      }
+    }
+  }
+  return { face, deflection }
 }
 
 export function statsForFitted(part: FittedPart | undefined): { item: ShipItemStats; stats: Record<string, number> } | null {
