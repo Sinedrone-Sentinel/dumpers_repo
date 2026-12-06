@@ -342,7 +342,12 @@ export default function TargetsRoute() {
         })),
         acquiredSet,
         missionPrefs
-      ),
+      )
+        .map((group) => ({
+          ...group,
+          missions: group.missions.filter((mission) => !mission.notForRelease),
+        }))
+        .filter((group) => group.missions.length > 0),
     [targetBlueprintRecords, acquiredSet, missionPrefs]
   )
 
@@ -530,7 +535,7 @@ export default function TargetsRoute() {
                     rewardMissions: bp.rewardMissions,
                   },
                   acquiredSet
-                )
+                ).filter((mission) => !mission.notForRelease)
                 const addableMissions = missions.filter((m) => !isMissionOnChecklist(m.missionKey))
 
                 return (
