@@ -2701,6 +2701,58 @@ check(
     craftedFile.Health_Maxhealth === 605,
   'ship shop: crafted quality scales the stock stat',
 )
+const craftedRadar = shipShopMath.applyCraftedStats(
+  { Radar_DistanceMin: 780, Radar_DistanceMax: 1173, Health_Maxhealth: 575 },
+  {
+    vehicleBaseStats: {
+      Radar_Minaimassistdistance: 780,
+      Radar_Maxaimassistdistance: 1173,
+      Health_Maxhealth: 575,
+    },
+    slots: [
+      {
+        options: [{
+          modifiers: [{
+            gameplayProperty: 'radar_minaimassistdistance',
+            startQuality: 0,
+            endQuality: 1000,
+            modifierAtStart: 1,
+            modifierAtEnd: 2,
+          }],
+        }],
+      },
+      {
+        options: [{
+          modifiers: [{
+            gameplayProperty: 'radar_maxaimassistdistance',
+            startQuality: 0,
+            endQuality: 1000,
+            modifierAtStart: 1,
+            modifierAtEnd: 2,
+          }],
+        }],
+      },
+      {
+        options: [{
+          modifiers: [{
+            gameplayProperty: 'health_maxhealth',
+            startQuality: 0,
+            endQuality: 1000,
+            modifierAtStart: 1,
+            modifierAtEnd: 2,
+          }],
+        }],
+      },
+    ],
+  },
+  { 0: 1000, 1: 1000, 2: 1000 },
+)
+check(
+  craftedRadar.Radar_DistanceMin === 1560 &&
+    craftedRadar.Radar_DistanceMax === 2346 &&
+    craftedRadar.Health_Maxhealth === 1150,
+  'ship shop: crafted radar quality changes the min and max range',
+)
 check(
   shipShopMath.compareToStock(13, 20, true) === 'up' && shipShopMath.compareToStock(20, 13, true) === 'down',
   'ship shop: a lower signature reads as better than stock',

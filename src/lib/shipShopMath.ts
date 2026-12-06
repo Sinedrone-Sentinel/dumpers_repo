@@ -167,6 +167,19 @@ function matchingStatKey(stats: Record<string, number>, property: string): strin
   return null
 }
 
+/** Craft files name the aim-assist distances. The shop stores those same ranges as min and max. */
+const CRAFT_STAT_ALIASES: Record<string, string> = {
+  radar_minaimassistdistance: 'Radar_DistanceMin',
+  radar_maxaimassistdistance: 'Radar_DistanceMax',
+}
+
+function craftedStatKey(stats: Record<string, number>, property: string): string | null {
+  const direct = matchingStatKey(stats, property)
+  if (direct) return direct
+  const alias = CRAFT_STAT_ALIASES[property.toLowerCase()]
+  return alias ? matchingStatKey(stats, alias) : null
+}
+
 export function applyCraftedStats(
   stats: Record<string, number>,
   blueprint: BlueprintForEffectiveStats | null | undefined,
@@ -175,7 +188,7 @@ export function applyCraftedStats(
   if (!blueprint) return { ...stats }
   const next = { ...stats }
   for (const mod of computeBlueprintEffectiveModifiers(blueprint, qualities)) {
-    let key = matchingStatKey(next, mod.property)
+    let key = craftedStatKey(next, mod.property)
     if (!key) {
       if (mod.finalValue == null) continue
       key = canonicalStatKey(mod.property)
