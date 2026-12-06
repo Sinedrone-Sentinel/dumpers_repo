@@ -112,7 +112,7 @@ const pages: Record<string, SeoPageConfig> = {
   '/ship-shop': {
     title: "Fuzy's Ship Shop | Dumper's Repo",
     description:
-      "Build a Star Citizen ship loadout in Fuzy's Ship Shop, compare Pilot DPS and Burst DPS, and see where to buy the parts. Offline Mode keeps four builds in this browser.",
+      "Build a Star Citizen ship loadout in Fuzy's Ship Shop, compare Pilot Burst DPS and Ship Burst DPS, and see where to buy the parts. Offline Mode keeps four builds in this browser.",
     canonicalPath: '/ship-shop/',
   },
   '/loot-finder': {

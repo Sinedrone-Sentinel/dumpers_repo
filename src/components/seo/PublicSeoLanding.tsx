@@ -92,7 +92,7 @@ const FEATURES: FeatureCard[] = [
   },
   {
     title: "Fuzy's Ship Shop",
-    body: 'Build a ship loadout, compare Pilot DPS and Burst DPS, see where to buy the parts, and find where to rent a ship. Sign in to save ships in My Hangar.',
+    body: 'Build a ship loadout, compare Pilot Burst DPS and Ship Burst DPS, see where to buy the parts, and find where to rent a ship. Sign in to save ships in My Hangar.',
     href: '/ship-shop',
     action: 'offline',
     cta: "Open Fuzy's Ship Shop offline →",
