@@ -24,7 +24,8 @@ export default function BlueprintRewardMissionsModal({
   onClose,
   onSelectMission,
 }: BlueprintRewardMissionsModalProps) {
-  const prereqs = collectUniquePrereqs(missions.map((mission) => mission.prereqMissions))
+  const listed = missions.filter((mission) => mission.notForRelease !== true)
+  const prereqs = collectUniquePrereqs(listed.map((mission) => mission.prereqMissions))
 
   return (
     <AppModal
@@ -45,11 +46,11 @@ export default function BlueprintRewardMissionsModal({
           <MissionPrereqList prereqs={prereqs} />
         </div>
       )}
-      {missions.length === 0 ? (
+      {listed.length === 0 ? (
         <p className="text-sm text-slate-500">No reward missions found for this blueprint.</p>
       ) : (
         <ul className="space-y-1">
-          {missions.map((mission) => {
+          {listed.map((mission) => {
             const canNavigate = findBrowseMissionEntry(mission.mission, {
               faction: mission.faction,
               system: mission.system,

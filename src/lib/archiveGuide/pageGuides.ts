@@ -24,7 +24,7 @@ export const PAGE_GUIDES: ArchivePageGuide[] = [
       'Mark blueprints as "acquired" to track your collection progress',
       'When you have at least one friend, a Members dropdown appears beside the acquisition filter — choose Mine or a friend to filter the grid by that collection (checkboxes still update only your own acquired marks)',
       'A green count beside the member count lists friends who own that blueprint. Open it to see their RSI handles',
-      'Missions on reward blueprints lists every contract that drops it and opens Browse Missions',
+      'Missions on reward blueprints lists every live contract that drops it and opens Browse Missions. Contracts marked Not For Release are left off that list',
       'View the resources and components required to craft each item',
       'Click any blueprint to see detailed crafting requirements and DFP values',
       'Use the quality sliders to preview how resource quality affects final stats and DFP pricing',
