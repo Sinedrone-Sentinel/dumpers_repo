@@ -276,7 +276,9 @@ export function getRewardMissionsForBlueprint(blueprintId: string): BlueprintRew
     if (reward.chance > existing.chance) existing.chance = reward.chance
   }
 
-  return [...grouped.values()].sort((a, b) => {
+  return [...grouped.values()]
+    .filter((reward) => reward.notForRelease !== true)
+    .sort((a, b) => {
     const repDiff = (a.minReputation ?? 0) - (b.minReputation ?? 0)
     if (repDiff !== 0) return repDiff
     const regionDiff = (a.region || '').localeCompare(b.region || '')
