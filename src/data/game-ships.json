@@ -10760,6 +10760,15 @@
           "minSize": 7,
           "maxSize": 7,
           "defaultEntityClass": "behr_lasercannon_s7",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "WeaponGun",
+              "subtypes": [
+                "Gun"
+              ]
+            }
+          ],
           "portTags": "AEGS_Javelin_Base"
         },
         {
@@ -10771,6 +10780,15 @@
           "minSize": 7,
           "maxSize": 7,
           "defaultEntityClass": "behr_lasercannon_s7",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "WeaponGun",
+              "subtypes": [
+                "Gun"
+              ]
+            }
+          ],
           "portTags": "AEGS_Javelin_Base"
         },
         {
@@ -10802,6 +10820,15 @@
           "minSize": 7,
           "maxSize": 7,
           "defaultEntityClass": "behr_lasercannon_s7",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "WeaponGun",
+              "subtypes": [
+                "Gun"
+              ]
+            }
+          ],
           "portTags": "AEGS_Javelin_Base"
         },
         {
@@ -10813,6 +10840,15 @@
           "minSize": 7,
           "maxSize": 7,
           "defaultEntityClass": "behr_lasercannon_s7",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "WeaponGun",
+              "subtypes": [
+                "Gun"
+              ]
+            }
+          ],
           "portTags": "AEGS_Javelin_Base"
         },
         {
@@ -10844,6 +10880,15 @@
           "minSize": 7,
           "maxSize": 7,
           "defaultEntityClass": "behr_lasercannon_s7",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "WeaponGun",
+              "subtypes": [
+                "Gun"
+              ]
+            }
+          ],
           "portTags": "AEGS_Javelin_Base"
         },
         {
@@ -10855,6 +10900,15 @@
           "minSize": 7,
           "maxSize": 7,
           "defaultEntityClass": "behr_lasercannon_s7",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "WeaponGun",
+              "subtypes": [
+                "Gun"
+              ]
+            }
+          ],
           "portTags": "AEGS_Javelin_Base"
         },
         {
@@ -10886,6 +10940,15 @@
           "minSize": 7,
           "maxSize": 7,
           "defaultEntityClass": "behr_lasercannon_s7",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "WeaponGun",
+              "subtypes": [
+                "Gun"
+              ]
+            }
+          ],
           "portTags": "AEGS_Javelin_Base"
         },
         {
@@ -10897,6 +10960,15 @@
           "minSize": 7,
           "maxSize": 7,
           "defaultEntityClass": "behr_lasercannon_s7",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "WeaponGun",
+              "subtypes": [
+                "Gun"
+              ]
+            }
+          ],
           "portTags": "AEGS_Javelin_Base"
         },
         {
@@ -10928,6 +11000,15 @@
           "minSize": 7,
           "maxSize": 7,
           "defaultEntityClass": "behr_lasercannon_s7",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "WeaponGun",
+              "subtypes": [
+                "Gun"
+              ]
+            }
+          ],
           "portTags": "AEGS_Javelin_Base"
         },
         {
@@ -10939,6 +11020,15 @@
           "minSize": 7,
           "maxSize": 7,
           "defaultEntityClass": "behr_lasercannon_s7",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "WeaponGun",
+              "subtypes": [
+                "Gun"
+              ]
+            }
+          ],
           "portTags": "AEGS_Javelin_Base"
         },
         {
@@ -10970,6 +11060,15 @@
           "minSize": 7,
           "maxSize": 7,
           "defaultEntityClass": "behr_lasercannon_s7",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "WeaponGun",
+              "subtypes": [
+                "Gun"
+              ]
+            }
+          ],
           "portTags": "AEGS_Javelin_Base"
         },
         {
@@ -10981,6 +11080,15 @@
           "minSize": 7,
           "maxSize": 7,
           "defaultEntityClass": "behr_lasercannon_s7",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "WeaponGun",
+              "subtypes": [
+                "Gun"
+              ]
+            }
+          ],
           "portTags": "AEGS_Javelin_Base"
         },
         {
@@ -11012,6 +11120,15 @@
           "minSize": 7,
           "maxSize": 7,
           "defaultEntityClass": "behr_lasercannon_s7",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "WeaponGun",
+              "subtypes": [
+                "Gun"
+              ]
+            }
+          ],
           "portTags": "AEGS_Javelin_Base"
         },
         {
@@ -11023,6 +11140,15 @@
           "minSize": 7,
           "maxSize": 7,
           "defaultEntityClass": "behr_lasercannon_s7",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "WeaponGun",
+              "subtypes": [
+                "Gun"
+              ]
+            }
+          ],
           "portTags": "AEGS_Javelin_Base"
         },
         {
@@ -12394,7 +12520,7 @@
         {
           "id": "hardpoint_remote_turret_salvage_left",
           "label": "Remote Turret Salvage Left",
-          "section": "weapons",
+          "section": "utility",
           "kind": "turret",
           "size": 6,
           "minSize": 1,
@@ -12410,11 +12536,29 @@
           ],
           "locked": true,
           "portTags": "AEGS_Reclaimer_Base"
+        },
+        {
+          "id": "hardpoint_remote_turret_salvage_left/hardpoint_weapon_salvage",
+          "label": "Weapon Salvage",
+          "section": "utility",
+          "kind": "weapon",
+          "size": 2,
+          "minSize": 1,
+          "maxSize": 2,
+          "defaultEntityClass": "salvage_head_standard",
+          "portTags": "AEGS_Reclaimer_Base $salvageMount",
+          "requiredTags": "$salvageMount",
+          "accepts": [
+            {
+              "type": "SalvageHead",
+              "subtypes": []
+            }
+          ]
         },
         {
           "id": "hardpoint_remote_turret_salvage_right",
           "label": "Remote Turret Salvage Right",
-          "section": "weapons",
+          "section": "utility",
           "kind": "turret",
           "size": 6,
           "minSize": 1,
@@ -12432,10 +12576,28 @@
           "portTags": "AEGS_Reclaimer_Base"
         },
         {
+          "id": "hardpoint_remote_turret_salvage_right/hardpoint_weapon_salvage",
+          "label": "Weapon Salvage",
+          "section": "utility",
+          "kind": "weapon",
+          "size": 2,
+          "minSize": 1,
+          "maxSize": 2,
+          "defaultEntityClass": "salvage_head_standard",
+          "portTags": "AEGS_Reclaimer_Base $salvageMount",
+          "requiredTags": "$salvageMount",
+          "accepts": [
+            {
+              "type": "SalvageHead",
+              "subtypes": []
+            }
+          ]
+        },
+        {
           "id": "hardpoint_claw",
           "label": "Claw",
-          "section": "weapons",
-          "kind": "weaponMount",
+          "section": "utility",
+          "kind": "weapon",
           "size": 1,
           "minSize": 1,
           "maxSize": 1,
@@ -12447,8 +12609,7 @@
               "subtypes": []
             }
           ],
-          "locked": true,
-          "pilotWeapon": true
+          "locked": true
         },
         {
           "id": "hardpoint_lifesupport",
@@ -13444,6 +13605,20 @@
           "minSize": 3,
           "maxSize": 3,
           "defaultEntityClass": "mount_gimbal_s3",
+          "accepts": [
+            {
+              "type": "WeaponGun",
+              "subtypes": [
+                "Gun"
+              ]
+            },
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "AEGS_Redeemer"
         },
         {
@@ -13474,6 +13649,20 @@
           "minSize": 3,
           "maxSize": 3,
           "defaultEntityClass": "mount_gimbal_s3",
+          "accepts": [
+            {
+              "type": "WeaponGun",
+              "subtypes": [
+                "Gun"
+              ]
+            },
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "AEGS_Redeemer"
         },
         {
@@ -13903,6 +14092,15 @@
           "minSize": 3,
           "maxSize": 3,
           "defaultEntityClass": "mount_gimbal_s3",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "AEGS_Retaliator_Base"
         },
         {
@@ -13933,6 +14131,15 @@
           "minSize": 3,
           "maxSize": 3,
           "defaultEntityClass": "mount_gimbal_s3",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "AEGS_Retaliator_Base"
         },
         {
@@ -13983,6 +14190,15 @@
           "minSize": 3,
           "maxSize": 3,
           "defaultEntityClass": "mount_gimbal_s3",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "AEGS_Retaliator_Base"
         },
         {
@@ -14013,6 +14229,15 @@
           "minSize": 3,
           "maxSize": 3,
           "defaultEntityClass": "mount_gimbal_s3",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "AEGS_Retaliator_Base"
         },
         {
@@ -14063,6 +14288,15 @@
           "minSize": 3,
           "maxSize": 3,
           "defaultEntityClass": "mount_gimbal_s3",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "AEGS_Retaliator_Base"
         },
         {
@@ -14093,6 +14327,15 @@
           "minSize": 3,
           "maxSize": 3,
           "defaultEntityClass": "mount_gimbal_s3",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "AEGS_Retaliator_Base"
         },
         {
@@ -14143,6 +14386,15 @@
           "minSize": 3,
           "maxSize": 3,
           "defaultEntityClass": "mount_gimbal_s3",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "AEGS_Retaliator_Base"
         },
         {
@@ -14173,6 +14425,15 @@
           "minSize": 3,
           "maxSize": 3,
           "defaultEntityClass": "mount_gimbal_s3",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "AEGS_Retaliator_Base"
         },
         {
@@ -14223,6 +14484,15 @@
           "minSize": 3,
           "maxSize": 3,
           "defaultEntityClass": "mount_gimbal_s3",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "AEGS_Retaliator_Base"
         },
         {
@@ -14253,6 +14523,15 @@
           "minSize": 3,
           "maxSize": 3,
           "defaultEntityClass": "mount_gimbal_s3",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "AEGS_Retaliator_Base"
         },
         {
@@ -42886,38 +43165,62 @@
         {
           "id": "hardpoint_mining_cab_front/hardpoint_weapon_mining",
           "label": "Weapon Mining",
-          "section": "weapons",
+          "section": "utility",
           "kind": "weapon",
           "size": 2,
           "minSize": 2,
           "maxSize": 2,
           "defaultEntityClass": "mining_laser_grin_arbor_s2",
-          "portTags": "MOLE_Base",
-          "pilotWeapon": true
+          "portTags": "MOLE_Base miningMount",
+          "requiredTags": "miningMount",
+          "accepts": [
+            {
+              "type": "WeaponMining",
+              "subtypes": [
+                "Gun"
+              ]
+            }
+          ]
         },
         {
           "id": "hardpoint_mining_cab_left/hardpoint_weapon_mining",
           "label": "Weapon Mining",
-          "section": "weapons",
+          "section": "utility",
           "kind": "weapon",
           "size": 2,
           "minSize": 2,
           "maxSize": 2,
           "defaultEntityClass": "mining_laser_grin_arbor_s2",
-          "portTags": "MOLE_Base",
-          "pilotWeapon": true
+          "portTags": "MOLE_Base miningMount",
+          "requiredTags": "miningMount",
+          "accepts": [
+            {
+              "type": "WeaponMining",
+              "subtypes": [
+                "Gun"
+              ]
+            }
+          ]
         },
         {
           "id": "hardpoint_mining_cab_right/hardpoint_weapon_mining",
           "label": "Weapon Mining",
-          "section": "weapons",
+          "section": "utility",
           "kind": "weapon",
           "size": 2,
           "minSize": 2,
           "maxSize": 2,
           "defaultEntityClass": "mining_laser_grin_arbor_s2",
-          "portTags": "MOLE_Base",
-          "pilotWeapon": true
+          "portTags": "MOLE_Base miningMount",
+          "requiredTags": "miningMount",
+          "accepts": [
+            {
+              "type": "WeaponMining",
+              "subtypes": [
+                "Gun"
+              ]
+            }
+          ]
         },
         {
           "id": "hardpoint_lifesupport",
@@ -43245,38 +43548,62 @@
         {
           "id": "hardpoint_mining_cab_front/hardpoint_weapon_mining",
           "label": "Weapon Mining",
-          "section": "weapons",
+          "section": "utility",
           "kind": "weapon",
           "size": 2,
           "minSize": 2,
           "maxSize": 2,
           "defaultEntityClass": "mining_laser_thcn_helix_s2",
-          "portTags": "MOLE_Base",
-          "pilotWeapon": true
+          "portTags": "MOLE_Base miningMount",
+          "requiredTags": "miningMount",
+          "accepts": [
+            {
+              "type": "WeaponMining",
+              "subtypes": [
+                "Gun"
+              ]
+            }
+          ]
         },
         {
           "id": "hardpoint_mining_cab_left/hardpoint_weapon_mining",
           "label": "Weapon Mining",
-          "section": "weapons",
+          "section": "utility",
           "kind": "weapon",
           "size": 2,
           "minSize": 2,
           "maxSize": 2,
           "defaultEntityClass": "mining_laser_shin_hofstede_s2",
-          "portTags": "MOLE_Base",
-          "pilotWeapon": true
+          "portTags": "MOLE_Base miningMount",
+          "requiredTags": "miningMount",
+          "accepts": [
+            {
+              "type": "WeaponMining",
+              "subtypes": [
+                "Gun"
+              ]
+            }
+          ]
         },
         {
           "id": "hardpoint_mining_cab_right/hardpoint_weapon_mining",
           "label": "Weapon Mining",
-          "section": "weapons",
+          "section": "utility",
           "kind": "weapon",
           "size": 2,
           "minSize": 2,
           "maxSize": 2,
           "defaultEntityClass": "mining_laser_shin_hofstede_s2",
-          "portTags": "MOLE_Base",
-          "pilotWeapon": true
+          "portTags": "MOLE_Base miningMount",
+          "requiredTags": "miningMount",
+          "accepts": [
+            {
+              "type": "WeaponMining",
+              "subtypes": [
+                "Gun"
+              ]
+            }
+          ]
         },
         {
           "id": "hardpoint_lifesupport",
@@ -43524,6 +43851,60 @@
           ],
           "locked": true,
           "portTags": "MOLE_Base"
+        },
+        {
+          "id": "hardpoint_mining_cab_right/hardpoint_weapon_salvage",
+          "label": "Weapon Salvage",
+          "section": "utility",
+          "kind": "weapon",
+          "size": 2,
+          "minSize": 2,
+          "maxSize": 2,
+          "defaultEntityClass": "salvage_head_standard",
+          "portTags": "MOLE_Base salvageMount",
+          "requiredTags": "salvageMount",
+          "accepts": [
+            {
+              "type": "SalvageHead",
+              "subtypes": []
+            }
+          ]
+        },
+        {
+          "id": "hardpoint_mining_cab_left/hardpoint_weapon_salvage",
+          "label": "Weapon Salvage",
+          "section": "utility",
+          "kind": "weapon",
+          "size": 2,
+          "minSize": 2,
+          "maxSize": 2,
+          "defaultEntityClass": "salvage_head_standard",
+          "portTags": "MOLE_Base salvageMount",
+          "requiredTags": "salvageMount",
+          "accepts": [
+            {
+              "type": "SalvageHead",
+              "subtypes": []
+            }
+          ]
+        },
+        {
+          "id": "hardpoint_mining_cab_front/hardpoint_weapon_salvage",
+          "label": "Weapon Salvage",
+          "section": "utility",
+          "kind": "weapon",
+          "size": 2,
+          "minSize": 2,
+          "maxSize": 2,
+          "defaultEntityClass": "salvage_head_standard",
+          "portTags": "MOLE_Base salvageMount",
+          "requiredTags": "salvageMount",
+          "accepts": [
+            {
+              "type": "SalvageHead",
+              "subtypes": []
+            }
+          ]
         },
         {
           "id": "hardpoint_turret_top",
@@ -43966,7 +44347,7 @@
         {
           "id": "hardpoint_tool_arm",
           "label": "Tool Arm",
-          "section": "weapons",
+          "section": "utility",
           "kind": "weaponMount",
           "size": 1,
           "minSize": 1,
@@ -43979,8 +44360,7 @@
               "subtypes": []
             }
           ],
-          "locked": true,
-          "pilotWeapon": true
+          "locked": true
         }
       ]
     },
@@ -44460,7 +44840,7 @@
         {
           "id": "hardpoint_ulility_mount",
           "label": "Ulility Mount",
-          "section": "systems",
+          "section": "utility",
           "kind": "tractor",
           "size": 2,
           "minSize": 1,
@@ -44497,12 +44877,18 @@
         {
           "id": "hardpoint_turret/Turret_weapon",
           "label": "Turret Weapon",
-          "section": "systems",
+          "section": "utility",
           "kind": "tractor",
           "size": 1,
           "minSize": 1,
           "maxSize": 1,
           "defaultEntityClass": "grin_tractorbeam_s1",
+          "accepts": [
+            {
+              "type": "TractorBeam",
+              "subtypes": []
+            }
+          ],
           "portTags": "ARGO_MPUV_1T"
         }
       ]
@@ -44901,7 +45287,7 @@
         {
           "id": "hardpoint_remote_tractor_turret",
           "label": "Remote Tractor Turret",
-          "section": "weapons",
+          "section": "utility",
           "kind": "weaponMount",
           "size": 4,
           "minSize": 4,
@@ -44922,7 +45308,7 @@
         {
           "id": "hardpoint_remote_tractor_turret/turret_left",
           "label": "Turret Left",
-          "section": "systems",
+          "section": "utility",
           "kind": "tractor",
           "size": 2,
           "minSize": 2,
@@ -44967,12 +45353,19 @@
         {
           "id": "hardpoint_MainTractorBeamArm/hardpoint_tractorbeam/turret_left",
           "label": "Turret Left",
-          "section": "weapons",
+          "section": "utility",
           "kind": "weapon",
           "size": 3,
           "minSize": 3,
           "maxSize": 3,
           "defaultEntityClass": "argo_towingbeam_s3",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "TowingBeam",
+              "subtypes": []
+            }
+          ],
           "portTags": "ARGO_SRV"
         },
         {
@@ -48285,12 +48678,19 @@
         {
           "id": "hardpoint_turret/turret_weapon",
           "label": "Turret Weapon",
-          "section": "systems",
+          "section": "utility",
           "kind": "tractor",
           "size": 1,
           "minSize": 1,
           "maxSize": 1,
           "defaultEntityClass": "grin_tractorbeam_s1",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "TractorBeam",
+              "subtypes": []
+            }
+          ],
           "portTags": "CNOU_Nomad"
         },
         {
@@ -51888,7 +52288,7 @@
         {
           "id": "hardpoint_turret_rear/turret_left",
           "label": "Turret Left",
-          "section": "systems",
+          "section": "utility",
           "kind": "tractor",
           "size": 2,
           "minSize": 2,
@@ -52426,7 +52826,7 @@
         {
           "id": "hardpoint_turret_rear/turret_left",
           "label": "Turret Left",
-          "section": "systems",
+          "section": "utility",
           "kind": "tractor",
           "size": 2,
           "minSize": 2,
@@ -55908,7 +56308,7 @@
         {
           "id": "hardpoint_tractorbeam_right",
           "label": "Tractorbeam Right",
-          "section": "weapons",
+          "section": "utility",
           "kind": "weaponMount",
           "size": 4,
           "minSize": 1,
@@ -55928,12 +56328,24 @@
         {
           "id": "hardpoint_tractorbeam_right/turret_weapon",
           "label": "Turret Weapon",
-          "section": "systems",
+          "section": "utility",
           "kind": "tractor",
           "size": 2,
           "minSize": 2,
           "maxSize": 2,
           "defaultEntityClass": "grin_tractorbeam_s2",
+          "accepts": [
+            {
+              "type": "TractorBeam",
+              "subtypes": []
+            },
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "DRAK_Caterpillar_Base"
         },
         {
@@ -56366,7 +56778,7 @@
         {
           "id": "hardpoint_tractorbeam_right",
           "label": "Tractorbeam Right",
-          "section": "weapons",
+          "section": "utility",
           "kind": "weaponMount",
           "size": 4,
           "minSize": 1,
@@ -56386,12 +56798,24 @@
         {
           "id": "hardpoint_tractorbeam_right/turret_weapon",
           "label": "Turret Weapon",
-          "section": "systems",
+          "section": "utility",
           "kind": "tractor",
           "size": 2,
           "minSize": 2,
           "maxSize": 2,
           "defaultEntityClass": "grin_tractorbeam_s2",
+          "accepts": [
+            {
+              "type": "TractorBeam",
+              "subtypes": []
+            },
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "DRAK_Caterpillar_Base"
         },
         {
@@ -56824,7 +57248,7 @@
         {
           "id": "hardpoint_tractorbeam_right",
           "label": "Tractorbeam Right",
-          "section": "weapons",
+          "section": "utility",
           "kind": "weaponMount",
           "size": 4,
           "minSize": 1,
@@ -56844,12 +57268,24 @@
         {
           "id": "hardpoint_tractorbeam_right/turret_weapon",
           "label": "Turret Weapon",
-          "section": "systems",
+          "section": "utility",
           "kind": "tractor",
           "size": 2,
           "minSize": 2,
           "maxSize": 2,
           "defaultEntityClass": "grin_tractorbeam_s2",
+          "accepts": [
+            {
+              "type": "TractorBeam",
+              "subtypes": []
+            },
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "DRAK_Caterpillar_Base"
         },
         {
@@ -58185,7 +58621,7 @@
         {
           "id": "hardpoint_tractor_beam",
           "label": "Tractor Beam",
-          "section": "weapons",
+          "section": "utility",
           "kind": "weaponMount",
           "size": 2,
           "minSize": 2,
@@ -58199,13 +58635,12 @@
             }
           ],
           "locked": true,
-          "portTags": "DRAK_Command_Module",
-          "pilotWeapon": true
+          "portTags": "DRAK_Command_Module"
         },
         {
           "id": "hardpoint_tractor_beam/turret_weapon",
           "label": "Turret Weapon",
-          "section": "systems",
+          "section": "utility",
           "kind": "tractor",
           "size": 2,
           "minSize": 2,
@@ -60141,7 +60576,7 @@
         {
           "id": "hardpoint_tractor_turret",
           "label": "Tractor Turret",
-          "section": "weapons",
+          "section": "utility",
           "kind": "weaponMount",
           "size": 4,
           "minSize": 1,
@@ -60162,7 +60597,7 @@
         {
           "id": "hardpoint_tractor_turret/turret_weapon",
           "label": "Turret Weapon",
-          "section": "systems",
+          "section": "utility",
           "kind": "tractor",
           "size": 1,
           "minSize": 1,
@@ -60174,6 +60609,42 @@
               "subtypes": []
             }
           ],
+          "portTags": "DRAK_Cutlass_Base"
+        },
+        {
+          "id": "hardpoint_tractor_carriage",
+          "label": "Tractor Carriage",
+          "section": "utility",
+          "kind": "tractor",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": null,
+          "accepts": [
+            {
+              "type": "Misc",
+              "subtypes": []
+            }
+          ],
+          "locked": true,
+          "portTags": "DRAK_Cutlass_Base"
+        },
+        {
+          "id": "hardpoint_tractor_mount",
+          "label": "Tractor Mount",
+          "section": "utility",
+          "kind": "tractor",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": null,
+          "accepts": [
+            {
+              "type": "Misc",
+              "subtypes": []
+            }
+          ],
+          "locked": true,
           "portTags": "DRAK_Cutlass_Base"
         }
       ]
@@ -61072,7 +61543,7 @@
         {
           "id": "hardpoint_tractor_turret",
           "label": "Tractor Turret",
-          "section": "weapons",
+          "section": "utility",
           "kind": "weaponMount",
           "size": 4,
           "minSize": 1,
@@ -61093,7 +61564,7 @@
         {
           "id": "hardpoint_tractor_turret/turret_weapon",
           "label": "Turret Weapon",
-          "section": "systems",
+          "section": "utility",
           "kind": "tractor",
           "size": 1,
           "minSize": 1,
@@ -61105,6 +61576,42 @@
               "subtypes": []
             }
           ],
+          "portTags": "DRAK_Cutlass_Base"
+        },
+        {
+          "id": "hardpoint_tractor_carriage",
+          "label": "Tractor Carriage",
+          "section": "utility",
+          "kind": "tractor",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": null,
+          "accepts": [
+            {
+              "type": "Misc",
+              "subtypes": []
+            }
+          ],
+          "locked": true,
+          "portTags": "DRAK_Cutlass_Base"
+        },
+        {
+          "id": "hardpoint_tractor_mount",
+          "label": "Tractor Mount",
+          "section": "utility",
+          "kind": "tractor",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": null,
+          "accepts": [
+            {
+              "type": "Misc",
+              "subtypes": []
+            }
+          ],
+          "locked": true,
           "portTags": "DRAK_Cutlass_Base"
         }
       ]
@@ -65491,7 +65998,7 @@
         {
           "id": "hardpoint_mining_arm/hardpoint_mining_laser",
           "label": "Mining Laser",
-          "section": "weapons",
+          "section": "utility",
           "kind": "weaponMount",
           "size": 1,
           "minSize": 1,
@@ -65506,13 +66013,12 @@
                 "Gun"
               ]
             }
-          ],
-          "pilotWeapon": true
+          ]
         },
         {
           "id": "hardpoint_mining_arm/hardpoint_mining_laser/hardpoint_mining_laser",
           "label": "Mining Laser",
-          "section": "weapons",
+          "section": "utility",
           "kind": "weapon",
           "size": 1,
           "minSize": 1,
@@ -65533,8 +66039,7 @@
                 "Gun"
               ]
             }
-          ],
-          "pilotWeapon": true
+          ]
         },
         {
           "id": "hardpoint_missile_left",
@@ -65879,7 +66384,7 @@
         {
           "id": "hardpoint_mining_arm/hardpoint_mining_laser",
           "label": "Mining Laser",
-          "section": "weapons",
+          "section": "utility",
           "kind": "weaponMount",
           "size": 1,
           "minSize": 1,
@@ -65894,13 +66399,12 @@
                 "Gun"
               ]
             }
-          ],
-          "pilotWeapon": true
+          ]
         },
         {
           "id": "hardpoint_mining_arm/hardpoint_mining_laser/hardpoint_mining_laser",
           "label": "Mining Laser",
-          "section": "weapons",
+          "section": "utility",
           "kind": "weapon",
           "size": 1,
           "minSize": 1,
@@ -65921,8 +66425,7 @@
                 "Gun"
               ]
             }
-          ],
-          "pilotWeapon": true
+          ]
         },
         {
           "id": "hardpoint_missile_left",
@@ -66306,7 +66809,7 @@
         {
           "id": "hardpoint_turret/hardpoint_tractor_beam",
           "label": "Tractor Beam",
-          "section": "systems",
+          "section": "utility",
           "kind": "tractor",
           "size": 1,
           "minSize": 1,
@@ -67165,7 +67668,7 @@
         {
           "id": "hardpoint_rail_tractor_beam_01",
           "label": "Rail Tractor Beam 01",
-          "section": "weapons",
+          "section": "utility",
           "kind": "weaponMount",
           "size": 2,
           "minSize": 2,
@@ -67185,7 +67688,7 @@
         {
           "id": "hardpoint_rail_tractor_beam_01/turret_tractor",
           "label": "Turret Tractor",
-          "section": "systems",
+          "section": "utility",
           "kind": "tractor",
           "size": 2,
           "minSize": 2,
@@ -67203,7 +67706,7 @@
         {
           "id": "hardpoint_rail_tractor_beam_02",
           "label": "Rail Tractor Beam 02",
-          "section": "weapons",
+          "section": "utility",
           "kind": "weaponMount",
           "size": 2,
           "minSize": 2,
@@ -67223,7 +67726,7 @@
         {
           "id": "hardpoint_rail_tractor_beam_02/turret_tractor",
           "label": "Turret Tractor",
-          "section": "systems",
+          "section": "utility",
           "kind": "tractor",
           "size": 2,
           "minSize": 2,
@@ -67654,7 +68157,7 @@
         {
           "id": "hardpoint_tractor_beam_nose",
           "label": "Tractor Beam Nose",
-          "section": "weapons",
+          "section": "utility",
           "kind": "weaponMount",
           "size": 2,
           "minSize": 2,
@@ -67672,7 +68175,7 @@
         {
           "id": "hardpoint_tractor_beam_nose/turret_tractor",
           "label": "Turret Tractor",
-          "section": "systems",
+          "section": "utility",
           "kind": "tractor",
           "size": 2,
           "minSize": 2,
@@ -71533,7 +72036,7 @@
         {
           "id": "hardpoint_salvage_arm_left",
           "label": "Salvage Arm Left",
-          "section": "weapons",
+          "section": "utility",
           "kind": "weaponMount",
           "size": 1,
           "minSize": 1,
@@ -71546,13 +72049,30 @@
               "subtypes": []
             }
           ],
-          "locked": true,
-          "pilotWeapon": true
+          "locked": true
+        },
+        {
+          "id": "hardpoint_salvage_arm_left/hardpoint_salvage_laser",
+          "label": "Salvage Laser",
+          "section": "utility",
+          "kind": "weapon",
+          "size": 2,
+          "minSize": 1,
+          "maxSize": 2,
+          "defaultEntityClass": "salvage_head_standard",
+          "portTags": "DRAK_Vulture_Base salvageMount",
+          "requiredTags": "salvageMount",
+          "accepts": [
+            {
+              "type": "SalvageHead",
+              "subtypes": []
+            }
+          ]
         },
         {
           "id": "hardpoint_salvage_arm_right",
           "label": "Salvage Arm Right",
-          "section": "weapons",
+          "section": "utility",
           "kind": "weaponMount",
           "size": 1,
           "minSize": 1,
@@ -71565,8 +72085,61 @@
               "subtypes": []
             }
           ],
+          "locked": true
+        },
+        {
+          "id": "hardpoint_salvage_arm_right/hardpoint_salvage_laser",
+          "label": "Salvage Laser",
+          "section": "utility",
+          "kind": "weapon",
+          "size": 2,
+          "minSize": 1,
+          "maxSize": 2,
+          "defaultEntityClass": "salvage_head_standard",
+          "portTags": "DRAK_Vulture_Base salvageMount",
+          "requiredTags": "salvageMount",
+          "accepts": [
+            {
+              "type": "SalvageHead",
+              "subtypes": []
+            }
+          ]
+        },
+        {
+          "id": "hardpoint_salvage_dummy_left",
+          "label": "Salvage Dummy Left",
+          "section": "utility",
+          "kind": "weapon",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": null,
+          "accepts": [
+            {
+              "type": "SalvageFieldSupporter",
+              "subtypes": []
+            }
+          ],
           "locked": true,
-          "pilotWeapon": true
+          "portTags": "DRAK_Vulture_Base"
+        },
+        {
+          "id": "hardpoint_salvage_dummy_right",
+          "label": "Salvage Dummy Right",
+          "section": "utility",
+          "kind": "weapon",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": null,
+          "accepts": [
+            {
+              "type": "SalvageFieldSupporter",
+              "subtypes": []
+            }
+          ],
+          "locked": true,
+          "portTags": "DRAK_Vulture_Base"
         },
         {
           "id": "hardpoint_shield_generator_rear",
@@ -73562,7 +74135,7 @@
         {
           "id": "hardpoint_tractor_beam_arm/hardpoint_tractor_beam_turret/hardpoint_tractor_beam",
           "label": "Tractor Beam",
-          "section": "systems",
+          "section": "utility",
           "kind": "tractor",
           "size": 2,
           "minSize": 2,
@@ -75634,7 +76207,7 @@
         {
           "id": "hardpoint_mining_arm/hardpoint_mining_laser",
           "label": "Mining Laser",
-          "section": "weapons",
+          "section": "utility",
           "kind": "weaponMount",
           "size": 1,
           "minSize": 1,
@@ -75649,13 +76222,12 @@
                 "GunTurret"
               ]
             }
-          ],
-          "pilotWeapon": true
+          ]
         },
         {
           "id": "hardpoint_mining_arm/hardpoint_mining_laser/hardpoint_mining_laser",
           "label": "Mining Laser",
-          "section": "weapons",
+          "section": "utility",
           "kind": "weapon",
           "size": 1,
           "minSize": 1,
@@ -75670,8 +76242,7 @@
                 "Gun"
               ]
             }
-          ],
-          "pilotWeapon": true
+          ]
         },
         {
           "id": "hardpoint_missile_top",
@@ -75848,7 +76419,7 @@
         {
           "id": "hardpoint_salvage_arm_left",
           "label": "Salvage Arm Left",
-          "section": "weapons",
+          "section": "utility",
           "kind": "weaponMount",
           "size": 1,
           "minSize": 1,
@@ -75861,13 +76432,30 @@
               "subtypes": []
             }
           ],
-          "locked": true,
-          "pilotWeapon": true
+          "locked": true
+        },
+        {
+          "id": "hardpoint_salvage_arm_left/hardpoint_salvage_head_left",
+          "label": "Salvage Head Left",
+          "section": "utility",
+          "kind": "weapon",
+          "size": 2,
+          "minSize": 1,
+          "maxSize": 2,
+          "defaultEntityClass": "salvage_head_standard",
+          "portTags": "GAMA_Hyun salvageMount",
+          "requiredTags": "salvageMount",
+          "accepts": [
+            {
+              "type": "SalvageHead",
+              "subtypes": []
+            }
+          ]
         },
         {
           "id": "hardpoint_salvage_arm_right",
           "label": "Salvage Arm Right",
-          "section": "weapons",
+          "section": "utility",
           "kind": "weaponMount",
           "size": 1,
           "minSize": 1,
@@ -75880,8 +76468,25 @@
               "subtypes": []
             }
           ],
-          "locked": true,
-          "pilotWeapon": true
+          "locked": true
+        },
+        {
+          "id": "hardpoint_salvage_arm_right/hardpoint_salvage_head_right",
+          "label": "Salvage Head Right",
+          "section": "utility",
+          "kind": "weapon",
+          "size": 2,
+          "minSize": 1,
+          "maxSize": 2,
+          "defaultEntityClass": "salvage_head_standard",
+          "portTags": "GAMA_Hyun salvageMount",
+          "requiredTags": "salvageMount",
+          "accepts": [
+            {
+              "type": "SalvageHead",
+              "subtypes": []
+            }
+          ]
         },
         {
           "id": "hardpoint_weapon_bottom_left",
@@ -77215,7 +77820,7 @@
         {
           "id": "hardpoint_tractor_left",
           "label": "Tractor Left",
-          "section": "weapons",
+          "section": "utility",
           "kind": "weaponMount",
           "size": 4,
           "minSize": 4,
@@ -77236,7 +77841,7 @@
         {
           "id": "hardpoint_tractor_left/turret_left",
           "label": "Turret Left",
-          "section": "systems",
+          "section": "utility",
           "kind": "tractor",
           "size": 2,
           "minSize": 2,
@@ -77253,7 +77858,7 @@
         {
           "id": "hardpoint_tractor_right",
           "label": "Tractor Right",
-          "section": "weapons",
+          "section": "utility",
           "kind": "weaponMount",
           "size": 4,
           "minSize": 4,
@@ -77274,7 +77879,7 @@
         {
           "id": "hardpoint_tractor_right/turret_left",
           "label": "Turret Left",
-          "section": "systems",
+          "section": "utility",
           "kind": "tractor",
           "size": 2,
           "minSize": 2,
@@ -79176,7 +79781,7 @@
         {
           "id": "hardpoint_turret_tractor",
           "label": "Turret Tractor",
-          "section": "weapons",
+          "section": "utility",
           "kind": "weaponMount",
           "size": 4,
           "minSize": 4,
@@ -79197,7 +79802,7 @@
         {
           "id": "hardpoint_turret_tractor/turret_left",
           "label": "Turret Left",
-          "section": "systems",
+          "section": "utility",
           "kind": "tractor",
           "size": 2,
           "minSize": 2,
@@ -88868,7 +89473,7 @@
         {
           "id": "hardpoint_salvage_arm",
           "label": "Salvage Arm",
-          "section": "weapons",
+          "section": "utility",
           "kind": "weaponMount",
           "size": 1,
           "minSize": 1,
@@ -88881,8 +89486,26 @@
               "subtypes": []
             }
           ],
+          "locked": true
+        },
+        {
+          "id": "hardpoint_salvage_arm/hardpoint_salvage_arm_head",
+          "label": "Salvage Arm Head",
+          "section": "utility",
+          "kind": "weaponMount",
+          "size": 2,
+          "minSize": 1,
+          "maxSize": 2,
+          "defaultEntityClass": "salvage_head_standard",
           "locked": true,
-          "pilotWeapon": true
+          "portTags": "MISC_Fortune_Base salvageMount",
+          "requiredTags": "salvageMount",
+          "accepts": [
+            {
+              "type": "SalvageHead",
+              "subtypes": []
+            }
+          ]
         },
         {
           "id": "hardpoint_shield_generator",
@@ -89046,6 +89669,42 @@
           ],
           "portTags": "MISC_Fortune_Base",
           "pilotWeapon": true
+        },
+        {
+          "id": "hardpoint_salvage_filler_station_right",
+          "label": "Salvage Filler Station Right",
+          "section": "utility",
+          "kind": "weapon",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": null,
+          "accepts": [
+            {
+              "type": "SalvageFillerStation",
+              "subtypes": []
+            }
+          ],
+          "locked": true,
+          "portTags": "MISC_Fortune_Base"
+        },
+        {
+          "id": "hardpoint_salvage_filler_station_left",
+          "label": "Salvage Filler Station Left",
+          "section": "utility",
+          "kind": "weapon",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": null,
+          "accepts": [
+            {
+              "type": "SalvageFillerStation",
+              "subtypes": []
+            }
+          ],
+          "locked": true,
+          "portTags": "MISC_Fortune_Base"
         },
         {
           "id": "hardpoint_life_support",
@@ -92986,7 +93645,7 @@
         {
           "id": "hardpoint_tractor_beam_right",
           "label": "Tractor Beam Right",
-          "section": "weapons",
+          "section": "utility",
           "kind": "weaponMount",
           "size": 2,
           "minSize": 2,
@@ -93002,13 +93661,12 @@
               ]
             }
           ],
-          "locked": true,
-          "pilotWeapon": true
+          "locked": true
         },
         {
           "id": "hardpoint_tractor_beam_right/tractor_attach",
           "label": "Tractor Attach",
-          "section": "systems",
+          "section": "utility",
           "kind": "tractor",
           "size": 2,
           "minSize": 2,
@@ -93020,13 +93678,12 @@
               "subtypes": []
             }
           ],
-          "portTags": "MISC_Hull_B",
-          "pilotWeapon": true
+          "portTags": "MISC_Hull_B"
         },
         {
           "id": "hardpoint_tractor_beam_left",
           "label": "Tractor Beam Left",
-          "section": "weapons",
+          "section": "utility",
           "kind": "weaponMount",
           "size": 2,
           "minSize": 2,
@@ -93042,13 +93699,12 @@
               ]
             }
           ],
-          "locked": true,
-          "pilotWeapon": true
+          "locked": true
         },
         {
           "id": "hardpoint_tractor_beam_left/tractor_attach",
           "label": "Tractor Attach",
-          "section": "systems",
+          "section": "utility",
           "kind": "tractor",
           "size": 2,
           "minSize": 2,
@@ -93060,8 +93716,7 @@
               "subtypes": []
             }
           ],
-          "portTags": "MISC_Hull_B",
-          "pilotWeapon": true
+          "portTags": "MISC_Hull_B"
         },
         {
           "id": "hardpoint_turret",
@@ -93644,7 +94299,7 @@
         {
           "id": "hardpoint_turret_tractor_beam_top_front",
           "label": "Turret Tractor Beam Top Front",
-          "section": "weapons",
+          "section": "utility",
           "kind": "weaponMount",
           "size": 4,
           "minSize": 4,
@@ -93664,7 +94319,7 @@
         {
           "id": "hardpoint_turret_tractor_beam_top_front/turret_left",
           "label": "Turret Left",
-          "section": "systems",
+          "section": "utility",
           "kind": "tractor",
           "size": 2,
           "minSize": 2,
@@ -93681,7 +94336,7 @@
         {
           "id": "hardpoint_turret_tractor_beam_bottom_front",
           "label": "Turret Tractor Beam Bottom Front",
-          "section": "weapons",
+          "section": "utility",
           "kind": "weaponMount",
           "size": 4,
           "minSize": 4,
@@ -93701,7 +94356,7 @@
         {
           "id": "hardpoint_turret_tractor_beam_bottom_front/turret_left",
           "label": "Turret Left",
-          "section": "systems",
+          "section": "utility",
           "kind": "tractor",
           "size": 2,
           "minSize": 2,
@@ -93718,7 +94373,7 @@
         {
           "id": "hardpoint_turret_tractor_beam_top_rear",
           "label": "Turret Tractor Beam Top Rear",
-          "section": "weapons",
+          "section": "utility",
           "kind": "weaponMount",
           "size": 4,
           "minSize": 4,
@@ -93738,7 +94393,7 @@
         {
           "id": "hardpoint_turret_tractor_beam_top_rear/turret_left",
           "label": "Turret Left",
-          "section": "systems",
+          "section": "utility",
           "kind": "tractor",
           "size": 2,
           "minSize": 2,
@@ -93755,7 +94410,7 @@
         {
           "id": "hardpoint_turret_tractor_beam_bottom_rear",
           "label": "Turret Tractor Beam Bottom Rear",
-          "section": "weapons",
+          "section": "utility",
           "kind": "weaponMount",
           "size": 4,
           "minSize": 4,
@@ -93775,7 +94430,7 @@
         {
           "id": "hardpoint_turret_tractor_beam_bottom_rear/turret_left",
           "label": "Turret Left",
-          "section": "systems",
+          "section": "utility",
           "kind": "tractor",
           "size": 2,
           "minSize": 2,
@@ -93986,7 +94641,7 @@
         {
           "id": "hardpoint_mining_arm/hardpoint_mining_laser",
           "label": "Mining Laser",
-          "section": "weapons",
+          "section": "utility",
           "kind": "weaponMount",
           "size": 1,
           "minSize": 1,
@@ -94000,13 +94655,12 @@
                 "GunTurret"
               ]
             }
-          ],
-          "pilotWeapon": true
+          ]
         },
         {
           "id": "hardpoint_mining_arm/hardpoint_mining_laser/hardpoint_mining_laser",
           "label": "Mining Laser",
-          "section": "weapons",
+          "section": "utility",
           "kind": "weapon",
           "size": 1,
           "minSize": 1,
@@ -94021,8 +94675,7 @@
                 "Gun"
               ]
             }
-          ],
-          "pilotWeapon": true
+          ]
         },
         {
           "id": "hardpoint_shield_generator",
@@ -94326,7 +94979,7 @@
         {
           "id": "hardpoint_mining_arm/hardpoint_mining_laser",
           "label": "Mining Laser",
-          "section": "weapons",
+          "section": "utility",
           "kind": "weaponMount",
           "size": 1,
           "minSize": 1,
@@ -94340,13 +94993,12 @@
                 "GunTurret"
               ]
             }
-          ],
-          "pilotWeapon": true
+          ]
         },
         {
           "id": "hardpoint_mining_arm/hardpoint_mining_laser/hardpoint_mining_laser",
           "label": "Mining Laser",
-          "section": "weapons",
+          "section": "utility",
           "kind": "weapon",
           "size": 1,
           "minSize": 1,
@@ -94361,8 +95013,7 @@
                 "Gun"
               ]
             }
-          ],
-          "pilotWeapon": true
+          ]
         },
         {
           "id": "hardpoint_shield_generator",
@@ -94888,7 +95539,7 @@
         {
           "id": "Hardpoint_Weapon_Wing_Tip_S3_Right/hardpoint_weapon_s2",
           "label": "Weapon S2",
-          "section": "systems",
+          "section": "utility",
           "kind": "tractor",
           "size": 2,
           "minSize": 2,
@@ -94900,8 +95551,7 @@
               "subtypes": []
             }
           ],
-          "portTags": "MISC_Reliant_Base",
-          "pilotWeapon": true
+          "portTags": "MISC_Reliant_Base"
         },
         {
           "id": "hardpoint_left_wing_missile_launcher",
@@ -98819,6 +99469,15 @@
           "minSize": 4,
           "maxSize": 4,
           "defaultEntityClass": "mount_gimbal_s4",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "misc_starlancer"
         },
         {
@@ -98849,6 +99508,15 @@
           "minSize": 4,
           "maxSize": 4,
           "defaultEntityClass": "mount_gimbal_s4",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "misc_starlancer"
         },
         {
@@ -98900,6 +99568,15 @@
           "minSize": 4,
           "maxSize": 4,
           "defaultEntityClass": "mount_gimbal_s4",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "misc_starlancer"
         },
         {
@@ -98930,6 +99607,15 @@
           "minSize": 4,
           "maxSize": 4,
           "defaultEntityClass": "mount_gimbal_s4",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "misc_starlancer"
         },
         {
@@ -99676,6 +100362,15 @@
           "minSize": 4,
           "maxSize": 4,
           "defaultEntityClass": "mount_gimbal_s4",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "MISC_Starlancer"
         },
         {
@@ -99706,6 +100401,15 @@
           "minSize": 4,
           "maxSize": 4,
           "defaultEntityClass": "mount_gimbal_s4",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "MISC_Starlancer"
         },
         {
@@ -99757,6 +100461,15 @@
           "minSize": 4,
           "maxSize": 4,
           "defaultEntityClass": "mount_gimbal_s4",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "MISC_Starlancer"
         },
         {
@@ -99787,6 +100500,15 @@
           "minSize": 4,
           "maxSize": 4,
           "defaultEntityClass": "mount_gimbal_s4",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "MISC_Starlancer"
         },
         {
@@ -100270,9 +100992,9 @@
           "label": "Weapon Left",
           "section": "weapons",
           "kind": "weaponMount",
-          "size": 6,
-          "minSize": 6,
-          "maxSize": 6,
+          "size": 5,
+          "minSize": 5,
+          "maxSize": 5,
           "defaultEntityClass": "mount_gimbal_s5",
           "requiredTags": "$MISC_Starlancer_Weapon",
           "portTags": "MISC_Starlancer MISC_Starlancer_Weapon",
@@ -100283,7 +101005,8 @@
                 "NoseMounted"
               ]
             }
-          ]
+          ],
+          "locked": true
         },
         {
           "id": "hardpoint_turret_left/hardpoint_weapon_left/hardpoint_class_2",
@@ -100309,9 +101032,9 @@
           "label": "Weapon Right",
           "section": "weapons",
           "kind": "weaponMount",
-          "size": 6,
-          "minSize": 6,
-          "maxSize": 6,
+          "size": 5,
+          "minSize": 5,
+          "maxSize": 5,
           "defaultEntityClass": "mount_gimbal_s5",
           "requiredTags": "$MISC_Starlancer_Weapon",
           "portTags": "MISC_Starlancer MISC_Starlancer_Weapon",
@@ -100322,7 +101045,8 @@
                 "NoseMounted"
               ]
             }
-          ]
+          ],
+          "locked": true
         },
         {
           "id": "hardpoint_turret_left/hardpoint_weapon_right/hardpoint_class_2",
@@ -100353,6 +101077,12 @@
           "maxSize": 1,
           "defaultEntityClass": null,
           "locked": true,
+          "accepts": [
+            {
+              "type": "Misc",
+              "subtypes": []
+            }
+          ],
           "portTags": "MISC_Starlancer"
         },
         {
@@ -100380,9 +101110,9 @@
           "label": "Weapon Left",
           "section": "weapons",
           "kind": "weaponMount",
-          "size": 6,
-          "minSize": 6,
-          "maxSize": 6,
+          "size": 5,
+          "minSize": 5,
+          "maxSize": 5,
           "defaultEntityClass": "mount_gimbal_s5",
           "requiredTags": "$MISC_Starlancer_Weapon",
           "portTags": "MISC_Starlancer MISC_Starlancer_Weapon",
@@ -100393,7 +101123,8 @@
                 "NoseMounted"
               ]
             }
-          ]
+          ],
+          "locked": true
         },
         {
           "id": "hardpoint_turret_right/hardpoint_weapon_left/hardpoint_class_2",
@@ -100419,9 +101150,9 @@
           "label": "Weapon Right",
           "section": "weapons",
           "kind": "weaponMount",
-          "size": 6,
-          "minSize": 6,
-          "maxSize": 6,
+          "size": 5,
+          "minSize": 5,
+          "maxSize": 5,
           "defaultEntityClass": "mount_gimbal_s5",
           "requiredTags": "$MISC_Starlancer_Weapon",
           "portTags": "MISC_Starlancer MISC_Starlancer_Weapon",
@@ -100432,7 +101163,8 @@
                 "NoseMounted"
               ]
             }
-          ]
+          ],
+          "locked": true
         },
         {
           "id": "hardpoint_turret_right/hardpoint_weapon_right/hardpoint_class_2",
@@ -100463,6 +101195,12 @@
           "maxSize": 1,
           "defaultEntityClass": null,
           "locked": true,
+          "accepts": [
+            {
+              "type": "Misc",
+              "subtypes": []
+            }
+          ],
           "portTags": "MISC_Starlancer"
         },
         {
@@ -103122,7 +103860,7 @@
         {
           "id": "hardpoint_tractor",
           "label": "Tractor",
-          "section": "weapons",
+          "section": "utility",
           "kind": "weaponMount",
           "size": 2,
           "minSize": 2,
@@ -103143,7 +103881,7 @@
         {
           "id": "hardpoint_tractor/hardpoint_class_2",
           "label": "Class 2",
-          "section": "systems",
+          "section": "utility",
           "kind": "tractor",
           "size": 2,
           "minSize": 2,
@@ -118572,12 +119310,25 @@
         {
           "id": "hardpoint_turret_base_lower/hardpoint_weapon_left",
           "label": "Weapon Left",
-          "section": "systems",
+          "section": "utility",
           "kind": "tractor",
           "size": 2,
           "minSize": 2,
           "maxSize": 2,
           "defaultEntityClass": "grin_tractorbeam_s2",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "TractorBeam",
+              "subtypes": []
+            },
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "RSI_Constellation_Base"
         },
         {
@@ -122263,7 +123014,7 @@
         {
           "id": "hardpoint_remote_tractor_turret/hardpoint_remote_turret",
           "label": "Remote Turret",
-          "section": "weapons",
+          "section": "utility",
           "kind": "turret",
           "size": 2,
           "minSize": 2,
@@ -122282,7 +123033,7 @@
         {
           "id": "hardpoint_remote_tractor_turret/hardpoint_remote_turret/hardpoint_weapon",
           "label": "Weapon",
-          "section": "systems",
+          "section": "utility",
           "kind": "tractor",
           "size": 2,
           "minSize": 2,
@@ -126410,7 +127161,17 @@
           "minSize": 4,
           "maxSize": 4,
           "defaultEntityClass": "mrck_s4_rsi_polaris_turret",
-          "portTags": "RSI_Polaris_Base"
+          "locked": true,
+          "portTags": "RSI_Polaris_Base RSI_Polaris",
+          "requiredTags": "$RSI_Polaris",
+          "accepts": [
+            {
+              "type": "MissileLauncher",
+              "subtypes": [
+                "MissileRack"
+              ]
+            }
+          ]
         },
         {
           "id": "hardpoint_turret_remote_top/hardpoint_missile/missile_attach_01",
@@ -126670,6 +127431,14 @@
           "minSize": 3,
           "maxSize": 3,
           "defaultEntityClass": "mount_gimbal_s3",
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "RSI_Polaris_Base"
         },
         {
@@ -126700,6 +127469,14 @@
           "minSize": 3,
           "maxSize": 3,
           "defaultEntityClass": "mount_gimbal_s3",
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "RSI_Polaris_Base"
         },
         {
@@ -126730,6 +127507,14 @@
           "minSize": 3,
           "maxSize": 3,
           "defaultEntityClass": "mount_gimbal_s3",
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "RSI_Polaris_Base"
         },
         {
@@ -126760,6 +127545,14 @@
           "minSize": 3,
           "maxSize": 3,
           "defaultEntityClass": "mount_gimbal_s3",
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "RSI_Polaris_Base"
         },
         {
@@ -126810,6 +127603,15 @@
           "minSize": 3,
           "maxSize": 3,
           "defaultEntityClass": "mount_gimbal_s3_polaris",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "RSI_Polaris_Base"
         },
         {
@@ -126840,6 +127642,15 @@
           "minSize": 3,
           "maxSize": 3,
           "defaultEntityClass": "mount_gimbal_s3_polaris",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "RSI_Polaris_Base"
         },
         {
@@ -126870,6 +127681,15 @@
           "minSize": 3,
           "maxSize": 3,
           "defaultEntityClass": "mount_gimbal_s3_polaris",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "RSI_Polaris_Base"
         },
         {
@@ -126900,6 +127720,15 @@
           "minSize": 3,
           "maxSize": 3,
           "defaultEntityClass": "mount_gimbal_s3_polaris",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "RSI_Polaris_Base"
         },
         {
@@ -126950,6 +127779,15 @@
           "minSize": 3,
           "maxSize": 3,
           "defaultEntityClass": "mount_gimbal_s3_polaris",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "RSI_Polaris_Base"
         },
         {
@@ -126980,6 +127818,15 @@
           "minSize": 3,
           "maxSize": 3,
           "defaultEntityClass": "mount_gimbal_s3_polaris",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "RSI_Polaris_Base"
         },
         {
@@ -127010,6 +127857,15 @@
           "minSize": 3,
           "maxSize": 3,
           "defaultEntityClass": "mount_gimbal_s3_polaris",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "RSI_Polaris_Base"
         },
         {
@@ -127040,6 +127896,15 @@
           "minSize": 3,
           "maxSize": 3,
           "defaultEntityClass": "mount_gimbal_s3_polaris",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "RSI_Polaris_Base"
         },
         {
@@ -127090,6 +127955,15 @@
           "minSize": 4,
           "maxSize": 4,
           "defaultEntityClass": "mount_gimbal_s4_polaris",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "RSI_Polaris_Base"
         },
         {
@@ -127120,6 +127994,15 @@
           "minSize": 4,
           "maxSize": 4,
           "defaultEntityClass": "mount_gimbal_s4_polaris",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "RSI_Polaris_Base"
         },
         {
@@ -127150,6 +128033,15 @@
           "minSize": 4,
           "maxSize": 4,
           "defaultEntityClass": "mount_gimbal_s4_polaris",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "RSI_Polaris_Base"
         },
         {
@@ -127180,6 +128072,15 @@
           "minSize": 4,
           "maxSize": 4,
           "defaultEntityClass": "mount_gimbal_s4_polaris",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "RSI_Polaris_Base"
         },
         {
@@ -127230,6 +128131,15 @@
           "minSize": 4,
           "maxSize": 4,
           "defaultEntityClass": "mount_gimbal_s4_polaris",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "RSI_Polaris_Base"
         },
         {
@@ -127260,6 +128170,15 @@
           "minSize": 4,
           "maxSize": 4,
           "defaultEntityClass": "mount_gimbal_s4_polaris",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "RSI_Polaris_Base"
         },
         {
@@ -127290,6 +128209,15 @@
           "minSize": 4,
           "maxSize": 4,
           "defaultEntityClass": "mount_gimbal_s4_polaris",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "RSI_Polaris_Base"
         },
         {
@@ -127320,6 +128248,15 @@
           "minSize": 4,
           "maxSize": 4,
           "defaultEntityClass": "mount_gimbal_s4_polaris",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "RSI_Polaris_Base"
         },
         {
@@ -127371,7 +128308,17 @@
           "minSize": 6,
           "maxSize": 6,
           "defaultEntityClass": "mount_gimbal_s6_polaris",
-          "portTags": "RSI_Polaris_Base"
+          "locked": true,
+          "portTags": "RSI_Polaris_Base RSI_Polaris_Bespoke",
+          "requiredTags": "$RSI_Polaris_Bespoke",
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ]
         },
         {
           "id": "hardpoint_turret_lower_front/hardpoint_weapon_left/hardpoint_class_2",
@@ -127403,7 +128350,17 @@
           "minSize": 6,
           "maxSize": 6,
           "defaultEntityClass": "mount_gimbal_s6_polaris_right",
-          "portTags": "RSI_Polaris_Base"
+          "locked": true,
+          "portTags": "RSI_Polaris_Base RSI_Polaris_Bespoke",
+          "requiredTags": "$RSI_Polaris_Bespoke",
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ]
         },
         {
           "id": "hardpoint_turret_lower_front/hardpoint_weapon_right/hardpoint_class_2",
@@ -127466,7 +128423,7 @@
         {
           "id": "hardpoint_remote_turret_interior_tractor",
           "label": "Remote Turret Interior Tractor",
-          "section": "weapons",
+          "section": "utility",
           "kind": "weaponMount",
           "size": 4,
           "minSize": 4,
@@ -127487,12 +128444,19 @@
         {
           "id": "hardpoint_remote_turret_interior_tractor/turret_left",
           "label": "Turret Left",
-          "section": "systems",
+          "section": "utility",
           "kind": "tractor",
           "size": 2,
           "minSize": 2,
           "maxSize": 2,
           "defaultEntityClass": "grin_tractorbeam_s2",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "TractorBeam",
+              "subtypes": []
+            }
+          ],
           "portTags": "RSI_Polaris_Base"
         },
         {
@@ -127922,7 +128886,7 @@
         {
           "id": "hardpoint_salvage_arm_left",
           "label": "Salvage Arm Left",
-          "section": "weapons",
+          "section": "utility",
           "kind": "weaponMount",
           "size": 1,
           "minSize": 1,
@@ -127935,13 +128899,30 @@
               "subtypes": []
             }
           ],
-          "locked": true,
-          "pilotWeapon": true
+          "locked": true
+        },
+        {
+          "id": "hardpoint_salvage_arm_left/hardpoint_salvage_arm_head",
+          "label": "Salvage Arm Head",
+          "section": "utility",
+          "kind": "weaponMount",
+          "size": 2,
+          "minSize": 1,
+          "maxSize": 2,
+          "defaultEntityClass": "salvage_head_salvation",
+          "portTags": "RSI_Salvation salvageMount",
+          "requiredTags": "salvageMount",
+          "accepts": [
+            {
+              "type": "SalvageHead",
+              "subtypes": []
+            }
+          ]
         },
         {
           "id": "hardpoint_salvage_arm_right",
           "label": "Salvage Arm Right",
-          "section": "weapons",
+          "section": "utility",
           "kind": "weaponMount",
           "size": 1,
           "minSize": 1,
@@ -127954,8 +128935,25 @@
               "subtypes": []
             }
           ],
-          "locked": true,
-          "pilotWeapon": true
+          "locked": true
+        },
+        {
+          "id": "hardpoint_salvage_arm_right/hardpoint_salvage_arm_head",
+          "label": "Salvage Arm Head",
+          "section": "utility",
+          "kind": "weaponMount",
+          "size": 2,
+          "minSize": 1,
+          "maxSize": 2,
+          "defaultEntityClass": "salvage_head_salvation",
+          "portTags": "RSI_Salvation salvageMount",
+          "requiredTags": "salvageMount",
+          "accepts": [
+            {
+              "type": "SalvageHead",
+              "subtypes": []
+            }
+          ]
         }
       ]
     },
@@ -131772,7 +132770,7 @@
         {
           "id": "hardpoint_tractor_beam/hardpoint_tractor_beam_turret/hardpoint_tractor_beam_device",
           "label": "Tractor Beam Device",
-          "section": "systems",
+          "section": "utility",
           "kind": "tractor",
           "size": 2,
           "minSize": 2,
@@ -132678,7 +133676,16 @@
           "minSize": 6,
           "maxSize": 6,
           "defaultEntityClass": "mount_gimbal_s6_mauler",
-          "portTags": "ANVL_Carrack"
+          "locked": true,
+          "portTags": "ANVL_Carrack RSI_Polaris_Bespoke",
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ]
         },
         {
           "id": "hardpoint_turret_bottom_front_left/turret_left/hardpoint_class_2",
@@ -132729,7 +133736,16 @@
           "minSize": 6,
           "maxSize": 6,
           "defaultEntityClass": "mount_gimbal_s6_mauler",
-          "portTags": "ANVL_Carrack"
+          "locked": true,
+          "portTags": "ANVL_Carrack RSI_Polaris_Bespoke",
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ]
         },
         {
           "id": "hardpoint_turret_bottom_front_right/turret_left/hardpoint_class_2",
@@ -132780,7 +133796,16 @@
           "minSize": 6,
           "maxSize": 6,
           "defaultEntityClass": "mount_gimbal_s6_mauler",
-          "portTags": "ANVL_Carrack"
+          "locked": true,
+          "portTags": "ANVL_Carrack RSI_Polaris_Bespoke",
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ]
         },
         {
           "id": "hardpoint_turret_front_top_left/turret_left/hardpoint_class_2",
@@ -132831,7 +133856,16 @@
           "minSize": 6,
           "maxSize": 6,
           "defaultEntityClass": "mount_gimbal_s6_mauler",
-          "portTags": "ANVL_Carrack"
+          "locked": true,
+          "portTags": "ANVL_Carrack RSI_Polaris_Bespoke",
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ]
         },
         {
           "id": "hardpoint_turret_front_top_right/turret_left/hardpoint_class_2",
@@ -132882,6 +133916,15 @@
           "minSize": 9,
           "maxSize": 9,
           "defaultEntityClass": "mount_gimbal_s9_mauler",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "ANVL_Carrack"
         },
         {
@@ -132932,6 +133975,15 @@
           "minSize": 7,
           "maxSize": 7,
           "defaultEntityClass": "mount_gimbal_s7_mauler",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "ANVL_Carrack"
         },
         {
@@ -132962,6 +134014,15 @@
           "minSize": 7,
           "maxSize": 7,
           "defaultEntityClass": "mount_gimbal_s7_mauler",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "ANVL_Carrack"
         },
         {
@@ -133012,7 +134073,16 @@
           "minSize": 6,
           "maxSize": 6,
           "defaultEntityClass": "mount_gimbal_s6_mauler",
-          "portTags": "ANVL_Carrack"
+          "locked": true,
+          "portTags": "ANVL_Carrack RSI_Polaris_Bespoke",
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ]
         },
         {
           "id": "hardpoint_turret_top_rear_left/turret_left/hardpoint_class_2",
@@ -133063,7 +134133,16 @@
           "minSize": 6,
           "maxSize": 6,
           "defaultEntityClass": "mount_gimbal_s6_mauler",
-          "portTags": "ANVL_Carrack"
+          "locked": true,
+          "portTags": "ANVL_Carrack RSI_Polaris_Bespoke",
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ]
         },
         {
           "id": "hardpoint_turret_top_rear_right/turret_left/hardpoint_class_2",
@@ -133114,6 +134193,15 @@
           "minSize": 8,
           "maxSize": 8,
           "defaultEntityClass": "mount_gimbal_s8_mauler",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "ANVL_Carrack"
         },
         {
@@ -133165,6 +134253,15 @@
           "minSize": 8,
           "maxSize": 8,
           "defaultEntityClass": "mount_gimbal_s8_mauler",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "ANVL_Carrack"
         },
         {
@@ -133216,6 +134313,15 @@
           "minSize": 8,
           "maxSize": 8,
           "defaultEntityClass": "mount_gimbal_s8_mauler",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "ANVL_Carrack"
         },
         {
@@ -133267,6 +134373,15 @@
           "minSize": 8,
           "maxSize": 8,
           "defaultEntityClass": "mount_gimbal_s8_mauler",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "ANVL_Carrack"
         },
         {
@@ -133318,6 +134433,15 @@
           "minSize": 8,
           "maxSize": 8,
           "defaultEntityClass": "mount_gimbal_s8_mauler",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "ANVL_Carrack"
         },
         {
@@ -133369,6 +134493,15 @@
           "minSize": 8,
           "maxSize": 8,
           "defaultEntityClass": "mount_gimbal_s8_mauler",
+          "locked": true,
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
           "portTags": "ANVL_Carrack"
         },
         {
@@ -133420,7 +134553,16 @@
           "minSize": 6,
           "maxSize": 6,
           "defaultEntityClass": "mount_gimbal_s6_mauler",
-          "portTags": "ANVL_Carrack"
+          "locked": true,
+          "portTags": "ANVL_Carrack RSI_Polaris_Bespoke",
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ]
         },
         {
           "id": "hardpoint_turret_mid_top_left/turret_left/hardpoint_class_2",
@@ -133471,7 +134613,16 @@
           "minSize": 6,
           "maxSize": 6,
           "defaultEntityClass": "mount_gimbal_s6_mauler",
-          "portTags": "ANVL_Carrack"
+          "locked": true,
+          "portTags": "ANVL_Carrack RSI_Polaris_Bespoke",
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ]
         },
         {
           "id": "hardpoint_turret_mid_top_right/turret_left/hardpoint_class_2",
@@ -133522,7 +134673,16 @@
           "minSize": 6,
           "maxSize": 6,
           "defaultEntityClass": "mount_gimbal_s6_mauler",
-          "portTags": "ANVL_Carrack"
+          "locked": true,
+          "portTags": "ANVL_Carrack RSI_Polaris_Bespoke",
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ]
         },
         {
           "id": "hardpoint_turret_bottom_rear_right/turret_left/hardpoint_class_2",
@@ -133573,7 +134733,16 @@
           "minSize": 6,
           "maxSize": 6,
           "defaultEntityClass": "mount_gimbal_s6_mauler",
-          "portTags": "ANVL_Carrack"
+          "locked": true,
+          "portTags": "ANVL_Carrack RSI_Polaris_Bespoke",
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ]
         },
         {
           "id": "hardpoint_turret_bottom_rear_left/turret_left/hardpoint_class_2",

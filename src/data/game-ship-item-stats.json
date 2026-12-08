@@ -116,7 +116,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 0.485,
         "Weapon_RequestedAmmo": 5625,
         "Weapon_RegenCost": 200,
@@ -158,7 +158,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 3,
         "Weapon_RequestedAmmo": 3750,
         "Weapon_RegenCost": 375,
@@ -198,7 +198,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 1.98,
         "Weapon_RequestedAmmo": 3750,
         "Weapon_RegenCost": 60,
@@ -238,7 +238,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 1.74,
         "Weapon_RequestedAmmo": 5625,
         "Weapon_RegenCost": 55,
@@ -278,7 +278,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 0.75,
         "Weapon_RequestedAmmo": 16860,
         "Weapon_RegenCost": 168,
@@ -318,7 +318,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 3,
         "Weapon_RequestedAmmo": 5625,
         "Weapon_RegenCost": 450,
@@ -358,7 +358,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 3,
         "Weapon_RequestedAmmo": 5625,
         "Weapon_RegenCost": 450,
@@ -1416,7 +1416,7 @@
       "damageType": "Distortion",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 0.401,
         "Weapon_RequestedAmmo": 63600,
         "Weapon_RegenCost": 180,
@@ -7275,7 +7275,7 @@
         "Weapon_Pellets": 1,
         "Weapon_Overheat": 100,
         "Weapon_Cooling": 32.4,
-        "Weapon_OverheatFix": 0.986,
+        "Weapon_OverheatFix": 0.986,
         "Weapon_OverheatResume": 99,
         "Weapon_Ammo": 1641,
         "Weapon_Damage_Physical": 355,
@@ -7720,7 +7720,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 0.66,
         "Weapon_RequestedAmmo": 11250,
         "Weapon_RegenCost": 64.3,
@@ -7759,7 +7759,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 0.693,
         "Weapon_RequestedAmmo": 16875,
         "Weapon_RegenCost": 96.3,
@@ -7798,7 +7798,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 0.727,
         "Weapon_RequestedAmmo": 25200,
         "Weapon_RegenCost": 144.7,
@@ -12045,7 +12045,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 0.66,
         "Weapon_RequestedAmmo": 12932,
         "Weapon_RegenCost": 37,
@@ -12084,7 +12084,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 0.693,
         "Weapon_RequestedAmmo": 19390,
         "Weapon_RegenCost": 55.4,
@@ -12123,7 +12123,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 0.727,
         "Weapon_RequestedAmmo": 29120,
         "Weapon_RegenCost": 84,
@@ -12162,7 +12162,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 0.764,
         "Weapon_RequestedAmmo": 43680,
         "Weapon_RegenCost": 124.8,
@@ -12201,7 +12201,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 0.764,
         "Weapon_RequestedAmmo": 30000,
         "Weapon_RegenCost": 125,
@@ -12240,7 +12240,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 0.802,
         "Weapon_RequestedAmmo": 65485,
         "Weapon_RegenCost": 187.1,
@@ -12279,7 +12279,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 0.842,
         "Weapon_RequestedAmmo": 98262,
         "Weapon_RegenCost": 280.8,
@@ -12318,7 +12318,7 @@
       "damageType": "Distortion",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 0.5,
         "Weapon_RequestedAmmo": 6750,
         "Weapon_RegenCost": 27,
@@ -13054,7 +13054,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 0.25,
         "Weapon_RequestedAmmo": 27262.5,
         "Weapon_RegenCost": 72.7,
@@ -13163,6 +13163,38 @@
       "itemClass": "Military",
       "grade": "B",
       "uuid": "a7375ca6-be9c-4155-89fb-c507e866ff03"
+    },
+    {
+      "entityClass": "salvage_head_standard",
+      "displayName": "Baler Salvage Head",
+      "kind": "weapon",
+      "size": 2,
+      "manufacturer": null,
+      "weaponClass": "Gun",
+      "damageType": "Energy",
+      "stats": {
+        "Weapon_Ammo": 2147483647,
+        "Weapon_Damage_Physical": 0,
+        "Weapon_Damage_Energy": 21,
+        "Weapon_Damage_Distortion": 0,
+        "Weapon_Damage": 21,
+        "Weapon_Speed": 1200,
+        "Weapon_Range": 4800,
+        "Weapon_Penetration": 0,
+        "Health_Maxhealth": 5000,
+        "Power_Min": 1,
+        "Weapon_Em": 0,
+        "Signature_Em": 0,
+        "Signature_Ir": 0,
+        "Power_Segments": 1
+      },
+      "burstDps": 0,
+      "tags": "flightReady salvageMount",
+      "requiredTags": "salvageMount",
+      "attachType": "SalvageHead",
+      "attachSubType": "UNDEFINED",
+      "grade": "A",
+      "uuid": "f8aabcb1-83b9-4b08-8846-acc77082cd4d"
     },
     {
       "entityClass": "shld_yorm_s02_bamoty_scitem",
@@ -16427,7 +16459,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 0.25,
         "Weapon_RequestedAmmo": 12150,
         "Weapon_RegenCost": 32.4,
@@ -17439,7 +17471,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 0.726,
         "Weapon_RequestedAmmo": 8100,
         "Weapon_RegenCost": 21.6,
@@ -17478,7 +17510,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 0.726,
         "Weapon_RequestedAmmo": 8100,
         "Weapon_RegenCost": 21.6,
@@ -17517,7 +17549,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 70,
-        "Weapon_RegenPerSec": 7.43,
+        "Weapon_RegenPerSec": 7.43,
         "Weapon_RegenCooldown": 0.726,
         "Weapon_RequestedAmmo": 8100,
         "Weapon_RegenCost": 21.6,
@@ -17556,7 +17588,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 0.762,
         "Weapon_RequestedAmmo": 12150,
         "Weapon_RegenCost": 32.4,
@@ -17595,7 +17627,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 0.693,
         "Weapon_RequestedAmmo": 12150,
         "Weapon_RegenCost": 32.4,
@@ -17634,7 +17666,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 0.762,
         "Weapon_RequestedAmmo": 12150,
         "Weapon_RegenCost": 32.4,
@@ -17673,7 +17705,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 0.74,
         "Weapon_RequestedAmmo": 18187,
         "Weapon_RegenCost": 48.5,
@@ -17712,7 +17744,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 0.74,
         "Weapon_RequestedAmmo": 18187,
         "Weapon_RegenCost": 48.5,
@@ -17751,7 +17783,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 0.84,
         "Weapon_RequestedAmmo": 27262.5,
         "Weapon_RegenCost": 72.7,
@@ -17790,7 +17822,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 0.882,
         "Weapon_RequestedAmmo": 40912,
         "Weapon_RegenCost": 109.1,
@@ -17829,7 +17861,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 0.882,
         "Weapon_RequestedAmmo": 40912,
         "Weapon_RegenCost": 109.1,
@@ -17869,7 +17901,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 0.882,
         "Weapon_RequestedAmmo": 40912,
         "Weapon_RegenCost": 109.1,
@@ -17907,7 +17939,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 0.926,
         "Weapon_RequestedAmmo": 61387,
         "Weapon_RegenCost": 163.7,
@@ -17946,7 +17978,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 70,
-        "Weapon_RegenPerSec": 7.43,
+        "Weapon_RegenPerSec": 7.43,
         "Weapon_RegenCooldown": 0.726,
         "Weapon_RequestedAmmo": 8100,
         "Weapon_RegenCost": 21.6,
@@ -18530,7 +18562,7 @@
       "damageType": "Distortion",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 0.421,
         "Weapon_RequestedAmmo": 63600,
         "Weapon_RegenCost": 265,
@@ -25505,7 +25537,7 @@
         "Weapon_Pellets": 1,
         "Weapon_Overheat": 100,
         "Weapon_Cooling": 20,
-        "Weapon_OverheatFix": 6,
+        "Weapon_OverheatFix": 6,
         "Weapon_OverheatResume": 99,
         "Weapon_Ammo": 3500,
         "Weapon_Damage_Physical": 14,
@@ -25780,7 +25812,7 @@
         "Weapon_Pellets": 1,
         "Weapon_Overheat": 100,
         "Weapon_Cooling": 2,
-        "Weapon_OverheatFix": 5,
+        "Weapon_OverheatFix": 5,
         "Weapon_OverheatResume": 90,
         "Weapon_Ammo": 1500,
         "Weapon_Damage_Physical": 144160,
@@ -25951,7 +25983,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 0.33,
         "Weapon_RequestedAmmo": 11200,
         "Weapon_RegenCost": 70,
@@ -25990,7 +26022,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 0.346,
         "Weapon_RequestedAmmo": 17600,
         "Weapon_RegenCost": 110,
@@ -26029,7 +26061,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 0.364,
         "Weapon_RequestedAmmo": 24800,
         "Weapon_RegenCost": 155,
@@ -26120,7 +26152,7 @@
       "damageType": "Distortion",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 0.75,
         "Weapon_RequestedAmmo": 4500,
         "Weapon_RegenCost": 25.7,
@@ -26161,7 +26193,7 @@
       "damageType": "Distortion",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 0.75,
         "Weapon_RequestedAmmo": 6737,
         "Weapon_RegenCost": 38.5,
@@ -26202,7 +26234,7 @@
       "damageType": "Distortion",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 0.75,
         "Weapon_RequestedAmmo": 10132,
         "Weapon_RegenCost": 57.9,
@@ -27308,7 +27340,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 225,
-        "Weapon_RegenPerSec": 2787,
+        "Weapon_RegenPerSec": 2787,
         "Weapon_RegenCooldown": 0.25,
         "Weapon_RequestedAmmo": 27262.5,
         "Weapon_RegenCost": 72.7,
@@ -28857,7 +28889,7 @@
       "damageType": "Distortion",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 1.39,
         "Weapon_RequestedAmmo": 6750,
         "Weapon_RegenCost": 90,
@@ -29053,7 +29085,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 60,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 5,
         "Weapon_RequestedAmmo": 10200,
         "Weapon_RegenCost": 43,
@@ -29089,7 +29121,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 60,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 5,
         "Weapon_RequestedAmmo": 10200,
         "Weapon_RegenCost": 43,
@@ -29486,7 +29518,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 1.6,
         "Weapon_RequestedAmmo": 7600,
         "Weapon_RegenCost": 52.3,
@@ -29525,7 +29557,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 1.68,
         "Weapon_RequestedAmmo": 11425,
         "Weapon_RegenCost": 78.6,
@@ -29564,7 +29596,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 1.76,
         "Weapon_RequestedAmmo": 17100,
         "Weapon_RegenCost": 117.6,
@@ -33269,7 +33301,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 1.24,
         "Weapon_RequestedAmmo": 331625,
         "Weapon_RegenCost": 947.5,
@@ -33308,7 +33340,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 1.24,
         "Weapon_RequestedAmmo": 331625,
         "Weapon_RegenCost": 947.5,
@@ -33347,7 +33379,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 1.24,
         "Weapon_RequestedAmmo": 331625,
         "Weapon_RegenCost": 947.5,
@@ -33386,7 +33418,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 0.762,
         "Weapon_RequestedAmmo": 19390,
         "Weapon_RegenCost": 55.4,
@@ -39542,7 +39574,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 1.21,
         "Weapon_RequestedAmmo": 7600,
         "Weapon_RegenCost": 52.3,
@@ -39581,7 +39613,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 1.27,
         "Weapon_RequestedAmmo": 11425,
         "Weapon_RegenCost": 78.6,
@@ -39620,7 +39652,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 1.33,
         "Weapon_RequestedAmmo": 17100,
         "Weapon_RegenCost": 117.6,
@@ -39659,7 +39691,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 1.4,
         "Weapon_RequestedAmmo": 25650,
         "Weapon_RegenCost": 176.5,
@@ -39698,7 +39730,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 1.47,
         "Weapon_RequestedAmmo": 38375,
         "Weapon_RegenCost": 264,
@@ -39737,7 +39769,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 1.54,
         "Weapon_RequestedAmmo": 57737.5,
         "Weapon_RegenCost": 397,
@@ -39890,7 +39922,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 0.605,
         "Weapon_RequestedAmmo": 12150,
         "Weapon_RegenCost": 32.4,
@@ -40004,7 +40036,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 0.75,
         "Weapon_RequestedAmmo": 11200,
         "Weapon_RegenCost": 112,
@@ -40043,7 +40075,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 0.75,
         "Weapon_RequestedAmmo": 11200,
         "Weapon_RegenCost": 112,
@@ -40082,7 +40114,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 0.75,
         "Weapon_RequestedAmmo": 11200,
         "Weapon_RegenCost": 112,
@@ -40121,7 +40153,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 0.75,
         "Weapon_RequestedAmmo": 16887,
         "Weapon_RegenCost": 168,
@@ -40160,7 +40192,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 0.75,
         "Weapon_RequestedAmmo": 16887,
         "Weapon_RegenCost": 168,
@@ -40199,7 +40231,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 0.75,
         "Weapon_RequestedAmmo": 16887,
         "Weapon_RegenCost": 168,
@@ -40292,7 +40324,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 1.33,
         "Weapon_RequestedAmmo": 25320,
         "Weapon_RegenCost": 253,
@@ -40331,7 +40363,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 1.33,
         "Weapon_RequestedAmmo": 25320,
         "Weapon_RegenCost": 253,
@@ -40370,7 +40402,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 1.33,
         "Weapon_RequestedAmmo": 25320,
         "Weapon_RegenCost": 253,
@@ -40409,7 +40441,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 1.4,
         "Weapon_RequestedAmmo": 37980,
         "Weapon_RegenCost": 379,
@@ -40448,7 +40480,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 1.47,
         "Weapon_RequestedAmmo": 56900,
         "Weapon_RegenCost": 569,
@@ -40487,7 +40519,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 1.54,
         "Weapon_RequestedAmmo": 85750,
         "Weapon_RegenCost": 854,
@@ -40526,7 +40558,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 1.54,
         "Weapon_RequestedAmmo": 85750,
         "Weapon_RegenCost": 854,
@@ -40565,7 +40597,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 1.54,
         "Weapon_RequestedAmmo": 85750,
         "Weapon_RegenCost": 854,
@@ -40611,7 +40643,7 @@
         "Weapon_Pellets": 1,
         "Weapon_Overheat": 100,
         "Weapon_Cooling": 23.9,
-        "Weapon_OverheatFix": 4.73,
+        "Weapon_OverheatFix": 4.73,
         "Weapon_OverheatResume": 99,
         "Weapon_Ammo": 276,
         "Weapon_Damage_Physical": 2306.34,
@@ -40647,7 +40679,7 @@
         "Weapon_HeatPerShot": 17500,
         "Weapon_Overheat": 100,
         "Weapon_Cooling": 23.9,
-        "Weapon_OverheatFix": 4.73,
+        "Weapon_OverheatFix": 4.73,
         "Weapon_OverheatResume": 99,
         "Weapon_Ammo": 276,
         "Health_Maxhealth": 6750,
@@ -40675,7 +40707,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 1.62,
         "Weapon_RequestedAmmo": 128130,
         "Weapon_RegenCost": 1281,
@@ -40714,7 +40746,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 1.62,
         "Weapon_RequestedAmmo": 128130,
         "Weapon_RegenCost": 1281,
@@ -40754,7 +40786,7 @@
       "damageType": null,
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 1.62,
         "Weapon_RequestedAmmo": 128130,
         "Weapon_RegenCost": 1281,
@@ -40794,7 +40826,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 1.62,
         "Weapon_RequestedAmmo": 128130,
         "Weapon_RegenCost": 1281,
@@ -40833,7 +40865,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 1.7,
         "Weapon_RequestedAmmo": 192200,
         "Weapon_RegenCost": 1922,
@@ -40872,7 +40904,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 1.79,
         "Weapon_RequestedAmmo": 288300,
         "Weapon_RegenCost": 2883,
@@ -40916,7 +40948,7 @@
         "Weapon_Pellets": 1,
         "Weapon_Overheat": 100,
         "Weapon_Cooling": 17.2,
-        "Weapon_OverheatFix": 8.69,
+        "Weapon_OverheatFix": 8.69,
         "Weapon_OverheatResume": 99,
         "Weapon_Ammo": 21,
         "Weapon_Damage_Physical": 200000,
@@ -51155,7 +51187,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 1.52,
         "Weapon_RequestedAmmo": 16850,
         "Weapon_RegenCost": 168,
@@ -51406,7 +51438,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 0.726,
         "Weapon_RequestedAmmo": 10550,
         "Weapon_RegenCost": 31.6,
@@ -51445,7 +51477,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 0.762,
         "Weapon_RequestedAmmo": 15825,
         "Weapon_RegenCost": 47.5,
@@ -51484,7 +51516,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 0.8,
         "Weapon_RequestedAmmo": 23750,
         "Weapon_RegenCost": 71.25,
@@ -51594,7 +51626,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 0.5,
         "Weapon_RequestedAmmo": 9000,
         "Weapon_RegenCost": 90,
@@ -51633,7 +51665,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 0.381,
         "Weapon_RequestedAmmo": 13500,
         "Weapon_RegenCost": 135,
@@ -51672,7 +51704,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 0.4,
         "Weapon_RequestedAmmo": 20250,
         "Weapon_RegenCost": 202,
@@ -52262,7 +52294,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 0.5,
         "Weapon_RequestedAmmo": 9000,
         "Weapon_RegenCost": 90,
@@ -52301,7 +52333,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 0.5,
         "Weapon_RequestedAmmo": 20200,
         "Weapon_RegenCost": 202,
@@ -52340,7 +52372,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 0.5,
         "Weapon_RequestedAmmo": 13500,
         "Weapon_RegenCost": 135,
@@ -52379,7 +52411,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 0.5,
         "Weapon_RequestedAmmo": 30300,
         "Weapon_RegenCost": 303,
@@ -52418,7 +52450,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 0.5,
         "Weapon_RequestedAmmo": 45500,
         "Weapon_RegenCost": 455,
@@ -52457,7 +52489,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 0.5,
         "Weapon_RequestedAmmo": 68300,
         "Weapon_RegenCost": 683,
@@ -53942,7 +53974,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 60,
-        "Weapon_RegenPerSec": 1947,
+        "Weapon_RegenPerSec": 1947,
         "Weapon_RegenCooldown": 0.364,
         "Weapon_RequestedAmmo": 100,
         "Weapon_RegenCost": 1,
@@ -53981,7 +54013,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 0.364,
         "Weapon_RequestedAmmo": 15400,
         "Weapon_RegenCost": 440,
@@ -54187,7 +54219,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 1.76,
         "Weapon_RequestedAmmo": 20250,
         "Weapon_RegenCost": 202,
@@ -55256,7 +55288,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 0.8,
         "Weapon_RequestedAmmo": 29120,
         "Weapon_RegenCost": 84,
@@ -61783,7 +61815,7 @@
       "damageType": "Distortion",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 0.382,
         "Weapon_RequestedAmmo": 28800,
         "Weapon_RegenCost": 120,
@@ -61811,6 +61843,38 @@
       "attachSubType": "Gun",
       "grade": "A",
       "uuid": "76706adf-4687-4a7a-aaf1-c44af0a5d2ca"
+    },
+    {
+      "entityClass": "salvage_head_salvation",
+      "displayName": "Salvation Salvage Head",
+      "kind": "weapon",
+      "size": 2,
+      "manufacturer": null,
+      "weaponClass": "Gun",
+      "damageType": "Energy",
+      "stats": {
+        "Weapon_Ammo": 2147483647,
+        "Weapon_Damage_Physical": 0,
+        "Weapon_Damage_Energy": 21,
+        "Weapon_Damage_Distortion": 0,
+        "Weapon_Damage": 21,
+        "Weapon_Speed": 1200,
+        "Weapon_Range": 4800,
+        "Weapon_Penetration": 0,
+        "Health_Maxhealth": 5000,
+        "Power_Min": 1,
+        "Weapon_Em": 0,
+        "Signature_Em": 0,
+        "Signature_Ir": 0,
+        "Power_Segments": 1
+      },
+      "burstDps": 0,
+      "tags": "flightReady salvageMount",
+      "requiredTags": "salvageMount",
+      "attachType": "SalvageHead",
+      "attachSubType": "UNDEFINED",
+      "grade": "A",
+      "uuid": "f11efdf3-d564-4122-be35-6d00be27ac9a"
     },
     {
       "entityClass": "mrai_pulse_mount_gimbal_s2",
@@ -62791,7 +62855,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 1.94,
         "Weapon_RequestedAmmo": 128130,
         "Weapon_RegenCost": 1200,
@@ -62830,7 +62894,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 1.94,
         "Weapon_RequestedAmmo": 128130,
         "Weapon_RegenCost": 1200,
@@ -63310,7 +63374,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 1.65,
         "Weapon_RequestedAmmo": 1000,
         "Weapon_RegenCost": 300,
@@ -63351,7 +63415,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 1.73,
         "Weapon_RequestedAmmo": 1300,
         "Weapon_RegenCost": 400,
@@ -63392,7 +63456,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 1.82,
         "Weapon_RequestedAmmo": 1600,
         "Weapon_RegenCost": 500,
@@ -63544,7 +63608,7 @@
         "Weapon_Pellets": 1,
         "Weapon_Overheat": 100,
         "Weapon_Cooling": 24.5,
-        "Weapon_OverheatFix": 4.29,
+        "Weapon_OverheatFix": 4.29,
         "Weapon_OverheatResume": 99,
         "Weapon_Ammo": 105,
         "Weapon_Damage_Physical": 225,
@@ -63584,7 +63648,7 @@
         "Weapon_Pellets": 1,
         "Weapon_Overheat": 100,
         "Weapon_Cooling": 23.3,
-        "Weapon_OverheatFix": 4.63,
+        "Weapon_OverheatFix": 4.63,
         "Weapon_OverheatResume": 99,
         "Weapon_Ammo": 105,
         "Weapon_Damage_Physical": 525,
@@ -63624,7 +63688,7 @@
         "Weapon_Pellets": 1,
         "Weapon_Overheat": 100,
         "Weapon_Cooling": 22.2,
-        "Weapon_OverheatFix": 5,
+        "Weapon_OverheatFix": 5,
         "Weapon_OverheatResume": 99,
         "Weapon_Ammo": 102,
         "Weapon_Damage_Physical": 1125,
@@ -63732,7 +63796,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 65,
-        "Weapon_RegenPerSec": 20,
+        "Weapon_RegenPerSec": 20,
         "Weapon_RegenCooldown": 0.25,
         "Weapon_RequestedAmmo": 12150,
         "Weapon_RegenCost": 32.4,
@@ -66304,7 +66368,7 @@
         "Weapon_Pellets": 1,
         "Weapon_Overheat": 100,
         "Weapon_Cooling": 28,
-        "Weapon_OverheatFix": 6.71,
+        "Weapon_OverheatFix": 6.71,
         "Weapon_OverheatResume": 99,
         "Weapon_Ammo": 84,
         "Weapon_Damage_Physical": 525,
@@ -66447,7 +66511,7 @@
       "damageType": "Distortion",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 1.6,
         "Weapon_RequestedAmmo": 4500,
         "Weapon_RegenCost": 90,
@@ -66486,7 +66550,7 @@
       "damageType": "Distortion",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 1.68,
         "Weapon_RequestedAmmo": 6750,
         "Weapon_RegenCost": 135,
@@ -66525,7 +66589,7 @@
       "damageType": "Distortion",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 1.76,
         "Weapon_RequestedAmmo": 10140,
         "Weapon_RegenCost": 202.8,
@@ -66799,13 +66863,13 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 60,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 5,
         "Weapon_RequestedAmmo": 10200,
         "Weapon_RegenCost": 43,
         "Weapon_Overheat": 100,
         "Weapon_Cooling": 5.5,
-        "Weapon_OverheatFix": 3.5,
+        "Weapon_OverheatFix": 3.5,
         "Weapon_OverheatResume": 80,
         "Weapon_Ammo": 100,
         "Weapon_Speed": 1220,
@@ -67889,7 +67953,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 0.952,
         "Weapon_RequestedAmmo": 10450,
         "Weapon_RegenCost": 19,
@@ -68424,7 +68488,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 0.25,
         "Weapon_RequestedAmmo": 18187,
         "Weapon_RegenCost": 48.5,
@@ -69497,7 +69561,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 225,
-        "Weapon_RegenPerSec": 537,
+        "Weapon_RegenPerSec": 537,
         "Weapon_RegenCooldown": 3,
         "Weapon_RequestedAmmo": 100,
         "Weapon_RegenCost": 1,
@@ -69532,7 +69596,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 225,
-        "Weapon_RegenPerSec": 537,
+        "Weapon_RegenPerSec": 537,
         "Weapon_RegenCooldown": 3,
         "Weapon_RequestedAmmo": 100,
         "Weapon_RegenCost": 1,
@@ -69571,7 +69635,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 225,
-        "Weapon_RegenPerSec": 45,
+        "Weapon_RegenPerSec": 45,
         "Weapon_RegenCooldown": 3,
         "Weapon_RequestedAmmo": 100,
         "Weapon_RegenCost": 1,
@@ -69606,7 +69670,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 225,
-        "Weapon_RegenPerSec": 537,
+        "Weapon_RegenPerSec": 537,
         "Weapon_RegenCooldown": 3,
         "Weapon_RequestedAmmo": 100,
         "Weapon_RegenCost": 1,
@@ -69645,7 +69709,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 225,
-        "Weapon_RegenPerSec": 2787,
+        "Weapon_RegenPerSec": 2787,
         "Weapon_RegenCooldown": 3,
         "Weapon_RequestedAmmo": 100,
         "Weapon_RegenCost": 1,
@@ -71950,7 +72014,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 225,
-        "Weapon_RegenPerSec": 537,
+        "Weapon_RegenPerSec": 537,
         "Weapon_RegenCooldown": 3,
         "Weapon_RequestedAmmo": 100,
         "Weapon_RegenCost": 1,
@@ -72085,7 +72149,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 1,
         "Weapon_RequestedAmmo": 3750,
         "Weapon_RegenCost": 60,
@@ -72124,7 +72188,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 25,
-        "Weapon_RegenPerSec": 3,
+        "Weapon_RegenPerSec": 3,
         "Weapon_RegenCooldown": 3,
         "Weapon_RequestedAmmo": 5625,
         "Weapon_RegenCost": 450,
@@ -72791,7 +72855,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 0.25,
         "Weapon_RequestedAmmo": 100,
         "Weapon_RegenCost": 1,
@@ -73263,7 +73327,7 @@
       "damageType": "Energy",
       "stats": {
         "Weapon_CapacitorShots": 75,
-        "Weapon_RegenPerSec": 15,
+        "Weapon_RegenPerSec": 15,
         "Weapon_RegenCooldown": 0.667,
         "Weapon_RequestedAmmo": 15187,
         "Weapon_RegenCost": 40.5,

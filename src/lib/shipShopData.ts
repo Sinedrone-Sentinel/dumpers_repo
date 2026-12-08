@@ -126,13 +126,13 @@ export const SHIP_SHOP_BUILD_COUNT = 4
 export const SHIP_SECTIONS = [
   { id: 'weapons', label: 'Weapons' },
   { id: 'missiles', label: 'Missiles' },
+  { id: 'utility', label: 'Utility' },
   { id: 'shields', label: 'Shields' },
   { id: 'power', label: 'Power Plants' },
   { id: 'coolers', label: 'Coolers' },
   { id: 'quantum', label: 'Quantum Drives' },
   { id: 'flight', label: 'Flight Blades' },
   { id: 'radar', label: 'Radar' },
-  { id: 'tractor', label: 'Tractor Beams' },
   { id: 'interdiction', label: 'Interdiction' },
   { id: 'emp', label: 'EMP' },
   { id: 'modules', label: 'Modules' },
@@ -147,7 +147,6 @@ const SECTION_KIND: Record<string, string> = {
   quantum: 'quantum',
   flight: 'flight',
   radar: 'radar',
-  tractor: 'tractor',
   interdiction: 'qed',
   emp: 'emp',
   modules: 'module',
@@ -251,9 +250,22 @@ function slotFromModuleMount(ship: GameShip, parentId: string, mount: MissileMou
 }
 
 function shipGunPort(port: ShipPort): boolean {
+  if (utilityPort(port)) return false
   const accepts = port.accepts || []
   if (accepts.length > 0 && accepts.every((rule) => rule.type.toLowerCase() === 'usable')) return false
   return port.kind === 'turret' || port.kind === 'weaponMount' || port.kind === 'weapon' || effectivePortKind(port) === 'weaponMount'
+}
+
+/** Mining heads, salvage heads and arms, and ship tractor beams. */
+export function utilityPort(port: ShipPort): boolean {
+  if (port.section === 'utility' || port.kind === 'tractor') return true
+  const id = port.id.toLowerCase()
+  if (/mining|salvage|tractor/.test(id) && !/relay|controller/.test(id)) return true
+  const types = (port.accepts || []).map((rule) => rule.type.toLowerCase())
+  if (types.some((type) => type === 'weaponmining' || type === 'salvagehead' || type === 'tractorbeam')) return true
+  const tags = `${port.portTags || ''} ${port.requiredTags || ''}`.toLowerCase()
+  if (types.includes('toolarm') && /salvage|mining/.test(`${id} ${tags}`)) return true
+  return false
 }
 
 function resolveWeaponPorts(ship: GameShip, fitted?: Record<string, FittedPart>): ShipPort[] {
@@ -1654,9 +1666,13 @@ export function portForPicker(ship: GameShip, fitted: Record<string, FittedPart>
 }
 
 export function portsForSection(ship: GameShip, sectionId: string, fitted?: Record<string, FittedPart>): ShipPort[] {
-  const rows = sectionId === 'missiles'
-    ? ship.ports.filter((port) => port.kind === 'missileRack' || port.kind === 'torpedo')
-    : ship.ports.filter((port) => port.kind === SECTION_KIND[sectionId])
+  const rows = sectionId === 'utility'
+    ? ship.ports.filter(utilityPort)
+    : sectionId === 'weapons'
+      ? ship.ports.filter((port) => port.kind === 'weapon' && !utilityPort(port))
+      : sectionId === 'missiles'
+        ? ship.ports.filter((port) => port.kind === 'missileRack' || port.kind === 'torpedo')
+        : ship.ports.filter((port) => port.kind === SECTION_KIND[sectionId])
   const withModules = sectionId === 'missiles' && fitted ? [...rows, ...moduleRackPorts(ship, fitted)] : rows
   if (!fitted) return withModules
   return withModules.filter((port) => childAllowed(ship, fitted, port.id))
