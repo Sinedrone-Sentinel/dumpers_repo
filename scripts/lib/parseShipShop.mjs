@@ -30,6 +30,7 @@ const INDEX_DIRS = [
   'entities/scitem/ships/quantumenforcementdevice',
   'entities/scitem/ships/module',
   'entities/scitem/ships/cargogrid',
+  'entities/scitem/ships/utility/salvage/salvagehead',
 ]
 
 function readJson(path) {
@@ -136,6 +137,12 @@ function kindFromPortDef(def) {
     return { section: 'weapons', kind: 'weaponMount' }
   }
   if (has('turret')) return { section: 'weapons', kind: 'weaponMount' }
+  if (has('weaponmining')) return { section: 'utility', kind: 'weapon' }
+  if (has('tractorbeam')) return { section: 'utility', kind: 'tractor' }
+  if (has('salvagehead')) return { section: 'utility', kind: 'weapon' }
+  if (has('toolarm') && /salvage|mining/i.test(`${def.portTags || ''} ${def.requiredTags || ''} ${def.name || ''}`)) {
+    return { section: 'utility', kind: 'weaponMount' }
+  }
   if (has('weapongun')) return { section: 'weapons', kind: 'weapon' }
   if (has('emp')) return { section: 'emp', kind: 'emp' }
   if (has('module')) return { section: 'modules', kind: 'module' }
@@ -209,6 +216,7 @@ function kindForItem(filePath, entityKey) {
   if (id.includes('/lifesupport/')) return 'life'
   if (id.includes('/quantumenforcementdevice/') || /(?:^|_)(?:qed|qdmp)_/.test(entityKey.toLowerCase())) return 'qed'
   if (/tractorbeam/.test(entityKey.toLowerCase())) return 'tractor'
+  if (id.includes('/salvagehead/')) return 'weapon'
   if (id.includes('/weapons/emp/') || /(?:^|_)emp_device/.test(entityKey.toLowerCase())) return 'emp'
   if (id.includes('/ships/module/')) return 'module'
   if (id.includes('/weapons/') && !id.includes('/missiles/')) return 'weapon'
@@ -255,7 +263,16 @@ function classifyPort(name, entityKey, itemKind) {
   if (n.includes('controller_flight')) return { section: 'systems', kind: 'flight' }
   if (n.includes('controller')) return null
   if (itemKind === 'emp' || /(?:^|_)emp_device(?:_|$)/.test(e)) return { section: 'emp', kind: 'emp' }
-  if (e.includes('tractorbeam')) return { section: 'systems', kind: 'tractor' }
+  if (itemKind === 'tractor' || e.includes('tractorbeam') || (n.includes('tractor') && !n.includes('relay'))) {
+    return { section: 'utility', kind: 'tractor' }
+  }
+  if (/mining_laser|hardpoint_weapon_mining|hardpoint_mining_laser|weaponmining/.test(`${n} ${e}`)) {
+    const mount = itemKind === 'weaponMount' || itemKind === 'turret'
+    return { section: 'utility', kind: mount ? itemKind : 'weapon' }
+  }
+  if (/salvage/.test(`${n} ${e}`) && /head|arm|hardpoint_salvage/.test(`${n} ${e}`)) {
+    return { section: 'utility', kind: n.includes('arm') ? 'weaponMount' : 'weapon' }
+  }
   if (n === 'hardpoint_qed' || e.includes('qed_') || e.includes('qdmp_')) return { section: 'systems', kind: 'qed' }
   if (n.includes('missilerack') || e.includes('mrck_') || e.includes('missilerack') || e.includes('bmbrck_') || itemKind === 'missileRack' || n.includes('bombrack') || n.includes('bomb_system') || n.includes('bomb_rack')) {
     return { section: 'missiles', kind: 'missileRack' }
@@ -284,6 +301,22 @@ function classifyPort(name, entityKey, itemKind) {
   if (n.includes('lifesupport') || n.includes('life_support')) return { section: 'systems', kind: 'life' }
   if (n.includes('torpedo')) return { section: 'missiles', kind: 'torpedo' }
   return null
+}
+
+/** Mining heads, salvage heads and arms, and ship tractor beams. */
+function markUtilityPort(port) {
+  if (!port) return
+  const id = `${port.id || ''} ${port.label || ''}`.toLowerCase()
+  const stock = String(port.defaultEntityClass || '').toLowerCase()
+  const tags = `${port.portTags || ''} ${port.requiredTags || ''}`.toLowerCase()
+  const types = (port.accepts || []).map((entry) => String(entry.type || '').toLowerCase())
+  const utilityType = types.some((type) => type === 'weaponmining' || type === 'salvagehead' || type === 'tractorbeam')
+  const utilityTool = types.includes('toolarm') && /salvage|mining/.test(`${id} ${tags}`)
+  const utilityName = /mining|salvage|tractor/.test(id) && !/relay|controller/.test(id)
+  const utilityItem = port.kind === 'tractor' || /mining_laser|tractorbeam|salvage_head|salvagehead/.test(stock)
+  if (!(utilityType || utilityTool || utilityName || utilityItem || port.section === 'utility')) return
+  port.section = 'utility'
+  delete port.pilotWeapon
 }
 
 function classAndGrade(description, gradeNumber) {
@@ -1040,12 +1073,7 @@ export function parseShipShop({ extractedRoot, localization }) {
 
   for (const dir of INDEX_DIRS) walkFiles(join(records, dir)).forEach(remember)
   walkFiles(join(records, 'ammoparams')).forEach(remember)
-  for (const filePath of walkFiles(join(records, 'entities/scitem/ships/turret'))) {
-    const json = readJson(filePath)
-    const def = attachDef(json)
-    const sub = String(def?.SubType || '').toLowerCase()
-    if (sub === 'pdcturret' && Number(def?.Size) === 2) remember(filePath)
-  }
+  walkFiles(join(records, 'entities/scitem/ships/turret')).forEach(remember)
 
   function loadKey(key) {
     if (!key) return null
@@ -1315,6 +1343,7 @@ export function parseShipShop({ extractedRoot, localization }) {
       if (shipPortTags) {
         shaped.portTags = `${shipPortTags} ${shaped.portTags || ''}`.trim()
       }
+      markUtilityPort(shaped)
       if (shaped) ports.push(shaped)
     }
 
@@ -1325,11 +1354,11 @@ export function parseShipShop({ extractedRoot, localization }) {
       delete port.pilotWeapon
     }
     for (const port of ports) {
-      if (port.crewTurret || port.pilotWeapon) continue
+      if (port.section === 'utility' || port.crewTurret || port.pilotWeapon) continue
       if (port.kind === 'weapon' || port.kind === 'weaponMount') port.pilotWeapon = true
     }
     for (const port of ports) {
-      if (port.pilotWeapon || port.crewTurret) continue
+      if (port.section === 'utility' || port.pilotWeapon || port.crewTurret) continue
       if (ports.some((parent) => parent.pilotWeapon && port.id.startsWith(`${parent.id}/`))) port.pilotWeapon = true
     }
     for (const port of ports) delete port.crewTurret
