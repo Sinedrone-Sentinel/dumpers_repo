@@ -2,7 +2,7 @@
 
 Deploy notes for operators (including the official site at [dumpers-repo.com](https://dumpers-repo.com)).
 
-Source is **Apache-2.0** ([LICENSE](../LICENSE)). Forks/self-hosts must **rebrand** ([TRADEMARK.md](../TRADEMARK.md)) and must **not** redistribute the DFP engine ([LICENSE.DFP](../LICENSE.DFP)).
+Source is **Apache-2.0** ([LICENSE](../LICENSE)). Forks/self-hosts must **rebrand** ([TRADEMARK.md](../TRADEMARK.md)) and must **not** redistribute the DFP engine ([DFP.LIC](../DFP.LIC)).
 
 ## Prerequisites
 

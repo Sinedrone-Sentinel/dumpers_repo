@@ -15,6 +15,6 @@ rights. See TRADEMARK.md. The official public site is dumpers-repo.com.
 Dumper's Fair-Value Price (DFP)
 -------------------------------
 DFP engine files (including public/dfp-engine.js and public/dfp-version.json)
-and the DFP formula are proprietary and licensed under LICENSE.DFP, not
+and the DFP formula are proprietary and licensed under DFP.LIC, not
 Apache-2.0. Do not rehost or redistribute those artifacts outside the
 official deployment.
