@@ -25,7 +25,7 @@ Badge / viewer: `https://scorecard.dev/viewer/?uri=github.com/Sinedrone-Sentinel
 
 Dependabot: [`.github/dependabot.yml`](../.github/dependabot.yml) (npm, Actions, pip under `scripts/bp-dumper-py`, Go under `scripts/bp-dumper-go` when configured).
 
-BP Dumper Python pin (scripts path): `requests>=2.33.0`. Windows release binary is Go. CI fails a pull request when `npm audit --audit-level=high` reports a high or critical advisory. Unused `@semantic-release/npm` is stubbed under `scripts/stubs/`.
+BP Dumper Python pin (scripts path): `requests==2.34.2`. Windows release binary is Go. CI fails a pull request when `npm audit --audit-level=high` reports a high or critical advisory. Unused `@semantic-release/npm` is stubbed under `scripts/stubs/`.
 
 ### Release BP Dumper needs a PAT (RELEASE_TOKEN)
 
