@@ -356,7 +356,7 @@ export default function RequestServicesControl({ disabled = false }: RequestServ
                   className="site-empty rounded-xl min-h-[120px] p-3 outline-none focus:border-cyan-500/50"
                   onClick={() => pasteBoxRef.current?.focus()}
                 >
-                  {screenshot ? (
+                  {screenshot?.previewUrl.startsWith('blob:') ? (
                     <img
                       src={screenshot.previewUrl}
                       alt="Screenshot preview"
