@@ -4,6 +4,22 @@
 
 This repository powers **Dumper's Repo** ([dumpers-repo.com](https://dumpers-repo.com)) and the **BP Dumper** desktop watcher. Canonical Windows `DumperApps.exe` is the Go client in `scripts/bp-dumper-go/` (Python in `scripts/bp-dumper-py/` is the reference / non-Windows zip).
 
+## How long a release is supported
+
+The live site at dumpers-repo.com is the only supported deployment of the website. Security fixes for the site ship to that deployment.
+
+For Dumper Apps, the latest published GitHub Release is the supported release. When a newer release is published, older releases stop receiving separate security builds. Install the latest release. That publication is the end of security support for the previous release.
+
+## Secrets and credentials
+
+Secrets used to build, release, or run this project (GitHub Actions secrets, the Supabase service role, Discord and webhook URLs) are stored in GitHub Actions or Supabase, not in the repository. Only the lead maintainer can read Actions secrets and the production Supabase project. A secret is rotated when it is exposed, when the person who held it should no longer have it, or when a provider says to replace it. The same review is required before anyone else is granted that access ([GOVERNANCE.md](GOVERNANCE.md)).
+
+## Dependency and static-analysis thresholds
+
+CI runs `npm audit --audit-level=high` on every pull request. A high or critical npm advisory fails that check. The Windows exe is published only after that history on `main` and the VirusTotal gate in [docs/TRUST_AND_SIGNING.md](docs/TRUST_AND_SIGNING.md).
+
+CodeQL runs on every pull request and on every push to `main` (JavaScript/TypeScript, Python, and GitHub Actions). A high or critical CodeQL alert has to be fixed, or dismissed in GitHub code scanning with a written reason, before it is treated as accepted. This project does not keep a dependency it has judged vulnerable but not exploitable. [docs/vex.openvex.json](docs/vex.openvex.json) has no such statements. Findings are fixed by upgrading.
+
 ## What BP Dumper does (and does not)
 
 BP Dumper:

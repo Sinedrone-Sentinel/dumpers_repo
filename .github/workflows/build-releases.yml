@@ -40,6 +40,10 @@ jobs:
             VERSION=$(node -p "require('./scripts/bp-dumper/version.json').version")
             TAG="v${VERSION}"
           fi
+          if ! [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Release tag must look like v1.2.3 (got: $TAG)"
+            exit 1
+          fi
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
 
       - name: Read dumper version
@@ -145,6 +149,9 @@ jobs:
           VT_MAX_MALICIOUS: "0"
         run: node scripts/ci/virustotal-release-gate.mjs dist/DumperApps.exe
 
+      - name: Write release SBOM
+        run: node scripts/ci/write-release-sbom.mjs dist/DumperApps.cdx.json "${{ needs.resolve-tag.outputs.version }}"
+
       - name: Publish GitHub Release assets (after VT gate)
         uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
         with:
@@ -159,6 +166,7 @@ jobs:
             dist/SHA256SUMS.sig
             dist/VIRUSTOTAL.txt
             dist/VIRUSTOTAL.json
+            dist/DumperApps.cdx.json
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
