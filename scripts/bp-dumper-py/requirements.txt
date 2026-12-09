@@ -1,3 +1,3 @@
-# BP Dumper only needs requests. Keep the floor low so it does not fight other
-# global tools (e.g. aider-chat pinning an older requests). Prefer a venv anyway.
-requests>=2.33.0,<3
+# BP Dumper only needs requests. Pin one release so dependency scanners do not
+# treat the old range as still vulnerable. Prefer a venv anyway.
+requests==2.34.2
