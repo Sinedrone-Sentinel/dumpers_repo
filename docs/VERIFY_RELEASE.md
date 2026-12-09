@@ -7,6 +7,8 @@ Official builds are published on [GitHub Releases](https://github.com/Sinedrone-
 
 Each release also includes:
 
+- **`DumperApps.cdx.json`** — CycloneDX bill of materials for the Go module and the Python requirement floor
+
 - **`SHA256SUMS`** — hex digests of release assets (including `DumperApps.exe` and `BPDumper-python-scripts.zip`)
 - **`SHA256SUMS.sig`** — Sigstore/cosign **bundle** signature over `SHA256SUMS` (keyless OIDC from GitHub Actions)
 
