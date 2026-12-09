@@ -29,7 +29,7 @@ upload as permission to use the Dumper's Repo marks on a separate public site.
 
 ## Dumper's Fair-Value Price (DFP)
 
-DFP is proprietary to Michael Linzenmeyer and is licensed under [LICENSE.DFP](LICENSE.DFP),
+DFP is proprietary to Michael Linzenmeyer and is licensed under [DFP.LIC](DFP.LIC),
 not Apache-2.0. Do not publish, document, or reimplement the formula. Do not
 rehost or redistribute the DFP engine outside the official deployment.
 

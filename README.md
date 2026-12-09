@@ -8,7 +8,7 @@
 
 **Official site:** [dumpers-repo.com](https://www.dumpers-repo.com) (Sinedrone Sentinel / Michael Linzenmeyer / RSI `Sinedrone_Sentinel`).
 
-**License:** [Apache-2.0](LICENSE) for repository source (including Dumper Apps). **Trademarks** reserved — [TRADEMARK.md](TRADEMARK.md). **DFP** engine remains proprietary — [LICENSE.DFP](LICENSE.DFP).
+**License:** [Apache-2.0](LICENSE) for repository source (including Dumper Apps). **Trademarks** reserved — [TRADEMARK.md](TRADEMARK.md). **DFP** engine remains proprietary — [DFP.LIC](DFP.LIC).
 
 ## Contents
 
@@ -407,9 +407,9 @@ After a dumper release publishes (VirusTotal gate), CI redeploys `log-watcher-we
 
 ## Dumper's Fair-Value Price (DFP)
 
-**Dumper's Fair-Value Price (DFP)** is **proprietary** to Michael Linzenmeyer ([LICENSE.DFP](LICENSE.DFP) — not Apache-2.0). Production loads the official engine from `https://www.dumpers-repo.com` (`dfp-engine.js` + `dfp-version.json`). Do not tamper with, rehost, or replace the engine.
+**Dumper's Fair-Value Price (DFP)** is **proprietary** to Michael Linzenmeyer ([DFP.LIC](DFP.LIC) — not Apache-2.0). Production loads the official engine from `https://www.dumpers-repo.com` (`dfp-engine.js` + `dfp-version.json`). Do not tamper with, rehost, or replace the engine.
 
-- Built from the private **dfp-engine-private** repository; this repo ships the pre-built bundle in `public/` under LICENSE.DFP
+- Built from the private **dfp-engine-private** repository; this repo ships the pre-built bundle in `public/` under DFP.LIC
 - Commodity/salvage Q0 bases refreshed via UEX Corp API (`npm run fetch-commodity-bases`)
 - Super-admins may disable DFP display in Settings; the required opt-out footer appears on every page
 
@@ -590,7 +590,7 @@ Host `dist/` with SPA fallback (`index.html` for unknown paths). GitHub Actions 
 | [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md) | Maintainers | Game extraction paths and generated JSON |
 | [scripts/bp-dumper/README.md](scripts/bp-dumper/README.md) | Maintainers | BP Dumper release process |
 | [LICENSE](LICENSE) | Everyone | Apache-2.0 (repository source / Dumper Apps) |
-| [LICENSE.DFP](LICENSE.DFP) | Everyone | Proprietary DFP engine terms |
+| [DFP.LIC](DFP.LIC) | Everyone | Proprietary DFP engine terms |
 | [NOTICE](NOTICE) | Everyone | Apache NOTICE + trademark / DFP pointers |
 | [TRADEMARK.md](TRADEMARK.md) | Everyone | Brand usage (not granted by Apache-2.0) |
 

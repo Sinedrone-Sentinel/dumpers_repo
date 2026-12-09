@@ -60,7 +60,7 @@ npm run build
 - Do not commit `dist/`, `node_modules/`, or `extracted-data/`.
 - Prefer small, focused PRs. Keep BP Dumper (`scripts/bp-dumper-py/`, `scripts/bp-dumper/`) changes in separate commits with a `dumper` Conventional Commit scope when you intend a dumper release (`feat(dumper): …` / `fix(dumper): …`).
 - Marketplace / order mutations must go through existing Supabase **SECURITY DEFINER** RPCs — never add client `.insert` / `.update` / `.delete` on those tables for convenience. See `.cursor/rules/supabase-security.mdc` if you use Cursor.
-- **DFP** (`public/dfp-engine.js`, `LICENSE.DFP`) is proprietary. Do not rehost, reverse, or replace the engine in PRs.
+- **DFP** (`public/dfp-engine.js`, `DFP.LIC`) is proprietary. Do not rehost, reverse, or replace the engine in PRs.
 
 ### Tests for new functionality
 
@@ -84,4 +84,4 @@ Roles, sensitive-access holders, and decision-making: [GOVERNANCE.md](GOVERNANCE
 
 ## License
 
-By contributing (and by DCO sign-off), you agree that your contributions are licensed under the repository’s [Apache-2.0](LICENSE) license (DFP materials remain under [LICENSE.DFP](LICENSE.DFP)). Trademarks are reserved — [TRADEMARK.md](TRADEMARK.md).
+By contributing (and by DCO sign-off), you agree that your contributions are licensed under the repository’s [Apache-2.0](LICENSE) license (DFP materials remain under [DFP.LIC](DFP.LIC)). Trademarks are reserved — [TRADEMARK.md](TRADEMARK.md).
