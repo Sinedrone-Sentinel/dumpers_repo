@@ -9,6 +9,7 @@ Each release also includes:
 
 - **`SHA256SUMS`** — hex digests of release assets (including `DumperApps.exe` and `BPDumper-python-scripts.zip`)
 - **`SHA256SUMS.sig`** — Sigstore/cosign **bundle** signature over `SHA256SUMS` (keyless OIDC from GitHub Actions)
+- **`DumperApps.cdx.json`** — CycloneDX bill of materials for the Go module and the Python requirement floor
 
 Each published Windows build is **VirusTotal-gated in CI** before the GitHub Release leaves draft (see [TRUST_AND_SIGNING.md](TRUST_AND_SIGNING.md)). Releases include `VIRUSTOTAL.txt` with the report URL.
 
