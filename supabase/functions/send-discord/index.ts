@@ -230,14 +230,6 @@ function keyKind(s: string): string {
   return 'other'
 }
 
-async function sha12(s: string): Promise<string> {
-  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s))
-  return Array.from(new Uint8Array(buf))
-    .map((b) => b.toString(16).padStart(2, '0'))
-    .join('')
-    .slice(0, 12)
-}
-
 /**
  * Exact string match against platform secrets only.
  * Accepts new sb_secret (any named key in SUPABASE_SECRET_KEYS) or legacy service_role JWT.
@@ -481,14 +473,8 @@ serve(async (req) => {
       if (!authHeader || !isUserAccessToken(bearerToken)) {
         console.warn('send-discord cron auth mismatch', {
           apiKeyKind: keyKind(apiKeyHeader),
-          apiKeyLen: apiKeyHeader.length,
-          apiKeySha12: apiKeyHeader ? await sha12(apiKeyHeader) : null,
           bearerKind: keyKind(bearerToken),
-          bearerLen: bearerToken.length,
-          bearerSha12: bearerToken ? await sha12(bearerToken) : null,
           envKind: keyKind(supabaseServiceKey),
-          envLen: supabaseServiceKey.length,
-          envSha12: await sha12(supabaseServiceKey),
         })
         return new Response(
           JSON.stringify({

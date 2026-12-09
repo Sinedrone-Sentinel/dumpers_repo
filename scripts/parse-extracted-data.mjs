@@ -4662,9 +4662,11 @@ function parseReputationScopes(standingsByPath) {
         const resolvedStandings = []
         for (const standingRef of json._RecordValue_.standingMap.standings) {
           // Convert file:// reference to relative path
-          const refPath = standingRef.replace(/file:\/\/\.\/+/g, 'libs/foundry/records/reputation/scopes/')
-            .replace(/\.\.\/+/g, '')
-            .replace(/^libs\/foundry\/records\/reputation\/scopes\/+/, '')
+          let refPath = standingRef.replace(/file:\/\/\.\/+/g, 'libs/foundry/records/reputation/scopes/')
+          while (refPath.includes('../')) {
+            refPath = refPath.replace(/\.\.\/+/g, '')
+          }
+          refPath = refPath.replace(/^libs\/foundry\/records\/reputation\/scopes\/+/, '')
           
           // Try to find the standing by various path formats
           let found = null
