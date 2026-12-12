@@ -5,17 +5,26 @@ import (
 	"time"
 )
 
-// Dropoff is a turn-in the member still has to fly. Kind is harvestable, hauling, courier, or delivery.
+// DropoffCargo is one commodity amount taken from a Deliver line in Game.log.
+type DropoffCargo struct {
+	Name string `json:"name"`
+	Scu  int    `json:"scu"`
+}
+
+// Dropoff is a turn-in the member still has to fly.
+// Kind is harvestable, hauling, courier, delivery, or supply.
 type Dropoff struct {
-	X           float64 `json:"x"`
-	Y           float64 `json:"y"`
-	Z           float64 `json:"z"`
-	Generator   string  `json:"generator"`
-	Kind        string  `json:"kind"`
-	Contract    string  `json:"contract,omitempty"`
-	Place       string  `json:"place,omitempty"`
-	Text        string  `json:"text,omitempty"`
-	ObjectiveID string  `json:"objectiveId"`
+	X              float64        `json:"x"`
+	Y              float64        `json:"y"`
+	Z              float64        `json:"z"`
+	Generator      string         `json:"generator"`
+	Kind           string         `json:"kind"`
+	Contract       string         `json:"contract,omitempty"`
+	Place          string         `json:"place,omitempty"`
+	Text           string         `json:"text,omitempty"`
+	ObjectiveID    string         `json:"objectiveId"`
+	RequiresPickup bool           `json:"requiresPickup,omitempty"`
+	Cargo          []DropoffCargo `json:"cargo,omitempty"`
 }
 
 type MissionEntry struct {
@@ -23,6 +32,7 @@ type MissionEntry struct {
 	Generator            string
 	ContractDefinitionID string
 	Dropoff              *Dropoff
+	SawPickup            bool
 }
 
 type ActiveMission struct {

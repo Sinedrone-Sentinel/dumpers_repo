@@ -35,6 +35,8 @@ export interface DumperActiveMission {
     place?: string
     text?: string
     objectiveId?: string
+    requiresPickup?: boolean
+    cargo?: { name: string; scu: number }[]
   } | null
 }
 

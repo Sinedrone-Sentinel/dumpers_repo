@@ -43,7 +43,7 @@ export const BP_DUMPER_STORE_URL =
  * Private Store package version. Not shown on Dumper Apps.
  * Independent of BP_DUMPER_VERSION (GitHub exe / Python).
  */
-export const BP_DUMPER_STORE_VERSION = '1.26.0' as const
+export const BP_DUMPER_STORE_VERSION = '1.28.3' as const
 
 export const BP_DUMPER_RECOMMENDED_DOWNLOAD_ID = 'windows-exe' as const
 

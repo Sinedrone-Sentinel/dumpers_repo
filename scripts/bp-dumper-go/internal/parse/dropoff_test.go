@@ -32,6 +32,9 @@ func TestRayariDropoffThenComplete(t *testing.T) {
 	if active.Dropoff.Place != "Rayari Kaltag Research Outpost" {
 		t.Fatalf("place %q", active.Dropoff.Place)
 	}
+	if len(active.Dropoff.Cargo) != 0 || active.Dropoff.RequiresPickup {
+		t.Fatalf("gem deliver is not a supply crate: %#v", active.Dropoff)
+	}
 	if !state.ConsumeDropoffSync() {
 		t.Fatal("deliver line should request another snapshot")
 	}
@@ -44,18 +47,33 @@ func TestRayariDropoffThenComplete(t *testing.T) {
 	}
 }
 
-func TestMiningDropoffIsIgnored(t *testing.T) {
+func TestMiningDropoffKeepsSupplyCargo(t *testing.T) {
 	state := NewWatcherState()
 	ApplyMissionLogLine(`Added notification "Contract Accepted:  Mining: " [1] to queue. MissionId: [aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee]`, state, 1)
 	ApplyMissionLogLine(miningDrop, state, 2)
 	active := state.Active["aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"]
-	if active == nil || active.Dropoff != nil || state.DropoffSync {
-		t.Fatalf("mining should not route: %#v sync %v", active, state.DropoffSync)
+	if active == nil || active.Dropoff == nil || active.Dropoff.Kind != "supply" || !state.DropoffSync {
+		t.Fatalf("mining should route as supply: %#v sync %v", active, state.DropoffSync)
+	}
+	iron := `<2026-12-01T00:00:01.000Z> [Notice] <SHUDEvent_OnNotification> Added notification "New Objective: Deliver 10 SCU of Iron to Shubin Processing: " [89] to queue. MissionId: [aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee], ObjectiveId: [dropoff_aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee_0] [Team_CoreGameplayFeatures][Missions][Comms]`
+	ice := `<2026-12-01T00:00:02.000Z> [Notice] <SHUDEvent_OnNotification> Added notification "New Objective: Deliver 8 SCU of Pressurized Ice to Shubin Processing: " [90] to queue. MissionId: [aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee], ObjectiveId: [dropoff_aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee_1] [Team_CoreGameplayFeatures][Missions][Comms]`
+	ApplyMissionLogLine(iron, state, 3)
+	ApplyMissionLogLine(ice, state, 4)
+	if active.Dropoff.Place != "Shubin Processing" || len(active.Dropoff.Cargo) != 2 {
+		t.Fatalf("cargo %#v", active.Dropoff)
+	}
+	if active.Dropoff.Cargo[0].Name != "Iron" || active.Dropoff.Cargo[0].Scu != 10 || active.Dropoff.Cargo[1].Name != "Pressurized Ice" || active.Dropoff.Cargo[1].Scu != 8 {
+		t.Fatalf("cargo %#v", active.Dropoff.Cargo)
+	}
+	pickup := `<2026-12-01T00:00:03.000Z> Added notification "New Objective: Pick up 4 SCU of Iron from Port Olisar: " MissionId: [aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee], ObjectiveId: [pickup_aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee_0]`
+	ApplyMissionLogLine(pickup, state, 5)
+	if !active.Dropoff.RequiresPickup {
+		t.Fatal("pickup on the same mission should block a buy route")
 	}
 }
 
 func TestCourierKind(t *testing.T) {
-	if DropoffKind("FTL_Courier") != "courier" || DropoffKind("Covalex_DeliveryPilot") != "delivery" || DropoffKind("Covalex_Hauling") != "hauling" {
+	if DropoffKind("FTL_Courier") != "courier" || DropoffKind("Covalex_DeliveryPilot") != "delivery" || DropoffKind("Covalex_Hauling") != "hauling" || DropoffKind("Shubin_CareerBoard") != "supply" {
 		t.Fatal("kind map")
 	}
 }

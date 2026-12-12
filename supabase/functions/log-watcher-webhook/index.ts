@@ -39,7 +39,7 @@ function burstKindFromEventType(eventType: string): BurstKind {
   return 'other'
 }
 
-const DROPOFF_KINDS = new Set(['harvestable', 'hauling', 'courier', 'delivery'])
+const DROPOFF_KINDS = new Set(['harvestable', 'hauling', 'courier', 'delivery', 'supply'])
 
 /** `undefined` means the client did not send a drop-off. `null` clears one. */
 function readDropoff(raw: unknown): { present: boolean; value: Record<string, unknown> | null } | { error: string } {
@@ -54,17 +54,28 @@ function readDropoff(raw: unknown): { present: boolean; value: Record<string, un
   const z = Number(row.z)
   if (![x, y, z].every(Number.isFinite)) return { error: 'Invalid dropoff position' }
   const clip = (value: unknown, max: number) => (typeof value === 'string' ? value.trim().slice(0, max) : '')
-  return {
-    present: true,
-    value: {
-      x, y, z, kind,
-      generator: clip(row.generator, 80),
-      contract: clip(row.contract, 160),
-      place: clip(row.place, 120),
-      text: clip(row.text, 240),
-      objectiveId: clip(row.objectiveId, 80),
-    },
+  const cargo: { name: string; scu: number }[] = []
+  if (Array.isArray(row.cargo)) {
+    for (const item of row.cargo.slice(0, 12)) {
+      if (!item || typeof item !== 'object') continue
+      const cargoRow = item as Record<string, unknown>
+      const name = clip(cargoRow.name, 80)
+      const scu = Number(cargoRow.scu)
+      if (!name || !Number.isInteger(scu) || scu <= 0 || scu > 100000) continue
+      cargo.push({ name, scu })
+    }
   }
+  const value: Record<string, unknown> = {
+    x, y, z, kind,
+    generator: clip(row.generator, 80),
+    contract: clip(row.contract, 160),
+    place: clip(row.place, 120),
+    text: clip(row.text, 240),
+    objectiveId: clip(row.objectiveId, 80),
+  }
+  if (row.requiresPickup === true) value.requiresPickup = true
+  if (cargo.length) value.cargo = cargo
+  return { present: true, value }
 }
 
 async function checkAuthFailGate(supabase: SupabaseAdmin, clientKey: string): Promise<Response | null> {

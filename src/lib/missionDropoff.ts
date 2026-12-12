@@ -2,7 +2,12 @@ import cavesData from '../data/game-caves.json'
 import onyxData from '../data/game-onyx-facilities.json'
 import { navMap, pathBetween, type NavMap } from './navSystems'
 
-export type DropoffKind = 'harvestable' | 'hauling' | 'courier' | 'delivery'
+export type DropoffKind = 'harvestable' | 'hauling' | 'courier' | 'delivery' | 'supply'
+
+export interface DropoffCargo {
+  name: string
+  scu: number
+}
 
 export interface MissionDropoff {
   x: number
@@ -14,6 +19,8 @@ export interface MissionDropoff {
   place?: string
   text?: string
   objectiveId?: string
+  requiresPickup?: boolean
+  cargo?: DropoffCargo[]
 }
 
 export interface DropoffStop {
@@ -36,7 +43,7 @@ interface PlaceRow {
   z: number
 }
 
-const KINDS = new Set<DropoffKind>(['harvestable', 'hauling', 'courier', 'delivery'])
+const KINDS = new Set<DropoffKind>(['harvestable', 'hauling', 'courier', 'delivery', 'supply'])
 
 const places: PlaceRow[] = [
   ...((cavesData as { places?: PlaceRow[] }).places ?? []),
@@ -58,6 +65,7 @@ export const DROPOFF_KIND_LABEL: Record<DropoffKind, string> = {
   hauling: 'Hauling',
   courier: 'Courier',
   delivery: 'Delivery',
+  supply: 'Supply',
 }
 
 export function isDropoffKind(value: string): value is DropoffKind {

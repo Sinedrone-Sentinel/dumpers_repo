@@ -104,6 +104,7 @@ const TELEMETRY_GLYPHS = {
   harvestable: HARVEST_ICON,
   courier: ENVELOPE_ICON,
   delivery: PACKAGE_ICON,
+  supply: 'M4 8h16v11H4zM4 8l8-4 8 4M12 4v15',
 } as const
 
 /** Gold line from a jump to the "continue shopping" label. Not a hit target. */
