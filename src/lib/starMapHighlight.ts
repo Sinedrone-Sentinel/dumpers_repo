@@ -105,7 +105,7 @@ function shopRouteName(place: string, systems?: StarMapSystems): string {
 /** Which tool sent the pins. The glyph is that tool's menu icon. The frame is shared. */
 export type StarMapTelemetry = 'shopping' | 'hauler' | 'dropoff'
 
-export type DropoffPinKind = 'harvestable' | 'hauling' | 'courier' | 'delivery'
+export type DropoffPinKind = 'harvestable' | 'hauling' | 'courier' | 'delivery' | 'supply'
 
 export interface StarMapShopLine {
   action: 'buy' | 'sell' | 'drop'

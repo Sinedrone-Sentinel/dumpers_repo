@@ -3,6 +3,7 @@ import { Link } from '@tanstack/react-router'
 import FeaturePageLayout from '../components/layout/FeaturePageLayout'
 import DropoffGlyph from '../components/missions/DropoffGlyph'
 import DropoffRouteModals from '../components/missions/DropoffRouteModals'
+import SupplyRouteModal from '../components/missions/SupplyRouteModal'
 import { setAnalyticsSubTool } from '../lib/analytics'
 import { DUMPER_APPS_DISPLAY_NAME } from '../config/bpDumper'
 import { useLiveMissionTracker } from '../hooks/useLiveMissionTracker'
@@ -15,6 +16,7 @@ import {
   type MissionDropoff,
 } from '../lib/missionDropoff'
 import SiteTooltip from '../components/SiteTooltip'
+import { routedSupplyMissions } from '../lib/supplyRoute'
 
 export default function TargetsLiveRoute() {
   const { loading, refreshing, error, isConnected, statusBar, hideMissionLists, missions, remaining, activeMissions, refresh } =
@@ -31,6 +33,15 @@ export default function TargetsLiveRoute() {
   }, [activeMissions, hideMissionLists])
   const dropoffCount = dropoffs.reduce((sum, stop) => sum + stop.items.length, 0)
   const kinds = [...new Set(dropoffs.flatMap((stop) => stop.items.map((item) => item.kind)))] as DropoffKind[]
+  const supplyMissions = useMemo(() => {
+    if (hideMissionLists) return null
+    const titles = new Map(missions.map((mission) => [mission.missionGuid, mission.title]))
+    return routedSupplyMissions(activeMissions.map((mission) => ({
+      missionGuid: mission.mission_guid,
+      title: titles.get(mission.mission_guid) || mission.debug_name,
+      dropoff: (mission.dropoff ?? null) as MissionDropoff | null,
+    })))
+  }, [activeMissions, missions, hideMissionLists])
 
   useEffect(() => {
     setAnalyticsSubTool('live_tracker')
@@ -112,7 +123,10 @@ export default function TargetsLiveRoute() {
               <div />
             )}
           </div>
-          {routeOpen && dropoffCount >= 2 && (
+          {routeOpen && supplyMissions && (
+            <SupplyRouteModal missions={supplyMissions} onClose={() => setRouteOpen(false)} />
+          )}
+          {routeOpen && !supplyMissions && dropoffCount >= 2 && (
             <DropoffRouteModals stops={dropoffs} onClose={() => setRouteOpen(false)} />
           )}
 

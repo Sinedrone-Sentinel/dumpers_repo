@@ -78,7 +78,7 @@ Routes are registered in `src/routes/root.tsx`. `tool_id` comes from `pathToTool
 | `/blueprints/$slug` | `PublicBlueprintPage.tsx` | `blueprints` | | One page per public blueprint (`generate-blueprint-seo-pages.mjs`) |
 | `/wikelo` | `Wikelo.index.tsx` | `wikelo` | | |
 | `/targets` | `Targets.index.tsx` | `mission_tracker` | `my_tracker`, `browse_missions`, `asd_finder` | Mission Tracker |
-| `/targets/live` | `TargetsLive.index.tsx` | `mission_tracker` | `live_tracker` | BP Dumper live sync. `dumper_active_missions.dropoff` holds the current turn-in |
+| `/targets/live` | `TargetsLive.index.tsx` | `mission_tracker` | `live_tracker` | BP Dumper live sync. `dumper_active_missions.dropoff` holds the current turn-in, including supply cargo read from the deliver line |
 | `/resources` | `ResourceTracker.index.tsx` | `resource_tracker` | `my_resources`, `friends_resources`, `can_craft`, `bp_wishlist`, `site_total` | Components in `components/resourceTracker/` |
 | `/smart-hauler` | `SmartHauler.index.tsx` | `smart_hauler` | | Runtime UEX availability via `smart-hauler-availability` |
 | `/mining-tracker` | `MiningTracker.index.tsx` | `mining_tracker` | `rs_tracker`, `mining_guide`, `ledger`, `caves`, `smart_cracker`, `smart_cracker_advisor` | Rock Calculator, Smart Cracker, Ledgers in `components/mining/` |

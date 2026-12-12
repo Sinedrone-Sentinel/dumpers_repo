@@ -115,6 +115,7 @@ Header (signed-in): **?** Help, **Friends**, **Request Services** (RSI verified)
 - Requires **BP Dumper** in watch mode with your personal API key
 - **Session status bar**: connected in the PU, quit to menu, game closed, crash recovery window (one hour), reconnected
 - Uses Supabase Realtime on `dumper_active_missions`; clears when watch mode stops
+- Two or more drop-offs show a Route button. If every one is supply cargo from the Game.log deliver line and none of them also have a pickup, the route buys exact crate sizes (1, 2, 4, 8, 16, 24, 32) and names those crates at each drop-off. Otherwise it stays a jump-order route
 
 ### Resource Tracker (`/resources`)
 
