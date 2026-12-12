@@ -29,6 +29,7 @@
     "diff-game-data": "node scripts/diff-game-data.mjs",
     "relink-acquired-blueprint-ids": "node scripts/relink-acquired-blueprint-ids.mjs",
     "push-whats-new": "node scripts/push-whats-new.mjs",
+    "ptu-update": "node scripts/run-ptu-update.mjs",
     "patch-audit": "node scripts/patch-audit.mjs",
     "validate-blueprints": "node scripts/validate-blueprints.mjs",
     "audit-mission-rewards": "node scripts/audit-blueprint-mission-rewards.mjs",

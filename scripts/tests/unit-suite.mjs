@@ -437,11 +437,35 @@ const nfrEntries = digestMod.buildWhatsNewEntriesFromDiff(
 )
 check(
   nfrEntries.length === 1 &&
-    nfrEntries[0].issueKey === 'patch:whats-new' &&
-    nfrEntries[0].neverExpires === true &&
-    nfrEntries[0].headline === "What's New in 4.10.0" &&
+    nfrEntries[0].retireOnly === true &&
+    nfrEntries[0].retireIssueKeys?.[0] === 'patch:whats-new' &&
     !nfrEntries.some((e) => e.category === 'Wikelo' || e.category === 'Blueprints' || e.category === 'Missions'),
-  'digest emits one permanent What\'s New ticker and no catalog lines'
+  'a non-major LIVE patch retires What\'s New and emits no catalog lines'
+)
+const majorEntries = digestMod.buildWhatsNewEntriesFromDiff(
+  { collections: [nfrDiff] },
+  { resolve: (key) => key, version: '5.0.0-live.1' }
+)
+check(
+  majorEntries.length === 1 &&
+    majorEntries[0].issueKey === 'patch:whats-new' &&
+    majorEntries[0].neverExpires === true &&
+    majorEntries[0].headline === "What's New in 5.0.0" &&
+    majorEntries[0].retireIssueKeys?.[0] === 'patch:whats-coming',
+  'a major LIVE release emits one What\'s New ticker and retires What\'s Coming Soon'
+)
+const ptuEntries = digestMod.buildWhatsNewEntriesFromDiff(
+  { collections: [nfrDiff] },
+  { resolve: (key) => key, version: '5.0.1-ptu.2' }
+)
+check(
+  ptuEntries.length === 1 &&
+    ptuEntries[0].issueKey === 'patch:whats-coming' &&
+    ptuEntries[0].headline === "What's Coming Soon" &&
+    ptuEntries[0].ttlDaysOverride === 7 &&
+    ptuEntries[0].neverExpires === false &&
+    ptuEntries[0].retireIssueKeys?.[0] === 'patch:whats-new',
+  'any PTU patch emits one What\'s Coming Soon ticker and retires What\'s New'
 )
 
 const weaponLabel = (rec) => rec.displayName

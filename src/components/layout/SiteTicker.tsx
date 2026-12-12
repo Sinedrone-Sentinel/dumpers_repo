@@ -194,6 +194,11 @@ export default function SiteTicker({ items, onOpenQuestionnaire }: Props) {
       window.open(encodeURI("/What's New.html"), '_blank', 'noopener')
       return
     }
+    if (item.entry.issueKey === 'patch:whats-coming') {
+      setExpanded(false)
+      window.open('/PTU.html', '_blank', 'noopener')
+      return
+    }
     setDetail(item)
   }
 

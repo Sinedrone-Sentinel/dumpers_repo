@@ -174,6 +174,8 @@ When a new Star Citizen patch drops, follow these steps locally. The super-admin
 (`src/components/DbActionsModal.tsx` → `PATCH_DAY_STEPS`) mirrors this runbook for copy-paste commands —
 **keep both in sync** (see `.cursor/rules/db-actions-patch-runbook.mdc`).
 
+**PTU is not this runbook.** `npm run ptu-update` (say "run PTU update") writes `public/PTU.html` and one What's Coming Soon ticker. It does not replace `src/data` or `public/What's New.html`. What's New is written only for a major LIVE release (`5.0.0`, `6.0.0`) and its ticker stays until the next LIVE patch. What's New and What's Coming Soon are never on the ticker together.
+
 1. **Extract:** `.\scripts\extract-game-data.ps1` (wipes and repopulates `extracted-data/`, including the star system containers used for `nav-systems.json`, vehicle XML for Fuzy's Ship Shop, and **character loadout XML** → `character-loadouts/` for Loot Finder NPC worn gear)
 2. **Parse:** `npm run parse-game-data` (regenerates all `src/data/game-*.json` from scratch, including `game-ships.json`, `game-ship-item-stats.json`, `nav-systems.json`, and **`game-site-loot.json` for Loot Finder** from location-true slot presets + NPC loadout worn gear — not shared V3 catalog flattening; appends What's New pending lines and pushes to Supabase when `SUPABASE_SERVICE_ROLE_KEY` is set — same `issue_key`+`version` is skipped)
    - Ship items keep their game record id, and a gun whose shot sequence is slower than its fire rate stores that wait so burst and sustained DPS follow it. Do not run a separate cycle patch after this.
