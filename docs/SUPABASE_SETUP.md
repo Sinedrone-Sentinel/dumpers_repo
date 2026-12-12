@@ -259,6 +259,7 @@ In **SQL Editor**, run these files **in order** from `supabase/migrations/`:
 | 189 | `224_drop_capacitor_bookkeeping_ticker.sql` | Removes the `4.10.3-live.13220821` digest that announced capacitor bookkeeping as blueprint changes, plus the misspellings row attached to that same run. Apply after **223** |
 | 190 | `225_flight_gear_list_finished.sql` | Lists the finished VKB sheets: Space Combat Edition Standard (both hands), Omni Throttle (both hands), THQ, THQ-V, and ATEM. Gear that stays `listed = false` stays out of the picker. Apply after **224** |
 | 191 | `226_whats_new_page_ticker.sql` | Patch What's New is one ticker row that does not expire (`never_expires`). Ingest `replaceByIssueKey` replaces the previous row for that key. Daily cleanup leaves it until a super-admin deletes it. Apply after **225** |
+| 192 | `229_patch_page_ticker_exclusive.sql` | What's New (major LIVE only) and What's Coming Soon (any PTU, 7 days) delete each other on ingest. A non-major LIVE patch can retire What's New without inserting a page. Apply after **228** |
 | 192 | `227_purchased_quality_zero.sql` | Purchased (Q0) stock is saved as quality `0` instead of `500`, so `500` can mean **Dismantled: Q500** (exactly Q500 from dismantling). Only rows saved before 2026-11-28 19:15:54 UTC (when Dismantled shipped) are touched, so applying it late never turns Dismantled stock into Purchased. Moves those `500` stock cards (merging into a `0` card at the same location), commodity order lines, line `deduct_plan`, wishlist `materials`, and mining ledger rows to `0`; column defaults become `0`. Blueprint `min_quality` / `slot_qualities` are untouched. The `create_custom_order` / update RPCs from **201** still fall back to `500` when a commodity line omits `min_quality`; the site always sends it. Apply after **226**, before deploying the site build |
 
 ### pg_cron (migrations 054, 065-068, 144, 147, 178, 179, 191, 196)
@@ -410,7 +411,7 @@ BP Dumper's minimum Star Citizen **major.minor** (e.g. `4.8`) is **baked into ea
 
 ### What's New ticker (`129` + `149` + `150` + `151`)
 
-Apply migrations through `226_whats_new_page_ticker.sql` for the bottom Updates ticker and super-admin management UI (avatar → **Site admin** → **Updates Ticker**). The patch page ticker (`patch:whats-new`) does not expire; delete it from that modal to take it down.
+Apply migrations through `229_patch_page_ticker_exclusive.sql` for the bottom Updates ticker and super-admin management UI (avatar → **Site admin** → **Updates Ticker**). What's New (`patch:whats-new`) is a major LIVE release and stays until the next LIVE patch retires it. What's Coming Soon (`patch:whats-coming`) is the latest PTU patch, lasts 7 days, and replaces the previous PTU row. The two are never active together.
 
 | Piece | Role |
 |-------|------|

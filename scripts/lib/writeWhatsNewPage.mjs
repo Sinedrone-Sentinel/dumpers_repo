@@ -9,6 +9,37 @@ import { humanizeStatName, humanizeToken } from './tickerLanguage.mjs'
 
 export const WHATS_NEW_PAGE_NAME = "What's New.html"
 export const WHATS_NEW_ISSUE_KEY = 'patch:whats-new'
+export const WHATS_COMING_PAGE_NAME = 'PTU.html'
+export const WHATS_COMING_ISSUE_KEY = 'patch:whats-coming'
+
+/** "5.0.0-live.1" / "5.0.0-ptu.1". Null when the label is not a launcher build. */
+export function parseLauncherLabel(version) {
+  const match = String(version ?? '')
+    .trim()
+    .match(/^(\d+)\.(\d+)\.(\d+)-(live|ptu|eptu|hotfix)\.(\d+)$/i)
+  if (!match) return null
+  return {
+    major: Number(match[1]),
+    minor: Number(match[2]),
+    patch: Number(match[3]),
+    channel: match[4].toLowerCase(),
+    changelist: match[5],
+  }
+}
+
+/**
+ * new: LIVE x.0.0 (5.0.0, 6.0.0) writes What's New.
+ * retire-new: any other LIVE patch takes that ticker down and does not write a page.
+ * coming: any PTU patch writes PTU.html and What's Coming Soon.
+ */
+export function patchPagePlan(version) {
+  const parsed = parseLauncherLabel(version)
+  if (!parsed) return 'none'
+  if (parsed.channel === 'ptu') return 'coming'
+  if (parsed.channel === 'live' && parsed.minor === 0 && parsed.patch === 0) return 'new'
+  if (parsed.channel === 'live') return 'retire-new'
+  return 'none'
+}
 
 const CATEGORY_ORDER = [
   'Blueprints',

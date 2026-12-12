@@ -21,11 +21,14 @@ import {
   shortVersion,
 } from './tickerLanguage.mjs'
 import {
+  WHATS_COMING_ISSUE_KEY,
+  WHATS_COMING_PAGE_NAME,
   WHATS_NEW_ISSUE_KEY,
   WHATS_NEW_PAGE_NAME,
   loadStatNames,
   orderableFlip,
   orderableKeysFromCatalog,
+  patchPagePlan,
   renderWhatsNewHtml,
 } from './writeWhatsNewPage.mjs'
 import aliasData from '../../src/data/mining-ore-aliases.json' with { type: 'json' }
@@ -235,7 +238,7 @@ export function collectPlayerFacingChanges(diffResult, options = {}) {
   return groups
 }
 
-/** One permanent ticker row. The page holds the detail. */
+/** Major LIVE release. Stays until the next LIVE patch deletes it. */
 export function buildPatchWhatsNewEntry(version, detectedAt) {
   return {
     issueKey: WHATS_NEW_ISSUE_KEY,
@@ -248,15 +251,47 @@ export function buildPatchWhatsNewEntry(version, detectedAt) {
     items: [],
     neverExpires: true,
     replaceByIssueKey: true,
+    retireIssueKeys: [WHATS_COMING_ISSUE_KEY],
+  }
+}
+
+/** Any PTU patch. One row, 7 days, timer restarts when the next PTU replaces it. */
+export function buildPatchWhatsComingEntry(version, detectedAt) {
+  return {
+    issueKey: WHATS_COMING_ISSUE_KEY,
+    version,
+    category: 'Game',
+    action: 'updated',
+    kind: 'game',
+    headline: "What's Coming Soon",
+    detectedAt,
+    items: [],
+    neverExpires: false,
+    ttlDaysOverride: 7,
+    replaceByIssueKey: true,
+    retireIssueKeys: [WHATS_NEW_ISSUE_KEY],
+  }
+}
+
+export function buildRetireWhatsNewEntry(version) {
+  return {
+    retireOnly: true,
+    issueKey: WHATS_NEW_ISSUE_KEY,
+    version,
+    retireIssueKeys: [WHATS_NEW_ISSUE_KEY],
   }
 }
 
 export function buildWhatsNewEntriesFromDiff(diffResult, options = {}) {
   const version = options.version || options.launcherVersion || 'unknown'
   const detectedAt = options.detectedAt || new Date().toISOString()
+  const plan = patchPagePlan(version)
+  if (plan === 'retire-new') return [buildRetireWhatsNewEntry(version)]
   const groups = collectPlayerFacingChanges(diffResult, options)
   if (!groups.length && !options.orderableChanged) return []
-  return [buildPatchWhatsNewEntry(version, detectedAt)]
+  if (plan === 'coming') return [buildPatchWhatsComingEntry(version, detectedAt)]
+  if (plan === 'new') return [buildPatchWhatsNewEntry(version, detectedAt)]
+  return []
 }
 
 function readGitJson(projectRoot, gitRef, relPath) {
@@ -337,13 +372,20 @@ export function writeWhatsNewPageFile(options = {}) {
   })
 
   if (projectRoot && options.write !== false) {
-    const pagePath = join(projectRoot, 'public', WHATS_NEW_PAGE_NAME)
+    const pageName = options.pageName || WHATS_NEW_PAGE_NAME
+    const pagePath = join(projectRoot, 'public', pageName)
     writeFileSync(pagePath, html.replace(/\r\n/g, '\n'), 'utf8')
   }
 
+  const detectedAt = options.detectedAt || new Date().toISOString()
+  const entry =
+    options.pageName === WHATS_COMING_PAGE_NAME
+      ? buildPatchWhatsComingEntry(version, detectedAt)
+      : buildPatchWhatsNewEntry(version, detectedAt)
+
   return {
     html,
-    entry: buildPatchWhatsNewEntry(version, options.detectedAt || new Date().toISOString()),
+    entry,
     became,
     lost,
   }
@@ -449,18 +491,29 @@ export async function writeWhatsNewDigest(options = {}) {
   })
 
   const groups = collectPlayerFacingChanges(diffResult, { dataDir })
-  const page = writeWhatsNewPageFile({
-    projectRoot,
-    dataDir,
-    gitRef,
-    version,
-    detectedAt,
-    groups,
-  })
-  const freshEntries = page.entry ? [page.entry] : []
+  const plan = patchPagePlan(version)
+  const pageName = plan === 'coming' ? WHATS_COMING_PAGE_NAME : WHATS_NEW_PAGE_NAME
+  const page =
+    plan === 'new' || plan === 'coming'
+      ? writeWhatsNewPageFile({
+          projectRoot,
+          dataDir,
+          gitRef,
+          version,
+          detectedAt,
+          groups,
+          pageName,
+        })
+      : { entry: null }
+  const freshEntries =
+    plan === 'retire-new'
+      ? [buildRetireWhatsNewEntry(version)]
+      : page.entry
+        ? [page.entry]
+        : []
 
-  // Curated CIG/game typos (legacy StarStrings keys excluded).
-  if (freshEntries.length > 0) {
+  // Curated CIG/game typos stay with a major What's New only.
+  if (plan === 'new' && freshEntries.length > 0) {
     const misspellings = buildMisspellingsEntry(version, detectedAt)
     if (misspellings) freshEntries.push(misspellings)
   }

@@ -1,0 +1,29 @@
+# PTU update and patch pages
+
+When the user says **run PTU update**, **PTU patch day**, or **PTU run**, do this and nothing else to the site.
+
+## What it is
+
+Compare the installed PTU game files with the LIVE catalogs already on `main`. Write one desktop-style page and one ticker. Do not parse PTU into the live checkout.
+
+The page file is always `public/PTU.html`. Overwrite that file. Do not create a versioned HTML name. The page body is the same What's New page. The ticker text is the only wording change.
+
+## Do not touch
+
+- `src/data/**` in the live checkout
+- `public/What's New.html`
+- any other page, route, or catalog
+- a commit of PTU game JSON
+
+Extract and parse in a separate git worktree whose `extracted-data/` is the PTU install (`StarCitizen\PTU`). Do not give that worktree `.env`. Copy only `public/PTU.html` back. Then push the What's Coming Soon ticker.
+
+Command: `npm run ptu-update`
+
+## Tickers
+
+| Page | When | Ticker | How long |
+|---|---|---|---|
+| `public/What's New.html` | LIVE **major** only (`5.0.0`, `6.0.0`: minor 0 and patch 0) | What's New in X.Y.Z | Until the next LIVE patch of any kind. A 5.0.1 or 5.1.0 removes it and does not write a new What's New page. |
+| `public/PTU.html` | Every PTU patch | What's Coming Soon | 7 days. The next PTU patch replaces that one row and restarts the 7 days. Only one PTU ticker. |
+
+What's New and What's Coming Soon are never active together. Publishing one deletes the other. Only the latest of those two stays on the ticker.
