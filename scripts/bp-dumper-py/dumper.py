@@ -852,6 +852,13 @@ PATTERN_DELIVER = re.compile(
 PATTERN_DROPOFF_DONE = re.compile(
     r"ObjectiveUpserted>.*mission_id ([0-9a-fA-F-]+) - objective_id (dropoff_[^ ]+) - state MISSION_OBJECTIVE_STATE_COMPLETED"
 )
+PATTERN_PICKUP_MARKER = re.compile(r"missionId \[([^\]]+)\].*objectiveId \[(pickup_[^\]]+)\]")
+PATTERN_PICKUP_NOTICE = re.compile(
+    r'(?i)New Objective:.*pick\s*-?\s*up.*MissionId:\s*\[([^\]]+)\]'
+)
+PATTERN_DELIVER_CARGO = re.compile(
+    r"(?i)^(?:deliver\s+)?(?:\d+\s*/\s*)?(\d+)\s+SCU\s+of\s+(.+)$"
+)
 
 DROPOFF_KINDS = {
     "Rayari_RecoverItem": "harvestable",
@@ -860,7 +867,10 @@ DROPOFF_KINDS = {
     "LingFamilyHauling_Hauling": "hauling",
     "FTL_Courier": "courier",
     "Covalex_DeliveryPilot": "delivery",
+    "Shubin_ResourceGathering_ShipMining": "supply",
+    "Shubin_CareerBoard": "supply",
 }
+PICKUP_KINDS = {"hauling", "courier", "delivery"}
 PATTERN_CLIENT_SPAWNED = re.compile(r"\[CSessionManager::OnClientSpawned\]\s+Spawned!")
 ZERO_MISSION_GUID = "00000000-0000-0000-0000-000000000000"
 # After spawn, CIG re-emits Contract Accepted / CreateMarker for missions still
@@ -919,6 +929,7 @@ class MissionEntry:
         self.generator = generator
         self.contract_definition_id = contract_definition_id
         self.dropoff = None
+        self.saw_pickup = False
 
 class ActiveMission:
     def __init__(self, guid: str, debug_name: str, generator: str, start_ts: float, contract_definition_id=None, dropoff=None):
@@ -927,7 +938,7 @@ class ActiveMission:
         self.generator = generator
         self.start_ts = start_ts
         self.contract_definition_id = contract_definition_id
-        self.dropoff = dict(dropoff) if dropoff else None
+        self.dropoff = _copy_dropoff(dropoff)
 
 class MissionLifecycleEvent:
     def __init__(self, trigger: str, guid: str, debug_name: str, ts: float, contract_definition_id=None):
@@ -1572,7 +1583,61 @@ def save_cache_file(cache_path: Path, cache_set: set):
     except Exception:
         pass
 
+def _parse_deliver_cargo(text: str):
+    body = (text or "").strip()
+    if not body:
+        return None
+    match = PATTERN_DELIVER_CARGO.match(body)
+    if not match:
+        return None
+    scu = int(match.group(1))
+    name = match.group(2).strip(" .")
+    if scu <= 0 or scu > 100000 or not name:
+        return None
+    return {"name": name, "scu": scu}
+
+
+def _copy_dropoff(dropoff):
+    if not dropoff:
+        return None
+    copied = dict(dropoff)
+    cargo = dropoff.get("cargo")
+    if cargo:
+        copied["cargo"] = [dict(item) for item in cargo]
+    return copied
+
+
+def _append_cargo(dropoff: dict, cargo: dict) -> bool:
+    have = dropoff.setdefault("cargo", [])
+    for item in have:
+        if item.get("scu") == cargo["scu"] and str(item.get("name", "")).lower() == cargo["name"].lower():
+            return False
+    have.append(dict(cargo))
+    return True
+
+
+def _note_pickup(state: WatcherState, guid: str) -> None:
+    if not guid or guid == ZERO_MISSION_GUID:
+        return
+    entry = state.guid_map.get(guid)
+    if entry is None:
+        entry = MissionEntry(debug_name="", generator="")
+        state.guid_map[guid] = entry
+    entry.saw_pickup = True
+    if not entry.dropoff or entry.dropoff.get("requiresPickup"):
+        return
+    entry.dropoff["requiresPickup"] = True
+    active = state.active.get(guid)
+    if active:
+        active.dropoff = _copy_dropoff(entry.dropoff)
+        state.dropoff_sync = True
+
+
 def _apply_dropoff_line(line: str, state: WatcherState) -> None:
+    if m := PATTERN_PICKUP_MARKER.search(line):
+        _note_pickup(state, m.group(1))
+    elif m := PATTERN_PICKUP_NOTICE.search(line):
+        _note_pickup(state, m.group(1))
     if m := PATTERN_DROPOFF_DONE.search(line):
         guid, objective = m.group(1), m.group(2)
         entry = state.guid_map.get(guid)
@@ -1586,19 +1651,22 @@ def _apply_dropoff_line(line: str, state: WatcherState) -> None:
     if m := PATTERN_DELIVER.search(line):
         guid, objective = m.group("guid").strip(), m.group("obj").strip()
         entry = state.guid_map.get(guid)
-        if not entry or not entry.dropoff or entry.dropoff.get("objectiveId") != objective:
+        if not entry or not entry.dropoff:
             return
         text, place = m.group("text").strip(), m.group("place").strip()
         changed = False
         if text and entry.dropoff.get("text") != text:
             entry.dropoff["text"] = text
             changed = True
-        if place and entry.dropoff.get("place") != place:
+        if place and (not entry.dropoff.get("place") or entry.dropoff.get("objectiveId") == objective) and entry.dropoff.get("place") != place:
             entry.dropoff["place"] = place
+            changed = True
+        cargo = _parse_deliver_cargo(text)
+        if cargo and _append_cargo(entry.dropoff, cargo):
             changed = True
         active = state.active.get(guid)
         if active and active.dropoff:
-            active.dropoff = dict(entry.dropoff)
+            active.dropoff = _copy_dropoff(entry.dropoff)
             if changed:
                 state.dropoff_sync = True
         return
@@ -1616,6 +1684,11 @@ def _apply_dropoff_line(line: str, state: WatcherState) -> None:
     pos = PATTERN_MARKER_POS.search(line)
     if not pos:
         return
+    guid = contract.group(1)
+    entry = state.guid_map.get(guid)
+    if entry is None:
+        entry = MissionEntry(debug_name=contract.group(2), generator=generator)
+        state.guid_map[guid] = entry
     dropoff = {
         "x": float(pos.group(1)),
         "y": float(pos.group(2)),
@@ -1625,15 +1698,12 @@ def _apply_dropoff_line(line: str, state: WatcherState) -> None:
         "contract": contract.group(2),
         "objectiveId": obj.group(1),
     }
-    guid = contract.group(1)
-    entry = state.guid_map.get(guid)
-    if entry is None:
-        entry = MissionEntry(debug_name=contract.group(2), generator=generator)
-        state.guid_map[guid] = entry
-    entry.dropoff = dict(dropoff)
+    if entry.saw_pickup or kind in PICKUP_KINDS:
+        dropoff["requiresPickup"] = True
+    entry.dropoff = dropoff
     active = state.active.get(guid)
     if active:
-        active.dropoff = dict(dropoff)
+        active.dropoff = _copy_dropoff(dropoff)
         state.dropoff_sync = True
 
 
