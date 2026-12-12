@@ -177,13 +177,19 @@ export function resolveLauncherVersionLabel(options = {}) {
 /**
  * Read build metadata from extracted game-build.json or LIVE build_manifest.id.
  */
+function channelFromLauncherLabel(label) {
+  const match = String(label ?? '').match(/-(live|ptu|eptu|hotfix)\.\d+$/i)
+  return match ? match[1].toLowerCase() : null
+}
+
 export function readGameBuildInfo(options = {}) {
   const extractedData = options.extractedData
   const defaultScLivePath = options.defaultScLivePath ?? DEFAULT_SC_LIVE_PATH
-  const channel = options.channel || 'live'
   const gameBuildFile = join(extractedData, 'game-build.json')
 
   const buildFile = readJson(gameBuildFile)
+  const channel =
+    options.channel || channelFromLauncherLabel(buildFile?.launcherVersion) || 'live'
   if (buildFile) {
     const launcherVersion = resolveLauncherVersionLabel({
       channel,
