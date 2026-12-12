@@ -146,7 +146,7 @@ function modifierText(mod, statNames) {
   const flat = Math.abs(start - end) < 0.0001
   const values = additive
     ? (flat ? signedNum(start) : `${signedNum(start)} → ${signedNum(end)}`)
-    : (flat ? `x${num(start)}` : `x${num(start)} → ${num(end)}`)
+    : (flat ? `x${num(start)}` : `x${num(start)} → x${num(end)}`)
   const range = `Q${mod.startQuality ?? 0}–${mod.endQuality ?? 1000}`
   return `${esc(statLabel(mod.property, statNames))}: ${range}: ${values}`
 }
@@ -223,8 +223,8 @@ function cardHtml(bp, key, flags, statNames) {
   const time = craftTimeText(bp)
   if (time) badges.push(`<span class="b">${esc(time)}</span>`)
   if (flags.added) badges.push('<span class="b new">New blueprint</span>')
-  if (flags.became && !flags.added) badges.push('<span class="b ord">Now orderable</span>')
-  if (flags.added && flags.orderable) badges.push('<span class="b ord">Orderable</span>')
+  if (flags.became && !flags.added) badges.push('<span class="b ord">Now Acquireable</span>')
+  if (flags.added && flags.orderable) badges.push('<span class="b ord">Acquireable</span>')
   if (flags.added && !flags.orderable) badges.push('<span class="b wait">Not obtainable yet</span>')
   if (bp?.isDefault) badges.push('<span class="b">Starter</span>')
 
@@ -248,25 +248,39 @@ function cardHtml(bp, key, flags, statNames) {
     return `<tr><td>${esc(slot.slotDisplayName || slot.slotDebugName || 'Slot')}</td><td>${ingredients || '—'}</td><td>${esc(minQualityText(slot))}</td><td>${stats}</td></tr>`
   })
 
-  let html = `<div class="card"><div class="ch"><h4>${esc(name)}</h4><div>${badges.join('')}</div></div>`
+  const cat = bp?.categoryName || bp?.category || 'Blueprint'
+  let html = `<div class="card" data-name="${esc(name)}" data-tag="${esc(cat)}"><div class="ch"><h4>${esc(name)}</h4><div>${badges.join('')}</div></div>`
   if (missions.length) {
     html += `<p class="src"><strong>Awarded by:</strong> ${missions.map((title) => esc(title)).join('; ')}</p>`
   }
   if (rows.length) {
-    html += `<table><tr><th>Slot</th><th>Ingredient</th><th>Min quality</th><th>Stats tied to this slot (Q0 → Q1000)</th></tr>${rows.join('')}</table>`
+    html += `<table><tr><th>Slot</th><th>Ingredient</th><th>Min quality</th><th>Quality steps</th></tr>${rows.join('')}</table>`
   }
   html += '</div>'
   return html
 }
 
-function groupList(items, changed) {
-  if (changed) {
-    const rows = items
-      .map((item) => `<tr><td>${esc(item.label)}</td><td>${esc(item.summary || '')}</td></tr>`)
-      .join('')
-    return `<table><tr><th>Name</th><th>What changed</th></tr>${rows}</table>`
-  }
-  return `<ul class="tight">${items.map((item) => `<li>${esc(item.label)}</li>`).join('')}</ul>`
+const FILTER_CATEGORIES = new Set(['Blueprints', 'FPS Weapons', 'Components'])
+
+function filterBar(tags) {
+  const chips = ['', ...tags]
+  return `<div class="filterbar"><input type="search" placeholder="Filter names" aria-label="Filter names"><div class="chips">${chips
+    .map((tag, index) => `<button type="button" data-chip="${esc(tag)}" class="${index === 0 ? 'on' : ''}">${esc(tag || 'All')}</button>`)
+    .join('')}</div></div>`
+}
+
+function groupList(items, changed, category) {
+  const filter = FILTER_CATEGORIES.has(category)
+  const attr = (item) =>
+    filter ? ` data-name="${esc(item.label)}" data-tag="${esc(item.tag || 'Other')}"` : ''
+  const body = changed
+    ? `<table><tr><th>Name</th><th>What changed</th></tr>${items
+        .map((item) => `<tr${attr(item)}><td>${esc(item.label)}</td><td>${esc(item.summary || '')}</td></tr>`)
+        .join('')}</table>`
+    : `<ul class="tight">${items.map((item) => `<li${attr(item)}>${esc(item.label)}</li>`).join('')}</ul>`
+  if (!filter) return body
+  const tags = [...new Set(items.map((item) => item.tag || 'Other'))].sort((a, b) => a.localeCompare(b))
+  return `${filterBar(tags)}${body}`
 }
 
 const PAGE_CSS = `
@@ -287,16 +301,86 @@ const PAGE_CSS = `
   .ch h4 { margin:0; color:#f1f5f9; font-size:1.05rem; }
   .b { display:inline-block; font-size:.75rem; padding:.1rem .5rem; border-radius:999px; background:#334155; margin-left:.3rem; color:#e2e8f0; }
   .b.cat { background:#0c4a6e; } .b.new { background:#065f46; } .b.ord { background:#92400e; } .b.wait { background:#7f1d1d; }
+  .filterbar { margin:.4rem 0 .6rem; }
+  .filterbar input { width:100%; box-sizing:border-box; background:#0f172a; color:#e2e8f0; border:1px solid #334155; border-radius:8px; padding:.4rem .6rem; }
+  .filterbar .chips { display:flex; flex-wrap:wrap; gap:.35rem; margin-top:.4rem; }
+  .filterbar button { background:#1e293b; color:#fde68a; border:1px solid #334155; border-radius:999px; padding:.12rem .55rem; font-size:.8rem; cursor:pointer; }
+  .filterbar button.on { background:#0c4a6e; color:#e0f2fe; border-color:#38bdf8; }
   .src { margin:.4rem 0; font-size:.88rem; }
   ul.tight li { margin:.15rem 0; }
-  nav a { color:#7dd3fc; margin-right:1rem; text-decoration:none; }
+  nav.toc { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:.75rem; margin:1.1rem 0 1.4rem; }
+  nav.toc .toc-card { background:#111c33; border:1px solid #334155; border-radius:8px; padding:.7rem .85rem; }
+  nav.toc a { text-decoration:none; }
+  nav.toc a.toc-title { display:block; color:#38bdf8; font-weight:600; font-size:1rem; margin:0 0 .45rem; }
+  nav.toc .toc-subs { display:flex; flex-wrap:wrap; gap:.35rem; }
+  nav.toc .toc-subs a { color:#fde68a; background:#1e293b; border-radius:999px; padding:.12rem .55rem; font-size:.8rem; }
+  details.sec, details.sub { margin:.35rem 0 .8rem; }
+  details.sec > summary, details.sub > summary { cursor:pointer; font-weight:600; }
+  details.sec > summary { color:#38bdf8; font-size:1.45rem; border-bottom:1px solid #1e293b; padding:.35rem 0; }
+  details.sub > summary { color:#fbbf24; font-size:1.05rem; margin-top:.35rem; }
+  details.sec > summary::marker, details.sub > summary::marker { color:#94a3b8; }
   @media print {
     body { background:#fff; color:#000; }
     th { background:#eee; color:#000; }
-    tr:nth-child(even) td, .card, .note { background:#f6f6f6; }
+    tr:nth-child(even) td, .card, .note, nav.toc .toc-card { background:#f6f6f6; }
     h1, h2 { color:#000; } h3, .ch h4 { color:#333; }
+    nav.toc a.toc-title, nav.toc .toc-subs a, details.sec > summary, details.sub > summary { color:#000; }
+    nav.toc .toc-subs a { background:#eee; }
   }
 `
+
+function anchorId(value) {
+  const plain = String(value ?? '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+  return plain.slice(0, 70) || 'section'
+}
+
+function tocHtml(cards) {
+  return `<nav class="toc">${cards
+    .map((card) => {
+      const subs = card.subs.length
+        ? `<div class="toc-subs">${card.subs.map((sub) => `<a href="#${sub.id}">${esc(sub.label)}</a>`).join('')}</div>`
+        : ''
+      return `<div class="toc-card"><a class="toc-title" href="#${card.id}">${esc(card.label)}</a>${subs}</div>`
+    })
+    .join('')}</nav>`
+}
+
+const PAGE_SCRIPT = `<script>
+document.querySelectorAll('nav a[href^="#"]').forEach(function (link) {
+  link.addEventListener('click', function () {
+    var node = document.getElementById(link.getAttribute('href').slice(1))
+    while (node) {
+      if (node.tagName === 'DETAILS') node.open = true
+      node = node.parentElement
+    }
+  })
+})
+document.querySelectorAll('.filterbar').forEach(function (bar) {
+  var root = bar.parentElement
+  var input = bar.querySelector('input')
+  var chips = bar.querySelectorAll('[data-chip]')
+  var active = ''
+  function apply() {
+    var query = (input.value || '').trim().toLowerCase()
+    root.querySelectorAll('[data-name]').forEach(function (row) {
+      var name = (row.getAttribute('data-name') || '').toLowerCase()
+      var tag = row.getAttribute('data-tag') || ''
+      row.hidden = (active && tag !== active) || (query && name.indexOf(query) === -1)
+    })
+  }
+  input.addEventListener('input', apply)
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      active = chip.getAttribute('data-chip') || ''
+      chips.forEach(function (other) { other.classList.toggle('on', other === chip) })
+      apply()
+    })
+  })
+})
+</script>`
 
 /**
  * @param {{ version?: string, groups?: {category:string, action:string, items:{key:string, label:string, summary?:string|null}[]}[], blueprints?: object[], became?: string[], lost?: string[], orderableKeys?: Set<string>|string[], statNames?: Map<string, string>, lostLabels?: Record<string, string> }} input
@@ -324,21 +408,30 @@ export function renderWhatsNewHtml(input = {}) {
     ...[...present].filter((category) => !CATEGORY_ORDER.includes(category)).sort(),
   ]
 
+  const toc = []
   let catalog = ''
   for (const category of categories) {
     const rows = groups.filter((group) => group.category === category)
-    catalog += `<h2>${esc(category)}</h2>`
+    const catId = anchorId(category)
+    const subs = []
+    let inner = ''
     for (const action of ['added', 'changed', 'removed']) {
       const group = rows.find((row) => row.action === action)
       if (!group) continue
-      catalog += `<h3>${ACTION_LABEL[action] || action} (${group.items.length})</h3>`
-      catalog += groupList(group.items, action === 'changed')
+      const label = `${ACTION_LABEL[action] || action} (${group.items.length})`
+      const subId = anchorId(`${catId}-${label}`)
+      inner += `<details class="sub" id="${subId}"><summary>${esc(label)}</summary>${groupList(group.items, action === 'changed', category)}</details>`
+      subs.push({ id: subId, label })
     }
+    catalog += `<details class="sec" id="${catId}"><summary>${esc(category)}</summary>${inner}</details>`
+    toc.push({ id: catId, label: category, subs })
   }
 
   let cards = ''
+  const recipeTags = new Set()
   for (const key of cardKeys) {
     const bp = byKey.get(key)
+    recipeTags.add(bp?.categoryName || bp?.category || 'Blueprint')
     cards += cardHtml(bp, key, {
       added: added.has(key),
       became: became.includes(key),
@@ -352,15 +445,25 @@ export function renderWhatsNewHtml(input = {}) {
     return `<tr><td>${esc(label)}</td><td>No released contract awards this anymore</td></tr>`
   })
 
+  const lostLabel = `No longer Acquireable (${lostRows.length})`
   const empty = !catalog && !cards && !lostRows.length
+  if (!empty) {
+    toc.push({ id: 'recipes', label: 'Blueprint recipes', subs: [] })
+    toc.push({ id: 'lost', label: lostLabel, subs: [] })
+  }
   const body = empty
     ? '<p>Nothing player-facing changed in this patch.</p>'
-    : `${catalog}
-<h2 id="recipes">Blueprint recipes</h2>
-<p>New blueprints, and blueprints that became orderable this patch. A blueprint already in the files counts as new once a released contract awards it. Minimum quality is shown when the recipe asks for more than the default.</p>
-${cards || '<p class="muted">No blueprint recipes changed hands this patch.</p>'}
-<h2 id="lost">No longer orderable (${lostRows.length})</h2>
-${lostRows.length ? `<table><tr><th>Blueprint</th><th>Why</th></tr>${lostRows.join('')}</table>` : '<p class="muted">None.</p>'}`
+    : `${tocHtml(toc)}
+<div class="note">A blueprint counts as new when it is added, or when it becomes Acquireable. Acquireable means a released contract awards it, or it is a starter blueprint. This page replaces the separate patch lists.</div>
+${catalog}
+<details class="sec" id="recipes"><summary>Blueprint recipes</summary>
+<p>New blueprints, and blueprints that became Acquireable this patch. A blueprint already in the files counts as new once a released contract awards it. Minimum quality is shown when the recipe asks for more than the default.</p>
+${cards ? filterBar([...recipeTags].sort((a, b) => a.localeCompare(b))) + cards : '<p class="muted">No blueprint recipes changed hands this patch.</p>'}
+</details>
+<details class="sec" id="lost"><summary>${esc(lostLabel)}</summary>
+${lostRows.length ? `<table><tr><th>Blueprint</th><th>Why</th></tr>${lostRows.join('')}</table>` : '<p class="muted">None.</p>'}
+</details>
+${PAGE_SCRIPT}`
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -372,8 +475,6 @@ ${lostRows.length ? `<table><tr><th>Blueprint</th><th>Why</th></tr>${lostRows.jo
 <body>
 <h1>What's New${version ? ` in ${esc(version)}` : ''}</h1>
 <p class="meta">Patch changes members can use. Names are the in-game names.</p>
-<nav><a href="#recipes">Blueprint recipes</a><a href="#lost">No longer orderable</a></nav>
-<div class="note">A blueprint counts as new when it is added, or when it becomes orderable. Orderable means a released contract awards it, or it is a starter blueprint. This page replaces the separate patch lists.</div>
 ${body}
 </body>
 </html>
