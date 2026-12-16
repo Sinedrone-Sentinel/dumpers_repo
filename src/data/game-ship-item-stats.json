@@ -30864,6 +30864,9 @@
       "attachType": "Module",
       "attachSubType": "UNDEFINED",
       "grade": "C",
+      "feature": "+4 SCU cargo · Tier 1, Tier 2, and Tier 3 med beds",
+      "cargoScu": 4,
+      "maxCrateScu": 4,
       "uuid": "6055f0a5-bd7a-4e60-baa5-f689801629a2"
     },
     {
