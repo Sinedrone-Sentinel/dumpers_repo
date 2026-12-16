@@ -817,11 +817,22 @@ function cargoForModule(entityClass, grids) {
 }
 
 function medFeature(description) {
-  const match = String(description || '').match(/(\d+)\s*x\s*(tier\s*\d+)\s*medical beds?/i)
-  if (!match) return ''
-  const count = Number(match[1])
-  const tier = match[2].replace(/\s+/g, ' ').replace(/tier/i, 'Tier')
-  return `${count} × ${tier} med bed${count === 1 ? '' : 's'}`
+  const text = String(description || '')
+  const counted = text.match(/(\d+)\s*x\s*(tier\s*\d+)\s*med(?:ical)?\s*beds?/i)
+  if (counted) {
+    const count = Number(counted[1])
+    const tier = counted[2].replace(/\s+/g, ' ').replace(/tier/i, 'Tier')
+    return `${count} × ${tier} med bed${count === 1 ? '' : 's'}`
+  }
+  const list = text.match(/tiers?\s+(\d+(?:\s*,\s*(?:and\s+)?\d+)+)/i)
+  if (!list || !/med\s*beds?/i.test(text)) return ''
+  const tiers = [...new Set([...list[1].matchAll(/\d+/g)].map((match) => Number(match[0])).filter((tier) => tier > 0))]
+  if (!tiers.length) return ''
+  const labels = tiers.map((tier) => `Tier ${tier}`)
+  const joined = labels.length === 1
+    ? labels[0]
+    : `${labels.slice(0, -1).join(', ')}, and ${labels[labels.length - 1]}`
+  return `${joined} med beds`
 }
 
 /** Editable racks and guns a module brings with it. Doors and the object container stay off the list. */
@@ -1210,11 +1221,12 @@ export function parseShipShop({ extractedRoot, localization }) {
         if (mount.kind !== 'missileRack' || !mount.defaultEntityClass) continue
         tubes += catalogByKey.get(String(mount.defaultEntityClass).toLowerCase())?.mounts?.length || 0
       }
-      const feature = cargo.cargoScu > 0
-        ? `+${cargo.cargoScu} SCU cargo`
-        : tubes > 0
-          ? `${tubes} × missiles`
-          : medFeature(resolveName(def?.Localization?.Description, localization))
+      const beds = medFeature(resolveName(def?.Localization?.Description, localization))
+      const bits = []
+      if (cargo.cargoScu > 0) bits.push(`+${cargo.cargoScu} SCU cargo`)
+      else if (tubes > 0) bits.push(`${tubes} × missiles`)
+      if (beds) bits.push(beds)
+      const feature = bits.join(' · ')
       if (cargo.cargoScu > 0) {
         item.cargoScu = cargo.cargoScu
         if (cargo.maxCrateScu > 0) item.maxCrateScu = cargo.maxCrateScu
