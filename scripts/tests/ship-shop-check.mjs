@@ -703,6 +703,11 @@ assert.equal(shop.snapshotForBuild(galaxy, galaxyStock).cargoScu, galaxy.cargoSc
 const galaxyFitted = shop.applyPortFit(galaxy, galaxyStock, galaxyModule, { entityClass: 'rsi_galaxy_module_cargo', source: 'stock' })
 assert.equal(shop.snapshotForBuild(galaxy, galaxyFitted).cargoScu, galaxy.cargoScu + 728)
 assert.equal(shop.cargoForFit(galaxy, galaxyFitted).maxCrateScu, 32)
+const galaxyMed = shop.partsForPort(galaxyModule, galaxy).find((item) => item.entityClass === 'rsi_galaxy_module_medical')
+assert.equal(galaxyMed.cargoScu, 4)
+assert.equal(galaxyMed.feature, '+4 SCU cargo · Tier 1, Tier 2, and Tier 3 med beds')
+const galaxyMedFit = shop.applyPortFit(galaxy, galaxyStock, galaxyModule, { entityClass: 'rsi_galaxy_module_medical', source: 'stock' })
+assert.equal(shop.snapshotForBuild(galaxy, galaxyMedFit).cargoScu, galaxy.cargoScu + 4)
 
 const taliFront = retaliator.ports.find((port) => port.id === 'hardpoint_front_module')
 const taliRear = retaliator.ports.find((port) => port.id === 'hardpoint_rear_module')
