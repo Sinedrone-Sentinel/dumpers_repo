@@ -30,6 +30,7 @@ const INDEX_DIRS = [
   'entities/scitem/ships/quantumenforcementdevice',
   'entities/scitem/ships/module',
   'entities/scitem/ships/cargogrid',
+  'entities/scitem/doors',
   'entities/scitem/ships/utility/salvage/salvagehead',
 ]
 
@@ -700,10 +701,12 @@ function cargoLimitsFromEntries(entries, loadGrid, extractedRoot, fromFile) {
     const ownLoadout = entry?.loadout?.entries
     if (Array.isArray(ownLoadout) && ownLoadout.length > 0) return
     const ref = entry?.entityClassReference
-    const child = typeof ref === 'string' ? refPath(ref, filePath, extractedRoot) : null
+    const fromRef = typeof ref === 'string' ? refPath(ref, filePath, extractedRoot) : null
+    const child = fromRef || loadGrid(entityKey)?.filePath || null
     if (!child || stack.has(child)) return
     const key = `${entry?.itemPortName || ''} ${entityKey}`.toLowerCase()
-    if (!/cargo|grid|bay|lift|module|hold/.test(key)) return
+    // A freight elevator is a door. Its cargo grid, when it has one, is a port on that door.
+    if (!/cargo|grid|bay|lift|elevator|freight|module|hold/.test(key)) return
     const nested = []
     walkEntries(firstComponent(readJson(child), 'SEntityComponentDefaultLoadoutParams')?.loadout, '', nested)
     const next = new Set(stack)
@@ -728,6 +731,7 @@ export function attachShipCargo(extractedRoot, ships) {
     }
   }
   walkFiles(join(records, 'entities/scitem/ships/cargogrid')).forEach(remember)
+  walkFiles(join(records, 'entities/scitem/doors')).forEach(remember)
   const loadKey = (key) => {
     const filePath = byKey.get(String(key || '').toLowerCase())
     return filePath ? { filePath, json: readJson(filePath) } : null
@@ -771,17 +775,35 @@ function cargoGrids(extractedRoot) {
     const json = readJson(filePath)
     const ref = firstComponent(json, 'SCItemInventoryContainerComponentParams')?.containerParams
     const containerPath = refPath(ref, filePath, extractedRoot)
-    const scu = cargoScu(containerPath ? readJson(containerPath) : null)
-    if (scu <= 0) continue
-    rows.push({ name: basename(filePath, '.json').toLowerCase(), scu })
+    const metrics = gridMetrics(containerPath ? readJson(containerPath) : null)
+    if (!metrics || metrics.scu <= 0) continue
+    rows.push({ name: basename(filePath, '.json').toLowerCase(), scu: metrics.scu, maxCrate: metrics.maxCrate })
   }
   return rows
+}
+
+function cargoTotals(rows) {
+  return {
+    cargoScu: rows.reduce((total, grid) => total + (grid.scu || 0), 0),
+    maxCrateScu: rows.reduce((max, grid) => Math.max(max, grid.maxCrate || 0), 0),
+  }
+}
+
+/**
+ * Freight grids installed on this module. Each copy counts.
+ * A module whose grids live only in the object container falls through to the name match.
+ */
+function moduleInstalledCargo(json, loadGrid, extractedRoot, filePath) {
+  const entries = []
+  walkEntries(firstComponent(json, 'SEntityComponentDefaultLoadoutParams')?.loadout, '', entries)
+  if (!entries.length) return { cargoScu: 0, maxCrateScu: 0 }
+  return cargoLimitsFromEntries(entries, loadGrid, extractedRoot, filePath)
 }
 
 /** Cargo grids that share the module's hull and side, such as the Retaliator front bay. */
 function cargoForModule(entityClass, grids) {
   const name = String(entityClass || '').toLowerCase()
-  if (!name.includes('cargo')) return 0
+  if (!name.includes('cargo')) return { cargoScu: 0, maxCrateScu: 0 }
   const skip = new Set(['module', 'cargo', 'front', 'rear', 'left', 'right', 'top', 'bottom', 'center'])
   const tokens = name.split('_').filter((token) => token.length >= 3 && !skip.has(token))
   const side = ['front', 'rear', 'left', 'right', 'top', 'bottom', 'center'].find((token) => name.includes(`_${token}_`) || name.endsWith(`_${token}`))
@@ -791,8 +813,7 @@ function cargoForModule(entityClass, grids) {
     return true
   })
   const split = matched.filter((grid) => /_(?:main|left|right|top|bottom)$/.test(grid.name))
-  const chosen = split.length > 0 ? split : matched
-  return chosen.reduce((total, grid) => total + grid.scu, 0)
+  return cargoTotals(split.length > 0 ? split : matched)
 }
 
 function medFeature(description) {
@@ -1181,17 +1202,23 @@ export function parseShipShop({ extractedRoot, localization }) {
     }
     if (mounts.length > 0) item.mounts = mounts
     if (kind === 'module') {
-      const cargo = cargoForModule(entityClass, grids)
+      const installed = moduleInstalledCargo(json, loadKey, extractedRoot, filePath)
+      const named = cargoForModule(entityClass, grids)
+      const cargo = installed.cargoScu > 0 ? installed : named
       let tubes = 0
       for (const mount of mounts) {
         if (mount.kind !== 'missileRack' || !mount.defaultEntityClass) continue
         tubes += catalogByKey.get(String(mount.defaultEntityClass).toLowerCase())?.mounts?.length || 0
       }
-      const feature = cargo > 0
-        ? `+${cargo} SCU cargo`
+      const feature = cargo.cargoScu > 0
+        ? `+${cargo.cargoScu} SCU cargo`
         : tubes > 0
           ? `${tubes} × missiles`
           : medFeature(resolveName(def?.Localization?.Description, localization))
+      if (cargo.cargoScu > 0) {
+        item.cargoScu = cargo.cargoScu
+        if (cargo.maxCrateScu > 0) item.maxCrateScu = cargo.maxCrateScu
+      }
       if (feature) item.feature = feature
     }
     if (typeof json._RecordId_ === 'string' && json._RecordId_) item.uuid = json._RecordId_

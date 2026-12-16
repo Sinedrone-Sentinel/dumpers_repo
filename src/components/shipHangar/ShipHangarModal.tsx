@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import AppModal from '../layout/AppModal'
-import { SHIPS, getShip } from '../../lib/shipShopData'
+import { SHIPS, cargoForFit, getShip } from '../../lib/shipShopData'
 import {
   fetchShipHangar,
   hangarCap,
@@ -44,7 +44,13 @@ export default function ShipHangarModal({
   }, [])
 
   const listed = useMemo(
-    () => ships.filter((ship) => !cargoOnly || (getShip(ship.shipId)?.cargoScu || 0) > 0),
+    () => ships.filter((ship) => {
+      if (!cargoOnly) return true
+      const hull = getShip(ship.shipId)
+      if (!hull) return false
+      const hold = cargoForFit(hull, ship.build.ports)
+      return hold.cargoScu > 0 && hold.maxCrateScu > 0
+    }),
     [ships, cargoOnly],
   )
   const choices = useMemo(() => {

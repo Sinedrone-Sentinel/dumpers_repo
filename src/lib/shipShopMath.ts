@@ -47,6 +47,10 @@ export interface ShipItemStats {
   attachSubType?: string
   /** Short listing line for a module, such as cargo or a med-bed count. */
   feature?: string
+  /** Freight grids this module adds. Each installed copy is included. */
+  cargoScu?: number
+  /** Largest standard crate that fits one of this module's freight grids. */
+  maxCrateScu?: number
   stats: Record<string, number>
   burstDps: number
 }

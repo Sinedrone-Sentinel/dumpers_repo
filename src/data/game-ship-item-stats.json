@@ -30842,7 +30842,9 @@
       "attachType": "Module",
       "attachSubType": "UNDEFINED",
       "grade": "C",
-      "feature": "+500 SCU cargo",
+      "feature": "+728 SCU cargo",
+      "cargoScu": 728,
+      "maxCrateScu": 32,
       "uuid": "c3af722a-daf9-4cf8-9721-6d0bc6781297"
     },
     {
@@ -57394,6 +57396,8 @@
       "attachSubType": "UNDEFINED",
       "grade": "C",
       "feature": "+38 SCU cargo",
+      "cargoScu": 38,
+      "maxCrateScu": 32,
       "uuid": "4cd10ac0-2c15-4753-9284-fafe5e8fa7db"
     },
     {
@@ -57414,6 +57418,8 @@
       "attachSubType": "UNDEFINED",
       "grade": "C",
       "feature": "+36 SCU cargo",
+      "cargoScu": 36,
+      "maxCrateScu": 32,
       "uuid": "429ea43c-5157-4617-bc13-23ca093cc678"
     },
     {
