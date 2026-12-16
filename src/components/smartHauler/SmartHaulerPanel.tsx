@@ -3,7 +3,7 @@ import AppModal from '../layout/AppModal'
 import SiteTooltip from '../SiteTooltip'
 import ShipHangarModal from '../shipHangar/ShipHangarModal'
 import SellCargoPanel from './SellCargoPanel'
-import { SHIPS, getShip } from '../../lib/shipShopData'
+import { SHIPS, cargoForFit, getShip, type FittedPart } from '../../lib/shipShopData'
 import { navMap, pointById, searchNavPoints } from '../../lib/navSystems'
 import { haulMapPayload, writeLiveHaul } from '../../lib/starMapHighlight'
 import { getStarMapData } from '../../lib/starMapData'
@@ -64,6 +64,7 @@ export default function SmartHaulerPanel({ rsiVerified }: { rsiVerified: boolean
   const [goal, setGoal] = useState('')
   const [cash, setCash] = useState('')
   const [hangarOpen, setHangarOpen] = useState(false)
+  const [hangarPorts, setHangarPorts] = useState<Record<string, FittedPart> | null>(null)
   const [busy, setBusy] = useState(false)
   const [liveNote, setLiveNote] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
@@ -78,11 +79,12 @@ export default function SmartHaulerPanel({ rsiVerified }: { rsiVerified: boolean
   const [skipped, setSkipped] = useState<HaulAvoid[]>([])
   const [submitted, setSubmitted] = useState(false)
   const ship = getShip(shipId)
+  const hold = ship ? cargoForFit(ship, hangarPorts) : null
   const start = pointById(navMap, startId)
-  const canSetGoal = !!ship && (ship.cargoScu || 0) >= HAUL_PROFIT_GOAL_MIN_SCU
+  const canSetGoal = !!hold && hold.cargoScu >= HAUL_PROFIT_GOAL_MIN_SCU
   const mode: GoalMode = ship && !canSetGoal ? 'trades' : goalMode
   const fieldOk = {
-    ship: sellMode || (!!ship && (ship.cargoScu || 0) > 0 && (ship.maxCrateScu || 0) > 0),
+    ship: sellMode || (!!hold && hold.cargoScu > 0 && hold.maxCrateScu > 0),
     start: !!startId,
     cash: sellMode || Math.round(Number(cash)) > 0,
     goal: sellMode || mode !== 'goal' || Math.round(Number(goal)) > 0,
@@ -94,7 +96,10 @@ export default function SmartHaulerPanel({ rsiVerified }: { rsiVerified: boolean
     goal: submitted && !fieldOk.goal,
   }
   const anyMissing = Object.values(missing).some(Boolean)
-  const goalOptions = useMemo(() => (ship ? profitGoalOptions(ship.cargoScu || 0) : []), [ship])
+  const goalOptions = useMemo(
+    () => (ship ? profitGoalOptions(hold?.cargoScu || 0) : []),
+    [ship, hold?.cargoScu],
+  )
   const shipChoices = useMemo(() => {
     const needle = shipQuery.trim().toLowerCase().replace(/\bmark\b/g, 'mk').replace(/\bmk\s*v\b/g, 'mk5').replace(/\s+/g, '')
     if (!needle) return []
@@ -131,11 +136,13 @@ export default function SmartHaulerPanel({ rsiVerified }: { rsiVerified: boolean
     clearStopUi()
   }
 
-  function chooseShip(id: string) {
+  function chooseShip(id: string, ports?: Record<string, FittedPart> | null) {
     setShipId(id)
+    setHangarPorts(ports ?? null)
     setShipQuery('')
     const next = getShip(id)
-    if (next && !profitGoalOptions(next.cargoScu || 0).includes(Number(goal))) setGoal('')
+    const cargo = next ? cargoForFit(next, ports).cargoScu : 0
+    if (next && !profitGoalOptions(cargo).includes(Number(goal))) setGoal('')
     clearPlan()
   }
 
@@ -146,6 +153,7 @@ export default function SmartHaulerPanel({ rsiVerified }: { rsiVerified: boolean
     clearPlan()
     if (on) {
       setShipId(null)
+      setHangarPorts(null)
       setShipQuery('')
       setRoundRobin(false)
       setGoalMode('goal')
@@ -170,8 +178,8 @@ export default function SmartHaulerPanel({ rsiVerified }: { rsiVerified: boolean
     const loaded = await loadLiveOffers()
     setBusy(false)
     const shared = {
-      cargoScu: ship.cargoScu || 0,
-      maxCrateScu: ship.maxCrateScu || 0,
+      cargoScu: hold?.cargoScu || 0,
+      maxCrateScu: hold?.maxCrateScu || 0,
       startId,
       cash: cashValue,
       roundRobin,
@@ -232,8 +240,8 @@ export default function SmartHaulerPanel({ rsiVerified }: { rsiVerified: boolean
     return {
       stops: route.stops,
       step,
-      cargoScu: ship.cargoScu || 0,
-      maxCrateScu: ship.maxCrateScu || 0,
+      cargoScu: hold?.cargoScu || 0,
+      maxCrateScu: hold?.maxCrateScu || 0,
       trades: route.trades,
       roundRobin,
       startId,
@@ -402,7 +410,7 @@ export default function SmartHaulerPanel({ rsiVerified }: { rsiVerified: boolean
               aria-required={!sellMode}
               value={shipQuery}
               disabled={sellMode}
-              placeholder={ship ? `${ship.displayName} · ${ship.cargoScu} SCU · ${ship.maxCrateScu} SCU crates` : 'Search cargo ships'}
+              placeholder={ship && hold ? `${ship.displayName} · ${hold.cargoScu} SCU · ${hold.maxCrateScu} SCU crates` : 'Search cargo ships'}
               onChange={(event) => {
                 setShipQuery(event.target.value)
                 clearPlan()
@@ -577,8 +585,8 @@ export default function SmartHaulerPanel({ rsiVerified }: { rsiVerified: boolean
           )}
         </div>
       </div>
-      {ship && !sellMode && (ship.maxCrateScu || 0) > 0 && (
-        <p className="text-sm text-white">This ship can carry {ship.cargoScu} SCU, in crates up to {ship.maxCrateScu} SCU.</p>
+      {ship && hold && !sellMode && hold.maxCrateScu > 0 && (
+        <p className="text-sm text-white">This ship can carry {hold.cargoScu} SCU, in crates up to {hold.maxCrateScu} SCU.</p>
       )}
       {liveNote && !sellMode && <p className="site-hint">{liveNote}</p>}
       {notice && (
@@ -617,7 +625,7 @@ export default function SmartHaulerPanel({ rsiVerified }: { rsiVerified: boolean
           cargoOnly
           rsiVerified={rsiVerified}
           onClose={() => setHangarOpen(false)}
-          onSelect={(entry) => chooseShip(entry.shipId)}
+          onSelect={(entry) => chooseShip(entry.shipId, entry.build.ports)}
         />
       )}
       {needed != null && pendingPlan && !route && (

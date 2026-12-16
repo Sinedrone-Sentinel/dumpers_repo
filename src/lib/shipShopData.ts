@@ -1044,6 +1044,12 @@ function syncMissileTubes(ports: Record<string, FittedPart>, parentId: string, i
     const child = getShipItem(ports[key].entityClass)
     if (!mount || !missileTubeOk(child, mount)) delete ports[key]
   }
+  for (const mount of mounts) {
+    const id = `${parentId}/${mount.name}`
+    if (ports[id] || !mount.defaultEntityClass) continue
+    const loaded = getShipItem(mount.defaultEntityClass)
+    if (loaded && missileTubeOk(loaded, mount)) ports[id] = { entityClass: loaded.entityClass, source: 'stock' }
+  }
 }
 
 /** Keep a child gun when it still fits the new mount. Locked guns are filled from the mount. A stock turret that does not list its own ports keeps the gimbals and guns the ship defines under it. */
@@ -1560,6 +1566,32 @@ function portIsPilotWeapon(ship: GameShip, portId: string): boolean {
   return false
 }
 
+/** Freight a module adds. The stored number wins. The listing line is the fallback. */
+export function moduleCargo(item: ShipItemStats | null | undefined): { cargoScu: number; maxCrateScu: number } {
+  if (!item || item.kind !== 'module') return { cargoScu: 0, maxCrateScu: 0 }
+  if (typeof item.cargoScu === 'number' && item.cargoScu > 0) {
+    return { cargoScu: item.cargoScu, maxCrateScu: item.maxCrateScu || 0 }
+  }
+  const match = String(item.feature || '').match(/^\+(\d+) SCU cargo$/)
+  const cargoScu = match ? Number(match[1]) : 0
+  return { cargoScu: Number.isInteger(cargoScu) ? cargoScu : 0, maxCrateScu: item.maxCrateScu || 0 }
+}
+
+/** Hull freight plus every cargo module on this fit. */
+export function cargoForFit(
+  ship: GameShip,
+  ports?: Record<string, FittedPart> | null,
+): { cargoScu: number; maxCrateScu: number } {
+  let cargoScu = ship.cargoScu || 0
+  let maxCrateScu = ship.maxCrateScu || 0
+  for (const fitted of Object.values(ports || {})) {
+    const extra = moduleCargo(getShipItem(fitted?.entityClass))
+    cargoScu += extra.cargoScu
+    if (extra.maxCrateScu > maxCrateScu) maxCrateScu = extra.maxCrateScu
+  }
+  return { cargoScu, maxCrateScu }
+}
+
 export function snapshotForBuild(
   ship: GameShip | null,
   ports: Record<string, FittedPart>,
@@ -1623,6 +1655,7 @@ export function snapshotForBuild(
   snapshot.signatureEm = electromagneticSignature(parts, pipCounts, generated, weaponSelected, armorEm)
   snapshot.signatureIr = infraredSignature(parts, pipCounts, demand, supply, armorIr)
   if (snapshot.signatureCs != null) snapshot.signatureCs *= multiplier(armor?.stats.Armor_SignalCs)
+  snapshot.cargoScu = cargoForFit(ship, ports).cargoScu
   return snapshot
 }
 
