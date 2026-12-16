@@ -30,6 +30,7 @@ const INDEX_DIRS = [
   'entities/scitem/ships/quantumenforcementdevice',
   'entities/scitem/ships/module',
   'entities/scitem/ships/cargogrid',
+  'entities/scitem/doors',
   'entities/scitem/ships/utility/salvage/salvagehead',
 ]
 
@@ -700,10 +701,12 @@ function cargoLimitsFromEntries(entries, loadGrid, extractedRoot, fromFile) {
     const ownLoadout = entry?.loadout?.entries
     if (Array.isArray(ownLoadout) && ownLoadout.length > 0) return
     const ref = entry?.entityClassReference
-    const child = typeof ref === 'string' ? refPath(ref, filePath, extractedRoot) : null
+    const fromRef = typeof ref === 'string' ? refPath(ref, filePath, extractedRoot) : null
+    const child = fromRef || loadGrid(entityKey)?.filePath || null
     if (!child || stack.has(child)) return
     const key = `${entry?.itemPortName || ''} ${entityKey}`.toLowerCase()
-    if (!/cargo|grid|bay|lift|module|hold/.test(key)) return
+    // A freight elevator is a door. Its cargo grid, when it has one, is a port on that door.
+    if (!/cargo|grid|bay|lift|elevator|freight|module|hold/.test(key)) return
     const nested = []
     walkEntries(firstComponent(readJson(child), 'SEntityComponentDefaultLoadoutParams')?.loadout, '', nested)
     const next = new Set(stack)
@@ -728,6 +731,7 @@ export function attachShipCargo(extractedRoot, ships) {
     }
   }
   walkFiles(join(records, 'entities/scitem/ships/cargogrid')).forEach(remember)
+  walkFiles(join(records, 'entities/scitem/doors')).forEach(remember)
   const loadKey = (key) => {
     const filePath = byKey.get(String(key || '').toLowerCase())
     return filePath ? { filePath, json: readJson(filePath) } : null

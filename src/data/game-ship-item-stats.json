@@ -30842,8 +30842,8 @@
       "attachType": "Module",
       "attachSubType": "UNDEFINED",
       "grade": "C",
-      "feature": "+512 SCU cargo",
-      "cargoScu": 512,
+      "feature": "+728 SCU cargo",
+      "cargoScu": 728,
       "maxCrateScu": 32,
       "uuid": "c3af722a-daf9-4cf8-9721-6d0bc6781297"
     },
