@@ -418,7 +418,7 @@ function listedPart(item: { displayName: string }) {
 }
 
 function partInfo(item: ShipItemStats, stats: Record<string, number>, scale = 1, magazineScale = 1): string {
-  if (item.kind === 'module' && item.feature) return item.feature
+  if ((item.kind === 'module' || item.kind === 'miningBag') && item.feature) return item.feature
   if (item.kind === 'missileRack') return rackLoadLine(item.mounts)
   if (item.kind === 'missile' && item.ordnance !== 'bomb' && item.ordnance !== 'torpedo') {
     return missileTypeLine(stats, item.guidance)
