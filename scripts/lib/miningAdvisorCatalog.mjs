@@ -59,6 +59,7 @@ export function buildMiningAdvisorCatalog(gameMining, vesselCatalog = loadVessel
   const lasers = []
   for (const laser of gameMining.miningLasers ?? []) {
     if (!isProductionLaser(laser)) continue
+    if ((vesselCatalog.excludedLasers ?? []).includes(laser.name)) continue
     const displayName = bespokeName.get(laser.name) || laser.displayName
     if (!displayName) continue
     const key = displayName.toLowerCase() + '|' + String(laser.size)
@@ -125,8 +126,8 @@ export function buildMiningAdvisorCatalog(gameMining, vesselCatalog = loadVessel
       laserHardpoints: vessel.laserSlotCount,
       laserSize: vessel.laserSize,
     }
-    if (bespokeHeads.length === 1) row.fixedHead = bespokeHeads[0]
-    if (bespokeHeads.length > 0) row.bespokeHeads = bespokeHeads
+    if (vessel.isBespoke && bespokeHeads.length === 1) row.fixedHead = bespokeHeads[0]
+    if (vessel.isBespoke && bespokeHeads.length > 0) row.bespokeHeads = bespokeHeads
     return row
   })
 

@@ -76245,6 +76245,82 @@
           ]
         },
         {
+          "id": "hardpoint_miningpod_01",
+          "label": "Mining Bag 1",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_hyun",
+          "portTags": "GAMA_Hyun",
+          "accepts": [
+            {
+              "type": "Container",
+              "subtypes": [
+                "Cargo"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hardpoint_miningpod_02",
+          "label": "Mining Bag 2",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_hyun",
+          "portTags": "GAMA_Hyun",
+          "accepts": [
+            {
+              "type": "Container",
+              "subtypes": [
+                "Cargo"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hardpoint_miningpod_03",
+          "label": "Mining Bag 3",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_hyun",
+          "portTags": "GAMA_Hyun",
+          "accepts": [
+            {
+              "type": "Container",
+              "subtypes": [
+                "Cargo"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hardpoint_miningpod_04",
+          "label": "Mining Bag 4",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_hyun",
+          "portTags": "GAMA_Hyun",
+          "accepts": [
+            {
+              "type": "Container",
+              "subtypes": [
+                "Cargo"
+              ]
+            }
+          ]
+        },
+        {
           "id": "hardpoint_missile_top",
           "label": "Missile Top",
           "section": "missiles",

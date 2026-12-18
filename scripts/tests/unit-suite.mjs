@@ -745,25 +745,22 @@ check(
 )
 check(
   advisorCatalog.vessels.some(
-    (v) => v.displayName === 'Gatac Hyun' && v.laserHardpoints === 1 && v.fixedHead === 'Gatac Hyun Mining Laser'
+    (v) => v.displayName === 'Gatac Hyun' && v.laserHardpoints === 1 && !v.fixedHead
   ),
-  'catalog includes the Gatac Hyun and only its own head',
+  'catalog includes the Gatac Hyun with shared heads',
 )
 check(
-  advisorCatalog.lasers.some((l) => l.displayName === 'Gatac Hyun Mining Laser'),
-  'advisor names the Hyun head',
-)
-check(
-  !advisorCatalog.lasers.some((l) => /GAMA Hyun/i.test(l.displayName)),
-  'advisor does not show the Hyun head id',
+  !advisorCatalog.lasers.some((l) => l.displayName === 'Gatac Hyun Mining Laser' || /GAMA Hyun/i.test(l.displayName)),
+  'advisor does not list a Hyun-only mining head',
 )
 const miningVessels = JSON.parse(readFileSync(path.join(root, 'src/data/game-mining-vessels.json'), 'utf8'))
 const bespokeFor = (id) =>
   miningVessels.bespokeLasers.filter((row) => row.vesselId === id).map((row) => row.displayName)
 check(
-  miningVessels.vessels.find((v) => v.id === 'gama_hyun')?.isBespoke === true &&
-    bespokeFor('gama_hyun').join() === 'Gatac Hyun Mining Laser',
-  'Hyun lists only its bespoke head',
+  miningVessels.vessels.find((v) => v.id === 'gama_hyun')?.isBespoke !== true &&
+    miningVessels.vessels.find((v) => v.id === 'gama_hyun')?.defaultLaserName === 'Mining_Laser_GRIN_Arbor_S1' &&
+    (miningVessels.excludedLasers || []).includes('Mining_Laser_GAMA_Hyun_S1'),
+  'Hyun stocks a shared head and does not lock the picker',
 )
 check(
   miningVessels.vessels.find((v) => v.id === 'golem')?.isBespoke === true &&
@@ -1168,8 +1165,8 @@ check(
 )
 check(
   advisorPromptText.includes('Golem may only use Pitman Mining Laser') &&
-    advisorPromptText.includes('Gatac Hyun may only use Gatac Hyun Mining Laser'),
-  'advisor prompt keeps bespoke-head fit rules',
+    !advisorPromptText.includes('Gatac Hyun may only use Gatac Hyun Mining Laser'),
+  'advisor prompt does not lock the Hyun to one head',
 )
 check(
   advisorPromptText.includes('Where-to-buy rules — never violate:'),

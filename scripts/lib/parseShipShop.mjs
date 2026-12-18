@@ -32,6 +32,7 @@ const INDEX_DIRS = [
   'entities/scitem/ships/cargogrid',
   'entities/scitem/doors',
   'entities/scitem/ships/utility/salvage/salvagehead',
+  'entities/scitem/ships/utility/mining/miningpods',
 ]
 
 function readJson(path) {
@@ -218,6 +219,7 @@ function kindForItem(filePath, entityKey) {
   if (id.includes('/quantumenforcementdevice/') || /(?:^|_)(?:qed|qdmp)_/.test(entityKey.toLowerCase())) return 'qed'
   if (/tractorbeam/.test(entityKey.toLowerCase())) return 'tractor'
   if (id.includes('/salvagehead/')) return 'weapon'
+  if (id.includes('/miningpods/') || /cargo_(?:ship|groundvehicle)mining_pod/.test(entityKey.toLowerCase())) return 'miningBag'
   if (id.includes('/weapons/emp/') || /(?:^|_)emp_device/.test(entityKey.toLowerCase())) return 'emp'
   if (id.includes('/ships/module/')) return 'module'
   if (id.includes('/weapons/') && !id.includes('/missiles/')) return 'weapon'
@@ -266,6 +268,9 @@ function classifyPort(name, entityKey, itemKind) {
   if (itemKind === 'emp' || /(?:^|_)emp_device(?:_|$)/.test(e)) return { section: 'emp', kind: 'emp' }
   if (itemKind === 'tractor' || e.includes('tractorbeam') || (n.includes('tractor') && !n.includes('relay'))) {
     return { section: 'utility', kind: 'tractor' }
+  }
+  if (/miningpod|shipmining_pod|groundvehiclemining_pod/.test(`${n} ${e}`)) {
+    return { section: 'utility', kind: 'miningBag' }
   }
   if (/mining_laser|hardpoint_weapon_mining|hardpoint_mining_laser|weaponmining/.test(`${n} ${e}`)) {
     const mount = itemKind === 'weaponMount' || itemKind === 'turret'

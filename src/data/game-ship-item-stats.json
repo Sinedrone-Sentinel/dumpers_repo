@@ -61815,6 +61815,22 @@
       "uuid": "2cc7d1e1-937a-4f75-8f8e-7f85b2952b26"
     },
     {
+      "entityClass": "cargo_shipmining_pod_hyun",
+      "displayName": "Gatac Hyun Mining Bag",
+      "kind": "miningBag",
+      "size": 1,
+      "manufacturer": "Gatac Manufacture",
+      "weaponClass": null,
+      "damageType": null,
+      "stats": {},
+      "burstDps": 0,
+      "tags": "GAMA_Hyun",
+      "attachType": "Container",
+      "attachSubType": "Cargo",
+      "feature": "8 SCU",
+      "grade": "A"
+    },
+    {
       "entityClass": "prar_distortionscattergun_s4",
       "displayName": "Salvation Distortion Scattergun",
       "kind": "weapon",

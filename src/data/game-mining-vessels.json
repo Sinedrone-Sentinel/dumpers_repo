@@ -44,20 +44,17 @@
       "displayName": "Gatac Hyun",
       "laserSlotCount": 1,
       "laserSize": 1,
-      "defaultLaserName": "Mining_Laser_GAMA_Hyun_S1",
-      "isBespoke": true
+      "defaultLaserName": "Mining_Laser_GRIN_Arbor_S1"
     }
   ],
   "bespokeLasers": [
-    {
-      "name": "Mining_Laser_GAMA_Hyun_S1",
-      "vesselId": "gama_hyun",
-      "displayName": "Gatac Hyun Mining Laser"
-    },
     {
       "name": "Mining_Laser_DRAK_Golem_S1",
       "vesselId": "golem",
       "displayName": "Pitman Mining Laser"
     }
+  ],
+  "excludedLasers": [
+    "Mining_Laser_GAMA_Hyun_S1"
   ]
 }

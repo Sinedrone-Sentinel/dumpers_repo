@@ -1,6 +1,7 @@
 /**
  * Smart Cracker ship list from hulls that actually mount a mining laser.
- * A head whose required tags name a hull is bespoke to that hull.
+ * A head is bespoke when the ship stocks it and its required tags name that hull.
+ * A hull-tagged head that is not the stock head stays off every picker.
  * Ships with bespoke heads list only those heads. Shared ships never list them.
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -221,13 +222,19 @@ export function buildMiningVesselCatalog(input) {
   }
 
   const bespokeLasers = []
+  const excludedLasers = []
   for (const laser of input.lasers || []) {
     const entity = laserKey(laser.name)
     const required = requiredByEntity.get(entity) || ''
     const hull = hullTokens(required)
     if (hull.length === 0) continue
-    const owners = drafts.filter((draft) => hull.every((tag) => draft.portTags.has(tag.toLowerCase())))
-    if (owners.length === 0) continue
+    const owners = drafts.filter((draft) => (
+      draft.entities.includes(entity) && hull.every((tag) => draft.portTags.has(tag.toLowerCase()))
+    ))
+    if (owners.length === 0) {
+      excludedLasers.push(laser.name)
+      continue
+    }
     const displayName = isUnresolvedHeadName(laser) && owners.length === 1
       ? `${owners[0].displayName} Mining Laser`
       : laser.displayName
@@ -250,8 +257,8 @@ export function buildMiningVesselCatalog(input) {
     const defaultEntity = draft.entities[0]
     const defaultLaser = lasersByEntity.get(defaultEntity)
     const defaultIsBespoke = owned.some((row) => laserKey(row.name) === defaultEntity)
-    const factory = owned.length > 0
-      ? (defaultIsBespoke ? owned.find((row) => laserKey(row.name) === defaultEntity) : owned[0])
+    const factory = defaultIsBespoke
+      ? owned.find((row) => laserKey(row.name) === defaultEntity)
       : null
     const vessel = {
       id: draft.id,
@@ -261,7 +268,7 @@ export function buildMiningVesselCatalog(input) {
       defaultLaserName: factory?.name || defaultLaser?.name || '',
     }
     if (draft.isGroundVehicle) vessel.isGroundVehicle = true
-    if (owned.length > 0) vessel.isBespoke = true
+    if (defaultIsBespoke) vessel.isBespoke = true
     return vessel
   })
 
@@ -282,6 +289,7 @@ export function buildMiningVesselCatalog(input) {
     _source: 'Star Citizen Game Files (hulls with a mining laser)',
     vessels,
     bespokeLasers,
+    excludedLasers,
   }
 }
 
@@ -311,6 +319,27 @@ function writeCatalogFromRepo() {
     extractedRoot: join(root, 'extracted-data'),
     localization: loadVehicleNames(join(root, 'extracted-data')),
   })
+  const destPreview = join(data, 'game-mining-vessels.json')
+  if (existsSync(destPreview) && groundVehicles(join(root, 'extracted-data'), {}).length === 0) {
+    const previous = JSON.parse(readFileSync(destPreview, 'utf8'))
+    const ground = (previous.vessels || []).filter((vessel) => vessel.isGroundVehicle)
+    const present = new Set(catalog.vessels.map((vessel) => vessel.id))
+    for (const vessel of ground) {
+      if (!present.has(vessel.id)) catalog.vessels.push(vessel)
+    }
+    const stocked = new Set(ground.map((vessel) => vessel.defaultLaserName))
+    catalog.excludedLasers = (catalog.excludedLasers || []).filter((name) => !stocked.has(name))
+    catalog.vessels.sort((a, b) => {
+      const ai = STABLE_ORDER.indexOf(a.id)
+      const bi = STABLE_ORDER.indexOf(b.id)
+      if (ai !== -1 || bi !== -1) {
+        if (ai === -1) return 1
+        if (bi === -1) return -1
+        return ai - bi
+      }
+      return a.displayName.localeCompare(b.displayName)
+    })
+  }
   const dest = join(data, 'game-mining-vessels.json')
   writeFileSync(dest, JSON.stringify(catalog, null, 2) + '\n', 'utf8')
   console.log(

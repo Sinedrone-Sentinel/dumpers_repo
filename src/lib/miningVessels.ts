@@ -30,6 +30,9 @@ interface BespokeLaser {
 const BESPOKE_LASERS = miningVesselCatalog.bespokeLasers as BespokeLaser[]
 const bespokeByName = new Map(BESPOKE_LASERS.map((row) => [row.name, row]))
 const bespokeNames = new Set(BESPOKE_LASERS.map((row) => row.name))
+const excludedNames = new Set(
+  ((miningVesselCatalog as { excludedLasers?: string[] }).excludedLasers ?? []),
+)
 
 export const MINING_VESSELS: MiningVessel[] = miningVesselCatalog.vessels as MiningVessel[]
 
@@ -80,7 +83,7 @@ export function listMiningLasersForSize(size: number): MiningLaser[] {
     .filter((laser) => {
       if (laser.size !== size) return false
       if (!isProductionMiningLaser(laser)) return false
-      if (bespokeNames.has(laser.name)) return false
+      if (bespokeNames.has(laser.name) || excludedNames.has(laser.name)) return false
       const key = withBespokeName(laser).displayName.toLowerCase()
       if (seen.has(key)) return false
       seen.add(key)
