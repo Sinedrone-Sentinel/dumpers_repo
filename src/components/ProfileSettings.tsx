@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useAuth } from '../contexts/AuthContext'
 import { deleteAccount, supabase } from '../lib/supabase'
 import { notifyPersonalResourcesWiped } from '../lib/userDataEvents'
@@ -6,9 +6,8 @@ import SettingsSection from './settings/SettingsSection'
 import SettingsField from './settings/SettingsField'
 import SettingsToggle from './settings/SettingsToggle'
 import ConnectedAccountsSettings from './settings/ConnectedAccountsSettings'
-import CitizenIdSettings from './settings/CitizenIdSettings'
 import RsiVerifiedBadge from './RsiVerifiedBadge'
-import { fetchMySpectrum } from '../lib/spectrum'
+import RsiBioVerifyControls from './RsiBioVerifyControls'
 import OrgLogoUploadField from './settings/OrgLogoUploadField'
 import AppModal from './layout/AppModal'
 import SiteTooltip from './SiteTooltip'
@@ -67,23 +66,17 @@ export default function ProfileSettings({ onClose }: { onClose: () => void }) {
   const [showBlueprintWipeConfirm, setShowBlueprintWipeConfirm] = useState(false)
   const [showResourceWipeConfirm, setShowResourceWipeConfirm] = useState(false)
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
-  const [hasActiveOrders, setHasActiveOrders] = useState(false)
   const [hasLiveDeals, setHasLiveDeals] = useState(false)
   const [_checkingOrders, setCheckingOrders] = useState(true)
   const [hasAdvisorSavedKey, setHasAdvisorSavedKey] = useState(false)
   const [clearingAdvisorKey, setClearingAdvisorKey] = useState(false)
 
   const isVerified = profile?.rsi_handle_verified ?? false
-  const [citizenIdLinked, setCitizenIdLinked] = useState(false)
-
-  const reloadCitizenIdLink = useCallback(async () => {
-    const result = await fetchMySpectrum()
-    setCitizenIdLinked(result.ok && result.spectrum.linked)
-  }, [])
+  const [rsiHandle, setRsiHandle] = useState(profile?.rsi_handle || '')
 
   useEffect(() => {
-    void reloadCitizenIdLink()
-  }, [reloadCitizenIdLink, profile?.id, profile?.rsi_handle_verified, profile?.rsi_handle_verified_at])
+    setRsiHandle(profile?.rsi_handle || '')
+  }, [profile?.rsi_handle])
 
   // Check if user has active orders (as buyer or fulfiller)
   useEffect(() => {
@@ -94,20 +87,6 @@ export default function ProfileSettings({ onClose }: { onClose: () => void }) {
 
     const checkActiveOrders = async () => {
       try {
-        // Check for active orders as requester
-        const { count: requesterCount } = await supabase
-          .from('custom_orders')
-          .select('*', { count: 'exact', head: true })
-          .eq('requester_id', user.id)
-          .in('status', ['pending', 'accepted', 'in_progress'])
-
-        // Check for active orders as assignee/fulfiller
-        const { count: assigneeCount } = await supabase
-          .from('custom_orders')
-          .select('*', { count: 'exact', head: true })
-          .eq('assignee_id', user.id)
-          .in('status', ['accepted', 'in_progress'])
-
         const liveRequester = await supabase
           .from('custom_orders')
           .select('*', { count: 'exact', head: true })
@@ -120,11 +99,10 @@ export default function ProfileSettings({ onClose }: { onClose: () => void }) {
           .eq('assignee_id', user.id)
           .in('status', ['accepted', 'in_progress', 'ready_for_pickup'])
 
-        setHasActiveOrders((requesterCount ?? 0) > 0 || (assigneeCount ?? 0) > 0)
         setHasLiveDeals((liveRequester.count ?? 0) > 0 || (liveAssignee.count ?? 0) > 0)
       } catch {
-        // If query fails, assume no active orders
-        setHasActiveOrders(false)
+        // If query fails, assume no live deals
+        setHasLiveDeals(false)
       }
       setCheckingOrders(false)
     }
@@ -370,33 +348,29 @@ export default function ProfileSettings({ onClose }: { onClose: () => void }) {
               label={
                 <span className="flex items-center gap-2">
                   RSI Handle
-                  {(isVerified || citizenIdLinked) && (
-                    <RsiVerifiedBadge size="sm" tone={citizenIdLinked ? 'citizenid' : 'legacy'} />
-                  )}
+                  {isVerified && <RsiVerifiedBadge size="sm" />}
                 </span>
               }
               hint={
-                isVerified
-                  ? `Verified${profile?.rsi_handle_verified_at ? ` on ${new Date(profile.rsi_handle_verified_at).toLocaleDateString()}` : ''}. Link or remove Citizen iD below to change it.`
-                  : 'Link Citizen iD below to verify your RSI Handle.'
+                hasLiveDeals && isVerified
+                  ? 'You have active orders — finish them before changing your handle.'
+                  : isVerified
+                    ? `Verified${profile?.rsi_handle_verified_at ? ` on ${new Date(profile.rsi_handle_verified_at).toLocaleDateString()}` : ''}. Change clears it until you verify again.`
+                    : 'Your handle is only saved after Verify succeeds. Get code alone does not set it.'
               }
             >
-              <p className={`site-input px-3 py-2 ${isVerified ? '' : 'text-slate-500'}`}>
-                {isVerified && profile?.rsi_handle ? profile.rsi_handle : 'Not verified'}
-              </p>
-            </SettingsField>
-
-            <div className="mt-4 pt-4 site-divider">
-              <CitizenIdSettings
-                isSuperAdmin={isSuperAdmin}
-                hasActiveOrders={hasLiveDeals}
-                onRefreshProfile={async () => {
+              <RsiBioVerifyControls
+                rsiHandle={rsiHandle}
+                onRsiHandleChange={setRsiHandle}
+                isVerified={isVerified}
+                inputDisabled={hasLiveDeals && isVerified}
+                onVerified={async () => {
                   await refreshProfile()
-                  await reloadCitizenIdLink()
                 }}
-                onMessage={setMessage}
+                onError={(text) => setMessage({ type: 'error', text })}
+                onSuccessMessage={(text) => setMessage({ type: 'success', text })}
               />
-            </div>
+            </SettingsField>
           </SettingsSection>
 
           <ConnectedAccountsSettings onMessage={setMessage} />
@@ -410,7 +384,7 @@ export default function ProfileSettings({ onClose }: { onClose: () => void }) {
               hint={
                 isVerified
                   ? 'Share invite from the Friends menu. Rotate only if you need to invalidate a link you already posted (YouTube, Discord, etc.).'
-                  : 'Link Citizen iD above before you can share or rotate an invite link.'
+                  : 'Verify your RSI Handle above before you can share or rotate an invite link.'
               }
             >
               <SiteTooltip
@@ -673,7 +647,7 @@ export default function ProfileSettings({ onClose }: { onClose: () => void }) {
                   Remove your blueprint data and sign-in permanently. Accepted deals in progress
                   will close and the other party gets an automatic 5-star (counts toward their
                   5-item reputation unlock). Open WTS/WTB postings that nobody accepted are
-                  cancelled with no rating. Citizen iD / Spectrum data is deleted with the account.
+                  cancelled with no rating.
                 </p>
                 <button
                   onClick={() => setShowDeleteConfirm(true)}

@@ -59,22 +59,11 @@ export default function PrivacyRoute() {
               <li>Connected account links you choose to manage in Settings</li>
             </ul>
 
-            <h3 className="pt-2 font-medium text-slate-100">RSI handle verification (Citizen iD)</h3>
+            <h3 className="pt-2 font-medium text-slate-100">RSI handle verification</h3>
             <p>
-              Members verify an RSI Handle with <strong className="text-slate-100">Link Citizen iD</strong>{' '}
-              in Settings or welcome onboarding. That sends you to{' '}
-              <strong className="text-slate-100">Citizen iD</strong> (citizenid.space) to prove you control
-              the Spectrum / RSI account. After you approve the link, we receive Spectrum profile data
-              such as your RSI handle, citizen and Spectrum IDs, display name, portrait, enlisted date,
-              and organization affiliations. We store that snapshot plus OAuth tokens so the link can be
-              maintained or revoked. Your Spectrum portrait becomes your site avatar.
-            </p>
-            <p>
-              Removing the Citizen iD link in Settings un-verifies the handle and deletes the stored
-              Spectrum / token data (blocked while you have an accepted deal). Deleting your account also
-              revokes the Citizen iD link and removes that data. Officers may force or revoke verification
-              for moderation. We do not store your RSI password, and we do not scrape your RSI Bio to
-              verify you.
+              If you verify an RSI handle, we generate a temporary challenge code for you to place in your
+              public RSI citizen Bio. Our servers fetch that public citizen page to confirm the code is
+              present. We store the handle and verification status; we do not store your RSI password.
             </p>
 
             <h3 className="pt-2 font-medium text-slate-100">Usage of site tools (analytics)</h3>
@@ -174,7 +163,7 @@ export default function PrivacyRoute() {
             <h2 className="text-base font-semibold text-white">3. How we use information</h2>
             <ul className="list-disc space-y-1 pl-5">
               <li>Provide and operate Dumper&apos;s Repo accounts, tools, and marketplace features</li>
-              <li>Verify RSI handles through Citizen iD and enforce community rules / access controls</li>
+              <li>Verify RSI handles and enforce community rules / access controls</li>
               <li>Run Advisor and Help when you supply a Gemini key</li>
               <li>Send Discord notifications you or officers configure</li>
               <li>Respond to support tickets and moderate abuse</li>
@@ -203,8 +192,8 @@ export default function PrivacyRoute() {
                 and/or <strong className="text-slate-100">Discord</strong> as you choose
               </li>
               <li>
-                <strong className="text-slate-100">Citizen iD:</strong> RSI Handle verification uses
-                Citizen iD OAuth; Citizen iD receives the information you approve in that sign-in
+                <strong className="text-slate-100">RSI website:</strong> public citizen pages are fetched
+                solely to complete handle verification
               </li>
               <li>
                 <strong className="text-slate-100">Google Gemini:</strong> if you use Advisor or Help, your
@@ -256,7 +245,7 @@ export default function PrivacyRoute() {
           <section className="space-y-2">
             <h2 className="text-base font-semibold text-white">5. Third-party links &amp; data we do not control</h2>
             <p>
-              The site may link to external services (for example Discord, RSI, Citizen iD, partner
+              The site may link to external services (for example Discord, RSI, partner
               portals, tip pages, or UEX-derived reference data baked into the app). Those services have
               their own privacy practices. Commodity pricing / shop reference data used for tools is
               generally packaged with the site rather than collected from your browser as a live
@@ -306,7 +295,7 @@ export default function PrivacyRoute() {
               <li>Browse limited public / Offline tools without creating an account</li>
               <li>Update profile preferences and connected accounts in Settings</li>
               <li>
-                Skip or complete RSI verification with Link Citizen iD (required only for certain
+                Skip or complete RSI verification (required only for certain
                 marketplace, Friends, Discord webhook, and ledger features)
               </li>
               <li>Clear a saved Advisor / Help Gemini key in Settings without deleting your account</li>

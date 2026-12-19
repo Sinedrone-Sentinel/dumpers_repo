@@ -5,7 +5,7 @@ import { useAuth } from '../contexts/AuthContext'
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock'
 import { useUiOverlayRegistration } from '../contexts/UiOverlayContext'
 import { SITE_RULES_SECTION } from '../lib/archiveGuide/welcomeSections'
-import { startCitizenIdLink } from '../lib/spectrum'
+import RsiBioVerifyControls from './RsiBioVerifyControls'
 
 interface WelcomeModalProps {
   /** Called only after mark_welcome_seen succeeds — onboarding is not dismissible. */
@@ -31,14 +31,14 @@ export default function WelcomeModal({ onComplete }: WelcomeModalProps) {
   const overlayId = useId()
   useUiOverlayRegistration(overlayId, true)
   
-  const { profile } = useAuth()
+  const { profile, refreshProfile } = useAuth()
   const navigate = useNavigate()
   const [step, setStep] = useState(0)
+  const [rsiHandle, setRsiHandle] = useState(profile?.rsi_handle || '')
   const [validationError, setValidationError] = useState<string | null>(null)
   const [finishError, setFinishError] = useState<string | null>(null)
   const [rulesScrolledToEnd, setRulesScrolledToEnd] = useState(false)
   const [finishing, setFinishing] = useState(false)
-  const [linkingCitizenId, setLinkingCitizenId] = useState(false)
   const rulesScrollRef = useRef<HTMLDivElement>(null)
 
   const totalSteps = 4
@@ -152,7 +152,7 @@ export default function WelcomeModal({ onComplete }: WelcomeModalProps) {
           {step === 1 && (
             <div className="space-y-4">
               <h3 className="text-white font-medium flex items-center gap-2">
-                Verify with Citizen iD
+                Set Your RSI Handle
                 {isVerified && (
                   <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-cyan-900/50 border border-cyan-500/30 rounded text-[10px] text-cyan-400 font-semibold">
                     <span className="italic">RSI</span>
@@ -163,8 +163,8 @@ export default function WelcomeModal({ onComplete }: WelcomeModalProps) {
                 )}
               </h3>
               <p className="text-sm text-slate-400 leading-relaxed">
-                Link Citizen iD to verify your RSI Handle. Your Spectrum portrait becomes your avatar,
-                and other members can identify you on trades and crafting.
+                Your RSI handle helps other players identify you when coordinating trades and crafting.
+                It is only saved after Verify succeeds — typing a handle or getting a code alone does not set it.
               </p>
               <div className="mt-2 p-3 bg-amber-900/30 border border-amber-500/30 rounded-lg">
                 <p className="text-xs text-amber-300 flex items-start gap-2">
@@ -173,39 +173,26 @@ export default function WelcomeModal({ onComplete }: WelcomeModalProps) {
                   </svg>
                   <span>
                     <strong>Note:</strong> A verified RSI Handle is <strong>required</strong> to create Custom Orders
-                    or trade on The Bazaar. You can skip this for now and Link later in Settings.
+                    or trade on The Bazaar. You can skip this for now and verify later in Settings.
                   </span>
                 </p>
               </div>
               <div className="mt-4">
-                {isVerified ? (
-                  <p className="text-sm text-cyan-400 flex items-center gap-1">
-                    <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
-                    Verified{profile?.rsi_handle ? ` as ${profile.rsi_handle}` : ''}.
-                  </p>
-                ) : (
-                  <button
-                    type="button"
-                    className="site-btn-primary text-sm px-3 py-2 w-full"
-                    disabled={linkingCitizenId}
-                    onClick={() => {
-                      void (async () => {
-                        setLinkingCitizenId(true)
-                        const result = await startCitizenIdLink()
-                        if (!result.ok) {
-                          setValidationError(result.error)
-                          setLinkingCitizenId(false)
-                          return
-                        }
-                        window.location.assign(result.url)
-                      })()
-                    }}
-                  >
-                    {linkingCitizenId ? 'Opening Citizen iD…' : 'Link Citizen iD'}
-                  </button>
-                )}
+                <label className="site-label">RSI Handle</label>
+                <RsiBioVerifyControls
+                  compact
+                  rsiHandle={rsiHandle}
+                  onRsiHandleChange={(value) => {
+                    setRsiHandle(value)
+                    setValidationError(null)
+                  }}
+                  isVerified={isVerified}
+                  onVerified={async () => {
+                    setValidationError(null)
+                    await refreshProfile()
+                  }}
+                  onError={setValidationError}
+                />
 
                 {validationError && (
                   <p className="mt-2 text-xs text-red-400 flex items-center gap-1">
@@ -215,10 +202,16 @@ export default function WelcomeModal({ onComplete }: WelcomeModalProps) {
                     {validationError}
                   </p>
                 )}
+
+                {isVerified && (
+                  <p className="mt-2 text-xs text-cyan-400 flex items-center gap-1">
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                    Verified — you can remove the code from your RSI bio.
+                  </p>
+                )}
               </div>
-              <p className="text-xs text-slate-500 mt-2">
-                You can Link or remove Citizen iD later in Settings.
-              </p>
             </div>
           )}
 

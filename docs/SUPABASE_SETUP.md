@@ -9,7 +9,7 @@ Use this guide when standing up or catching up the **official** Dumper's Repo Su
 3. In **SQL Editor**, run only the migration files you are **missing**, **in numeric order** (see full list below).
 4. Each file is idempotent where practical. Errors about existing objects usually mean that step already ran - verify with the sanity checks at the end.
 
-**Latest migration:** `199_admin_citizenid_badge_flags.sql` (Admin Panel RSI tags follow a Citizen iD link for officers and super-admins, who are not in the Members buckets). Apply `198_admin_citizenid_members.sql` first. Apply missing files in numeric order if catching up. Bot setup: [`docs/DUMPER_SERVICES_BOT.md`](DUMPER_SERVICES_BOT.md).
+**Latest migration:** `230_restore_rsi_bio_verify.sql` (restore bio-code RSI verification, keep every currently verified member verified, drop Citizen iD / Spectrum tables and the grace clock). Apply missing files in numeric order if catching up. Bot setup: [`docs/DUMPER_SERVICES_BOT.md`](DUMPER_SERVICES_BOT.md).
 
 ---
 
@@ -165,7 +165,7 @@ In **SQL Editor**, run these files **in order** from `supabase/migrations/`:
 | 95 | `130_discord_webhook_hardening.sql` | Drop open `discord_webhooks` INSERT RLS; `get_discord_settings` returns `official_webhook_url` only to super-admins and service_role |
 | 96 | `131_questionnaire_public_poll_ticker.sql` | `public_results` on questionnaires; publish anonymous option tallies to What's New ticker on archive or soft expiry (hourly cron when pg_cron available) |
 | 97 | `132_protect_profile_privileged_columns.sql` | Trigger blocks client UPDATE of `role` / `approved_*` / `rsi_handle_verified*`; drop officer FOR ALL profile policy; `admin_set_user_role` for Admin Panel |
-| 98 | `133_lock_mark_rsi_handle_verified.sql` | Revoke client execute on `mark_rsi_handle_verified`; originally service_role / `validate-rsi-handle` Edge Function only. That Edge function is gone — member verify is Citizen iD as of **188** |
+| 98 | `133_lock_mark_rsi_handle_verified.sql` | Revoke client execute on `mark_rsi_handle_verified`; service_role / `validate-rsi-handle` Edge Function only |
 | 99 | `134_lock_queue_discord_message.sql` | Queue support Discord from `create_support_ticket`; revoke authenticated execute on `queue_discord_message` |
 | 100 | `135_marketplace_rls_rpc_only_writes.sql` | Replace marketplace FOR ALL RLS with SELECT; `cancel_custom_order_requester` for former client status updates |
 | 101 | `136_rsi_bio_verify_challenge.sql` | Bio-code RSI verification (`issue_rsi_verify_challenge` / Edge scrape of public citizen Bio); officer `admin_force_rsi_handle_verified` escape hatch |
@@ -261,8 +261,9 @@ In **SQL Editor**, run these files **in order** from `supabase/migrations/`:
 | 191 | `226_whats_new_page_ticker.sql` | Patch What's New is one ticker row that does not expire (`never_expires`). Ingest `replaceByIssueKey` replaces the previous row for that key. Daily cleanup leaves it until a super-admin deletes it. Apply after **225** |
 | 192 | `229_patch_page_ticker_exclusive.sql` | What's New (major LIVE only) and What's Coming Soon (any PTU, 7 days) delete each other on ingest. A non-major LIVE patch can retire What's New without inserting a page. Apply after **228** |
 | 192 | `227_purchased_quality_zero.sql` | Purchased (Q0) stock is saved as quality `0` instead of `500`, so `500` can mean **Dismantled: Q500** (exactly Q500 from dismantling). Only rows saved before 2026-11-28 19:15:54 UTC (when Dismantled shipped) are touched, so applying it late never turns Dismantled stock into Purchased. Moves those `500` stock cards (merging into a `0` card at the same location), commodity order lines, line `deduct_plan`, wishlist `materials`, and mining ledger rows to `0`; column defaults become `0`. Blueprint `min_quality` / `slot_qualities` are untouched. The `create_custom_order` / update RPCs from **201** still fall back to `500` when a commodity line omits `min_quality`; the site always sends it. Apply after **226**, before deploying the site build |
+| 193 | `230_restore_rsi_bio_verify.sql` | Restore bio-code RSI verification. Keep every currently verified member verified. Drop Citizen iD / Spectrum tables, grace clock, and officer-demote cron. Admin Panel members list is RSI verified / unverified. Apply after **229** |
 
-### pg_cron (migrations 054, 065-068, 144, 147, 178, 179, 191, 196)
+### pg_cron (migrations 054, 065-068, 144, 147, 178, 179, 196)
 
 Migrations **065-068** schedule a cron job that calls the `send-discord` Edge Function. On Supabase:
 
@@ -306,22 +307,6 @@ To purge rows older than 30 days immediately:
 SELECT public.cleanup_old_order_fulfillments();
 ```
 
-Officer demotion after Citizen iD grace (`citizenid-demote-unlinked-officers`, daily at 04:05 UTC) is scheduled by migration **191**. If pg_cron is missing, run this in the SQL editor after applying 191:
-
-```sql
-SELECT cron.schedule(
-  'citizenid-demote-unlinked-officers',
-  '5 4 * * *',
-  $$SELECT public.citizenid_demote_unlinked_officers()$$
-);
-```
-
-To run the sweep immediately (no-op until the grace clock has started and expired):
-
-```sql
-SELECT public.citizenid_demote_unlinked_officers();
-```
-
 ---
 
 ## 4. Deploy Edge Functions
@@ -343,9 +328,8 @@ npx supabase functions deploy discord-services-expire --no-verify-jwt
 npx supabase functions deploy discord-services-bot-invite
 npx supabase functions deploy discord-services-post-test
 npx supabase functions deploy manage-github-collaborator
-npx supabase functions deploy link-citizenid
-npx supabase functions deploy citizenid-oauth-callback --no-verify-jwt
-npx supabase functions deploy unlink-citizenid
+npx supabase functions deploy validate-rsi-handle
+npx supabase functions deploy check-rsi-handle-exists
 npm run copy-mining-advisor-catalog
 npx supabase functions deploy mining-loadout-advisor
 npm run build-help-knowledge-base
@@ -365,9 +349,8 @@ npx supabase functions deploy smart-hauler-availability
 | `discord-services-bot-invite` | Returns bot OAuth invite URL from `DISCORD_SERVICES_APPLICATION_ID` |
 | `discord-services-post-test` | Super-admin harness: post N Accept messages for race testing |
 | `manage-github-collaborator` | Contributor Team: invite/update/remove GitHub collaborators after approve/upgrade/leave/revoke |
-| `link-citizenid` | Signed-in member starts Citizen iD OAuth (PKCE state stored server-side) |
-| `citizenid-oauth-callback` | Citizen iD redirect (no JWT); exchanges code and upserts Spectrum |
-| `unlink-citizenid` | Revoke Citizen iD refresh token then un-verify locally |
+| `validate-rsi-handle` | Signed-in member: scrape public RSI Bio for the challenge code, then `mark_rsi_handle_verified` |
+| `check-rsi-handle-exists` | Signed-in read-only check that an RSI handle exists (Mining Ledger crew) |
 | `mining-loadout-advisor` | Smart Cracker Advisor (signed-in JWT). Members paste a Gemini key, or unlock a client-wrapped copy from their profile. Apply migrations **189–190**, **195**, then **196** (usage meter + super-admin Edge analytics) |
 | `site-help-bot` | Site Help chat (signed-in JWT). Same saved Gemini key; answers from the Information Archive and only the catalogs that question needs, baked into `knowledge.json`. The hourly counter moves when the question is sent to Gemini. Apply migrations **190**, **195**, **196**, and **200** first |
 | `smart-hauler-availability` | Live UEX stock for Smart Hauler and the UEX Lookup commodity rows. Open to guests (the anon key is enough, no sign-in check). Reads the public UEX price feed, caches it for 10 minutes, and returns buy/sell availability, SCU, status, and the report date from the last 7 days. No secrets, no migration |
@@ -388,18 +371,6 @@ npx supabase functions deploy site-help-bot
 ```
 
 **Contributor Team:** set Edge secret `GITHUB_CONTRIBUTORS_TOKEN` to a fine-scoped GitHub PAT (or GitHub App installation token) that can manage collaborators on the configured public repo. Without it, `manage-github-collaborator` returns 503 and marks sync error.
-
-**Citizen iD (never `VITE_*`):** after you register an integrator app on [citizenid.dev](https://citizenid.dev) (staging) then production [citizenid.space](https://citizenid.space):
-
-| Secret | Purpose |
-|--------|---------|
-| `CITIZENID_CLIENT_ID` | OAuth client id |
-| `CITIZENID_CLIENT_SECRET` | Confidential client secret |
-| `CITIZENID_AUTHORITY` | `https://citizenid.dev` (staging) or `https://citizenid.space` (production) |
-| `CITIZENID_REDIRECT_URI` | Optional override; default `{SUPABASE_URL}/functions/v1/citizenid-oauth-callback` |
-| `PUBLIC_SITE_URL` | Where the callback 302s after link (`https://dumpers-repo.com`) |
-
-Register that redirect URI on the Citizen iD app. Apply **185**, **186**, and **188**. Link stays 503 until secrets exist. Super-admin **Start 90-day Citizen iD grace** in Settings starts the clock for existing bio-verified members.
 
 Set these under **Project Settings → Edge Functions → Secrets** (or let semantic-release create them):
 

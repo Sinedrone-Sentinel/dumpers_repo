@@ -24,7 +24,7 @@ type Props = {
 
 function gateTitle(canList: boolean, rsiVerified: boolean): string | undefined {
   if (!canList) return 'Approved members can post listings.'
-  if (!rsiVerified) return 'Link Citizen iD in Settings to post listings.'
+  if (!rsiVerified) return 'Verify your RSI Handle in Settings to post listings.'
   return undefined
 }
 

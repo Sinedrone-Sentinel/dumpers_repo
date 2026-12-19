@@ -324,7 +324,7 @@ The production build regenerates [`public/archive-guide.html`](public/archive-gu
 
 **All approved members**
 
-- RSI Handle verification via **Link Citizen iD** (Spectrum portrait becomes your avatar)
+- RSI Handle verification via a bio code in Settings (Get code, paste into public RSI Bio, Verify)
 - **Connected Accounts** — link Google and Discord (auto-merge when emails match)
 - **Group FPS blueprint variants** — Blueprints page display preference
 - **Marketplace ads / purchase toasts** — personal opt-out toggles (shown when the site has them enabled)
@@ -364,7 +364,7 @@ The production build regenerates [`public/archive-guide.html`](public/archive-gu
 
 **Sign-in:** Google or Discord OAuth. Enable **Manual Linking** in Supabase Auth settings so members can connect both providers from Settings.
 
-**RSI Handle verification** is required to post listings or trade on the Bazaar, register personal Discord webhooks, and use Mining Ledgers. Members verify with **Link Citizen iD** in Settings or welcome onboarding (Edge `link-citizenid` / `citizenid-oauth-callback`). Removing the Citizen iD link un-verifies the member.
+**RSI Handle verification** is required to post listings or trade on the Bazaar, register personal Discord webhooks, and use Mining Ledgers. Members verify with a bio code in Settings or welcome onboarding (Edge `validate-rsi-handle`). Change clears the handle until they verify again.
 
 ---
 
