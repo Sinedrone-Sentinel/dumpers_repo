@@ -6,6 +6,8 @@ import CommandTentStatsBar from '../components/commandTent/CommandTentStatsBar'
 import ShareSettingsModal from '../components/commandTent/ShareSettingsModal'
 import TeamView from '../components/commandTent/TeamView'
 import { useAuth } from '../contexts/AuthContext'
+import { useFriends } from '../contexts/FriendsContext'
+import { sectionByFriendGroup } from '../lib/friends'
 import { useCommandTentSelf } from '../hooks/useCommandTentSelf'
 import { useCommandTentRoster } from '../hooks/useCommandTentRoster'
 import { useCommandTentTeam } from '../hooks/useCommandTentTeam'
@@ -15,11 +17,14 @@ import { DUMPER_APPS_DISPLAY_NAME } from '../config/bpDumper'
 import { EXPOSURE_TEXT } from '../lib/commandTent'
 import { teamActions } from '../lib/commandTentTeam'
 
+const PANEL_GRID = 'grid grid-cols-[repeat(auto-fill,minmax(17rem,1fr))] content-start gap-3'
+
 export default function CommandTentRoute() {
   const { user, profile } = useAuth()
   const { loading, error, frame, signal, banner, prefs, saving, savePrefs } = useCommandTentSelf()
   const { roster, error: rosterError, refresh: refreshRoster } = useCommandTentRoster()
   const { team, maxMembers, invitesToMe, error: teamError, refresh } = useCommandTentTeam()
+  const { friends: friendList, groups: friendGroups } = useFriends()
   const [shareOpen, setShareOpen] = useState(false)
   const [busy, setBusy] = useState(false)
   const [actionError, setActionError] = useState<string | null>(null)
@@ -48,6 +53,7 @@ export default function CommandTentRoute() {
   const verified = Boolean(profile?.rsi_handle_verified)
   const me = roster.find((m) => m.isSelf)
   const friends = roster.filter((m) => !m.isSelf && m.isFriend)
+  const friendSections = sectionByFriendGroup(friends, friendList, friendGroups)
   const pageError = error || rosterError || teamError || actionError
 
   const run = async (fn: () => Promise<{ error?: string }>) => {
@@ -83,35 +89,37 @@ export default function CommandTentRoute() {
   )
 
   const viewToggle = (
-    <div className="flex overflow-hidden rounded-lg border border-slate-700" role="group" aria-label="View">
-      <SiteTooltip side="top" content="Your panel and your friends.">
+    <div className="mr-auto">
+      <SiteTooltip
+        side="top"
+        content={
+          commandView
+            ? 'Switch to your panel and your friends.'
+            : inTeam
+              ? 'Switch to your Command Tent team.'
+              : 'Take Command or accept an invite to use the Command view.'
+        }
+      >
         <button
           type="button"
-          className={`${!commandView ? 'site-filter-selected-orange' : 'site-filter-idle'} px-3 py-1.5 text-xs font-semibold`}
-          aria-pressed={!commandView}
-          onClick={() => setView('friends')}
-        >
-          Friends
-        </button>
-      </SiteTooltip>
-      <SiteTooltip side="top" content={inTeam ? 'Your Command Tent team.' : 'Take Command or accept an invite to use this view.'}>
-        <button
-          type="button"
-          className={`${commandView ? 'site-filter-selected-orange' : 'site-filter-idle'} px-3 py-1.5 text-xs font-semibold disabled:cursor-not-allowed disabled:opacity-40`}
-          aria-pressed={commandView}
+          className="site-btn-secondary px-2.5 py-1 text-xs disabled:cursor-not-allowed disabled:opacity-40"
           disabled={!inTeam}
-          onClick={() => setView('command')}
+          onClick={() => setView(commandView ? 'friends' : 'command')}
         >
-          Command
+          {commandView ? 'Friends view' : 'Command view'}
         </button>
       </SiteTooltip>
     </div>
   )
 
   const selfFooter = inTeam ? (
-    shareButton
+    <>
+      {viewToggle}
+      {shareButton}
+    </>
   ) : (
     <>
+      {viewToggle}
       {shareButton}
       <SiteTooltip side="top" content="Start a Command Tent with you as Commander.">
         <button
@@ -175,46 +183,60 @@ export default function CommandTentRoute() {
                 maxMembers={maxMembers}
                 viewerId={user.id}
                 panelFor={panelFor}
-                friends={friends.map((f) => ({ userId: f.userId, handle: f.handle }))}
-                selfFooter={shareButton}
+                friendSections={friendSections.map((s) => ({
+                  ...s,
+                  people: s.people.map((f) => ({ userId: f.userId, handle: f.handle })),
+                }))}
+                selfFooter={selfFooter}
                 onChanged={() => {
                   notifyNotificationsChanged()
                   void refresh()
                 }}
               />
             ) : (
-              <div className="grid flex-1 grid-cols-[repeat(auto-fill,minmax(17rem,1fr))] content-start gap-3 p-4">
-                <CommandTentPanel
-                  handle={me?.handle ?? handle}
-                  frame={me ? me.frame : frame}
-                  signal={me ? me.signal : signal}
-                  footer={selfFooter}
-                  offlineHint={
-                    loading ? null : (
-                      <>
-                        Turn on Game Telemetry in Star Citizen under Options, Comms, FOIP, VR &amp; Head Tracking, then play
-                        with {DUMPER_APPS_DISPLAY_NAME} running and your panel lights up.{' '}
-                        <Link to="/dumper-apps" search={{ app: 'bp-dumper' }} className="text-orange-300 underline">
-                          Get {DUMPER_APPS_DISPLAY_NAME}
-                        </Link>
-                      </>
-                    )
-                  }
-                />
-                {friends.map((m) => (
+              <div className="flex flex-1 flex-col gap-4 p-4">
+                <div className={PANEL_GRID}>
                   <CommandTentPanel
-                    key={m.userId}
-                    handle={m.handle}
-                    frame={m.frame}
-                    signal={m.signal}
-                    differentShard={m.differentShard}
+                    handle={me?.handle ?? handle}
+                    frame={me ? me.frame : frame}
+                    signal={me ? me.signal : signal}
+                    footer={selfFooter}
+                    offlineHint={
+                      loading ? null : (
+                        <>
+                          Turn on Game Telemetry in Star Citizen under Options, Comms, FOIP, VR &amp; Head Tracking, then play
+                          with {DUMPER_APPS_DISPLAY_NAME} running and your panel lights up.{' '}
+                          <Link to="/dumper-apps" search={{ app: 'bp-dumper' }} className="text-orange-300 underline">
+                            Get {DUMPER_APPS_DISPLAY_NAME}
+                          </Link>
+                        </>
+                      )
+                    }
                   />
+                </div>
+                {friendSections.map((section) => (
+                  <section key={section.id} aria-label={section.label}>
+                    <h2 className="site-label mb-2">
+                      {section.label} ({section.people.length})
+                    </h2>
+                    <div className={PANEL_GRID}>
+                      {section.people.map((m) => (
+                        <CommandTentPanel
+                          key={m.userId}
+                          handle={m.handle}
+                          frame={m.frame}
+                          signal={m.signal}
+                          differentShard={m.differentShard}
+                        />
+                      ))}
+                    </div>
+                  </section>
                 ))}
               </div>
             )}
           </div>
 
-          <CommandTentStatsBar frame={frame} signal={signal} viewToggle={viewToggle} />
+          <CommandTentStatsBar frame={frame} signal={signal} />
         </>
       )}
 
