@@ -103,6 +103,8 @@ export interface MissionListingTagsProps {
   notForRelease?: boolean
   /** Guild Hall terminal contract — show the Guild Hall icon. */
   guildHall?: boolean
+  /** Guild board on the Guild Hall terminal (Mercenary Guild, …). */
+  guildHallGuild?: string | null
   className?: string
 }
 
@@ -140,6 +142,7 @@ export default function MissionListingTags({
   rewardSplit,
   notForRelease = false,
   guildHall = false,
+  guildHallGuild = null,
   className = 'flex flex-col gap-1',
 }: MissionListingTagsProps) {
   const isOverview = layout === 'overview'
@@ -242,7 +245,7 @@ export default function MissionListingTags({
         ) : null}
 
         {/* Extras */}
-        {guildHall ? <GuildHallTag /> : null}
+        {guildHall ? <GuildHallTag guild={guildHallGuild} faction={missionFaction} /> : null}
         {notForRelease ? <NotForReleaseTag /> : null}
         <MissionPrereqTag prereqMissions={prereqMissions} missionTitle={missionTitle} />
         {poolRollText ? <span className="text-[10px] text-amber-400/80">{poolRollText}</span> : null}
