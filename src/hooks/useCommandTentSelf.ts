@@ -1,14 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useAuth } from '../contexts/AuthContext'
 import { supabase } from '../lib/supabase'
-import {
-  DEFAULT_SHARE_PREFS,
-  exposureBanner,
-  parseFrame,
-  signalState,
-  type CommandTentFrame,
-  type CommandTentSharePrefs,
-} from '../lib/commandTent'
+import { exposureBanner, parseFrame, signalState, type CommandTentFrame } from '../lib/commandTent'
+import { useCommandTentSharePrefs } from './useCommandTentSharePrefs'
 
 interface TelemetryRow {
   frame: unknown
@@ -29,10 +23,9 @@ export function useCommandTentSelf() {
   const [frame, setFrame] = useState<CommandTentFrame | null>(null)
   const [receivedAt, setReceivedAt] = useState<string | null>(null)
   const [clientStatus, setClientStatus] = useState<ClientStatusRow | null>(null)
-  const [prefs, setPrefs] = useState<CommandTentSharePrefs>(DEFAULT_SHARE_PREFS)
+  const { prefs, saving, error: prefsError, save: savePrefs } = useCommandTentSharePrefs()
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-  const [saving, setSaving] = useState(false)
   const [now, setNow] = useState(() => Date.now())
   const loadedRef = useRef(false)
 
@@ -46,7 +39,7 @@ export function useCommandTentSelf() {
     }
     if (!loadedRef.current) setLoading(true)
     try {
-      const [telemetryRes, statusRes, prefsRes] = await Promise.all([
+      const [telemetryRes, statusRes] = await Promise.all([
         supabase
           .from('command_tent_telemetry')
           .select('frame, received_at')
@@ -57,19 +50,14 @@ export function useCommandTentSelf() {
           .select('exposure, actions_enabled')
           .eq('user_id', user.id)
           .maybeSingle(),
-        supabase.from('command_tent_share_prefs').select('*').eq('user_id', user.id).maybeSingle(),
       ])
       if (telemetryRes.error) throw telemetryRes.error
       if (statusRes.error) throw statusRes.error
-      if (prefsRes.error) throw prefsRes.error
 
       const row = telemetryRes.data as TelemetryRow | null
       setFrame(parseFrame(row?.frame))
       setReceivedAt(row?.received_at ?? null)
       setClientStatus((statusRes.data as ClientStatusRow | null) ?? null)
-      if (prefsRes.data) {
-        setPrefs({ ...DEFAULT_SHARE_PREFS, ...(prefsRes.data as Partial<CommandTentSharePrefs>) })
-      }
       setError(null)
     } catch (err) {
       console.error('Command Tent load failed:', err)
@@ -134,27 +122,8 @@ export function useCommandTentSelf() {
     }
   }, [user?.id, load])
 
-  const savePrefs = useCallback(
-    async (next: Partial<CommandTentSharePrefs>) => {
-      const previous = prefs
-      setPrefs({ ...prefs, ...next })
-      setSaving(true)
-      const { data, error: rpcError } = await supabase.rpc('set_command_tent_share_prefs', { p_prefs: next })
-      setSaving(false)
-      if (rpcError) {
-        console.error('Command Tent share settings failed:', rpcError)
-        setPrefs(previous)
-        setError('Could not save your share settings.')
-        return
-      }
-      if (data) setPrefs({ ...DEFAULT_SHARE_PREFS, ...(data as Partial<CommandTentSharePrefs>) })
-      setError(null)
-    },
-    [prefs]
-  )
-
   const signal = useMemo(() => signalState(frame, receivedAt, now), [frame, receivedAt, now])
   const banner = useMemo(() => exposureBanner(clientStatus), [clientStatus])
 
-  return { loading, error, frame, receivedAt, signal, banner, prefs, saving, savePrefs, refresh: load }
+  return { loading, error: error ?? prefsError, frame, receivedAt, signal, banner, prefs, saving, savePrefs, refresh: load }
 }

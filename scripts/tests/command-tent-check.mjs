@@ -82,10 +82,11 @@ assert.equal(ct.quantumLabel('spooling_up'), 'Spooling Up')
 assert.equal(ct.DEFAULT_SHARE_PREFS.share_wallet, false)
 const others = Object.entries(ct.DEFAULT_SHARE_PREFS).filter(([key]) => key !== 'share_wallet')
 assert.ok(others.every(([, on]) => on === true))
+assert.equal(ct.DEFAULT_SHARE_PREFS.share_enabled, true, 'sharing starts on')
 assert.deepEqual(
   ct.SHARE_GROUPS.map((g) => g.key).sort(),
-  Object.keys(ct.DEFAULT_SHARE_PREFS).sort(),
-  'every share toggle has a label and tooltip'
+  Object.keys(ct.DEFAULT_SHARE_PREFS).filter((k) => k !== 'share_enabled').sort(),
+  'every share group has a label and tooltip; the master switch sits above them'
 )
 
 // Parse guard

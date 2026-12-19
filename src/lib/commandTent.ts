@@ -60,6 +60,8 @@ export interface CommandTentFrame {
 }
 
 export interface CommandTentSharePrefs {
+  /** Off: friends and team see No signal, whatever the groups below say. */
+  share_enabled: boolean
   share_vitals: boolean
   share_location: boolean
   share_ship: boolean
@@ -72,6 +74,7 @@ export interface CommandTentSharePrefs {
 }
 
 export const DEFAULT_SHARE_PREFS: CommandTentSharePrefs = {
+  share_enabled: true,
   share_vitals: true,
   share_location: true,
   share_ship: true,
@@ -83,8 +86,13 @@ export const DEFAULT_SHARE_PREFS: CommandTentSharePrefs = {
   share_connection: true,
 }
 
+export const SHARE_ENABLED_TIP = {
+  on: 'Friends and team see your telemetry. Turn off to show as No signal to them. You still see your own.',
+  off: 'Hidden. Friends and team see you as No signal. You still see your own. Turn on to share again.',
+} as const
+
 export interface ShareGroupInfo {
-  key: keyof CommandTentSharePrefs
+  key: Exclude<keyof CommandTentSharePrefs, 'share_enabled'>
   label: string
   tooltip: string
 }

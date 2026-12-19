@@ -5,6 +5,8 @@ import { useFriends } from '../../contexts/FriendsContext'
 import AppModal from './AppModal'
 import SiteTooltip from '../SiteTooltip'
 import WebhookCue from '../WebhookCue'
+import { useCommandTentSharePrefs } from '../../hooks/useCommandTentSharePrefs'
+import { SHARE_ENABLED_TIP } from '../../lib/commandTent'
 import {
   OPEN_FRIENDS_MENU_EVENT,
   createFriendGroup,
@@ -30,8 +32,10 @@ type DragPayload =
   | { kind: 'friend'; userId: string; fromGroupId: string }
 
 export default function AppFriendsMenu({ disabled = false }: Props) {
-  const { profile } = useAuth()
+  const { profile, isOfficerOrAbove, canUseFeature } = useAuth()
   const { friends, groups, loading, refresh } = useFriends()
+  const commandTent = isOfficerOrAbove && Boolean(profile?.rsi_handle_verified) && canUseFeature('command_tent')
+  const { prefs: sharePrefs, saving: shareSaving, save: saveShare } = useCommandTentSharePrefs(commandTent)
   const [open, setOpen] = useState(false)
   const [busy, setBusy] = useState(false)
   const [copyBusy, setCopyBusy] = useState(false)
@@ -231,6 +235,21 @@ export default function AppFriendsMenu({ disabled = false }: Props) {
             </div>
             <div className="flex items-center gap-1.5">
               {loading && <span className="text-[10px] text-slate-500">Refreshing…</span>}
+              {commandTent && (
+                <SiteTooltip side="bottom" content={sharePrefs.share_enabled ? SHARE_ENABLED_TIP.on : SHARE_ENABLED_TIP.off}>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={sharePrefs.share_enabled}
+                    disabled={shareSaving}
+                    className="site-btn-secondary flex shrink-0 items-center gap-1.5 px-2 py-1 text-[10px]"
+                    onClick={() => void saveShare({ share_enabled: !sharePrefs.share_enabled })}
+                  >
+                    <span className="site-toggle scale-75" data-on={sharePrefs.share_enabled ? 'true' : 'false'} aria-hidden />
+                    Telemetry
+                  </button>
+                </SiteTooltip>
+              )}
               <SiteTooltip
                 side="bottom"
                 content={

@@ -51,7 +51,13 @@ export default function CommandTentRoute() {
 
   const handle = profile?.rsi_handle?.trim() || 'You'
   const verified = Boolean(profile?.rsi_handle_verified)
-  const me = roster.find((m) => m.isSelf)
+  // While sharing, your panel shows what others get. Hidden, it falls back to your own full frame.
+  const me = prefs.share_enabled ? roster.find((m) => m.isSelf) : undefined
+  const sharing = {
+    on: prefs.share_enabled,
+    busy: saving,
+    onToggle: () => void savePrefs({ share_enabled: !prefs.share_enabled }),
+  }
   const friends = roster.filter((m) => !m.isSelf && m.isFriend)
   const friendSections = sectionByFriendGroup(friends, friendList, friendGroups)
   const pageError = error || rosterError || teamError || actionError
@@ -188,6 +194,7 @@ export default function CommandTentRoute() {
                   people: s.people.map((f) => ({ userId: f.userId, handle: f.handle })),
                 }))}
                 selfFooter={selfFooter}
+                selfSharing={sharing}
                 onChanged={() => {
                   notifyNotificationsChanged()
                   void refresh()
@@ -200,6 +207,7 @@ export default function CommandTentRoute() {
                     handle={me?.handle ?? handle}
                     frame={me ? me.frame : frame}
                     signal={me ? me.signal : signal}
+                    sharing={sharing}
                     footer={selfFooter}
                     offlineHint={
                       loading ? null : (
