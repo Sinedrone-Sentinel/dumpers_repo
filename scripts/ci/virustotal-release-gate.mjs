@@ -94,6 +94,11 @@ export function classifyMaliciousResult(engine, result) {
     return 'generic'
   }
 
+  // Elastic's ML verdict: "malicious (low|moderate|high confidence)". No family name.
+  if (/^malicious \((?:low|moderate|high) confidence\)$/i.test(r)) {
+    return 'generic'
+  }
+
   // Well-known heuristic / ML / generic buckets (not concrete malware families)
   const genericPatterns = [
     /!ml\b/i,
