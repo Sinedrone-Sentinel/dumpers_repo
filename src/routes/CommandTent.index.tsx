@@ -65,8 +65,8 @@ export default function CommandTentRoute() {
               offlineHint={
                 loading ? null : (
                   <>
-                    Start the game with {DUMPER_APPS_DISPLAY_NAME} running and Command Tent turned on, and your monitor
-                    lights up.{' '}
+                    Turn on Game Telemetry in Star Citizen under Options, Comms, FOIP, VR &amp; Head Tracking, then play
+                    with {DUMPER_APPS_DISPLAY_NAME} running and your monitor lights up.{' '}
                     <Link to="/dumper-apps" search={{ app: 'bp-dumper' }} className="text-orange-300 underline">
                       Get {DUMPER_APPS_DISPLAY_NAME}
                     </Link>

@@ -77,24 +77,44 @@ export function HealthGauge({ percent, level }: PercentGaugeProps) {
   )
 }
 
-/** Food: a bowl that fills from the bottom. */
+const NOODLE_CUP = 'M8 17h32l-3.2 24.5a3 3 0 0 1-3 2.5H14.2a3 3 0 0 1-3-2.5z'
+
+/** Food: a Big Benny's noodle cup that empties as you get hungry. */
 export function FoodGauge({ percent, level }: PercentGaugeProps) {
   const id = useId()
   const known = percent != null && Number.isFinite(percent)
   const color = colorFor(known, level)
-  const fillTop = 40 - (clampPercent(percent) / 100) * 16
+  const p = clampPercent(percent)
+  const top = p <= 0 ? 44 : 41 - (p / 100) * 24
   return (
     <GaugeShell label="Food" tooltip="How well fed you are." value={known ? `${Math.round(percent!)}%` : '-'} known={known} level={level}>
       <svg viewBox="0 0 48 48" className="h-full w-full" aria-hidden>
         <defs>
-          <clipPath id={`${id}-bowl`}>
-            <path d="M6 24h36a18 16 0 0 1-36 0z" />
+          <clipPath id={`${id}-cup`}>
+            <path d={NOODLE_CUP} />
           </clipPath>
         </defs>
-        <path d="M6 24h36a18 16 0 0 1-36 0z" fill={TRACK} />
-        {known && <rect x="0" y={fillTop} width="48" height={48 - fillTop} fill={color} opacity={0.85} clipPath={`url(#${id}-bowl)`} />}
-        <path d="M6 24h36a18 16 0 0 1-36 0z" fill="none" stroke={color} strokeWidth={1.8} />
-        <path d="M17 19c0-3 3-3 3-6M24 19c0-3 3-3 3-6M31 19c0-3 3-3 3-6" fill="none" stroke={known ? '#94a3b8' : EMPTY} strokeWidth={1.5} strokeLinecap="round" />
+        <path d="M30 2L22 18M36 4L25 18" stroke={known ? '#d6b98c' : EMPTY} strokeWidth={1.8} strokeLinecap="round" />
+        <path d={NOODLE_CUP} fill={TRACK} />
+        {known && (
+          <g clipPath={`url(#${id}-cup)`}>
+            <rect x="0" y={top} width="48" height={48 - top} fill={color} opacity={0.85} />
+            <path
+              d={`M8 ${top + 3}q3 -2.5 6 0t6 0t6 0t6 0t6 0t6 0M8 ${top + 7}q3 2.5 6 0t6 0t6 0t6 0t6 0t6 0`}
+              fill="none"
+              stroke="#fde68a"
+              strokeWidth={1.3}
+              opacity={0.9}
+            />
+          </g>
+        )}
+        <path d={NOODLE_CUP} fill="none" stroke={color} strokeWidth={1.8} strokeLinejoin="round" />
+        <rect x="6" y="14.5" width="36" height="3.5" rx="1.5" fill="#020617" stroke={color} strokeWidth={1.6} />
+        <circle cx="24" cy="29" r="5.6" fill={known ? '#b91c1c' : TRACK} stroke={known ? '#fde68a' : EMPTY} strokeWidth={1} />
+        <text x="24" y="31.6" textAnchor="middle" fontSize="7" fontWeight="900" fontFamily="Arial Black, Arial, sans-serif" fill={known ? '#fde68a' : '#64748b'}>
+          B
+        </text>
+        <path d="M12 11c0-2 2-2 2-4M17 11c0-2 2-2 2-4" fill="none" stroke={known ? '#94a3b8' : EMPTY} strokeWidth={1.3} strokeLinecap="round" />
       </svg>
     </GaugeShell>
   )
