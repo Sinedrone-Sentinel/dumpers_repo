@@ -23,6 +23,8 @@ interface CommandTentMonitorProps {
   headerExtra?: ReactNode
   /** Shown under the status line while there is no signal. */
   offlineHint?: ReactNode
+  /** The viewer's own monitor. Location and health are left to the stats bar under it. */
+  self?: boolean
 }
 
 const SIGNAL_TEXT: Record<SignalState, string> = {
@@ -39,6 +41,7 @@ export default function CommandTentMonitor({
   hiddenGroups = [],
   headerExtra,
   offlineHint,
+  self = false,
 }: CommandTentMonitorProps) {
   const offline = signal === 'offline'
   const place = locationLabel(frame)
@@ -75,7 +78,7 @@ export default function CommandTentMonitor({
 
         {offline && offlineHint ? <div className="text-sm text-slate-400">{offlineHint}</div> : null}
 
-        {!offline && place && (
+        {!offline && !self && place && (
           <div className="truncate text-sm text-slate-300">
             {place}
             {frame?.location?.armistice && (
@@ -86,7 +89,7 @@ export default function CommandTentMonitor({
 
         {!offline && (
           <div className="grid grid-cols-2 gap-x-4 gap-y-2 pt-1">
-            {frame?.vitals?.health != null && (
+            {!self && frame?.vitals?.health != null && (
               <StatGauge
                 label="Health"
                 icon="heart"

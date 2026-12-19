@@ -23,17 +23,14 @@ interface ShellProps {
   children: ReactNode
 }
 
-/** Graphic on top, label and value under it. */
+/** Graphic on top, value under it. The name is in the tooltip and aria label only. */
 function GaugeShell({ label, tooltip, value, known, level = 'ok', children }: ShellProps) {
   return (
     <SiteTooltip side="top" content={tooltip}>
       <figure className="flex w-[4.5rem] flex-col items-center gap-1" aria-label={`${label} ${value}`}>
         <div className="h-12 w-12">{children}</div>
-        <figcaption className="text-center leading-tight">
-          <div className="text-[10px] uppercase tracking-wider text-slate-400">{label}</div>
-          <div className="font-mono text-xs" style={{ color: known ? LEVEL_COLOR[level] : '#64748b' }}>
-            {value}
-          </div>
+        <figcaption className="text-center font-mono text-xs leading-tight" style={{ color: known ? LEVEL_COLOR[level] : '#64748b' }}>
+          {value}
         </figcaption>
       </figure>
     </SiteTooltip>
@@ -252,11 +249,10 @@ const WREATH_LEAVES = (() => {
 })()
 
 /** CrimeStat as the game shows it: a laurel wreath with the level in bold in the middle. */
-export function CrimeStatGauge({ level, armistice }: { level?: number; armistice?: boolean }) {
+export function CrimeStatGauge({ level }: { level?: number }) {
   const known = level != null && Number.isFinite(level)
   const cs = known ? Math.max(0, Math.min(5, Math.round(level!))) : 0
   const color = CRIMESTAT_COLORS[cs]
-  const value = !known ? '-' : cs === 0 ? 'Clear' : `CS ${cs}`
   return (
     <SiteTooltip
       side="top"
@@ -268,49 +264,34 @@ export function CrimeStatGauge({ level, armistice }: { level?: number; armistice
             : 'Your CrimeStat. 0 means you are clean.'
       }
     >
-      <figure className="flex flex-col items-center gap-1" aria-label={`CrimeStat ${value}`}>
-        <div className="flex h-12 items-center gap-1.5">
-          {armistice && (
-            <svg viewBox="0 0 48 48" className="h-7 w-7" aria-label="Armistice zone">
-              <rect x="20" y="10" width="8" height="26" rx="4" fill="none" stroke="#38bdf8" strokeWidth={2.4} />
-              <path d="M20 18h8" stroke="#38bdf8" strokeWidth={2} />
-              <path d="M10 40L38 8" stroke="#38bdf8" strokeWidth={3} strokeLinecap="round" />
-            </svg>
+      <figure aria-label={known ? `CrimeStat ${cs}` : 'CrimeStat unknown'}>
+        <svg
+          viewBox="0 0 48 48"
+          className="h-14 w-14"
+          style={cs > 0 ? { filter: `drop-shadow(0 0 4px ${color}88)` } : undefined}
+          aria-hidden
+        >
+          <path d="M19.6 41.4A17 17 0 0 1 13.3 11.8M28.4 41.4A17 17 0 0 0 34.7 11.8" fill="none" stroke={color} strokeWidth={1.4} strokeLinecap="round" />
+          <path d="M19 44l6-4M29 44l-6-4" stroke={color} strokeWidth={1.6} strokeLinecap="round" />
+          {WREATH_LEAVES.map((leaf, i) => (
+            <g key={i}>
+              <ellipse cx={leaf.x} cy={leaf.y} rx={2.1} ry={4.4} fill={color} transform={`rotate(${leaf.rotate} ${leaf.x} ${leaf.y})`} />
+              <ellipse
+                cx={48 - leaf.x}
+                cy={leaf.y}
+                rx={2.1}
+                ry={4.4}
+                fill={color}
+                transform={`rotate(${-leaf.rotate} ${48 - leaf.x} ${leaf.y})`}
+              />
+            </g>
+          ))}
+          {known && (
+            <text x="24" y="31" textAnchor="middle" fontSize="19" fontWeight="900" fill={cs > 0 ? color : '#64748b'}>
+              {cs}
+            </text>
           )}
-          <svg
-            viewBox="0 0 48 48"
-            className="h-12 w-12"
-            style={cs > 0 ? { filter: `drop-shadow(0 0 4px ${color}88)` } : undefined}
-            aria-hidden
-          >
-            <path d="M19.6 41.4A17 17 0 0 1 13.3 11.8M28.4 41.4A17 17 0 0 0 34.7 11.8" fill="none" stroke={color} strokeWidth={1.4} strokeLinecap="round" />
-            <path d="M19 44l6-4M29 44l-6-4" stroke={color} strokeWidth={1.6} strokeLinecap="round" />
-            {WREATH_LEAVES.map((leaf, i) => (
-              <g key={i}>
-                <ellipse cx={leaf.x} cy={leaf.y} rx={2.1} ry={4.4} fill={color} transform={`rotate(${leaf.rotate} ${leaf.x} ${leaf.y})`} />
-                <ellipse
-                  cx={48 - leaf.x}
-                  cy={leaf.y}
-                  rx={2.1}
-                  ry={4.4}
-                  fill={color}
-                  transform={`rotate(${-leaf.rotate} ${48 - leaf.x} ${leaf.y})`}
-                />
-              </g>
-            ))}
-            {known && (
-              <text x="24" y="31" textAnchor="middle" fontSize="19" fontWeight="900" fill={cs > 0 ? color : '#64748b'}>
-                {cs}
-              </text>
-            )}
-          </svg>
-        </div>
-        <figcaption className="text-center leading-tight">
-          <div className="text-[10px] uppercase tracking-wider text-slate-400">CrimeStat</div>
-          <div className="font-mono text-xs font-semibold" style={{ color: cs > 0 ? color : '#64748b' }}>
-            {value}
-          </div>
-        </figcaption>
+        </svg>
       </figure>
     </SiteTooltip>
   )
