@@ -667,6 +667,20 @@ function resolveContractDisplayTitle({ title, titleKey, debugName, localization,
     return BHG_PAF_DISPLAY_TITLE
   }
 
+  // Nyx ship/FPS board bounties inherit the generic BHG title when the
+  // contract itself has no Title override.
+  if (
+    /bountyhuntersguild_bounty_(veryeasy|easy|medium|hard|veryhard|super)_(planet|space)$/i.test(
+      debugName || ''
+    )
+  ) {
+    const template = localization.bhg_bounty_title_gen_001 || title
+    if (template?.includes('~mission')) {
+      const filled = fillMissionTitleTemplate(template, { tokenValues })
+      if (filled) return filled.charAt(0).toUpperCase() + filled.slice(1)
+    }
+  }
+
   if (title?.includes('~mission')) {
     const filled = fillMissionTitleTemplate(title, { tokenValues })
     if (filled) return filled.charAt(0).toUpperCase() + filled.slice(1)
@@ -1845,25 +1859,31 @@ function parseContractGenerators(localization, reputationCaches = {}) {
         const debugLower = debugName.toLowerCase()
         const templatePath = contract.template || ''
 
-        // Extract title from paramOverrides. Body text also inherits the
-        // generator's Description, the template display string, and a
-        // faction-specific localization key when the contract only has a
-        // contractor token.
+        // Extract title from paramOverrides. Career-board BHG bounties leave
+        // Title on the generator (`@bhg_bounty_title_gen_001`) and omit it on
+        // the contract, so inherit that generator Title when the contract has
+        // none. Body text also inherits the generator Description, the
+        // template display string, and a faction-specific localization key
+        // when the contract only has a contractor token.
         let titleKey = ''
         let title = debugName || 'Unknown Mission'
-        if (contract.paramOverrides?.stringParamOverrides) {
-          const titleParam = contract.paramOverrides.stringParamOverrides.find(
-            p => p.param === 'Title'
-          )
-          if (titleParam?.value) {
-            titleKey = titleParam.value
-            if (titleKey.startsWith('@')) {
-              title = localization[titleKey.substring(1)] || titleKey
-            } else {
-              title = titleKey
-            }
-            title = cleanContractTitle(title)
+        const contractTitleParam = contract.paramOverrides?.stringParamOverrides?.find(
+          (p) => p.param === 'Title'
+        )
+        const generatorTitleParam = generator.contractParams?.stringParamOverrides?.find(
+          (p) => p.param === 'Title'
+        )
+        const rawTitleKey = [contractTitleParam?.value, generatorTitleParam?.value].find(
+          (value) => value && value !== '@LOC_UNINITIALIZED'
+        )
+        if (rawTitleKey) {
+          titleKey = rawTitleKey
+          if (titleKey.startsWith('@')) {
+            title = localization[titleKey.substring(1)] || titleKey
+          } else {
+            title = titleKey
           }
+          title = cleanContractTitle(title)
         }
         if (title === debugName && debugLower.includes('hockrow_facilitydelve_p3mm')) {
           titleKey = '@Hockrow_FacilityDelve_P3M1_title'

@@ -2313,6 +2313,22 @@ check(
   'site title fallback: whole-title token still recovers intent',
 )
 check(
+  missionDisplay.formatMissionDisplayTitle({
+    debugName: 'CB_MG_R_BountyHuntersGuild_Bounty_VeryHard_Planet',
+    displayTitle: 'Cb Mg R Bounty Hunters Guild Bounty Very Hard Planet',
+    title: 'CB_MG_R_BountyHuntersGuild_Bounty_VeryHard_Planet',
+  }) === 'Verified Bounty: [Target] | Very High-Risk Target',
+  'BHG board bounty: humanized debug name becomes the in-game title',
+)
+check(
+  missionDisplay.formatMissionDisplayTitle({
+    debugName: 'MG_S_BountyHuntersGuild_Bounty_Hard_Space',
+    displayTitle: 'Verified Bounty: [Target] | High-Risk Target',
+    title: 'Verified Bounty: ~mission(TargetName) | ~mission(Danger)',
+  }) === 'Verified Bounty: [Target] | High-Risk Target',
+  'BHG board bounty: parsed in-game title is kept',
+)
+check(
   missionDisplay.missionTitleMatchesSearch('Keep [Location] Safe', 'keep mining base #igb-fxw safe'),
   'mission search: pasted in-game title matches the bracket stand-in',
 )
@@ -2343,6 +2359,16 @@ check(
     (c) => c.debugName === 'ITG_S_FTL_Courier_Nyx_LocalSupplies_1Box' && c.guildHall,
   ),
   'guild hall: the mobiGlas FTL supply run is not marked Guild Hall',
+)
+check(
+  parsedMissions.contracts
+    .filter((c) => /BountyHuntersGuild_Bounty_(Hard|VeryHard)_(Planet|Space)$/.test(c.debugName || ''))
+    .every((c) => /^Verified Bounty: \[Target\] \| /.test(c.displayTitle || '')),
+  'BHG board bounties use the in-game Verified Bounty title',
+)
+check(
+  !parsedMissions.contracts.some((c) => /^(Cb Mg|Mg S) Bounty Hunters Guild Bounty/.test(c.displayTitle || '')),
+  'BHG board bounties no longer show humanized debug names',
 )
 
 const notepadText = await import(pathToFileURL(path.join(outDir, 'notepadText.mjs')).href)

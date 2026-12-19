@@ -57,7 +57,7 @@ History: migration `227_purchased_quality_zero.sql` moved Purchased stock from 5
 | Blueprint slots, materials, min quality | `src/lib/blueprintResources.ts`, `src/lib/blueprintQuality.ts` |
 | Craft from stock | `src/lib/craftFromStock.ts`, `src/lib/canCraft.ts`, `src/lib/inventoryStock.ts` |
 | Wishlist demand | `src/lib/bpWishlistDemand.ts` |
-| Display names only | `scripts/lib/tickerLanguage.mjs`, `src/lib/missionDisplay.ts` |
+| Display names only | `scripts/lib/tickerLanguage.mjs`, `src/lib/missionDisplay.ts`. Contract titles inherit the generator Title when the contract has none, then fill fixed blanks such as BHG Danger. |
 | Guild Hall missions | Blueprint contracts from Nyx I Guild Hall terminals (`guildHall` on `game-blueprint-missions.json`). Mission Tracker shows a Guild Hall icon. Parse marks them in `scripts/lib/guildHallMissions.mjs`. |
 | Theme tokens | `src/index.css` (`.site-*`), `src/lib/siteTheme.ts` |
 | Tooltips | `src/components/SiteTooltip.tsx` |

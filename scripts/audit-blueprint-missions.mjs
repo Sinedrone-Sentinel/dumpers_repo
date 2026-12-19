@@ -57,7 +57,25 @@ function isBadTitle(contract) {
   if (title.includes('UNINITIALIZED') || title.includes('PLACEHOLDER')) return true
   if (title.startsWith('@')) return true
   if (title === contract.debugName && !contract.displayTitle) return true
+  // Humanized debug names are not in-game titles (e.g. "Cb Mg R Bounty Hunters…").
+  if (
+    contract.debugName &&
+    title === humanizeDebugTitle(contract.debugName) &&
+    /BountyHuntersGuild_Bounty_/i.test(contract.debugName)
+  ) {
+    return true
+  }
   return false
+}
+
+function humanizeDebugTitle(debugName) {
+  return String(debugName || '')
+    .replace(/_/g, ' ')
+    .replace(/([a-z])([A-Z])/g, '$1 $2')
+    .split(' ')
+    .filter(Boolean)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+    .join(' ')
 }
 
 function isHeadhunterLawfulEscort(contract) {
