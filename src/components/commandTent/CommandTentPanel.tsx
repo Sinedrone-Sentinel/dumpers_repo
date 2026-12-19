@@ -1,0 +1,188 @@
+import type { ReactNode } from 'react'
+import {
+  fillLevel,
+  formatAuec,
+  formatEta,
+  fullnessPercent,
+  locationLabel,
+  quantumLabel,
+  statusLine,
+  temperatureLevel,
+  type CommandTentFrame,
+  type GaugeLevel,
+  type SignalState,
+} from '../../lib/commandTent'
+import { siteHud } from '../../lib/siteTheme'
+
+interface CommandTentPanelProps {
+  handle: string
+  frame: CommandTentFrame | null
+  signal: SignalState
+  /** Shown under the status line while there is no signal. */
+  offlineHint?: ReactNode
+  /** Buttons along the bottom right, such as Share settings and Take Command. */
+  footer?: ReactNode
+}
+
+const SIGNAL_TEXT: Record<SignalState, string> = {
+  live: 'Live',
+  downed: 'Downed',
+  offline: 'No signal',
+}
+
+const LEVEL_TEXT: Record<GaugeLevel, string> = {
+  ok: 'text-slate-100',
+  warn: 'text-amber-300',
+  crit: 'text-red-400',
+}
+
+const CRIMESTAT_TEXT = ['text-slate-100', 'text-emerald-400', 'text-yellow-300', 'text-orange-400', 'text-orange-400', 'text-red-400']
+
+function pct(value: number | undefined): string {
+  return value == null || !Number.isFinite(value) ? '-' : `${Math.round(value)}%`
+}
+
+function Row({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="flex gap-2 text-sm leading-snug">
+      <span className="w-16 shrink-0 text-xs uppercase tracking-wide text-slate-500">{label}</span>
+      <span className="min-w-0 flex-1 text-slate-100">{children}</span>
+    </div>
+  )
+}
+
+function Stat({ label, value, level = 'ok' }: { label: string; value: string; level?: GaugeLevel }) {
+  return (
+    <span className="whitespace-nowrap">
+      <span className="text-slate-500">{label} </span>
+      <span className={`font-mono ${LEVEL_TEXT[level]}`}>{value}</span>
+    </span>
+  )
+}
+
+/** One person on the Command Tent grid: what they are doing and the groups they share, as plain text. */
+export default function CommandTentPanel({ handle, frame, signal, offlineHint, footer }: CommandTentPanelProps) {
+  const offline = signal === 'offline'
+  const f = offline ? null : frame
+  const v = f?.vitals
+  const place = locationLabel(f)
+  const ship = f?.ship
+  const quantum = f?.quantum
+  const traveling = quantum?.state && quantum.state !== 'idle'
+  const contract = f?.contract
+  const weapons = f?.weapons
+  const crimestat = f?.crimestat?.level
+  const connection = f?.connection
+  const food = fullnessPercent(v?.hunger)
+  const water = fullnessPercent(v?.thirst)
+  const temp = temperatureLevel(v?.body_temp)
+
+  return (
+    <article className={`${siteHud.monitor} flex flex-col`} data-state={signal} aria-label={`${handle} panel`}>
+      <header className={siteHud.monitorHeader}>
+        <span className={siteHud.monitorSignal} data-state={signal} aria-hidden />
+        <h2 className="min-w-0 flex-1 truncate text-sm font-semibold uppercase tracking-wide text-white">{handle}</h2>
+        <span className="text-[11px] uppercase tracking-wide text-slate-400">{SIGNAL_TEXT[signal]}</span>
+      </header>
+
+      <div className="flex flex-1 flex-col gap-1.5 px-3 py-2.5">
+        <div className={`text-base font-semibold ${offline ? 'text-slate-500' : 'text-white'}`}>
+          {offline ? 'No signal' : statusLine(f)}
+        </div>
+
+        {offline && offlineHint ? <div className="text-sm text-slate-400">{offlineHint}</div> : null}
+
+        {place && (
+          <Row label="Location">
+            <span className="break-words">{place}</span>
+            {f?.location?.armistice && <span className="ml-1.5 text-xs text-sky-300">Armistice</span>}
+          </Row>
+        )}
+
+        {v && (
+          <Row label="Vitals">
+            <span className="flex flex-wrap gap-x-3 gap-y-0.5">
+              <Stat label="Health" value={pct(v.health)} level={fillLevel(v.health)} />
+              <Stat label="O2" value={pct(v.oxygen)} level={fillLevel(v.oxygen)} />
+              <Stat label="Food" value={pct(food)} level={fillLevel(food)} />
+              <Stat label="Water" value={pct(water)} level={fillLevel(water)} />
+              {v.body_temp != null && <Stat label="Temp" value={`${v.body_temp.toFixed(1)} C`} level={temp.level} />}
+              {v.heart_rate != null && v.heart_rate > 0 && <Stat label="Heart" value={`${Math.round(v.heart_rate)} bpm`} />}
+            </span>
+          </Row>
+        )}
+
+        {ship?.name && (
+          <Row label="Ship">
+            <span className="block truncate">{ship.name}</span>
+            <span className="flex flex-wrap gap-x-3 gap-y-0.5">
+              {ship.hull != null && <Stat label="Hull" value={pct(ship.hull)} level={fillLevel(ship.hull)} />}
+              {ship.shield != null && <Stat label="Shield" value={pct(ship.shield)} level={fillLevel(ship.shield)} />}
+              {ship.hydrogen != null && <Stat label="Fuel" value={pct(ship.hydrogen)} level={fillLevel(ship.hydrogen)} />}
+              {ship.quantum_fuel != null && (
+                <Stat label="QT" value={pct(ship.quantum_fuel)} level={fillLevel(ship.quantum_fuel)} />
+              )}
+            </span>
+          </Row>
+        )}
+
+        {traveling && (
+          <Row label="Quantum">
+            {quantumLabel(quantum?.state)}
+            {quantum?.destination ? ` to ${quantum.destination}` : ''}
+            {quantum?.eta_s != null && formatEta(quantum.eta_s) ? ` - ${formatEta(quantum.eta_s)}` : ''}
+          </Row>
+        )}
+
+        {contract?.title && (
+          <Row label="Contract">
+            {contract.title}
+            {contract.total ? <span className="ml-1 font-mono text-slate-400">{contract.done ?? 0}/{contract.total}</span> : null}
+          </Row>
+        )}
+
+        {weapons && (weapons.preset || weapons.total) ? (
+          <Row label="Weapons">
+            {[
+              weapons.preset,
+              weapons.total ? `${weapons.ready ?? 0}/${weapons.total} ready` : '',
+              weapons.flares != null ? `Flares ${weapons.flares}` : '',
+              weapons.chaff != null ? `Chaff ${weapons.chaff}` : '',
+            ]
+              .filter(Boolean)
+              .join(' - ')}
+          </Row>
+        ) : null}
+
+        {crimestat != null && Number.isFinite(crimestat) && (
+          <Row label="CrimeStat">
+            <span className={`font-mono font-semibold ${CRIMESTAT_TEXT[Math.max(0, Math.min(5, Math.round(crimestat)))]}`}>
+              {Math.round(crimestat)}
+            </span>
+          </Row>
+        )}
+
+        {f?.wallet?.auec != null && (
+          <Row label="Wallet">
+            <span className="font-mono">{formatAuec(f.wallet.auec)}</span>
+          </Row>
+        )}
+
+        {connection && (connection.ping_ms != null || connection.server_fps != null) && (
+          <Row label="Server">
+            <span className="font-mono text-slate-300">
+              {[
+                connection.ping_ms != null ? `${Math.round(connection.ping_ms)} ms` : '',
+                connection.server_fps != null ? `${Math.round(connection.server_fps)} fps` : '',
+              ]
+                .filter(Boolean)
+                .join(' - ')}
+            </span>
+          </Row>
+        )}
+
+        {footer && <div className="mt-auto flex flex-wrap justify-end gap-2 pt-2">{footer}</div>}
+      </div>
+    </article>
+  )
+}
