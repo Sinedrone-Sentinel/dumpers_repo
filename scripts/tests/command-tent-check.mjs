@@ -190,6 +190,50 @@ const twoPerson = tm.parseTeamState({
 assert.equal(tm.relinquishCandidates(twoPerson, 'pl1').length, 0, 'no one to hand to')
 assert.equal(tm.holdsLowerPost(twoPerson, 'pl1'), true, 'but they can still step down')
 
+const alphaOneSquad = (t) => t.squads.find((s) => s.id === 's1')
+
+// Command view: top row by post, then drill down
+const ids = (level) => level.cards.map((c) => (c.kind === 'member' ? c.userId : `${c.kind}:${c.kind === 'open_platoon' ? c.platoon.id : c.squad.id}`))
+assert.deepEqual(ids(tm.topRow(team, 'cmd')), ['cmd', 'pl1', 'open_platoon:p2'], 'Commander: self, platoon leaders, open posts')
+assert.deepEqual(tm.topRow(team, 'cmd').unassigned, ['loose'])
+assert.equal(tm.topRow(team, 'cmd').cards[1].opens.id, 'p1')
+assert.deepEqual(ids(tm.topRow(team, 'pl1')), ['pl1', 'cmd', 'sl1'], 'Platoon leader: self, Commander, own squad leaders')
+assert.deepEqual(ids(tm.topRow(team, 'sl1')), ['sl1', 'pl1', 'm1'], 'Squad leader: self, platoon leader, squad')
+assert.deepEqual(ids(tm.topRow(team, 'm1')), ['m1', 'sl1'], 'Squad member: self, squad leader, mates')
+assert.deepEqual(ids(tm.topRow(team, 'b1')), ['b1'], 'unassigned in a leaderless platoon sees only themselves')
+assert.deepEqual(ids(tm.topRow(team, 'loose')), ['loose', 'cmd'])
+assert.deepEqual(ids(tm.platoonLevel(team, 'p1')), ['sl1'])
+assert.deepEqual(tm.platoonLevel(team, 'p2').unassigned, ['b1'])
+assert.deepEqual(ids(tm.squadLevel(team, 's1')), ['m1'])
+assert.equal(tm.canOpenUnit(team, 'cmd', 'platoon', 'p1'), true)
+assert.equal(tm.canOpenUnit(team, 'pl1', 'platoon', 'p1'), false)
+assert.equal(tm.canOpenUnit(team, 'pl1', 'squad', 's1'), true)
+assert.equal(tm.canOpenUnit(team, 'sl1', 'squad', 's1'), false)
+
+assert.equal(tm.canDeleteSquad(team, 'pl1', alphaOneSquad(team)), true, 'platoon leader deletes their squads')
+assert.equal(tm.canDeleteSquad(team, 'sl1', alphaOneSquad(team)), false)
+assert.equal(tm.canDeleteSquad(team, 'cmd', alphaOneSquad(team)), true)
+
+// Maximum scenario: Commander, Platoon Leader and Squad Leader at once
+const stacked = {
+  ...team,
+  platoons: team.platoons.map((p) => (p.id === 'p2' ? { ...p, leaderId: 'cmd' } : p)),
+  squads: [{ ...alphaOneSquad(team), leaderId: 'cmd' }],
+}
+assert.equal(tm.postLabel(tm.postOf(stacked, 'cmd')), 'Commander / Platoon Leader, Bravo / Squad Leader, Alpha One')
+const stackedTop = tm.topRow(stacked, 'cmd')
+assert.equal(stackedTop.cards.filter((c) => c.kind === 'member' && c.userId === 'cmd').length, 1, 'one card for the Commander')
+assert.equal(stackedTop.cards[0].opens?.id, 'p2', 'the Commander card opens the platoon they lead')
+assert.equal(tm.platoonLevel(stacked, 'p1').cards[0].userId, 'cmd', 'and they lead a squad inside another platoon')
+
+// Who takes command when the Commander leaves
+assert.equal(tm.nextCommander(team)?.userId, 'pl1', 'first platoon leader')
+const noPlatoonLeads = { ...team, platoons: team.platoons.map((p) => ({ ...p, leaderId: null })) }
+assert.equal(tm.nextCommander(noPlatoonLeads)?.userId, 'sl1', 'then the first squad leader')
+const noLeads = { ...noPlatoonLeads, squads: [] }
+assert.equal(tm.nextCommander(noLeads)?.userId, 'pl1', 'then whoever joined first')
+assert.equal(tm.nextCommander({ ...team, members: [team.members[0]] }), null, 'alone: the team is disbanded')
+
 // Commander and platoon leaders can lead a squad on top of their post
 const alphaOne = team.squads[0]
 assert.equal(tm.canLeadSquad(team, 'cmd', alphaOne), true)

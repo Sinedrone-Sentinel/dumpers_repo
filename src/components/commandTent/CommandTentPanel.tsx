@@ -13,6 +13,7 @@ import {
   type SignalState,
 } from '../../lib/commandTent'
 import { siteHud } from '../../lib/siteTheme'
+import SiteTooltip from '../SiteTooltip'
 
 interface CommandTentPanelProps {
   handle: string
@@ -20,6 +21,8 @@ interface CommandTentPanelProps {
   signal: SignalState
   /** Their post in the team, such as Commander or Squad Leader. */
   post?: string
+  /** They are on another shard than the viewer. */
+  differentShard?: boolean
   /** Shown under the status line while there is no signal. */
   offlineHint?: ReactNode
   /** Buttons along the bottom right, such as Share settings and Take Command. */
@@ -63,7 +66,15 @@ function Stat({ label, value, level = 'ok' }: { label: string; value: string; le
 }
 
 /** One person on the Command Tent grid: what they are doing and the groups they share, as plain text. */
-export default function CommandTentPanel({ handle, frame, signal, post, offlineHint, footer }: CommandTentPanelProps) {
+export default function CommandTentPanel({
+  handle,
+  frame,
+  signal,
+  post,
+  differentShard,
+  offlineHint,
+  footer,
+}: CommandTentPanelProps) {
   const offline = signal === 'offline'
   const f = offline ? null : frame
   const v = f?.vitals
@@ -84,6 +95,11 @@ export default function CommandTentPanel({ handle, frame, signal, post, offlineH
       <header className={siteHud.monitorHeader}>
         <span className={siteHud.monitorSignal} data-state={signal} aria-hidden />
         <h2 className="min-w-0 flex-1 truncate text-sm font-semibold uppercase tracking-wide text-white">{handle}</h2>
+        {differentShard && !offline && (
+          <SiteTooltip side="top" content="They are in another copy of the universe, so you cannot meet them in game right now.">
+            <span className="site-badge-amber shrink-0 text-[10px] uppercase">Different shard</span>
+          </SiteTooltip>
+        )}
         <span className="text-[11px] uppercase tracking-wide text-slate-400">{SIGNAL_TEXT[signal]}</span>
       </header>
 
