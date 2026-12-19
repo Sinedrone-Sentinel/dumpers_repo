@@ -188,22 +188,31 @@ export function formatStandingRequirement(
   return null
 }
 
+type StandingGate = { name: string; minReputation: number; topRank?: boolean }
+
+/** Rank a contract needs before it is offered — every blueprint in its pool unlocks at this rank. */
+export function formatStandingGate(standing: StandingGate | null | undefined): string | null {
+  if (!standing) return null
+  return `${standing.name} (${standing.minReputation.toLocaleString()} rep)`
+}
+
+/**
+ * Contract rank gate. maxStanding is the highest rank that still sees the contract,
+ * not a higher requirement, so it only shows when it really closes the contract.
+ */
 export function formatStandingRange(
-  minStanding: { name: string; minReputation: number } | null | undefined,
-  maxStanding: { name: string; minReputation: number } | null | undefined,
+  minStanding: StandingGate | null | undefined,
+  maxStanding: StandingGate | null | undefined,
 ): string | null {
   if (!minStanding && !maxStanding) return null
-
-  if (
-    minStanding &&
-    maxStanding &&
-    minStanding.minReputation !== maxStanding.minReputation
-  ) {
-    return `${minStanding.name} (${minStanding.minReputation.toLocaleString()}) – ${maxStanding.name} (${maxStanding.minReputation.toLocaleString()})`
+  if (!minStanding) {
+    return formatStandingRequirement(maxStanding?.name ?? null, maxStanding?.minReputation ?? null)
   }
 
-  const locked = minStanding ?? maxStanding
-  return formatStandingRequirement(locked?.name ?? null, locked?.minReputation ?? null)
+  const gate = formatStandingGate(minStanding)
+  if (!maxStanding || maxStanding.topRank) return gate
+  if (maxStanding.minReputation === minStanding.minReputation) return `${gate} only`
+  return `${gate} · offered up to ${maxStanding.name}`
 }
 
 export function formatBlueprintDropChance(chance: number | null | undefined): string | null {

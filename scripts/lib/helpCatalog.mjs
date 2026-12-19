@@ -209,10 +209,10 @@ export function buildHelpCatalogs(dataDir) {
       otherRep.push(`${sign}${effect.amount} ${effectFaction}`)
     }
     const minStanding = text(contract.minStanding?.name)
-    const maxStanding = text(contract.maxStanding?.name)
+    const maxStanding = contract.maxStanding?.topRank ? null : text(contract.maxStanding?.name)
     const standing =
       minStanding && maxStanding && minStanding !== maxStanding
-        ? `${minStanding} to ${maxStanding}`
+        ? `${minStanding}, offered up to ${maxStanding}`
         : minStanding || maxStanding
     missions.push(
       keep({

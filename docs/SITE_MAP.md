@@ -58,6 +58,7 @@ History: migration `227_purchased_quality_zero.sql` moved Purchased stock from 5
 | Craft from stock | `src/lib/craftFromStock.ts`, `src/lib/canCraft.ts`, `src/lib/inventoryStock.ts` |
 | Wishlist demand | `src/lib/bpWishlistDemand.ts` |
 | Display names only | `scripts/lib/tickerLanguage.mjs`, `src/lib/missionDisplay.ts`. Contract titles inherit the generator Title when the contract has none, then fill fixed blanks such as BHG Danger. |
+| Contract rank gates | `minStanding` is the rank a contract needs, and every blueprint in its pool unlocks there. `maxStanding` is the last rank that still sees the contract, flagged `topRank` when it tops every scope ladder it sits on (`scripts/lib/reputationTopRanks.mjs`). `formatStandingRange` in `src/lib/missionAcquisition.ts` hides a top-rank max. `scripts/lib/contractStandingAudit.mjs` (run by `audit-blueprint-missions.mjs`) checks every blueprint contract against the game files. |
 | Guild Hall missions | Blueprint contracts from Nyx I Guild Hall terminals (`guildHall` on `game-blueprint-missions.json`). Mission Tracker shows a Guild Hall icon. Parse marks them in `scripts/lib/guildHallMissions.mjs`. |
 | Theme tokens | `src/index.css` (`.site-*`), `src/lib/siteTheme.ts` |
 | Tooltips | `src/components/SiteTooltip.tsx` |

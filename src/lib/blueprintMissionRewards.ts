@@ -121,7 +121,7 @@ type ContractEntry = {
   category: string | null
   blueprintPools: ContractBlueprintPool[]
   minStanding: { name: string; minReputation: number } | null
-  maxStanding: { name: string; minReputation: number } | null
+  maxStanding: { name: string; minReputation: number; topRank?: boolean } | null
   repCareerLabel?: string | null
   repScopeKey?: string | null
   scenarioPointsRequired?: number | null
@@ -212,7 +212,7 @@ function buildBlueprintRewardIndex(): Map<string, BlueprintRewardMission[]> {
           minReputation: contract.minStanding?.minReputation ?? null,
           maxReputation: contract.maxStanding?.minReputation ?? null,
           standingName: contract.minStanding?.name ?? null,
-          maxStandingName: contract.maxStanding?.name ?? null,
+          maxStandingName: contract.maxStanding?.topRank ? null : (contract.maxStanding?.name ?? null),
           repCareerLabel: contract.repCareerLabel ?? null,
           repScopeKey: contract.repScopeKey ?? null,
           scenarioPointsRequired: contract.scenarioPointsRequired ?? null,
@@ -553,7 +553,7 @@ export interface ContractMissionBrowseEntry {
   region: string | null
   category: string | null
   minStanding: { name: string; minReputation: number } | null
-  maxStanding: { name: string; minReputation: number } | null
+  maxStanding: { name: string; minReputation: number; topRank?: boolean } | null
   repCareerLabel?: string | null
   repScopeKey?: string | null
   repPoints: number

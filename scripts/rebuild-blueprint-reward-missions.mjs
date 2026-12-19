@@ -47,7 +47,7 @@ function buildBlueprintRewardMissionsFromContracts(internalName) {
         minReputation: contract.minStanding?.minReputation ?? null,
         maxReputation: contract.maxStanding?.minReputation ?? null,
         standingName: contract.minStanding?.name ?? null,
-        maxStandingName: contract.maxStanding?.name ?? null,
+        maxStandingName: contract.maxStanding?.topRank ? null : (contract.maxStanding?.name ?? null),
       })
     }
   }

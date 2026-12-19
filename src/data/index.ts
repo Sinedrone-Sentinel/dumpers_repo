@@ -129,6 +129,8 @@ export interface GameBlueprintMission {
 export interface StandingThreshold {
   name: string
   minReputation: number
+  /** Highest rank on its ladder — as a contract maxStanding it never closes the contract. */
+  topRank?: boolean
 }
 
 export interface BlueprintPool {

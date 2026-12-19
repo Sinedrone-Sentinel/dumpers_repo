@@ -42,6 +42,7 @@ import {
   getPreferredDisplayScopeKey,
   playerFacingCareers,
 } from './lib/reputationStandingResolver.mjs'
+import { loadTopRankStandingKeys } from './lib/reputationTopRanks.mjs'
 import {
   buildOreMasterList,
   parseCompendiumOreNames,
@@ -1500,7 +1501,7 @@ function buildBlueprintRewardMissionsFromContracts(internalName, missionBlueprin
         minReputation: contract.minStanding?.minReputation ?? null,
         maxReputation: contract.maxStanding?.minReputation ?? null,
         standingName: contract.minStanding?.name ?? null,
-        maxStandingName: contract.maxStanding?.name ?? null,
+        maxStandingName: contract.maxStanding?.topRank ? null : (contract.maxStanding?.name ?? null),
         repCareerLabel: contract.repCareerLabel ?? null,
         repScopeKey: contract.repScopeKey ?? null,
       })
@@ -2490,12 +2491,12 @@ function indexContractInMissionsByPool(contract, missionsByPool) {
   }
 }
 
-function enrichContractStandingData(contractData, reputationSystem, localization) {
+function enrichContractStandingData(contractData, reputationSystem, localization, topRankKeys) {
   console.log('\n[CONTRACT STANDINGS] Resolving scope-aware reputation requirements...')
   let updated = 0
 
   for (const contract of contractData.contracts) {
-    const enriched = enrichContractStandingFields(contract, reputationSystem, localization)
+    const enriched = enrichContractStandingFields(contract, reputationSystem, localization, topRankKeys)
     if (!enriched.minStanding && !enriched.maxStanding) continue
 
     contract.minStanding = enriched.minStanding
@@ -5099,7 +5100,7 @@ async function main() {
     contractData.standingDefs,
     contractData.repRewardAmounts
   )
-  enrichContractStandingData(contractData, reputationSystem, localization)
+  enrichContractStandingData(contractData, reputationSystem, localization, loadTopRankStandingKeys(EXTRACTED_DATA))
   const contractLadders = addContractScopesToFactions(
     reputationSystem.factionStandings,
     reputationSystem.factions,
