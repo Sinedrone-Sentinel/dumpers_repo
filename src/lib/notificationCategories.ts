@@ -11,6 +11,7 @@ export type NotificationCategoryId =
   | 'questionnaires'
   | 'services'
   | 'friends'
+  | 'command-tent'
   | 'other'
 
 export interface NotificationCategoryDefinition {
@@ -29,6 +30,7 @@ export const NOTIFICATION_CATEGORIES: NotificationCategoryDefinition[] = [
   { id: 'questionnaires', label: 'Questionnaires' },
   { id: 'services', label: 'Partner Services' },
   { id: 'friends', label: 'Friends' },
+  { id: 'command-tent', label: 'Command Tent' },
   { id: 'other', label: 'Other' },
 ]
 
@@ -81,6 +83,7 @@ export function getNotificationCategoryId(notification: UserNotification): Notif
   ) {
     return 'friends'
   }
+  if (type.startsWith('command_tent_')) return 'command-tent'
 
   if (ORDER_TYPES.has(type) || type === 'order_deal_message') {
     return isWtsOrderNotification(notification) ? 'wts-listings' : 'wtb-orders'

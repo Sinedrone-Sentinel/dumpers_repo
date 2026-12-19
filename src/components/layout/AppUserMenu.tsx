@@ -6,6 +6,7 @@ import { DUMPER_APPS_DISPLAY_NAME } from '../../config/bpDumper'
 import RsiVerifiedBadge from '../RsiVerifiedBadge'
 import OfficerToolsModal from '../OfficerToolsModal'
 import ShipHangarModal from '../shipHangar/ShipHangarModal'
+import CommandTentAdminModal from '../commandTent/CommandTentAdminModal'
 
 interface AppUserMenuProps {
   displayName: string
@@ -62,6 +63,7 @@ export default function AppUserMenu({
   const [open, setOpen] = useState(false)
   const [showOfficerTools, setShowOfficerTools] = useState(false)
   const [showHangar, setShowHangar] = useState(false)
+  const [showCommandTentAdmin, setShowCommandTentAdmin] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
   const routerLocation = useRouterState({ select: (s) => s.location })
 
@@ -298,6 +300,16 @@ export default function AppUserMenu({
                       Updates Ticker
                     </button>
                   )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      close()
+                      setShowCommandTentAdmin(true)
+                    }}
+                    className={menuItemClass}
+                  >
+                    Command Tent
+                  </button>
                   {showDbActionsButton && (
                     <button
                       type="button"
@@ -337,6 +349,7 @@ export default function AppUserMenu({
           onClose={() => setShowOfficerTools(false)}
         />
       )}
+      {showCommandTentAdmin && <CommandTentAdminModal onClose={() => setShowCommandTentAdmin(false)} />}
       {showHangar && (
         <ShipHangarModal
           mode="manage"

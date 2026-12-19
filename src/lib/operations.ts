@@ -1339,7 +1339,7 @@ export async function deleteAllUserNotifications(): Promise<{ error?: string }> 
     .not(
       'type',
       'in',
-      '(questionnaire_available,friend_request,friend_request_sent,order_deal_message)'
+      '(questionnaire_available,friend_request,friend_request_sent,order_deal_message,command_tent_invite)'
     )
 
   if (error) return { error: error.message }

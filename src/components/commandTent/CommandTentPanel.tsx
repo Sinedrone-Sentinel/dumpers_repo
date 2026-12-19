@@ -18,6 +18,8 @@ interface CommandTentPanelProps {
   handle: string
   frame: CommandTentFrame | null
   signal: SignalState
+  /** Their post in the team, such as Commander or Squad Leader. */
+  post?: string
   /** Shown under the status line while there is no signal. */
   offlineHint?: ReactNode
   /** Buttons along the bottom right, such as Share settings and Take Command. */
@@ -61,7 +63,7 @@ function Stat({ label, value, level = 'ok' }: { label: string; value: string; le
 }
 
 /** One person on the Command Tent grid: what they are doing and the groups they share, as plain text. */
-export default function CommandTentPanel({ handle, frame, signal, offlineHint, footer }: CommandTentPanelProps) {
+export default function CommandTentPanel({ handle, frame, signal, post, offlineHint, footer }: CommandTentPanelProps) {
   const offline = signal === 'offline'
   const f = offline ? null : frame
   const v = f?.vitals
@@ -86,6 +88,7 @@ export default function CommandTentPanel({ handle, frame, signal, offlineHint, f
       </header>
 
       <div className="flex flex-1 flex-col gap-1.5 px-3 py-2.5">
+        {post && <div className="text-xs font-semibold uppercase tracking-wide text-orange-300">{post}</div>}
         <div className={`text-base font-semibold ${offline ? 'text-slate-500' : 'text-white'}`}>
           {offline ? 'No signal' : statusLine(f)}
         </div>

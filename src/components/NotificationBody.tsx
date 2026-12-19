@@ -14,6 +14,7 @@ import {
   parseServiceRequestAcceptedPayload,
 } from '../lib/serviceRequestAccepted'
 import { notifyNotificationsChanged } from '../hooks/useNotificationInbox'
+import { teamActions } from '../lib/commandTentTeam'
 import {
   ORDER_DEAL_MESSAGE_TYPE,
   orderIdFromDealNotificationPayload,
@@ -55,7 +56,11 @@ export default function NotificationBody({
   const friendshipId = friendshipIdFromPayload(notification.payload)
   const isInboundFriendRequest = notification.type === 'friend_request' && !!friendshipId
   // Outgoing pending Cancel lives in the notification row action (replaces Clear).
-  const hasFriendActions = isInboundFriendRequest
+  const commandTentInviteId =
+    notification.type === 'command_tent_invite' && typeof notification.payload?.invite_id === 'string'
+      ? notification.payload.invite_id
+      : null
+  const hasFriendActions = isInboundFriendRequest || !!commandTentInviteId
   const dealChatOrderId =
     notification.type === ORDER_DEAL_MESSAGE_TYPE
       ? orderIdFromDealNotificationPayload(notification.payload)
@@ -158,6 +163,32 @@ export default function NotificationBody({
             onClick={() => void runFriendAction(() => respondFriendRequest(friendshipId, false))}
           >
             Deny
+          </button>
+        </div>
+      )}
+      {commandTentInviteId && (
+        <div className="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            disabled={friendBusy}
+            className="site-btn-success text-[10px] px-2 py-1"
+            onClick={() =>
+              void runFriendAction(async () => {
+                const result = await teamActions.respondInvite(commandTentInviteId, true)
+                if (!result.error) void navigate({ to: '/command-tent' })
+                return result
+              })
+            }
+          >
+            Accept
+          </button>
+          <button
+            type="button"
+            disabled={friendBusy}
+            className="site-btn-danger text-[10px] px-2 py-1"
+            onClick={() => void runFriendAction(() => teamActions.respondInvite(commandTentInviteId, false))}
+          >
+            Decline
           </button>
         </div>
       )}
