@@ -55,7 +55,7 @@ Full developer map (every route, tab, analytics id, data file, table, RPC, Edge 
 | `/loot-finder` | Loot Finder | Offline + everyone |
 | `/executive-hangar` | Executive Timer | Offline + everyone |
 | `/dumper-apps` | Dumper Apps (BP Dumper, StarOrg-Strings, RSI+, SC Deck) | Offline (StarOrg/RSI+/SC Deck); BP Dumper tab needs approved member |
-| `/command-tent` | Command Tent (live status panels for you and your friends, then teams with platoons and squads after Take Command, and mission planning with directives, tasks and templates; officers and super-admins only while testing, needs a verified RSI handle) | Officers + super-admins |
+| `/command-tent` | Command Tent (live status panels for you and your friends, then teams with platoons and squads after Take Command, and mission planning with directives, tasks and templates; needs a verified RSI handle) | Members (RSI verified) |
 | `/orders` | My Listings | Approved members |
 | `/bazaar` | The Bazaar | Approved members (offline: open-listing count only) |
 | `/archive` | Info Archive | Offline + members |

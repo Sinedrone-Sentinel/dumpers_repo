@@ -137,7 +137,6 @@ export const APP_NAV_ITEMS: AppNavItem[] = [
     path: '/command-tent',
     icon: 'target',
     featureId: 'command_tent',
-    officerOnly: true,
   },
   {
     id: 'archive',

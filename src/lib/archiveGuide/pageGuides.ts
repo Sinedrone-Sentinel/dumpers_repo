@@ -257,6 +257,26 @@ export const PAGE_GUIDES: ArchivePageGuide[] = [
     relatesTo: ['Resource Tracker', 'My Listings', 'UEX Lookup', 'Star Map'],
   },
   {
+    id: 'command-tent',
+    title: 'Command Tent',
+    description: 'See live status panels for you and your friends, then run a team with platoons, squads and a mission plan.',
+    details: [
+      'Open **Command Tent** from the menu, under Core. It needs a verified RSI handle',
+      'Your panel lights up when Game Telemetry is on in Star Citizen (Options, Comms, FOIP, VR & Head Tracking) and the BP Dumper Windows app is running on the same PC',
+      'Panels start collapsed to a health bar. Click a name to see the full status: location, vitals, ship, quantum, contract, weapons and CrimeStat',
+      'Your accepted friends show below your panel, grouped by your friend groups',
+      '**Share settings** picks which parts of your status friends and team see. Wallet is off until you turn it on. Your own panel and the stats bar always show everything',
+      'To show as No signal to everyone without changing those choices, click the light on your own panel, turn off **Share telemetry** in Share settings, or turn off **Telemetry** in the Friends menu. All three are the same switch',
+      '**Take Command** starts a team with you as Commander. Invite friends one at a time or a whole friend group, add platoons and squads, and name their leaders',
+      'Each person sees the people their post allows: the Commander sees everyone, a platoon leader their platoon, and a squad member their squad',
+      'The Commander or a platoon leader can relieve a leader below them. Leaving as Commander hands command to the next leader',
+      '**Planning** (Commander, platoon and squad leaders) writes the mission, directives for platoons, sub-directives for squads, and tasks for people. A task is a role, which ticks on its own from telemetry, or a written task the person ticks off',
+      'The plan stays a draft until the Commander switches the main mission directive to **Live**. Then everyone sees their orders on their panel and the plan at the top of the Command view',
+      'The Commander can save a plan as a template, with or without the platoons and squads, and load it for the next op',
+    ],
+    relatesTo: ['Friends', 'BP Dumper', 'Notifications', 'Settings'],
+  },
+  {
     id: 'commodity-lookup',
     title: 'UEX Lookup',
     description:

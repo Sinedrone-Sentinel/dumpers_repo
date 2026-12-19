@@ -168,8 +168,8 @@ export function canUseFeature(featureId: FeatureId, ctx: VisibilityContext): boo
       return true
 
     case 'command_tent':
-      // Testing: officers and super-admins only. The database repeats this check.
-      return ctx.isOfficerOrAbove
+      // The page also needs a verified RSI handle; the database repeats both checks.
+      return ctx.isApproved
 
     default:
       return false
