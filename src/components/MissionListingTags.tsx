@@ -25,6 +25,7 @@ import MissionLocalityTag from './MissionLocalityTag'
 import MissionPrereqTag from './MissionPrereqInfo'
 import MissionRepEffectTags from './MissionRepEffectTags'
 import NotForReleaseTag from './NotForReleaseTag'
+import GuildHallTag from './GuildHallTag'
 
 /** Muted yellow/brown — board refresh / offer cadence ("Time"). */
 const TIME_TAG_CLASS =
@@ -100,6 +101,8 @@ export interface MissionListingTagsProps {
   rewardSplit?: RewardSplit | null
   /** CIG notForRelease — show NFR chip with tooltip. */
   notForRelease?: boolean
+  /** Guild Hall terminal contract — show the Guild Hall icon. */
+  guildHall?: boolean
   className?: string
 }
 
@@ -136,6 +139,7 @@ export default function MissionListingTags({
   frequency,
   rewardSplit,
   notForRelease = false,
+  guildHall = false,
   className = 'flex flex-col gap-1',
 }: MissionListingTagsProps) {
   const isOverview = layout === 'overview'
@@ -238,6 +242,7 @@ export default function MissionListingTags({
         ) : null}
 
         {/* Extras */}
+        {guildHall ? <GuildHallTag /> : null}
         {notForRelease ? <NotForReleaseTag /> : null}
         <MissionPrereqTag prereqMissions={prereqMissions} missionTitle={missionTitle} />
         {poolRollText ? <span className="text-[10px] text-amber-400/80">{poolRollText}</span> : null}

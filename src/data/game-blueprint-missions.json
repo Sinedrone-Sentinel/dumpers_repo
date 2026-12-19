@@ -7577,7 +7577,8 @@
         }
       ],
       "repScopeKey": "FactionReputationScope",
-      "repCareerLabel": "Standing"
+      "repCareerLabel": "Standing",
+      "guildHall": true
     },
     {
       "id": "cb582593-5230-4146-9e15-6e04e8cdcdac",
@@ -8265,7 +8266,8 @@
       "notForRelease": false,
       "isLawful": true,
       "repScopeKey": "ReputationScope_Hauling",
-      "repCareerLabel": "Hauling"
+      "repCareerLabel": "Hauling",
+      "guildHall": true
     },
     {
       "id": "017a47e2-00ba-446f-bacc-db1c1a899958",
@@ -8335,7 +8337,8 @@
       "notForRelease": false,
       "isLawful": true,
       "repScopeKey": "ReputationScope_Hauling",
-      "repCareerLabel": "Hauling"
+      "repCareerLabel": "Hauling",
+      "guildHall": true
     },
     {
       "id": "c3d7f66e-ca09-45f7-97de-0e9121f58639",
@@ -9344,7 +9347,8 @@
       "notForRelease": false,
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
-      "repCareerLabel": "Standing"
+      "repCareerLabel": "Standing",
+      "guildHall": true
     },
     {
       "id": "8419c7de-5b76-4e15-af19-6e1e54f13989",
@@ -15281,7 +15285,8 @@
       "notForRelease": false,
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
-      "repCareerLabel": "Standing"
+      "repCareerLabel": "Standing",
+      "guildHall": true
     },
     {
       "id": "e9960eed-beaa-4597-8ff2-b9a8c407e067",
@@ -15345,7 +15350,8 @@
       "notForRelease": false,
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
-      "repCareerLabel": "Standing"
+      "repCareerLabel": "Standing",
+      "guildHall": true
     },
     {
       "id": "c855c55f-097b-4a0c-ab55-7b048345b168",
@@ -15621,7 +15627,8 @@
         }
       ],
       "repScopeKey": "ReputationScope_Bounty_BountyHuntersGuild",
-      "repCareerLabel": "Bounty Hunting"
+      "repCareerLabel": "Bounty Hunting",
+      "guildHall": true
     },
     {
       "id": "ee83d18f-52ea-4ff2-90ac-0d2316015722",
@@ -15975,7 +15982,8 @@
         }
       ],
       "repScopeKey": "ReputationScope_Bounty_BountyHuntersGuild",
-      "repCareerLabel": "Bounty Hunting"
+      "repCareerLabel": "Bounty Hunting",
+      "guildHall": true
     },
     {
       "id": "e1f99602-9a28-4d0e-b1a8-109ea8d9cd9b",
@@ -16251,7 +16259,8 @@
         }
       ],
       "repScopeKey": "ReputationScope_Bounty_BountyHuntersGuild",
-      "repCareerLabel": "Bounty Hunting"
+      "repCareerLabel": "Bounty Hunting",
+      "guildHall": true
     },
     {
       "id": "fc1d77fc-94a9-49f3-b937-995958991bf4",
@@ -16605,7 +16614,8 @@
         }
       ],
       "repScopeKey": "ReputationScope_Bounty_BountyHuntersGuild",
-      "repCareerLabel": "Bounty Hunting"
+      "repCareerLabel": "Bounty Hunting",
+      "guildHall": true
     },
     {
       "id": "b0d4d762-5186-40e1-9869-130ce90109d2",
@@ -25624,7 +25634,8 @@
       "notForRelease": false,
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
-      "repCareerLabel": "Standing"
+      "repCareerLabel": "Standing",
+      "guildHall": true
     },
     {
       "id": "09886653-acfa-49bc-bc9e-fa6208c4f493",
@@ -25688,7 +25699,8 @@
       "notForRelease": false,
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
-      "repCareerLabel": "Standing"
+      "repCareerLabel": "Standing",
+      "guildHall": true
     },
     {
       "id": "e7aee279-fcbe-4cfc-b29d-591d7f84f500",
@@ -25752,7 +25764,8 @@
       "notForRelease": false,
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
-      "repCareerLabel": "Standing"
+      "repCareerLabel": "Standing",
+      "guildHall": true
     },
     {
       "id": "0145d1aa-2a65-49d3-b6a8-ba94fd561774",
@@ -25816,7 +25829,8 @@
       "notForRelease": false,
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
-      "repCareerLabel": "Standing"
+      "repCareerLabel": "Standing",
+      "guildHall": true
     },
     {
       "id": "1b84720a-cfbe-4f79-910f-55c208566936",
@@ -25880,7 +25894,8 @@
       "notForRelease": false,
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
-      "repCareerLabel": "Standing"
+      "repCareerLabel": "Standing",
+      "guildHall": true
     },
     {
       "id": "ff98e0da-ac78-4e81-9e1a-031d90fabad3",
@@ -25944,7 +25959,8 @@
       "notForRelease": false,
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
-      "repCareerLabel": "Standing"
+      "repCareerLabel": "Standing",
+      "guildHall": true
     },
     {
       "id": "9fb393dd-ff74-43e8-a0f2-ab64b921028d",
@@ -26008,7 +26024,8 @@
       "notForRelease": false,
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
-      "repCareerLabel": "Standing"
+      "repCareerLabel": "Standing",
+      "guildHall": true
     },
     {
       "id": "7f35c10a-1e6b-4c15-ac4c-e2bb768102d3",
@@ -26072,7 +26089,8 @@
       "notForRelease": false,
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
-      "repCareerLabel": "Standing"
+      "repCareerLabel": "Standing",
+      "guildHall": true
     },
     {
       "id": "28b42ffb-eb44-4296-8bf1-2c507ec59141",
@@ -26136,7 +26154,8 @@
       "notForRelease": false,
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
-      "repCareerLabel": "Standing"
+      "repCareerLabel": "Standing",
+      "guildHall": true
     },
     {
       "id": "34a577e6-134c-4d1d-8a6c-db3e6f20e10c",
@@ -40458,7 +40477,8 @@
       "notForRelease": false,
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
-      "repCareerLabel": "Standing"
+      "repCareerLabel": "Standing",
+      "guildHall": true
     },
     {
       "id": "2fd7c652-d323-433e-8c1e-45e60933b6db",
@@ -40522,7 +40542,8 @@
       "notForRelease": false,
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
-      "repCareerLabel": "Standing"
+      "repCareerLabel": "Standing",
+      "guildHall": true
     },
     {
       "id": "a1dc2e88-2c1c-4c5d-bad9-97c998ddd6f2",
@@ -40586,7 +40607,8 @@
       "notForRelease": false,
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
-      "repCareerLabel": "Standing"
+      "repCareerLabel": "Standing",
+      "guildHall": true
     },
     {
       "id": "39ce1d41-af04-49c9-b58f-c954e8e07e06",
@@ -40650,7 +40672,8 @@
       "notForRelease": false,
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
-      "repCareerLabel": "Standing"
+      "repCareerLabel": "Standing",
+      "guildHall": true
     },
     {
       "id": "aea98a6e-097e-4679-aade-ca8d7c4da08b",
@@ -40714,7 +40737,8 @@
       "notForRelease": false,
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
-      "repCareerLabel": "Standing"
+      "repCareerLabel": "Standing",
+      "guildHall": true
     },
     {
       "id": "d13c01d2-def1-4860-a476-7554983994f4",
@@ -40778,7 +40802,8 @@
       "notForRelease": false,
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
-      "repCareerLabel": "Standing"
+      "repCareerLabel": "Standing",
+      "guildHall": true
     },
     {
       "id": "e619760d-cda1-44fb-bf41-2995d6b35251",
@@ -40842,7 +40867,8 @@
       "notForRelease": false,
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
-      "repCareerLabel": "Standing"
+      "repCareerLabel": "Standing",
+      "guildHall": true
     },
     {
       "id": "ec687d0c-f110-4b8f-b53e-b2c79b072221",
@@ -40906,7 +40932,8 @@
       "notForRelease": false,
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
-      "repCareerLabel": "Standing"
+      "repCareerLabel": "Standing",
+      "guildHall": true
     },
     {
       "id": "bbb52b26-4a27-4afa-aac5-9299fde95dbf",
@@ -45494,7 +45521,8 @@
       "notForRelease": false,
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
-      "repCareerLabel": "Standing"
+      "repCareerLabel": "Standing",
+      "guildHall": true
     },
     {
       "id": "4d51db6a-ec13-dad7-6f58-0cd8fe90bf89",
@@ -64500,7 +64528,8 @@
       "notForRelease": false,
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
-      "repCareerLabel": "Standing"
+      "repCareerLabel": "Standing",
+      "guildHall": true
     },
     {
       "id": "76ed5ffe-32b6-473a-9605-19f82c5d879e",
@@ -66742,7 +66771,8 @@
       "notForRelease": false,
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
-      "repCareerLabel": "Standing"
+      "repCareerLabel": "Standing",
+      "guildHall": true
     },
     {
       "id": "3d9e6eda-b0f1-4464-9abc-db61e2b77012",
@@ -66806,7 +66836,8 @@
       "notForRelease": false,
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
-      "repCareerLabel": "Standing"
+      "repCareerLabel": "Standing",
+      "guildHall": true
     },
     {
       "id": "b420cb29-8e79-4965-ba20-78047e8fd265",
@@ -66976,7 +67007,8 @@
       "notForRelease": false,
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
-      "repCareerLabel": "Standing"
+      "repCareerLabel": "Standing",
+      "guildHall": true
     },
     {
       "id": "4b814090-b404-4ffa-9846-dc2fc7d0073c",
@@ -67040,7 +67072,8 @@
       "notForRelease": false,
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
-      "repCareerLabel": "Standing"
+      "repCareerLabel": "Standing",
+      "guildHall": true
     },
     {
       "id": "6f9f4703-d103-4e26-8b44-9518de1a00e3",
@@ -67104,7 +67137,8 @@
       "notForRelease": false,
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
-      "repCareerLabel": "Standing"
+      "repCareerLabel": "Standing",
+      "guildHall": true
     },
     {
       "id": "e6070d10-3528-432f-a996-a8a9979417c6",
@@ -67168,7 +67202,8 @@
       "notForRelease": false,
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
-      "repCareerLabel": "Standing"
+      "repCareerLabel": "Standing",
+      "guildHall": true
     },
     {
       "id": "81b50195-3314-42fe-9ba4-551430f88d5d",

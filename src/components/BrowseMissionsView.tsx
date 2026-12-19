@@ -26,6 +26,7 @@ import {
 import { MissionDescriptionText } from '../lib/missionDescriptionFormat'
 import { missionTitleMatchesSearch } from '../lib/missionDisplay'
 import SiteTooltip from './SiteTooltip'
+import GuildHallTag from './GuildHallTag'
 
 type BlueprintRecord = {
   file: string
@@ -74,6 +75,7 @@ type BrowseTagKind =
   | 'standing'
   | 'prereq'
   | 'nfr'
+  | 'guildHall'
   | 'poolRoll'
 
 interface BrowseTagFilter {
@@ -90,6 +92,7 @@ const TAG_KIND_ORDER: BrowseTagKind[] = [
   'standing',
   'prereq',
   'nfr',
+  'guildHall',
   'poolRoll',
 ]
 
@@ -100,6 +103,7 @@ const TAG_CHIP_CLASS: Record<BrowseTagKind, string> = {
   standing: 'bg-cyan-950/50 text-cyan-300 border-cyan-500/40',
   prereq: 'bg-purple-950/50 text-purple-300 border-purple-500/40',
   nfr: 'bg-rose-950/50 text-rose-300 border-rose-500/45',
+  guildHall: 'bg-teal-950/55 text-teal-200 border-teal-400/45',
   poolRoll: 'bg-amber-950/40 text-amber-400/90 border-amber-500/30',
 }
 
@@ -170,6 +174,15 @@ function collectMissionBrowseTags(mission: MissionDisplay): BrowseTagFilter[] {
       kind: 'nfr',
       label: 'NFR',
       className: TAG_CHIP_CLASS.nfr,
+    })
+  }
+
+  if (mission.guildHall) {
+    tags.push({
+      id: 'guildHall:flag',
+      kind: 'guildHall',
+      label: 'Guild Hall',
+      className: TAG_CHIP_CLASS.guildHall,
     })
   }
 
@@ -652,6 +665,7 @@ export default function BrowseMissionsView({
         frequency={mission.frequency}
         rewardSplit={mission.rewardSplit}
         notForRelease={mission.notForRelease}
+        guildHall={mission.guildHall}
       />
     )
   }
@@ -762,13 +776,14 @@ export default function BrowseMissionsView({
                 <h4 className={`font-medium text-sm ${group.isLawful ? 'text-green-300' : 'text-red-400'}`}>
                   {group.title}
                 </h4>
-                {(group.category || splitKinds.length > 0) && (
+                {(group.category || splitKinds.length > 0 || group.variants.some((mission) => mission.guildHall)) && (
                   <div className="mt-1 flex flex-wrap items-center gap-1.5">
                     {group.category && (
                       <span className="text-[10px] px-1.5 py-0.5 bg-amber-950/50 text-amber-300 border border-amber-500/40 rounded">
                         {group.category}
                       </span>
                     )}
+                    {group.variants.some((mission) => mission.guildHall) ? <GuildHallTag /> : null}
                     <RewardSplitChips kinds={splitKinds} />
                   </div>
                 )}

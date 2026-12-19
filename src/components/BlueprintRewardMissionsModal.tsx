@@ -115,6 +115,7 @@ export default function BlueprintRewardMissionsModal({
                     frequency={mission.frequency}
                     rewardSplit={mission.rewardSplit}
                     notForRelease={mission.notForRelease}
+                    guildHall={mission.guildHall}
                   />
                 </button></SiteTooltip>
               </li>

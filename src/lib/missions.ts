@@ -39,6 +39,7 @@ export interface RewardMission {
   repEffects?: MissionRepEffect[]
   prereqMissions?: MissionPrereq[]
   locality?: MissionLocality | null
+  guildHall?: boolean
   system?: string | null
   region?: string | null
   category?: string | null
@@ -67,6 +68,7 @@ export interface MissionListEntry {
   locality?: MissionLocality | null
   frequency?: MissionFrequency | null
   notForRelease?: boolean
+  guildHall?: boolean
   minReputation?: number | null
   minStandingName?: string | null
   repCareerLabel?: string | null
@@ -161,6 +163,7 @@ export function buildMissionList(
           frequency: reward.frequency,
           rewardSplit: reward.rewardSplit,
           notForRelease: reward.notForRelease,
+          guildHall: reward.guildHall,
           scenarioPointsRequired: reward.scenarioPointsRequired,
           scenarioProgressLabel: reward.scenarioProgressLabel,
           system: reward.system,
@@ -172,6 +175,7 @@ export function buildMissionList(
       } else {
         entry.regions = categorizeRegions([...missionLocations.get(key)!])
         if (reward.notForRelease) entry.notForRelease = true
+        if (reward.guildHall) entry.guildHall = true
       }
 
       if (!entry.linkedBlueprintIds.includes(bp.blueprintId)) {
@@ -225,6 +229,7 @@ export interface TargetBlueprintMissionOption {
   frequency?: MissionFrequency | null
   rewardSplit?: RewardSplit | null
   notForRelease?: boolean
+  guildHall?: boolean
   minReputation?: number | null
   minStandingName?: string | null
   repCareerLabel?: string | null
@@ -276,6 +281,7 @@ function attachMissionRep<T extends { mission: string }>(
     frequency?: MissionFrequency | null
     rewardSplit?: RewardSplit | null
     notForRelease?: boolean
+    guildHall?: boolean
     scenarioPointsRequired?: number | null
     scenarioProgressLabel?: string | null
     system?: string | null
@@ -284,7 +290,7 @@ function attachMissionRep<T extends { mission: string }>(
     faction?: string | null
     isLawful?: boolean
   }
-): T & Pick<TargetBlueprintMissionOption, 'repMin' | 'repMax' | 'repEffects' | 'prereqMissions' | 'locality' | 'frequency' | 'rewardSplit' | 'notForRelease' | 'minReputation' | 'minStandingName' | 'repCareerLabel' | 'dropChance' | 'regions' | 'isLawful' | 'missionType' | 'subRegion' | 'system' | 'category' | 'scenarioPointsRequired'> {
+): T & Pick<TargetBlueprintMissionOption, 'repMin' | 'repMax' | 'repEffects' | 'prereqMissions' | 'locality' | 'frequency' | 'rewardSplit' | 'notForRelease' | 'guildHall' | 'minReputation' | 'minStandingName' | 'repCareerLabel' | 'dropChance' | 'regions' | 'isLawful' | 'missionType' | 'subRegion' | 'system' | 'category' | 'scenarioPointsRequired'> {
   const fallbackRep = getMissionRepInfo(entry.mission)
   const rep = repOverride?.scenarioPointsRequired != null
     ? {
@@ -342,6 +348,7 @@ function attachMissionRep<T extends { mission: string }>(
     frequency: repOverride?.frequency ?? null,
     rewardSplit: repOverride?.rewardSplit ?? null,
     notForRelease: repOverride?.notForRelease === true,
+    guildHall: repOverride?.guildHall === true,
     minReputation: rep.minReputation,
     minStandingName: rep.minStandingName,
     repCareerLabel: rep.repCareerLabel ?? repOverride?.repCareerLabel ?? null,
@@ -408,6 +415,7 @@ export function getMissionsForBlueprint(
           frequency: reward.frequency,
           rewardSplit: reward.rewardSplit,
           notForRelease: reward.notForRelease,
+          guildHall: reward.guildHall,
           scenarioPointsRequired: reward.scenarioPointsRequired,
           scenarioProgressLabel: reward.scenarioProgressLabel,
           system: reward.system,

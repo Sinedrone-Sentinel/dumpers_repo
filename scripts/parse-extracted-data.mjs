@@ -100,6 +100,7 @@ import {
 } from './lib/parseResourceTypes.mjs'
 import { writeMissionEnemies } from './lib/parseMissionEnemies.mjs'
 import { writeMissionSplits } from './lib/parseMissionSplits.mjs'
+import { isGuildHallBoard } from './lib/guildHallMissions.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const PROJECT_ROOT = join(__dirname, '..')
@@ -2091,6 +2092,8 @@ function parseContractGenerators(localization, reputationCaches = {}) {
             frequency,
             /** true = CIG marked notForRelease — still listed; UI shows an NFR tag. */
             notForRelease: contract.notForRelease === true,
+            /** True = offered only on a Guild Hall terminal (Nyx I career / notice board). */
+            guildHall: isGuildHallBoard(file, generator),
             isLawful: resolveContractIsLawful(factionKey, contract.debugName),
             __minStandingPath: repPrereq?.minStandingPath ?? null,
             __maxStandingPath: repPrereq?.maxStandingPath ?? null,
