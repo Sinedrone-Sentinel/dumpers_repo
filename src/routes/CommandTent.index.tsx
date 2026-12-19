@@ -54,7 +54,7 @@ export default function CommandTentRoute() {
             </div>
           )}
 
-          <div className="grid min-h-0 flex-1 auto-rows-fr grid-cols-1 gap-4 p-4">
+          <div className="grid flex-1 grid-cols-[repeat(auto-fill,minmax(20rem,24rem))] content-start gap-4 p-4">
             <CommandTentMonitor
               handle={handle}
               frame={frame}
