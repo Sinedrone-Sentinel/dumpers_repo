@@ -1,7 +1,9 @@
 import SiteTooltip from '../SiteTooltip'
-import { taskLabel, type Order, type PlanTask } from '../../lib/commandTentPlan'
+import { taskLabel, type Order, type PlanTask, type UnitOrder } from '../../lib/commandTentPlan'
 
 interface OrdersStripProps {
+  /** Published directives and sub-directives for their platoon and squad. */
+  units?: UnitOrder[]
   orders: Order[]
   canTick: (task: PlanTask) => boolean
   onTick: (task: PlanTask, done: boolean) => void
@@ -9,11 +11,23 @@ interface OrdersStripProps {
 }
 
 /** A person's published tasks on their monitor. On your own monitor this is your orders list. */
-export default function OrdersStrip({ orders, canTick, onTick, busy }: OrdersStripProps) {
-  if (orders.length === 0) return null
+export default function OrdersStrip({ units = [], orders, canTick, onTick, busy }: OrdersStripProps) {
+  if (units.length === 0 && orders.length === 0) return null
   return (
     <div className="mt-1 border-t border-slate-700/60 pt-2">
       <div className="mb-1 text-xs uppercase tracking-wide text-slate-500">Orders</div>
+      {units.length > 0 && (
+        <ul className="mb-1.5 space-y-1">
+          {units.map(({ item, unit }) => (
+            <li key={item.id} className="text-sm leading-snug">
+              <span className="text-[11px] uppercase tracking-wide text-amber-300/80">
+                {item.level === 'directive' ? 'Directive' : 'Sub-directive'}, {unit}
+              </span>
+              <span className={`block ${item.completedAt ? 'text-slate-500 line-through' : 'text-slate-100'}`}>{item.title}</span>
+            </li>
+          ))}
+        </ul>
+      )}
       <ul className="space-y-1.5">
         {orders.map(({ task, directive, subDirective }) => {
           const done = Boolean(task.completedAt)

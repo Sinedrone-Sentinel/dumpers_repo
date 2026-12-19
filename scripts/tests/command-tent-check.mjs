@@ -340,7 +340,13 @@ assert.equal(tp.canTickTask(team, withTasks, 'm1', finished), false, 'only a lea
 assert.equal(tp.canTickTask(team, withTasks, 'sl1', finished), true)
 assert.equal(tp.canTickTask(team, withTasks, 'm1', withTasks.tasks[1]), false, 'role tasks complete from telemetry')
 
+assert.deepEqual(tp.unitOrdersFor(team, allPublished, 'm1').map((u) => [u.item.id, u.unit]), [['d1', 'Alpha'], ['sd1', 'Alpha One']])
+assert.deepEqual(tp.unitOrdersFor(team, allPublished, 'pl1').map((u) => u.item.id), ['d1'], 'a platoon leader sees their directive')
+assert.deepEqual(tp.unitOrdersFor(team, allPublished, 'sl1').map((u) => u.item.id), ['d1', 'sd1'], 'a squad leader sees both')
+assert.equal(tp.unitOrdersFor(team, dPublished, 'm1').length, 1, 'a draft sub-directive stays off the panel')
+assert.equal(tp.unitOrdersFor(team, allPublished, 'b1').length, 0)
+assert.deepEqual(tp.progressOf(withTasks, sd(withTasks)), { done: 0, total: 2 }, 'draft tasks are not counted')
+assert.deepEqual(tp.progressOf(allPublished, allPublished.items[0]), { done: 0, total: 1 })
+
 assert.equal(tp.canPlan(team, 'sl1'), true)
 assert.equal(tp.canPlan(team, 'm1'), false)
-
-console.log('Command Tent checks passed')

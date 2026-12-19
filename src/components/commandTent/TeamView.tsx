@@ -6,7 +6,8 @@ import PlanningDrawer from './PlanningDrawer'
 import { useCommandTentPlan } from '../../hooks/useCommandTentPlan'
 import { notifyNotificationsChanged } from '../../hooks/useNotificationInbox'
 import { setAnalyticsSubTool } from '../../lib/analytics'
-import { canPlan, canTickTask, ordersFor, planActions } from '../../lib/commandTentPlan'
+import { canPlan, canTickTask, ordersFor, planActions, unitOrdersFor } from '../../lib/commandTentPlan'
+import PlanBoard from './PlanBoard'
 import { ConfirmModal, InviteModal, ManageMemberModal, NameModal, RelinquishModal, type InviteFriend } from './TeamModals'
 import type { FriendGroupSection } from '../../lib/friends'
 import type { CommandTentFrame, SignalState } from '../../lib/commandTent'
@@ -261,6 +262,7 @@ export default function TeamView({ team, maxMembers, viewerId, panelFor, friendS
         post={postLabel(postOf(team, member.userId))}
         orders={
           <OrdersStrip
+            units={unitOrdersFor(team, plan, member.userId)}
             orders={ordersFor(plan, member.userId)}
             canTick={(task) => canTickTask(team, plan, viewerId, task)}
             onTick={(task, done) => void tickTask(task.id, done)}
@@ -422,6 +424,7 @@ export default function TeamView({ team, maxMembers, viewerId, panelFor, friendS
     <div className="flex flex-1 flex-col gap-4 p-4">
       {actionError && <div className="site-banner-error">{actionError}</div>}
       {planError && <div className="site-banner-error">{planError}</div>}
+      <PlanBoard team={team} plan={plan} />
       {planning && (
         <PlanningDrawer
           team={team}
