@@ -224,6 +224,7 @@ export default function AppChrome({
         {children}
       </div>
 
+      {!pathname.startsWith('/command-tent') && (
       <footer className="site-footer site-shell relative z-10 mt-8 space-y-1">
         <p>{SITE_COPYRIGHT}</p>
         <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs">
@@ -238,6 +239,7 @@ export default function AppChrome({
         </p>
         <DfpOptOutFooter />
       </footer>
+      )}
 
       <NotepadPanel />
       <NotepadLeaveModal />
