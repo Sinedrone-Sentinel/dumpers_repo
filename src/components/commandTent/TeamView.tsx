@@ -1,35 +1,43 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import SiteTooltip from '../SiteTooltip'
 import CommandTentPanel from './CommandTentPanel'
 import { ConfirmModal, InviteModal, ManageMemberModal, NameModal, RelinquishModal } from './TeamModals'
 import type { CommandTentFrame, SignalState } from '../../lib/commandTent'
+import { siteHud } from '../../lib/siteTheme'
 import {
   canEditPlatoon,
   canLeadSquad,
+  canOpenUnit,
   canRenameSquad,
   canStepDownFromSquad,
   holdsLowerPost,
+  platoonLevel,
   postLabel,
   postOf,
   relinquishCandidates,
+  squadLevel,
   teamActions,
   teamPermissions,
+  topRow,
+  type CommandCard,
+  type CommandLevel,
   type CommandTentTeam,
   type TeamMember,
   type TeamPlatoon,
   type TeamSquad,
 } from '../../lib/commandTentTeam'
 
-interface PanelData {
+export interface PanelData {
   frame: CommandTentFrame | null
   signal: SignalState
+  differentShard: boolean
 }
 
 interface TeamViewProps {
   team: CommandTentTeam
   maxMembers: number
   viewerId: string
-  /** Live frames for the viewer and the friends they can see. */
+  /** Live frames for the people the viewer may see; everyone else shows no signal. */
   panelFor: (userId: string) => PanelData
   friends: { userId: string; handle: string }[]
   selfFooter: ReactNode
@@ -48,23 +56,42 @@ type Modal =
   | { kind: 'add-squad'; platoon: TeamPlatoon }
   | { kind: 'edit-squad'; squad: TeamSquad }
 
-const GRID = 'grid grid-cols-[repeat(auto-fill,minmax(17rem,1fr))] content-start gap-3'
-
-function UnitHeader({ title, kind, children }: { title: string; kind: string; children?: ReactNode }) {
-  return (
-    <div className="flex flex-wrap items-center gap-2">
-      <h3 className="text-sm font-semibold uppercase tracking-wide text-white">{title}</h3>
-      <span className="text-[11px] uppercase tracking-wide text-slate-500">{kind}</span>
-      <div className="ml-auto flex flex-wrap gap-2">{children}</div>
-    </div>
-  )
+interface OpenedLevel {
+  kind: 'platoon' | 'squad'
+  id: string
+  path: string[]
+  level: CommandLevel
 }
 
-/** A Command Tent team: Command, then each platoon with its squads. */
+const GRID = 'grid grid-cols-[repeat(auto-fill,minmax(17rem,1fr))] content-start gap-3'
+const OPEN_PARAM = 'open'
+
+function readOpenFromUrl(): string[] {
+  if (typeof window === 'undefined') return []
+  const raw = new URLSearchParams(window.location.search).get(OPEN_PARAM)
+  return raw ? raw.split(',').filter(Boolean).slice(0, 2) : []
+}
+
+function writeOpenToUrl(open: string[]) {
+  if (typeof window === 'undefined') return
+  const url = new URL(window.location.href)
+  if (open.length) url.searchParams.set(OPEN_PARAM, open.join(','))
+  else url.searchParams.delete(OPEN_PARAM)
+  window.history.replaceState(window.history.state, '', url)
+}
+
+function cardOpens(card: CommandCard): { level: 'platoon' | 'squad'; id: string } | null {
+  if (card.kind === 'member') return card.opens ?? null
+  if (card.kind === 'open_platoon') return { level: 'platoon', id: card.platoon.id }
+  return { level: 'squad', id: card.squad.id }
+}
+
+/** The Command view: you, your superior and peers, then the leaders you open, one level at a time. */
 export default function TeamView({ team, maxMembers, viewerId, panelFor, friends, selfFooter, onChanged }: TeamViewProps) {
   const [modal, setModal] = useState<Modal | null>(null)
   const [busy, setBusy] = useState(false)
   const [actionError, setActionError] = useState<string | null>(null)
+  const [open, setOpen] = useState<string[]>(readOpenFromUrl)
   const close = () => setModal(null)
 
   const runAction = async (fn: () => Promise<{ error?: string }>) => {
@@ -75,38 +102,197 @@ export default function TeamView({ team, maxMembers, viewerId, panelFor, friends
     if (result.error) setActionError(result.error)
     else onChanged()
   }
+
   const isCommander = team.commanderId === viewerId
   const commander = team.members.find((m) => m.userId === team.commanderId)
   const candidates = relinquishCandidates(team, viewerId)
   const lowerPost = holdsLowerPost(team, viewerId)
   const holdsPost = isCommander || lowerPost
+  const viewerPost = postOf(team, viewerId)
+  const ownPlatoon = viewerPost.kind === 'platoon_leader' ? viewerPost.platoon : null
+  const ownSquad = viewerPost.kind === 'squad_leader' ? viewerPost.squad : null
 
-  const panel = (member: TeamMember) => {
+  const top = topRow(team, viewerId)
+  const opened: OpenedLevel[] = []
+  let current = top
+  for (const id of open) {
+    const card = current.cards.find((c) => cardOpens(c)?.id === id)
+    const target = card ? cardOpens(card) : null
+    if (!target || !canOpenUnit(team, viewerId, target.level, target.id)) break
+    const unit =
+      target.level === 'platoon' ? team.platoons.find((p) => p.id === target.id) : team.squads.find((s) => s.id === target.id)
+    if (!unit) break
+    const path = [...(opened.length ? opened[opened.length - 1].path : []), unit.name]
+    current = target.level === 'platoon' ? platoonLevel(team, target.id) : squadLevel(team, target.id)
+    opened.push({ kind: target.level, id: target.id, path, level: current })
+  }
+  const validOpen = opened.map((o) => o.id)
+  const openKey = validOpen.join(',')
+
+  useEffect(() => {
+    writeOpenToUrl(openKey ? openKey.split(',') : [])
+  }, [openKey])
+
+  /** Open a unit at a depth, closing anything below it. Clicking an open unit closes it. */
+  const toggleOpen = (depth: number, id: string) => {
+    setOpen(validOpen[depth] === id ? validOpen.slice(0, depth) : [...validOpen.slice(0, depth), id])
+  }
+
+  const memberFor = (userId: string) => team.members.find((m) => m.userId === userId)
+
+  const openButton = (depth: number, id: string, count: number) => (
+    <button
+      type="button"
+      className={`${validOpen[depth] === id ? 'site-btn-primary' : 'site-btn-secondary'} px-2.5 py-1 text-xs`}
+      aria-expanded={validOpen[depth] === id}
+      onClick={() => toggleOpen(depth, id)}
+    >
+      {validOpen[depth] === id ? 'Close' : 'Open'} ({count})
+    </button>
+  )
+
+  const renderCard = (card: CommandCard, depth: number) => {
+    const target = cardOpens(card)
+    const openable = target ? canOpenUnit(team, viewerId, target.level, target.id) : false
+
+    if (card.kind !== 'member') {
+      const isPlatoon = card.kind === 'open_platoon'
+      const name = isPlatoon ? card.platoon.name : card.squad.name
+      return (
+        <article key={`open-${name}-${target?.id}`} className={`${siteHud.monitor} flex flex-col`} data-state="offline">
+          <header className={siteHud.monitorHeader}>
+            <span className={siteHud.monitorSignal} data-state="offline" aria-hidden />
+            <h2 className="min-w-0 flex-1 truncate text-sm font-semibold uppercase tracking-wide text-slate-300">{name}</h2>
+            <span className="text-[11px] uppercase tracking-wide text-slate-500">{isPlatoon ? 'Platoon' : 'Squad'}</span>
+          </header>
+          <div className="flex flex-1 flex-col gap-1.5 px-3 py-2.5">
+            <div className="text-xs font-semibold uppercase tracking-wide text-orange-300">
+              {isPlatoon ? 'Platoon Leader' : 'Squad Leader'}
+            </div>
+            <div className="text-base font-semibold text-slate-500">Open post</div>
+            <div className="mt-auto flex flex-wrap justify-end gap-2 pt-2">
+              {card.kind === 'open_squad' && canLeadSquad(team, viewerId, card.squad) && (
+                <SiteTooltip side="top" content="You lead this squad and keep your post.">
+                  <button
+                    type="button"
+                    className="site-btn-secondary px-2.5 py-1 text-xs"
+                    disabled={busy}
+                    onClick={() => void runAction(() => teamActions.leadSquad(card.squad.id))}
+                  >
+                    Lead this squad
+                  </button>
+                </SiteTooltip>
+              )}
+              {openable && target && openButton(depth, target.id, card.count)}
+            </div>
+          </div>
+        </article>
+      )
+    }
+
+    const member = memberFor(card.userId)
+    if (!member) return null
     const data = panelFor(member.userId)
     const isSelf = member.userId === viewerId
     const perms = isSelf ? null : teamPermissions(team, viewerId, member.userId)
     const canManage = perms && (perms.assignOptions.length > 0 || perms.canDischarge || perms.canRemove)
+    const opens = card.opens && openable ? card.opens : null
     return (
       <CommandTentPanel
         key={member.userId}
         handle={member.handle}
         frame={data.frame}
         signal={data.signal}
+        differentShard={data.differentShard}
         post={postLabel(postOf(team, member.userId))}
         footer={
-          isSelf ? (
-            selfFooter
-          ) : canManage ? (
-            <button type="button" className="site-btn-secondary px-2.5 py-1 text-xs" onClick={() => setModal({ kind: 'manage', member })}>
-              Manage
-            </button>
+          isSelf || canManage || opens ? (
+            <>
+              {isSelf && selfFooter}
+              {canManage && (
+                <button type="button" className="site-btn-secondary px-2.5 py-1 text-xs" onClick={() => setModal({ kind: 'manage', member })}>
+                  Manage
+                </button>
+              )}
+              {opens && openButton(depth, opens.id, opens.count)}
+            </>
           ) : undefined
         }
       />
     )
   }
 
-  const teamUnassigned = team.members.filter((m) => m.userId !== team.commanderId && !m.platoonId)
+  const renderLevel = (level: CommandLevel, depth: number, empty: string) => (
+    <div className="space-y-3">
+      {level.cards.length > 0 ? (
+        <div className={GRID}>{level.cards.map((c) => renderCard(c, depth))}</div>
+      ) : (
+        <div className="text-sm text-slate-500">{empty}</div>
+      )}
+      {level.unassigned.length > 0 && (
+        <details className="site-section">
+          <summary className="site-section-header cursor-pointer select-none text-xs font-semibold uppercase tracking-wide text-slate-300">
+            Unassigned ({level.unassigned.length})
+          </summary>
+          <div className="site-section-body">
+            <div className={GRID}>{level.unassigned.map((id) => renderCard({ kind: 'member', userId: id }, depth))}</div>
+          </div>
+        </details>
+      )}
+    </div>
+  )
+
+  const unitActions = (kind: 'platoon' | 'squad', id: string) => {
+    if (kind === 'platoon') {
+      const platoon = team.platoons.find((p) => p.id === id)
+      if (!platoon || !canEditPlatoon(team, viewerId, platoon)) return null
+      return (
+        <>
+          <button type="button" className="site-btn-secondary px-2.5 py-1 text-xs" onClick={() => setModal({ kind: 'add-squad', platoon })}>
+            Add squad
+          </button>
+          <button type="button" className="site-btn-ghost px-2.5 py-1 text-xs" onClick={() => setModal({ kind: 'edit-platoon', platoon })}>
+            Rename
+          </button>
+        </>
+      )
+    }
+    const squad = team.squads.find((s) => s.id === id)
+    if (!squad) return null
+    return (
+      <>
+        {canLeadSquad(team, viewerId, squad) && (
+          <SiteTooltip side="top" content="You lead this squad and keep your post. Its current leader stays in the squad as a member.">
+            <button
+              type="button"
+              className="site-btn-secondary px-2.5 py-1 text-xs"
+              disabled={busy}
+              onClick={() => void runAction(() => teamActions.leadSquad(squad.id))}
+            >
+              Lead this squad
+            </button>
+          </SiteTooltip>
+        )}
+        {canStepDownFromSquad(team, viewerId, squad) && (
+          <SiteTooltip side="top" content="Stop leading this squad. You keep your main post.">
+            <button
+              type="button"
+              className="site-btn-ghost px-2.5 py-1 text-xs"
+              disabled={busy}
+              onClick={() => void runAction(() => teamActions.leadSquad(null))}
+            >
+              Step down
+            </button>
+          </SiteTooltip>
+        )}
+        {canRenameSquad(team, viewerId, squad) && (
+          <button type="button" className="site-btn-ghost px-2.5 py-1 text-xs" onClick={() => setModal({ kind: 'edit-squad', squad })}>
+            Rename
+          </button>
+        )}
+      </>
+    )
+  }
 
   return (
     <div className="flex flex-1 flex-col gap-4 p-4">
@@ -128,6 +314,8 @@ export default function TeamView({ team, maxMembers, viewerId, panelFor, friends
                 </button>
               </>
             )}
+            {ownPlatoon && unitActions('platoon', ownPlatoon.id)}
+            {ownSquad && unitActions('squad', ownSquad.id)}
             {holdsPost && (
               <SiteTooltip side="top" content={isCommander ? 'Give command to someone in the team.' : 'Hand your post to a teammate, or step down.'}>
                 <button
@@ -155,102 +343,27 @@ export default function TeamView({ team, maxMembers, viewerId, panelFor, friends
           </div>
         </div>
         <div className="site-section-body">
-          <div className={GRID}>
-            {commander && panel(commander)}
-            {teamUnassigned.map(panel)}
-          </div>
+          {renderLevel(top, 0, isCommander ? 'Add a platoon to start building your team.' : 'No one else here yet.')}
         </div>
       </div>
 
-      {team.platoons.map((platoon) => {
-        const leader = team.members.find((m) => m.userId === platoon.leaderId)
-        const loose = team.members.filter((m) => m.platoonId === platoon.id && !m.squadId && m.userId !== platoon.leaderId)
-        const squads = team.squads.filter((s) => s.platoonId === platoon.id)
-        const editable = canEditPlatoon(team, viewerId, platoon)
-        return (
-          <div key={platoon.id} className="site-section">
-            <div className="site-section-header">
-              <UnitHeader title={platoon.name} kind="Platoon">
-                {editable && (
-                  <>
-                    <button type="button" className="site-btn-secondary px-2.5 py-1 text-xs" onClick={() => setModal({ kind: 'add-squad', platoon })}>
-                      Add squad
-                    </button>
-                    <button type="button" className="site-btn-ghost px-2.5 py-1 text-xs" onClick={() => setModal({ kind: 'edit-platoon', platoon })}>
-                      Rename
-                    </button>
-                  </>
-                )}
-              </UnitHeader>
-            </div>
-            <div className="site-section-body space-y-4">
-              {(leader || loose.length > 0) && (
-                <div className={GRID}>
-                  {leader && panel(leader)}
-                  {loose.map(panel)}
-                </div>
-              )}
-              {squads.map((squad) => {
-                const squadLeader = team.members.find((m) => m.userId === squad.leaderId)
-                const members = team.members.filter((m) => m.squadId === squad.id && m.userId !== squad.leaderId)
-                return (
-                  <div key={squad.id} className="space-y-2 border-l-2 border-slate-700 pl-3">
-                    <UnitHeader title={squad.name} kind="Squad">
-                      {canLeadSquad(team, viewerId, squad) && (
-                        <SiteTooltip
-                          side="top"
-                          content={
-                            squadLeader
-                              ? `You lead this squad and keep your post. ${squadLeader.handle} stays in the squad as a member.`
-                              : 'You lead this squad and keep your post.'
-                          }
-                        >
-                          <button
-                            type="button"
-                            className="site-btn-secondary px-2.5 py-1 text-xs"
-                            disabled={busy}
-                            onClick={() => void runAction(() => teamActions.leadSquad(squad.id))}
-                          >
-                            Lead this squad
-                          </button>
-                        </SiteTooltip>
-                      )}
-                      {canStepDownFromSquad(team, viewerId, squad) && (
-                        <SiteTooltip side="top" content="Stop leading this squad. You keep your main post.">
-                          <button
-                            type="button"
-                            className="site-btn-ghost px-2.5 py-1 text-xs"
-                            disabled={busy}
-                            onClick={() => void runAction(() => teamActions.leadSquad(null))}
-                          >
-                            Step down
-                          </button>
-                        </SiteTooltip>
-                      )}
-                      {canRenameSquad(team, viewerId, squad) && (
-                        <button type="button" className="site-btn-ghost px-2.5 py-1 text-xs" onClick={() => setModal({ kind: 'edit-squad', squad })}>
-                          Rename
-                        </button>
-                      )}
-                    </UnitHeader>
-                    {squadLeader || members.length > 0 ? (
-                      <div className={GRID}>
-                        {squadLeader && panel(squadLeader)}
-                        {members.map(panel)}
-                      </div>
-                    ) : (
-                      <div className="text-sm text-slate-500">No one in this squad yet.</div>
-                    )}
-                  </div>
-                )
-              })}
-              {!leader && loose.length === 0 && squads.length === 0 && (
-                <div className="text-sm text-slate-500">No one in this platoon yet.</div>
-              )}
+      {opened.map((o, i) => (
+        <div key={o.id} className="site-section">
+          <div className="site-section-header flex flex-wrap items-center gap-2">
+            <h3 className="text-sm font-semibold uppercase tracking-wide text-white">{o.path.join(' > ')}</h3>
+            <span className="text-[11px] uppercase tracking-wide text-slate-500">{o.kind === 'platoon' ? 'Platoon' : 'Squad'}</span>
+            <div className="ml-auto flex flex-wrap gap-2">
+              {unitActions(o.kind, o.id)}
+              <button type="button" className="site-btn-ghost px-2.5 py-1 text-xs" onClick={() => setOpen(validOpen.slice(0, i))}>
+                Close
+              </button>
             </div>
           </div>
-        )
-      })}
+          <div className="site-section-body">
+            {renderLevel(o.level, i + 1, o.kind === 'platoon' ? 'No squads yet.' : 'No one in this squad yet.')}
+          </div>
+        </div>
+      ))}
 
       {modal?.kind === 'invite' && (
         <InviteModal team={team} maxMembers={maxMembers} friends={friends} onChanged={onChanged} onClose={close} />

@@ -18,20 +18,36 @@ import { teamActions } from '../lib/commandTentTeam'
 export default function CommandTentRoute() {
   const { user, profile } = useAuth()
   const { loading, error, frame, signal, banner, prefs, saving, savePrefs } = useCommandTentSelf()
-  const { roster, error: rosterError } = useCommandTentRoster()
+  const { roster, error: rosterError, refresh: refreshRoster } = useCommandTentRoster()
   const { team, maxMembers, invitesToMe, error: teamError, refresh } = useCommandTentTeam()
   const [shareOpen, setShareOpen] = useState(false)
   const [busy, setBusy] = useState(false)
   const [actionError, setActionError] = useState<string | null>(null)
+  const [view, setView] = useState<'friends' | 'command'>('friends')
+  const inTeam = Boolean(team)
+  const commandView = view === 'command' && inTeam
+
+  // Joining a team opens the Command view; leaving it falls back to Friends.
+  useEffect(() => {
+    setView(inTeam ? 'command' : 'friends')
+  }, [inTeam])
 
   useEffect(() => {
-    setAnalyticsSubTool(team ? 'team' : 'monitors')
-  }, [team])
+    setAnalyticsSubTool(commandView ? 'team' : 'monitors')
+  }, [commandView])
+
+  // Who you may see changes with your post, so reload the roster when the team changes.
+  const teamShape = team
+    ? JSON.stringify([team.commanderId, team.platoons, team.squads, team.members.map((m) => [m.userId, m.platoonId, m.squadId])])
+    : ''
+  useEffect(() => {
+    void refreshRoster()
+  }, [teamShape, refreshRoster])
 
   const handle = profile?.rsi_handle?.trim() || 'You'
   const verified = Boolean(profile?.rsi_handle_verified)
   const me = roster.find((m) => m.isSelf)
-  const friends = roster.filter((m) => !m.isSelf)
+  const friends = roster.filter((m) => !m.isSelf && m.isFriend)
   const pageError = error || rosterError || teamError || actionError
 
   const run = async (fn: () => Promise<{ error?: string }>) => {
@@ -49,9 +65,11 @@ export default function CommandTentRoute() {
 
   const panelFor = useCallback(
     (userId: string) => {
-      if (userId === user?.id) return { frame: me ? me.frame : frame, signal: me ? me.signal : signal }
-      const friend = roster.find((m) => m.userId === userId)
-      return friend ? { frame: friend.frame, signal: friend.signal } : { frame: null, signal: 'offline' as const }
+      if (userId === user?.id) return { frame: me ? me.frame : frame, signal: me ? me.signal : signal, differentShard: false }
+      const person = roster.find((m) => m.userId === userId)
+      return person
+        ? { frame: person.frame, signal: person.signal, differentShard: person.differentShard }
+        : { frame: null, signal: 'offline' as const, differentShard: false }
     },
     [user?.id, me, frame, signal, roster]
   )
@@ -64,7 +82,35 @@ export default function CommandTentRoute() {
     </SiteTooltip>
   )
 
-  const selfFooter = (
+  const viewToggle = (
+    <div className="flex overflow-hidden rounded-lg border border-slate-700" role="group" aria-label="View">
+      <SiteTooltip side="top" content="Your panel and your friends.">
+        <button
+          type="button"
+          className={`${!commandView ? 'site-filter-selected-orange' : 'site-filter-idle'} px-3 py-1.5 text-xs font-semibold`}
+          aria-pressed={!commandView}
+          onClick={() => setView('friends')}
+        >
+          Friends
+        </button>
+      </SiteTooltip>
+      <SiteTooltip side="top" content={inTeam ? 'Your Command Tent team.' : 'Take Command or accept an invite to use this view.'}>
+        <button
+          type="button"
+          className={`${commandView ? 'site-filter-selected-orange' : 'site-filter-idle'} px-3 py-1.5 text-xs font-semibold disabled:cursor-not-allowed disabled:opacity-40`}
+          aria-pressed={commandView}
+          disabled={!inTeam}
+          onClick={() => setView('command')}
+        >
+          Command
+        </button>
+      </SiteTooltip>
+    </div>
+  )
+
+  const selfFooter = inTeam ? (
+    shareButton
+  ) : (
     <>
       {shareButton}
       <SiteTooltip side="top" content="Start a Command Tent with you as Commander.">
@@ -123,7 +169,7 @@ export default function CommandTentRoute() {
               </div>
             )}
 
-            {team && user?.id ? (
+            {commandView && team && user?.id ? (
               <TeamView
                 team={team}
                 maxMembers={maxMembers}
@@ -156,13 +202,19 @@ export default function CommandTentRoute() {
                   }
                 />
                 {friends.map((m) => (
-                  <CommandTentPanel key={m.userId} handle={m.handle} frame={m.frame} signal={m.signal} />
+                  <CommandTentPanel
+                    key={m.userId}
+                    handle={m.handle}
+                    frame={m.frame}
+                    signal={m.signal}
+                    differentShard={m.differentShard}
+                  />
                 ))}
               </div>
             )}
           </div>
 
-          <CommandTentStatsBar frame={frame} signal={signal} />
+          <CommandTentStatsBar frame={frame} signal={signal} viewToggle={viewToggle} />
         </>
       )}
 

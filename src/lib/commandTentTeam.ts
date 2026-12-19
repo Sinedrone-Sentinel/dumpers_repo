@@ -254,6 +254,147 @@ export function canStepDownFromSquad(team: CommandTentTeam, viewerId: string, sq
   return team.commanderId === viewerId || team.platoons.some((p) => p.leaderId === viewerId)
 }
 
+export type CommandCard =
+  | { kind: 'member'; userId: string; opens?: { level: 'platoon' | 'squad'; id: string; count: number } }
+  | { kind: 'open_platoon'; platoon: TeamPlatoon; count: number }
+  | { kind: 'open_squad'; squad: TeamSquad; count: number }
+
+export interface CommandLevel {
+  cards: CommandCard[]
+  /** People with no spot at this level, shown in a collapsed Unassigned section. */
+  unassigned: string[]
+}
+
+function platoonCount(team: CommandTentTeam, platoon: TeamPlatoon): number {
+  return team.members.filter((m) => m.platoonId === platoon.id && m.userId !== platoon.leaderId).length
+}
+
+function squadCount(team: CommandTentTeam, squad: TeamSquad): number {
+  return team.members.filter((m) => m.squadId === squad.id && m.userId !== squad.leaderId).length
+}
+
+/** The Commander opens platoons; the Commander or that platoon's leader opens its squads. */
+export function canOpenUnit(team: CommandTentTeam, viewerId: string, level: 'platoon' | 'squad', id: string): boolean {
+  if (team.commanderId === viewerId) return true
+  if (level === 'platoon') return false
+  const squad = team.squads.find((s) => s.id === id)
+  return !!squad && team.platoons.some((p) => p.id === squad.platoonId && p.leaderId === viewerId)
+}
+
+function squadCards(team: CommandTentTeam, platoonId: string): CommandCard[] {
+  return team.squads
+    .filter((s) => s.platoonId === platoonId)
+    .map((s): CommandCard => {
+      const count = squadCount(team, s)
+      return s.leaderId
+        ? { kind: 'member', userId: s.leaderId, opens: { level: 'squad', id: s.id, count } }
+        : { kind: 'open_squad', squad: s, count }
+    })
+}
+
+function memberCards(ids: (string | null | undefined)[]): CommandCard[] {
+  const seen = new Set<string>()
+  const cards: CommandCard[] = []
+  for (const id of ids) {
+    if (!id || seen.has(id)) continue
+    seen.add(id)
+    cards.push({ kind: 'member', userId: id })
+  }
+  return cards
+}
+
+function dedupeCards(cards: CommandCard[]): CommandCard[] {
+  const seen = new Set<string>()
+  return cards.filter((c) => {
+    if (c.kind !== 'member') return true
+    if (seen.has(c.userId)) return false
+    seen.add(c.userId)
+    return true
+  })
+}
+
+/** Your own monitor, your superior and peers, and your direct reports, by post. */
+export function topRow(team: CommandTentTeam, viewerId: string): CommandLevel {
+  const me = team.members.find((m) => m.userId === viewerId)
+  const ledPlatoon = team.platoons.find((p) => p.leaderId === viewerId)
+
+  if (team.commanderId === viewerId) {
+    const cards: CommandCard[] = [{ kind: 'member', userId: viewerId }]
+    for (const p of team.platoons) {
+      const count = platoonCount(team, p)
+      cards.push(
+        p.leaderId
+          ? { kind: 'member', userId: p.leaderId, opens: { level: 'platoon', id: p.id, count } }
+          : { kind: 'open_platoon', platoon: p, count }
+      )
+    }
+    return {
+      cards: dedupeCards(cards),
+      unassigned: team.members.filter((m) => m.userId !== viewerId && !m.platoonId).map((m) => m.userId),
+    }
+  }
+
+  if (ledPlatoon) {
+    const cards = [
+      ...memberCards([viewerId, team.commanderId, ...team.platoons.filter((p) => p.id !== ledPlatoon.id).map((p) => p.leaderId)]),
+      ...squadCards(team, ledPlatoon.id),
+    ]
+    return {
+      cards: dedupeCards(cards),
+      unassigned: team.members
+        .filter((m) => m.platoonId === ledPlatoon.id && !m.squadId && m.userId !== viewerId)
+        .map((m) => m.userId),
+    }
+  }
+
+  const ledSquad = team.squads.find((s) => s.leaderId === viewerId)
+  if (ledSquad) {
+    const platoon = team.platoons.find((p) => p.id === ledSquad.platoonId)
+    return {
+      cards: memberCards([
+        viewerId,
+        platoon?.leaderId,
+        ...team.squads.filter((s) => s.platoonId === ledSquad.platoonId && s.id !== ledSquad.id).map((s) => s.leaderId),
+        ...team.members.filter((m) => m.squadId === ledSquad.id).map((m) => m.userId),
+      ]),
+      unassigned: [],
+    }
+  }
+
+  if (me?.squadId) {
+    const squad = team.squads.find((s) => s.id === me.squadId)
+    return {
+      cards: memberCards([viewerId, squad?.leaderId, ...team.members.filter((m) => m.squadId === me.squadId).map((m) => m.userId)]),
+      unassigned: [],
+    }
+  }
+  if (me?.platoonId) {
+    const platoon = team.platoons.find((p) => p.id === me.platoonId)
+    return { cards: memberCards([viewerId, platoon?.leaderId]), unassigned: [] }
+  }
+  return { cards: memberCards([viewerId, team.commanderId]), unassigned: [] }
+}
+
+/** An opened platoon: its squad leaders (or open posts) and its unassigned people. */
+export function platoonLevel(team: CommandTentTeam, platoonId: string): CommandLevel {
+  const platoon = team.platoons.find((p) => p.id === platoonId)
+  return {
+    cards: squadCards(team, platoonId),
+    unassigned: team.members
+      .filter((m) => m.platoonId === platoonId && !m.squadId && m.userId !== platoon?.leaderId)
+      .map((m) => m.userId),
+  }
+}
+
+/** An opened squad: everyone in it except the leader, whose monitor opened it. */
+export function squadLevel(team: CommandTentTeam, squadId: string): CommandLevel {
+  const squad = team.squads.find((s) => s.id === squadId)
+  return {
+    cards: memberCards(team.members.filter((m) => m.squadId === squadId && m.userId !== squad?.leaderId).map((m) => m.userId)),
+    unassigned: [],
+  }
+}
+
 /** A platoon or squad leader (not the Commander), who can step down or hand the post over. */
 export function holdsLowerPost(team: CommandTentTeam, viewerId: string): boolean {
   if (team.commanderId === viewerId) return false
