@@ -9,7 +9,7 @@ Use this guide when standing up or catching up the **official** Dumper's Repo Su
 3. In **SQL Editor**, run only the migration files you are **missing**, **in numeric order** (see full list below).
 4. Each file is idempotent where practical. Errors about existing objects usually mean that step already ran - verify with the sanity checks at the end.
 
-**Latest migration:** `232_admin_search_users.sql` (Admin Panel search across every account). Apply missing files in numeric order if catching up. Bot setup: [`docs/DUMPER_SERVICES_BOT.md`](DUMPER_SERVICES_BOT.md).
+**Latest migration:** `233_command_tent_friends_grid.sql` (Command Tent friends see each other's shared telemetry). Apply missing files in numeric order if catching up. Bot setup: [`docs/DUMPER_SERVICES_BOT.md`](DUMPER_SERVICES_BOT.md).
 
 ---
 
@@ -264,6 +264,7 @@ In **SQL Editor**, run these files **in order** from `supabase/migrations/`:
 | 193 | `230_restore_rsi_bio_verify.sql` | Restore bio-code RSI verification. Keep every currently verified member verified. Drop Citizen iD / Spectrum tables, grace clock, and officer-demote cron. Admin Panel members list is RSI verified / unverified. Apply after **229** |
 | 194 | `231_command_tent_telemetry.sql` | Command Tent step 1. Tables `command_tent_telemetry` (own full frame), `command_tent_telemetry_live` (filtered copy), `command_tent_share_prefs` (Wallet off by default) and `command_tent_client_status`, all SELECT-only for `authenticated` and in the Realtime publication. `command_tent_upload_telemetry(p_api_key, p_frame)` takes the BP Dumper API key (granted to `anon`; refuses anyone who is not an officer or super-admin with a verified RSI handle, frames over 8 KB, and uploads closer than 1 second). `command_tent_clear_telemetry`, `set_command_tent_share_prefs`, `get_command_tent_live`, and a `*/5` pg_cron job that drops rows older than 10 minutes. Testing access is officers and super-admins only (`command_tent_can_use`). Apply after **230**. No Edge Function change |
 | 195 | `232_admin_search_users.sql` | Admin Panel search. `admin_search_users(p_query, p_limit, p_offset)` matches RSI handle, Google name or email across every role and verification state (at least 2 characters, `%` and `_` typed literally). Officer / super-admin only via `admin_require_officer`. Apply after **231**. No Edge Function change |
+| 196 | `233_command_tent_friends_grid.sql` | Command Tent friends grid. `command_tent_can_view_row` now also allows an accepted friend, so friends receive each other's share-filtered `command_tent_telemetry_live` row (never the full frame). `get_command_tent_roster()` returns the caller and accepted friends with their live frames. Both sides still need Command Tent access. Apply after **232**. No Edge Function change |
 
 ### pg_cron (migrations 054, 065-068, 144, 147, 178, 179, 196)
 
