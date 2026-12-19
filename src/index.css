@@ -926,7 +926,7 @@
 
   /* Command Tent personal stats bar: sits at the bottom of the viewer's own page only. */
   .site-stats-bar {
-    @apply sticky bottom-0 z-20 mt-auto px-4 py-3;
+    @apply relative z-20 shrink-0 px-4 py-3;
     border-top: 1px solid rgba(249, 115, 22, 0.55);
     background: linear-gradient(180deg, rgba(10, 16, 30, 0.97), rgba(4, 8, 16, 0.99));
     box-shadow:
