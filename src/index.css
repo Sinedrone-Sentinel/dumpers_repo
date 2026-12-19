@@ -953,9 +953,28 @@
     box-shadow: 0 0 8px rgba(239, 68, 68, 0.7);
   }
 
+  /* Heart rate gauge: a bright pulse runs along the ECG trace once per beat. */
+  .site-ecg-trace {
+    stroke-dasharray: 22 78;
+    stroke-dashoffset: 100;
+    filter: drop-shadow(0 0 2px currentColor);
+    animation: site-ecg-run 1s linear infinite;
+  }
+
+  @keyframes site-ecg-run {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .site-monitor-signal[data-state='live'] {
       animation: none;
+    }
+
+    .site-ecg-trace {
+      animation: none;
+      stroke-dasharray: none;
     }
   }
 
