@@ -34,13 +34,18 @@ func dumperVersion() string {
 	return strings.TrimSpace(embeddedVersion)
 }
 
-// telemetryEnabled is the Command Tent opt-in: COMMAND_TENT_TELEMETRY in the environment or .env.
-func telemetryEnabled(envVars map[string]string) bool {
-	raw := os.Getenv("COMMAND_TENT_TELEMETRY")
+// telemetryMode reads COMMAND_TENT_TELEMETRY from the environment or .env.
+// Unset is automatic: stream whenever Game Telemetry is on in the game, and print nothing while
+// it is off or the account has no Command Tent access. false turns it off; true prints every note.
+func telemetryMode(envVars map[string]string) (enabled, quiet bool) {
+	raw := strings.TrimSpace(os.Getenv("COMMAND_TENT_TELEMETRY"))
 	if raw == "" {
-		raw = envVars["COMMAND_TENT_TELEMETRY"]
+		raw = strings.TrimSpace(envVars["COMMAND_TENT_TELEMETRY"])
 	}
-	return config.Truthy(raw, false)
+	if raw == "" {
+		return true, true
+	}
+	return config.Truthy(raw, true), false
 }
 
 // supabaseBaseURL turns the webhook URL into the project URL. Empty means the default project.
@@ -674,13 +679,14 @@ func main() {
 		}
 
 		// Command Tent: read the game's local telemetry and upload this member's own frame.
-		// Opt in with COMMAND_TENT_TELEMETRY=true. The passphrase is read from the game's settings.
+		// On unless COMMAND_TENT_TELEMETRY=false. The passphrase is read from the game's settings.
 		var tel *telemetry.Uploader
-		if !*dryRun && client != nil && telemetryEnabled(envVars) {
+		if telOn, telQuiet := telemetryMode(envVars); !*dryRun && client != nil && telOn {
 			tel = telemetry.Start(telemetry.Options{
 				ChannelDir:  channelDir,
 				SupabaseURL: supabaseBaseURL(url),
 				APIKey:      apiKey,
+				Quiet:       telQuiet,
 			})
 		}
 
