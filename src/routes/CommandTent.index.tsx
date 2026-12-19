@@ -83,35 +83,37 @@ export default function CommandTentRoute() {
   )
 
   const viewToggle = (
-    <div className="flex overflow-hidden rounded-lg border border-slate-700" role="group" aria-label="View">
-      <SiteTooltip side="top" content="Your panel and your friends.">
+    <div className="mr-auto">
+      <SiteTooltip
+        side="top"
+        content={
+          commandView
+            ? 'Switch to your panel and your friends.'
+            : inTeam
+              ? 'Switch to your Command Tent team.'
+              : 'Take Command or accept an invite to use the Command view.'
+        }
+      >
         <button
           type="button"
-          className={`${!commandView ? 'site-filter-selected-orange' : 'site-filter-idle'} px-3 py-1.5 text-xs font-semibold`}
-          aria-pressed={!commandView}
-          onClick={() => setView('friends')}
-        >
-          Friends
-        </button>
-      </SiteTooltip>
-      <SiteTooltip side="top" content={inTeam ? 'Your Command Tent team.' : 'Take Command or accept an invite to use this view.'}>
-        <button
-          type="button"
-          className={`${commandView ? 'site-filter-selected-orange' : 'site-filter-idle'} px-3 py-1.5 text-xs font-semibold disabled:cursor-not-allowed disabled:opacity-40`}
-          aria-pressed={commandView}
+          className="site-btn-secondary px-2.5 py-1 text-xs disabled:cursor-not-allowed disabled:opacity-40"
           disabled={!inTeam}
-          onClick={() => setView('command')}
+          onClick={() => setView(commandView ? 'friends' : 'command')}
         >
-          Command
+          {commandView ? 'Friends view' : 'Command view'}
         </button>
       </SiteTooltip>
     </div>
   )
 
   const selfFooter = inTeam ? (
-    shareButton
+    <>
+      {viewToggle}
+      {shareButton}
+    </>
   ) : (
     <>
+      {viewToggle}
       {shareButton}
       <SiteTooltip side="top" content="Start a Command Tent with you as Commander.">
         <button
@@ -176,7 +178,7 @@ export default function CommandTentRoute() {
                 viewerId={user.id}
                 panelFor={panelFor}
                 friends={friends.map((f) => ({ userId: f.userId, handle: f.handle }))}
-                selfFooter={shareButton}
+                selfFooter={selfFooter}
                 onChanged={() => {
                   notifyNotificationsChanged()
                   void refresh()
@@ -214,7 +216,7 @@ export default function CommandTentRoute() {
             )}
           </div>
 
-          <CommandTentStatsBar frame={frame} signal={signal} viewToggle={viewToggle} />
+          <CommandTentStatsBar frame={frame} signal={signal} />
         </>
       )}
 
