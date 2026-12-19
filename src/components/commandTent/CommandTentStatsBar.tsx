@@ -39,10 +39,7 @@ export default function CommandTentStatsBar({ frame, signal }: CommandTentStatsB
   return (
     <section className={siteHud.statsBar} aria-label="Your stats">
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-        <CrimeStatGauge
-          level={noSignal ? undefined : frame?.crimestat?.level}
-          armistice={noSignal ? false : frame?.location?.armistice}
-        />
+        <CrimeStatGauge level={noSignal ? undefined : frame?.crimestat?.level} />
 
         <div className="flex flex-wrap items-end gap-x-3 gap-y-2">
           <HealthGauge percent={v?.health} level={fillLevel(v?.health)} />

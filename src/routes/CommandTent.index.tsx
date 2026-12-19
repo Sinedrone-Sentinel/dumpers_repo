@@ -61,6 +61,7 @@ export default function CommandTentRoute() {
               signal={signal}
               hiddenGroups={hiddenGroups}
               headerExtra={shareButton}
+              self
               offlineHint={
                 loading ? null : (
                   <>
