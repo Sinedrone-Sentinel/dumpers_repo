@@ -24,7 +24,7 @@ export const COMMAND_TENT_ROLES: CommandTentRole[] = [
   {
     key: 'quantum_traveling',
     label: 'Quantum traveling',
-    hint: 'The game only reports quantum travel to whoever is at the ship controls.',
+    hint: 'The game only reports quantum travel to whoever is at the ship controls, and it only counts while they share Quantum.',
   },
 ]
 
