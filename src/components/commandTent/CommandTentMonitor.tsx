@@ -1,4 +1,5 @@
 import React from 'react'
+import type { ReactNode } from 'react'
 import SiteTooltip from '../SiteTooltip'
 import StatGauge from './StatGauge'
 import {
@@ -18,6 +19,10 @@ interface CommandTentMonitorProps {
   signal: SignalState
   /** Names of the groups this member keeps from teammates, for the lock icon. */
   hiddenGroups?: string[]
+  /** Controls at the right of the header, such as Share settings. */
+  headerExtra?: ReactNode
+  /** Shown under the status line while there is no signal. */
+  offlineHint?: ReactNode
 }
 
 const SIGNAL_TEXT: Record<SignalState, string> = {
@@ -27,7 +32,14 @@ const SIGNAL_TEXT: Record<SignalState, string> = {
 }
 
 /** One member's HUD monitor. Shows only the groups present in the frame it is given. */
-export default function CommandTentMonitor({ handle, frame, signal, hiddenGroups = [] }: CommandTentMonitorProps) {
+export default function CommandTentMonitor({
+  handle,
+  frame,
+  signal,
+  hiddenGroups = [],
+  headerExtra,
+  offlineHint,
+}: CommandTentMonitorProps) {
   const offline = signal === 'offline'
   const place = locationLabel(frame)
   const ship = frame?.ship
@@ -38,7 +50,7 @@ export default function CommandTentMonitor({ handle, frame, signal, hiddenGroups
   const traveling = quantum?.state && quantum.state !== 'idle'
 
   return (
-    <article className={siteHud.monitor} data-state={signal} aria-label={`${handle} monitor`}>
+    <article className={`${siteHud.monitor} flex h-full min-h-0 flex-col`} data-state={signal} aria-label={`${handle} monitor`}>
       <header className={siteHud.monitorHeader}>
         <span className={siteHud.monitorSignal} data-state={signal} aria-hidden />
         <h2 className="min-w-0 flex-1 truncate text-sm font-semibold uppercase tracking-wide text-white">{handle}</h2>
@@ -53,15 +65,18 @@ export default function CommandTentMonitor({ handle, frame, signal, hiddenGroups
           </SiteTooltip>
         )}
         <span className="text-[11px] uppercase tracking-wide text-slate-400">{SIGNAL_TEXT[signal]}</span>
+        {headerExtra}
       </header>
 
-      <div className={siteHud.monitorScreen}>
-        <div className={`text-lg font-semibold ${offline ? 'text-slate-500' : 'text-white'}`}>
+      <div className={`${siteHud.monitorScreen} flex-1 overflow-y-auto`}>
+        <div className={`text-2xl font-semibold lg:text-5xl ${offline ? 'text-slate-500' : 'text-white'}`}>
           {offline ? 'No signal' : statusLine(frame)}
         </div>
 
+        {offline && offlineHint ? <div className="max-w-2xl text-sm text-slate-400 lg:text-base">{offlineHint}</div> : null}
+
         {!offline && place && (
-          <div className="truncate text-sm text-slate-300">
+          <div className="truncate text-sm text-slate-300 lg:text-xl">
             {place}
             {frame?.location?.armistice && (
               <span className="ml-2 text-[11px] uppercase tracking-wide text-sky-300">Armistice</span>
@@ -70,7 +85,7 @@ export default function CommandTentMonitor({ handle, frame, signal, hiddenGroups
         )}
 
         {!offline && (
-          <div className="grid grid-cols-2 gap-x-4 gap-y-2 pt-1">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-3 pt-2 md:grid-cols-3 xl:grid-cols-5">
             {frame?.vitals?.health != null && (
               <StatGauge
                 label="Health"
