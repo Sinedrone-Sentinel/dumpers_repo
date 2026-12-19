@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react'
 import SiteTooltip from '../SiteTooltip'
 import SurfaceRouteSteps from '../SurfaceRouteSteps'
 import NavStartPicker from '../NavStartPicker'
+import { useTelemetryAutofill } from '../../hooks/useTelemetryAutofill'
 import { NAV_STARTS, NAV_SYSTEM_ORDER } from '../../lib/navStarts'
 import {
   caveBodies,
@@ -23,6 +24,7 @@ const CAVE_TONE_CLASS: Record<CaveListTone, string> = {
 
 export default function CavesTab() {
   const [startId, setStartId] = useState(NAV_STARTS[0]?.id ?? '')
+  useTelemetryAutofill({ onStart: (id) => setStartId((current) => (current === (NAV_STARTS[0]?.id ?? '') ? id : current)) })
   const [openSystems, setOpenSystems] = useState<Set<string>>(() => new Set(NAV_SYSTEM_ORDER))
   const [openBodies, setOpenBodies] = useState<Set<string>>(() => new Set())
   const [selectedId, setSelectedId] = useState<string | null>(null)

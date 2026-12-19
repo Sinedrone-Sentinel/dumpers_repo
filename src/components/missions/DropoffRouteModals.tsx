@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react'
 import NavStartPicker from '../NavStartPicker'
+import { useTelemetryAutofill } from '../../hooks/useTelemetryAutofill'
 import StarMapViewButton from '../starMap/StarMapViewButton'
 import { useBodyScrollLock } from '../../hooks/useBodyScrollLock'
 import { NAV_STARTS } from '../../lib/navStarts'
@@ -35,6 +36,7 @@ export default function DropoffRouteModals({
   onClose: () => void
 }) {
   const [startId, setStartId] = useState(NAV_STARTS[0]?.id ?? '')
+  useTelemetryAutofill({ onStart: (id) => setStartId((current) => (current === (NAV_STARTS[0]?.id ?? '') ? id : current)) })
   const [planned, setPlanned] = useState(false)
   const [removed, setRemoved] = useState<Set<string>>(() => new Set())
   const kept = useMemo(

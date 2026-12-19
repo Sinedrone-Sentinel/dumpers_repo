@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react'
 import NavStartPicker from '../NavStartPicker'
+import { useTelemetryAutofill } from '../../hooks/useTelemetryAutofill'
 import StarMapViewButton from '../starMap/StarMapViewButton'
 import SiteTooltip from '../SiteTooltip'
 import { useBodyScrollLock } from '../../hooks/useBodyScrollLock'
@@ -87,6 +88,7 @@ export default function SupplyRouteModal({
   onClose: () => void
 }) {
   const [startId, setStartId] = useState(NAV_STARTS[0]?.id ?? '')
+  useTelemetryAutofill({ onStart: (id) => setStartId((current) => (current === (NAV_STARTS[0]?.id ?? '') ? id : current)) })
   const [noPlanet, setNoPlanet] = useState(false)
   const [buyNow, setBuyNow] = useState(false)
   const [noBuying, setNoBuying] = useState(false)

@@ -351,3 +351,24 @@ assert.deepEqual(tp.progressOf(allPublished, allPublished.items[0]), { done: 0, 
 
 assert.equal(tp.canPlan(team, 'sl1'), true)
 assert.equal(tp.canPlan(team, 'm1'), false)
+
+// Filling a starting location and aUEC from your own telemetry
+await esbuild.build({
+  entryPoints: [path.join(root, 'src/lib/telemetryAutofill.ts')],
+  bundle: true,
+  platform: 'node',
+  format: 'esm',
+  outdir: outDir,
+  outExtension: { '.js': '.mjs' },
+})
+const af = await import(pathToFileURL(path.join(outDir, 'telemetryAutofill.mjs')).href)
+const { default: nav } = await import(pathToFileURL(path.join(root, 'src/data/nav-systems.json')).href, { with: { type: 'json' } })
+const at = (...names) => ({ location: { path: names.map((name) => ({ name })) } })
+assert.equal(af.navStartFromFrame(at('Stanton System', 'Hurston', 'Lorville'), nav.points), 'stanton:lorville', 'the most specific place wins')
+assert.equal(af.navStartFromFrame(at('Stanton System', 'Hurston', 'Some Outpost'), nav.points), 'stanton:hurston', 'an unknown place falls back to the planet')
+assert.equal(af.navStartFromFrame(at('Nyx System', 'Delamar', 'Levski'), nav.points), 'nyx:levski')
+assert.equal(af.navStartFromFrame(at('Nyx System'), nav.points), null, 'open space has no start point')
+assert.equal(af.navStartFromFrame(null, nav.points), null)
+assert.equal(af.auecFromFrame({ wallet: { auec: 1234.9 } }), 1234)
+assert.equal(af.auecFromFrame({ wallet: {} }), null)
+assert.equal(af.auecFromFrame(null), null)

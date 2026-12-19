@@ -78,6 +78,12 @@ const FEATURES: FeatureCard[] = [
     cta: 'Sign in to use Smart Cracker →',
   },
   {
+    title: 'Command Tent',
+    body: "Live status panels for you and your friends from the game's telemetry and BP Dumper: health, location, ship, quantum and more, with you choosing what is shared. Take Command to run a team with platoons, squads and a mission plan. Needs a verified RSI handle.",
+    action: 'signin',
+    cta: 'Sign in to use Command Tent →',
+  },
+  {
     title: 'Flight Profile',
     body: 'Place sticks, throttles, and modules on two setups. Each setup is VKB or Virpil. Then upload a Star Citizen flight profile. RSI-verified members also get two panels for extra devices. In Chrome or Edge, press one button on each module so the numbers match your devices. Show Map can print that sheet, or a blank copy with three lines on each control. Sign-in required.',
     action: 'signin',

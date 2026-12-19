@@ -260,6 +260,7 @@ export function buildJsonLdGraph(): Record<string, unknown> {
           'Mining Tracker — ore guide, rock calculator, and cave routes',
           'Star Map',
           'Smart Cracker',
+          'Command Tent',
           'Flight Profile',
           "Fuzy's Ship Shop",
           'UEX Lookup',

@@ -32,9 +32,9 @@ type DragPayload =
   | { kind: 'friend'; userId: string; fromGroupId: string }
 
 export default function AppFriendsMenu({ disabled = false }: Props) {
-  const { profile, isOfficerOrAbove, canUseFeature } = useAuth()
+  const { profile, canUseFeature } = useAuth()
   const { friends, groups, loading, refresh } = useFriends()
-  const commandTent = isOfficerOrAbove && Boolean(profile?.rsi_handle_verified) && canUseFeature('command_tent')
+  const commandTent = Boolean(profile?.rsi_handle_verified) && canUseFeature('command_tent')
   const { prefs: sharePrefs, saving: shareSaving, save: saveShare } = useCommandTentSharePrefs(commandTent)
   const [open, setOpen] = useState(false)
   const [busy, setBusy] = useState(false)
