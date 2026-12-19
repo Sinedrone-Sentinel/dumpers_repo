@@ -11,6 +11,7 @@ import CustomOrdersRoute from './CustomOrders.index'
 import BazaarRoute from './Bazaar.index'
 import TargetsRoute from './Targets.index'
 import TargetsLiveRoute from './TargetsLive.index'
+import CommandTentRoute from './CommandTent.index'
 import ArchiveRoute from './Archive.index'
 import SupportDashboardRoute from './SupportDashboard.index'
 import GuestLockedRoute from './GuestLocked.index'
@@ -116,6 +117,13 @@ const targetsRoute = createRoute({
   path: '/targets',
   component: TargetsRoute,
   beforeLoad: requireFeature('target_bp_list'),
+})
+
+const commandTentRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/command-tent',
+  component: CommandTentRoute,
+  beforeLoad: requireFeature('command_tent'),
 })
 
 const targetsLiveRoute = createRoute({
@@ -306,7 +314,8 @@ export const routeTree = rootRoute.addChildren([
   commodityLookupRoute,
   shopCartRoute,
   targetsRoute,
-  targetsLiveRoute,
+    targetsLiveRoute,
+    commandTentRoute,
   resourceTrackerRoute,
   smartHaulerRoute,
   customOrdersRoute,

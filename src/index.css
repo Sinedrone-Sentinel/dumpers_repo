@@ -860,6 +860,105 @@
     @apply p-4 space-y-4;
   }
 
+  /* Command Tent HUD monitor: dark screen, glowing corner brackets, signal light. */
+  .site-monitor {
+    --hud: #fb923c;
+    position: relative;
+    border: 1px solid color-mix(in srgb, var(--hud) 28%, transparent);
+    border-radius: 0.25rem;
+    background:
+      linear-gradient(var(--hud), var(--hud)) top left / 16px 2px no-repeat,
+      linear-gradient(var(--hud), var(--hud)) top left / 2px 16px no-repeat,
+      linear-gradient(var(--hud), var(--hud)) top right / 16px 2px no-repeat,
+      linear-gradient(var(--hud), var(--hud)) top right / 2px 16px no-repeat,
+      linear-gradient(var(--hud), var(--hud)) bottom left / 16px 2px no-repeat,
+      linear-gradient(var(--hud), var(--hud)) bottom left / 2px 16px no-repeat,
+      linear-gradient(var(--hud), var(--hud)) bottom right / 16px 2px no-repeat,
+      linear-gradient(var(--hud), var(--hud)) bottom right / 2px 16px no-repeat,
+      linear-gradient(180deg, rgba(10, 16, 30, 0.96), rgba(4, 8, 16, 0.98));
+    box-shadow:
+      0 0 18px color-mix(in srgb, var(--hud) 22%, transparent),
+      inset 0 0 28px rgba(0, 0, 0, 0.55);
+  }
+
+  .site-monitor[data-state='downed'] {
+    --hud: #ef4444;
+  }
+
+  .site-monitor[data-state='offline'] {
+    --hud: #64748b;
+  }
+
+  .site-monitor-header {
+    @apply flex items-center gap-2 px-3 py-2;
+    border-bottom: 1px solid color-mix(in srgb, var(--hud) 22%, transparent);
+    background: linear-gradient(90deg, color-mix(in srgb, var(--hud) 16%, transparent), transparent);
+  }
+
+  .site-monitor-screen {
+    @apply px-3 py-3 space-y-2;
+  }
+
+  .site-monitor-signal {
+    @apply inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-slate-500;
+  }
+
+  .site-monitor-signal[data-state='live'] {
+    @apply bg-emerald-400;
+    box-shadow: 0 0 8px rgba(52, 211, 153, 0.9);
+    animation: site-monitor-pulse 1.8s ease-in-out infinite;
+  }
+
+  .site-monitor-signal[data-state='downed'] {
+    @apply bg-red-500;
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.9);
+  }
+
+  @keyframes site-monitor-pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.45;
+    }
+  }
+
+  /* Command Tent personal stats bar: sits at the bottom of the viewer's own page only. */
+  .site-stats-bar {
+    @apply sticky bottom-0 z-20 mt-6 px-4 py-3;
+    border-top: 1px solid rgba(249, 115, 22, 0.55);
+    background: linear-gradient(180deg, rgba(10, 16, 30, 0.97), rgba(4, 8, 16, 0.99));
+    box-shadow:
+      0 -10px 28px rgba(0, 0, 0, 0.55),
+      0 -1px 14px rgba(249, 115, 22, 0.22);
+  }
+
+  .site-stat-fill {
+    @apply h-full rounded-full transition-all duration-500;
+  }
+
+  .site-stat-fill[data-level='ok'] {
+    @apply bg-emerald-400;
+    box-shadow: 0 0 8px rgba(52, 211, 153, 0.55);
+  }
+
+  .site-stat-fill[data-level='warn'] {
+    @apply bg-amber-400;
+    box-shadow: 0 0 8px rgba(251, 191, 36, 0.6);
+  }
+
+  .site-stat-fill[data-level='crit'] {
+    @apply bg-red-500;
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.7);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-monitor-signal[data-state='live'] {
+      animation: none;
+    }
+  }
+
   .site-nav-link {
     @apply px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors border;
   }

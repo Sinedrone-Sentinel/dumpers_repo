@@ -55,6 +55,7 @@ Full developer map (every route, tab, analytics id, data file, table, RPC, Edge 
 | `/loot-finder` | Loot Finder | Offline + everyone |
 | `/executive-hangar` | Executive Timer | Offline + everyone |
 | `/dumper-apps` | Dumper Apps (BP Dumper, StarOrg-Strings, RSI+, SC Deck) | Offline (StarOrg/RSI+/SC Deck); BP Dumper tab needs approved member |
+| `/command-tent` | Command Tent (live monitor of your own status; officers and super-admins only while testing, needs a verified RSI handle) | Officers + super-admins |
 | `/orders` | My Listings | Approved members |
 | `/bazaar` | The Bazaar | Approved members (offline: open-listing count only) |
 | `/archive` | Info Archive | Offline + members |
@@ -399,6 +400,7 @@ Companion desktop app for blueprint farming — watches Star Citizen `Game.log` 
 | **Webhook** | `log-watcher-webhook` — requires `X-Dumper-Version` (`426` if outdated); migration **174** IP auth-fail `429` + valid-key burst alerts to super-admins (see `SUPABASE_SETUP.md`) |
 | **Updates** | Download new `DumperApps.exe` from GitHub Releases when prompted (no auto-download / self-replace) |
 | **Min game version** | Baked into each dumper build from `src/data/game-build-version.json` after parse |
+| **Command Tent telemetry** | Go exe only, off by default. Set `COMMAND_TENT_TELEMETRY=true` in the dumper `.env`. It reads the game's local telemetry on `127.0.0.1:2942` (the passphrase comes from the game's `attributes.xml` and is never uploaded) and sends the member's status to the `command_tent_upload_telemetry` RPC (migration **231**). The Python scripts and the Store GUI do not send telemetry. Regenerate the Go client with `npm run telemetry-schema` |
 
 **Watch mode** feeds: acquired blueprint sync, Live Mission Tracker, session status bar, and BP Dumper success notifications. `session_ping` runs every 30s while in the PU; idle/not-in-PU pauses those pings (event POSTs still fire).
 

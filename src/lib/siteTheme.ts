@@ -127,3 +127,13 @@ export const siteFeedback = {
   badgeRed: 'site-badge-red',
   badgeSlate: 'site-badge-slate',
 } as const
+
+/** Command Tent HUD */
+export const siteHud = {
+  monitor: 'site-monitor',
+  monitorHeader: 'site-monitor-header',
+  monitorScreen: 'site-monitor-screen',
+  monitorSignal: 'site-monitor-signal',
+  statsBar: 'site-stats-bar',
+  statFill: 'site-stat-fill',
+} as const

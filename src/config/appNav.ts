@@ -132,6 +132,14 @@ export const APP_NAV_ITEMS: AppNavItem[] = [
     featureId: 'star_map',
   },
   {
+    id: 'command-tent',
+    label: 'Command Tent',
+    path: '/command-tent',
+    icon: 'target',
+    featureId: 'command_tent',
+    officerOnly: true,
+  },
+  {
     id: 'archive',
     label: 'Info Archive',
     path: '/archive',
@@ -160,6 +168,7 @@ export const NAV_GROUPS: { id: string; label: string; itemIds: string[] }[] = [
     label: 'Tools',
     itemIds: [
       'star-map',
+      'command-tent',
       'ship-shop',
       'fulfillment',
       'custom-orders',
