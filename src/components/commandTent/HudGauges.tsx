@@ -237,16 +237,25 @@ export function TemperatureGauge({ celsius, level, cold }: { celsius?: number; l
   )
 }
 
-/**
- * CrimeStat as the game shows it: a head in a target. The marker fills from the bottom
- * one fifth per level and turns from orange to red. Level 0 shows the empty outline.
- */
+/** CrimeStat wreath colour, as in game: green 1, yellow 2, orange 3 and 4, red 5. */
+export const CRIMESTAT_COLORS = ['#475569', '#22c55e', '#facc15', '#f97316', '#f97316', '#ef4444'] as const
+
+const WREATH_LEAVES = (() => {
+  const leaves: { x: number; y: number; rotate: number }[] = []
+  // Left branch from the bottom up to the top; the right branch mirrors it.
+  for (let i = 0; i < 7; i += 1) {
+    const deg = 105 + i * 21
+    const rad = (deg * Math.PI) / 180
+    leaves.push({ x: 24 + Math.cos(rad) * 17, y: 25 + Math.sin(rad) * 17, rotate: deg - 30 })
+  }
+  return leaves
+})()
+
+/** CrimeStat as the game shows it: a laurel wreath with the level in bold in the middle. */
 export function CrimeStatGauge({ level, armistice }: { level?: number; armistice?: boolean }) {
-  const id = useId()
   const known = level != null && Number.isFinite(level)
   const cs = known ? Math.max(0, Math.min(5, Math.round(level!))) : 0
-  const color = ['#64748b', '#fb923c', '#f97316', '#ef4444', '#dc2626', '#b91c1c'][cs]
-  const fillTop = 44 - (cs / 5) * 40
+  const color = CRIMESTAT_COLORS[cs]
   const value = !known ? '-' : cs === 0 ? 'Clear' : `CS ${cs}`
   return (
     <SiteTooltip
@@ -268,20 +277,32 @@ export function CrimeStatGauge({ level, armistice }: { level?: number; armistice
               <path d="M10 40L38 8" stroke="#38bdf8" strokeWidth={3} strokeLinecap="round" />
             </svg>
           )}
-          <svg viewBox="0 0 48 48" className="h-12 w-12" aria-hidden>
-            <defs>
-              <clipPath id={`${id}-target`}>
-                <circle cx="24" cy="24" r="18" />
-              </clipPath>
-            </defs>
-            <circle cx="24" cy="24" r="18" fill="#020617" />
+          <svg
+            viewBox="0 0 48 48"
+            className="h-12 w-12"
+            style={cs > 0 ? { filter: `drop-shadow(0 0 4px ${color}88)` } : undefined}
+            aria-hidden
+          >
+            <path d="M19.6 41.4A17 17 0 0 1 13.3 11.8M28.4 41.4A17 17 0 0 0 34.7 11.8" fill="none" stroke={color} strokeWidth={1.4} strokeLinecap="round" />
+            <path d="M19 44l6-4M29 44l-6-4" stroke={color} strokeWidth={1.6} strokeLinecap="round" />
+            {WREATH_LEAVES.map((leaf, i) => (
+              <g key={i}>
+                <ellipse cx={leaf.x} cy={leaf.y} rx={2.1} ry={4.4} fill={color} transform={`rotate(${leaf.rotate} ${leaf.x} ${leaf.y})`} />
+                <ellipse
+                  cx={48 - leaf.x}
+                  cy={leaf.y}
+                  rx={2.1}
+                  ry={4.4}
+                  fill={color}
+                  transform={`rotate(${-leaf.rotate} ${48 - leaf.x} ${leaf.y})`}
+                />
+              </g>
+            ))}
             {cs > 0 && (
-              <rect x="0" y={fillTop} width="48" height={48 - fillTop} fill={color} opacity={0.4} clipPath={`url(#${id}-target)`} />
+              <text x="24" y="31" textAnchor="middle" fontSize="19" fontWeight="900" fill={color}>
+                {cs}
+              </text>
             )}
-            <circle cx="24" cy="24" r="18" fill="none" stroke={color} strokeWidth={2.2} />
-            <path d="M24 2v8M24 38v8M2 24h8M38 24h8" stroke={color} strokeWidth={2.2} strokeLinecap="round" />
-            <circle cx="24" cy="20" r="5" fill={cs > 0 ? color : '#475569'} />
-            <path d="M14 36c1.5-6 5.5-9 10-9s8.5 3 10 9" fill={cs > 0 ? color : '#475569'} clipPath={`url(#${id}-target)`} />
           </svg>
         </div>
         <figcaption className="text-center leading-tight">
