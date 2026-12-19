@@ -324,6 +324,7 @@ export const ANALYTICS_SUB_TOOL_LABELS: Record<string, string> = {
   bp_dumper: 'BP Dumper',
   starorg_strings: 'StarOrg Codex',
   rsi_plus: 'RSI+',
+  sc_deck: 'SC Deck',
   welcome: 'Overview',
   components: 'Components',
   ordnance: 'Ordnance',

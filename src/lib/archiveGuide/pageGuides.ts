@@ -536,11 +536,11 @@ export const PAGE_GUIDES: ArchivePageGuide[] = [
     id: 'bp-dumper',
     title: 'Dumper Apps',
     description:
-      'Companion apps — BP Dumper, StarOrg-Strings, and RSI+ — with downloads and setup. StarOrg and RSI+ work in Offline Mode; BP Dumper needs a signed-in approved member.',
+      'Companion apps — BP Dumper, StarOrg-Strings, RSI+, and SC Deck — with downloads and setup. StarOrg, RSI+, and SC Deck work in Offline Mode; BP Dumper needs a signed-in approved member.',
     details: [
       'Open **Dumper Apps** from Tools in the sidebar, the header **Dumper Apps** button (Offline Mode), Mission Tracker / Live Tracker, or the avatar menu (signed-in members)',
-      'Left tabs separate each product: **BP Dumper**, **StarOrg-Strings**, and **RSI+**',
-      '**Offline Mode:** StarOrg-Strings and RSI+ tabs are open without signing in; the BP Dumper tab shows a sign-in prompt until you have an approved member account',
+      'Left tabs separate each product: **BP Dumper**, **StarOrg-Strings**, **RSI+**, and **SC Deck**',
+      '**Offline Mode:** StarOrg-Strings, RSI+, and SC Deck tabs are open without signing in; the BP Dumper tab shows a sign-in prompt until you have an approved member account',
       '**BP Dumper** — desktop app that reads your local Star Citizen Game.log (not CIG servers) to sync blueprint unlocks and power Live Mission Tracker',
       '**Windows (recommended):** download **DumperApps.exe**. It auto-detects LIVE (or you paste a path), then you paste your API key. This build is **unsigned**; Windows Defender / SmartScreen often block it (false positive)',
       'Published Windows builds only go live after the VirusTotal CI gate — named malware-family hits block publish; common generic/ML heuristic labels are ignored (you may still see them on the VirusTotal report)',
@@ -561,6 +561,7 @@ export const PAGE_GUIDES: ArchivePageGuide[] = [
       'Successful imports appear under BP Dumper — Success in the notification bell',
       '**StarOrg Codex** — on Windows, install from the Microsoft Store (recommended; updates come from the Store). Other builds (Windows installer, MSI, zip, Linux AppImage, deb, rpm, and CLI) load from the latest GitHub release',
       '**RSI+** — Chrome Web Store install for the StarOrg RSI site companion (Spectrum, hangar, store, CCU tools)',
+      '**SC Deck** — Bob SC Deck, a fan-made Android app that turns a phone or tablet into cockpit MFD touch panels (flight, power, quantum, mining, status) with soft-keys that press game actions. Install the APK on Android 8+, try **DEMO** with no PC, then install the Windows PC bridge, turn on Game Telemetry in game (Options > Comms, FOIP, VR & Head Tracking, Local Services Access on **Local Only**), and pair with the 6-digit code',
     ],
     relatesTo: ['Blueprints', 'Mission Tracker', 'Live Mission Tracker', 'Mining Tracker', 'Notifications', 'Settings'],
   },

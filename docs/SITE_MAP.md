@@ -93,7 +93,7 @@ Routes are registered in `src/routes/root.tsx`. `tool_id` comes from `pathToTool
 | `/bazaar` | `Bazaar.index.tsx` | `fulfillment` | `fulfillment` (Sell to Buyers), `store` (Buy from Sellers) | The Bazaar |
 | `/archive` | `Archive.index.tsx` | `archive` | `welcome`, `components`, `ordnance`, `factions`, `lore`, `general` | Information Archive |
 | `/star-map`, `/star-map/$systemId` | `StarMap.index.tsx`, `StarMap.system.tsx` | `star_map` | `overview`, `stanton`, `pyro`, `nyx` | |
-| `/dumper-apps` | `DumperApps.index.tsx` | `dumper_apps` | `bp_dumper`, `starorg_strings`, `rsi_plus` | Recommended Windows download is `DumperApps.exe` (`BP_DUMPER_VERSION`) |
+| `/dumper-apps` | `DumperApps.index.tsx` | `dumper_apps` | `bp_dumper`, `starorg_strings`, `rsi_plus`, `sc_deck` | Recommended Windows download is `DumperApps.exe` (`BP_DUMPER_VERSION`). SC Deck links its APK and PC bridge to scdeck.nerdswork.net (`SC_DECK_*` in `src/config/dumperApps.ts`); its screenshots are copied into `public/dumper-apps/sc-deck/` |
 | `/flight-profile` | `FlightProfile.index.tsx` | `flight_profile` | | |
 | `/partnership` | `Partnership.index.tsx` | `partnership` | `apply`, `applications`, `manage`, `officer_pending`, `status` | Request Services partners |
 | `/contribute` | `Contribute.index.tsx` | `contribute` | `apply`, `status` and related | |

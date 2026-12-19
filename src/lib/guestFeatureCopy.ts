@@ -53,7 +53,7 @@ export const GUEST_LOCKED_FEATURE_COPY: Partial<Record<FeatureId, GuestFeatureCo
   dumper_apps: {
     title: 'BP Dumper',
     description:
-      'BP Dumper syncs blueprint unlocks from your Game.log and powers Live Mission Tracker. StarOrg-Strings and RSI+ stay available on the other Dumper Apps tabs without signing in.',
+      'BP Dumper syncs blueprint unlocks from your Game.log and powers Live Mission Tracker. StarOrg-Strings, RSI+, and SC Deck stay available on the other Dumper Apps tabs without signing in.',
     details: [
       'Windows exe (recommended) or Python scripts — pick one path',
       'Personal API key from this site after your free member account is approved',
