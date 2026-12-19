@@ -301,6 +301,7 @@ export const ANALYTICS_SUB_TOOL_LABELS: Record<string, string> = {
   live_tracker: 'Live Tracker',
   monitors: 'Monitors',
   team: 'Team',
+  planning: 'Planning',
   my_resources: 'My Resources',
   friends_resources: 'Friends Resources',
   can_craft: 'Can Craft',

@@ -101,7 +101,12 @@ export function getNotificationActionLink(
   }
 
   // The invite uses Accept/Decline buttons in NotificationBody.
-  if (type === 'command_tent_joined' || type === 'command_tent_promoted' || type === 'command_tent_relieved') {
+  if (
+    type === 'command_tent_joined' ||
+    type === 'command_tent_promoted' ||
+    type === 'command_tent_relieved' ||
+    type === 'command_tent_order'
+  ) {
     return { to: '/command-tent', label: 'Open Command Tent' }
   }
   if (type === 'command_tent_invite' || type === 'command_tent_removed') {
