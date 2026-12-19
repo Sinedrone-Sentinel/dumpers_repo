@@ -12,7 +12,7 @@ import {
   type BlueprintRewardMission,
   type ContractMissionBrowseEntry,
 } from '../lib/blueprintMissionRewards'
-import { formatStandingRange } from '../lib/missionAcquisition'
+import { formatStandingGate, formatStandingRange } from '../lib/missionAcquisition'
 import { enemiesForContract } from '../lib/missionEnemies'
 import { collectRewardSplitKinds } from '../lib/missionSplits'
 import {
@@ -1287,11 +1287,7 @@ export default function BrowseMissionsView({
                       isAcquired={bp.isAcquired}
                       isTracked={bp.isTracked}
                       dropChance={bp.dropChance}
-                      standingLabel={
-                        selectedMission.minStanding
-                          ? `${selectedMission.minStanding.name} (${selectedMission.minStanding.minReputation.toLocaleString()} rep)`
-                          : null
-                      }
+                      standingLabel={formatStandingGate(selectedMission.minStanding)}
                     />
                   </div>
                   {!bp.isAcquired && bp.fullBlueprint && (

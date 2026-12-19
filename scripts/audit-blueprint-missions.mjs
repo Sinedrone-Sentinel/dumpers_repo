@@ -8,6 +8,7 @@ import { readFileSync } from 'fs'
 import { dirname, join } from 'path'
 import { fileURLToPath } from 'url'
 
+import { auditContractStandings } from './lib/contractStandingAudit.mjs'
 import { HATHOR_PAF_OLP_MARKERS } from './lib/hathorPafSites.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -164,11 +165,19 @@ if (localityCoverage < 0.5) {
   )
 }
 
+const standingAudit = auditContractStandings(join(root, 'extracted-data'), contracts)
+if (standingAudit) issues.push(...standingAudit.issues)
+
 console.log('Blueprint mission audit')
 console.log('=======================')
 console.log(`Contracts with blueprint pools: ${contracts.filter(contractHasBlueprints).length}`)
 console.log(`Browse-eligible: ${contracts.filter(isBrowseEligible).length}`)
 console.log(`Unknown system (with blueprint pools): ${contracts.filter((c) => contractHasBlueprints(c) && c.system === 'Unknown').length}`)
+console.log(
+  standingAudit
+    ? `Rank gates checked against game files: ${standingAudit.checked} (${standingAudit.issues.length} wrong)`
+    : 'Rank gates: extracted-data/ not present, skipped'
+)
 console.log('')
 console.log('Per-faction summary:')
 for (const [faction, stats] of Object.entries(factionSummary).sort((a, b) => a[0].localeCompare(b[0]))) {

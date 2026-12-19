@@ -3,6 +3,8 @@
  * Contracts may gate on FactionReputationScope (pyro ranks), Security, Hired Muscle, etc.
  */
 
+import { standingFileKey } from './reputationTopRanks.mjs'
+
 const STANDING_PATH_CATEGORY_TO_SCOPE = {
   faction_reputation_pyro: 'FactionReputationScope',
   security: 'ReputationScope_Security',
@@ -221,7 +223,11 @@ export function resolveContractStandingRequirement(
   return null
 }
 
-export function enrichContractStandingFields(contract, reputationSystem, localization) {
+/**
+ * @param {Set<string>} [topRankKeys] from loadTopRankStandingKeys — a maxStanding on one of
+ *   these never closes the contract, so it is flagged topRank and shown as no upper limit.
+ */
+export function enrichContractStandingFields(contract, reputationSystem, localization, topRankKeys) {
   const minStandingPath = contract.__minStandingPath ?? contract.minStanding
   const maxStandingPath = contract.__maxStandingPath ?? contract.maxStanding
   const scopePath = contract.__repScopePath ?? null
@@ -254,9 +260,14 @@ export function enrichContractStandingFields(contract, reputationSystem, localiz
     },
   )
 
+  const maxIsTopRank =
+    aligned.maxStanding != null &&
+    typeof maxStandingPath === 'string' &&
+    topRankKeys?.has(standingFileKey(maxStandingPath)) === true
+
   return {
     minStanding: aligned.minStanding,
-    maxStanding: aligned.maxStanding,
+    maxStanding: maxIsTopRank ? { ...aligned.maxStanding, topRank: true } : aligned.maxStanding,
     repScopeKey: aligned.repScopeKey ?? repScopeKey,
     repCareerLabel: aligned.repCareerLabel,
   }

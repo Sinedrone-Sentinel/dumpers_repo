@@ -46,6 +46,7 @@ const modules = [
   'src/lib/localGuestCache.ts',
   'src/lib/bpWishlistDemand.ts',
   'src/lib/missionDisplay.ts',
+  'src/lib/missionAcquisition.ts',
   'src/lib/notepadText.ts',
   'src/lib/miningLoadoutStats.ts',
   'src/lib/shipShopMath.ts',
@@ -2369,6 +2370,43 @@ check(
 check(
   !parsedMissions.contracts.some((c) => /^(Cb Mg|Mg S) Bounty Hunters Guild Bounty/.test(c.displayTitle || '')),
   'BHG board bounties no longer show humanized debug names',
+)
+
+const hockrowRecover = parsedMissions.contracts.find((c) => c.debugName === 'CB_MG_R_Hockrow_Recover_Multi_M')
+check(
+  hockrowRecover?.minStanding?.minReputation === 0 && hockrowRecover?.maxStanding?.topRank === true,
+  'contract rep: Hockrow recover opens at Applicant and never closes (max is the top rank)',
+)
+const foxwellDefendM = parsedMissions.contracts.find((c) => c.debugName === 'FoxwellEnforcement_Stanton_DefendShipNamed_M')
+check(
+  foxwellDefendM?.maxStanding?.minReputation === 4800 && !foxwellDefendM?.maxStanding?.topRank,
+  'contract rep: a real upper cap below the top rank is not flagged topRank',
+)
+check(
+  parsedMissions.contracts.filter((c) => c.maxStanding?.topRank).length > 500,
+  'contract rep: most blueprint contracts carry the top-rank flag on their max standing',
+)
+const missionAcquisition = await import(pathToFileURL(path.join(outDir, 'missionAcquisition.mjs')).href)
+const applicant = { name: 'Applicant', minReputation: 0 }
+check(
+  missionAcquisition.formatStandingRange(applicant, { name: 'Elite Contractor', minReputation: 21150, topRank: true }) ===
+    'Applicant (0 rep)',
+  'contract rep: a top-rank max shows only the rank the contract needs',
+)
+check(
+  missionAcquisition.formatStandingRange(applicant, applicant) === 'Applicant (0 rep) only',
+  'contract rep: a min equal to max shows that rank only',
+)
+check(
+  missionAcquisition.formatStandingRange(
+    { name: 'Jr. Contractor', minReputation: 350 },
+    { name: 'Contractor', minReputation: 4800 },
+  ) === 'Jr. Contractor (350 rep) · offered up to Contractor',
+  'contract rep: a real upper cap reads as the last rank that still sees the contract',
+)
+check(
+  missionAcquisition.formatStandingGate(applicant) === 'Applicant (0 rep)',
+  'contract rep: each pool blueprint shows the same gate the contract header starts with',
 )
 
 const notepadText = await import(pathToFileURL(path.join(outDir, 'notepadText.mjs')).href)

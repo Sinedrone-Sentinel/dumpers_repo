@@ -120,9 +120,7 @@ function listMissions(bp) {
         standingParts.push(`${m.standingName}${minRep}`)
       }
       if (m.maxStandingName && m.maxStandingName !== m.standingName) {
-        const maxRep =
-          m.maxReputation != null ? ` (${Number(m.maxReputation).toLocaleString()})` : ''
-        standingParts.push(`${m.maxStandingName}${maxRep}`)
+        standingParts.push(`offered up to ${m.maxStandingName}`)
       }
       const loc =
         m.system || m.region
@@ -136,7 +134,7 @@ function listMissions(bp) {
       return {
         title: String(m.mission).trim(),
         dropText: formatPct(m.chance),
-        standingText: standingParts.join(' – '),
+        standingText: standingParts.join(' · '),
         repText: rep,
         metaText: meta,
       }
