@@ -5,7 +5,10 @@ import { ConfirmModal, InviteModal, ManageMemberModal, NameModal, RelinquishModa
 import type { CommandTentFrame, SignalState } from '../../lib/commandTent'
 import {
   canEditPlatoon,
+  canLeadSquad,
   canRenameSquad,
+  canStepDownFromSquad,
+  holdsLowerPost,
   postLabel,
   postOf,
   relinquishCandidates,
@@ -38,6 +41,7 @@ type Modal =
   | { kind: 'manage'; member: TeamMember }
   | { kind: 'relinquish' }
   | { kind: 'disband' }
+  | { kind: 'step-down' }
   | { kind: 'leave' }
   | { kind: 'add-platoon' }
   | { kind: 'edit-platoon'; platoon: TeamPlatoon }
@@ -59,11 +63,23 @@ function UnitHeader({ title, kind, children }: { title: string; kind: string; ch
 /** A Command Tent team: Command, then each platoon with its squads. */
 export default function TeamView({ team, maxMembers, viewerId, panelFor, friends, selfFooter, onChanged }: TeamViewProps) {
   const [modal, setModal] = useState<Modal | null>(null)
+  const [busy, setBusy] = useState(false)
+  const [actionError, setActionError] = useState<string | null>(null)
   const close = () => setModal(null)
+
+  const runAction = async (fn: () => Promise<{ error?: string }>) => {
+    setBusy(true)
+    setActionError(null)
+    const result = await fn()
+    setBusy(false)
+    if (result.error) setActionError(result.error)
+    else onChanged()
+  }
   const isCommander = team.commanderId === viewerId
   const commander = team.members.find((m) => m.userId === team.commanderId)
   const candidates = relinquishCandidates(team, viewerId)
-  const holdsPost = candidates.length > 0 || isCommander
+  const lowerPost = holdsLowerPost(team, viewerId)
+  const holdsPost = isCommander || lowerPost
 
   const panel = (member: TeamMember) => {
     const data = panelFor(member.userId)
@@ -94,6 +110,7 @@ export default function TeamView({ team, maxMembers, viewerId, panelFor, friends
 
   return (
     <div className="flex flex-1 flex-col gap-4 p-4">
+      {actionError && <div className="site-banner-error">{actionError}</div>}
       <div className="site-section">
         <div className="site-section-header flex flex-wrap items-center gap-2">
           <h2 className="text-base font-semibold text-white">{commander?.handle ?? 'Command Tent'}'s Command Tent</h2>
@@ -112,11 +129,15 @@ export default function TeamView({ team, maxMembers, viewerId, panelFor, friends
               </>
             )}
             {holdsPost && (
-              <SiteTooltip side="top" content="Give your post to someone in the team.">
+              <SiteTooltip side="top" content={isCommander ? 'Give command to someone in the team.' : 'Hand your post to a teammate, or step down.'}>
                 <button
                   type="button"
                   className="site-btn-secondary px-3 py-1.5 text-xs"
-                  onClick={() => setModal(candidates.length > 0 ? { kind: 'relinquish' } : { kind: 'disband' })}
+                  onClick={() =>
+                    setModal(
+                      candidates.length > 0 ? { kind: 'relinquish' } : isCommander ? { kind: 'disband' } : { kind: 'step-down' }
+                    )
+                  }
                 >
                   Relinquish
                 </button>
@@ -175,6 +196,37 @@ export default function TeamView({ team, maxMembers, viewerId, panelFor, friends
                 return (
                   <div key={squad.id} className="space-y-2 border-l-2 border-slate-700 pl-3">
                     <UnitHeader title={squad.name} kind="Squad">
+                      {canLeadSquad(team, viewerId, squad) && (
+                        <SiteTooltip
+                          side="top"
+                          content={
+                            squadLeader
+                              ? `You lead this squad and keep your post. ${squadLeader.handle} stays in the squad as a member.`
+                              : 'You lead this squad and keep your post.'
+                          }
+                        >
+                          <button
+                            type="button"
+                            className="site-btn-secondary px-2.5 py-1 text-xs"
+                            disabled={busy}
+                            onClick={() => void runAction(() => teamActions.leadSquad(squad.id))}
+                          >
+                            Lead this squad
+                          </button>
+                        </SiteTooltip>
+                      )}
+                      {canStepDownFromSquad(team, viewerId, squad) && (
+                        <SiteTooltip side="top" content="Stop leading this squad. You keep your main post.">
+                          <button
+                            type="button"
+                            className="site-btn-ghost px-2.5 py-1 text-xs"
+                            disabled={busy}
+                            onClick={() => void runAction(() => teamActions.leadSquad(null))}
+                          >
+                            Step down
+                          </button>
+                        </SiteTooltip>
+                      )}
                       {canRenameSquad(team, viewerId, squad) && (
                         <button type="button" className="site-btn-ghost px-2.5 py-1 text-xs" onClick={() => setModal({ kind: 'edit-squad', squad })}>
                           Rename
@@ -207,7 +259,18 @@ export default function TeamView({ team, maxMembers, viewerId, panelFor, friends
         <ManageMemberModal team={team} viewerId={viewerId} member={modal.member} onChanged={onChanged} onClose={close} />
       )}
       {modal?.kind === 'relinquish' && (
-        <RelinquishModal team={team} candidates={candidates} onChanged={onChanged} onClose={close} />
+        <RelinquishModal
+          team={team}
+          candidates={candidates}
+          onStepDown={lowerPost ? teamActions.stepDown : undefined}
+          onChanged={onChanged}
+          onClose={close}
+        />
+      )}
+      {modal?.kind === 'step-down' && (
+        <ConfirmModal title="Step down?" confirmLabel="Step down" onConfirm={teamActions.stepDown} onDone={onChanged} onClose={close}>
+          <p>You give up your post and stay in your unit, unassigned. The Commander can name a new leader.</p>
+        </ConfirmModal>
       )}
       {modal?.kind === 'disband' && (
         <ConfirmModal

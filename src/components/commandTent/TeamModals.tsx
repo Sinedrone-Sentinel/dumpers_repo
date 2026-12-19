@@ -258,13 +258,20 @@ export function ManageMemberModal({ team, viewerId, member, onChanged, onClose }
 interface RelinquishModalProps {
   team: CommandTentTeam
   candidates: TeamMember[]
+  /** Platoon and squad leaders can also give the post up without handing it over. */
+  onStepDown?: () => Promise<{ error?: string }>
   onChanged: () => void
   onClose: () => void
 }
 
-export function RelinquishModal({ team, candidates, onChanged, onClose }: RelinquishModalProps) {
+export function RelinquishModal({ team, candidates, onStepDown, onChanged, onClose }: RelinquishModalProps) {
   const { busy, error, run } = useRun()
   const [to, setTo] = useState(candidates[0]?.userId ?? '')
+  const finish = (ok: boolean) => {
+    if (!ok) return
+    onChanged()
+    onClose()
+  }
 
   return (
     <AppModal
@@ -272,23 +279,29 @@ export function RelinquishModal({ team, candidates, onChanged, onClose }: Relinq
       onClose={onClose}
       size="sm"
       footer={
-        <>
+        <div className="flex w-full flex-wrap items-center gap-2">
+          {onStepDown && (
+            <SiteTooltip side="top" content="Give up your post without handing it to anyone. You stay in your unit, unassigned.">
+              <button
+                type="button"
+                className="site-btn-ghost mr-auto px-3 py-2 text-sm"
+                disabled={busy}
+                onClick={() => void run(onStepDown).then(finish)}
+              >
+                Step down
+              </button>
+            </SiteTooltip>
+          )}
           <CloseButton onClose={onClose} label="Cancel" />
           <button
             type="button"
             className="site-btn-primary px-4 py-2"
             disabled={busy || !to}
-            onClick={() =>
-              void run(() => teamActions.relinquish(to)).then((ok) => {
-                if (!ok) return
-                onChanged()
-                onClose()
-              })
-            }
+            onClick={() => void run(() => teamActions.relinquish(to)).then(finish)}
           >
             Hand over
           </button>
-        </>
+        </div>
       }
     >
       <div className="space-y-2">
