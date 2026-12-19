@@ -2332,6 +2332,18 @@ check(
   !parsedMissions.contracts.some((c) => String(c.displayTitle || '').includes('~mission')),
   'parsed missions: no displayTitle keeps a raw ~mission token',
 )
+const guildHallBp = parsedMissions.contracts.filter((c) => c.guildHall === true)
+check(guildHallBp.length === 35, 'guild hall: 35 blueprint career-board contracts are marked')
+check(
+  guildHallBp.every((c) => (c.blueprintPools || []).length > 0),
+  'guild hall: marked contracts all drop blueprints',
+)
+check(
+  !parsedMissions.contracts.some(
+    (c) => c.debugName === 'ITG_S_FTL_Courier_Nyx_LocalSupplies_1Box' && c.guildHall,
+  ),
+  'guild hall: the mobiGlas FTL supply run is not marked Guild Hall',
+)
 
 const notepadText = await import(pathToFileURL(path.join(outDir, 'notepadText.mjs')).href)
 check(notepadText.NOTEPAD_MAX_CHARS === 2000, 'notepad: 2000 character limit')

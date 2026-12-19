@@ -51,6 +51,7 @@ function MissionMetaLine({
     | 'frequency'
     | 'rewardSplit'
     | 'notForRelease'
+    | 'guildHall'
   >
 }) {
   return (
@@ -77,6 +78,7 @@ function MissionMetaLine({
       frequency={mission.frequency}
       rewardSplit={mission.rewardSplit}
       notForRelease={mission.notForRelease}
+      guildHall={mission.guildHall}
     />
   )
 }

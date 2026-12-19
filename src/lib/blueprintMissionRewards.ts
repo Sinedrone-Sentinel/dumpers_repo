@@ -89,6 +89,8 @@ export interface BlueprintRewardMission {
   rewardSplit?: RewardSplit | null
   /** CIG notForRelease flag — listed with an NFR tag when true. */
   notForRelease?: boolean
+  /** Offered only on a Guild Hall terminal on Nyx I. */
+  guildHall?: boolean
 }
 
 type MissionPoolBlueprint = {
@@ -130,6 +132,7 @@ type ContractEntry = {
   locality?: MissionLocality | null
   frequency?: MissionFrequency | null
   notForRelease?: boolean
+  guildHall?: boolean
 }
 
 const missionBlueprints = blueprintMissionData.missionBlueprints as Record<string, MissionPoolBlueprint[]>
@@ -205,6 +208,7 @@ function buildBlueprintRewardIndex(): Map<string, BlueprintRewardMission[]> {
           frequency: contract.frequency ?? null,
           rewardSplit: rewardSplitForContract(contract.id),
           notForRelease: contract.notForRelease === true,
+          guildHall: contract.guildHall === true,
           minReputation: contract.minStanding?.minReputation ?? null,
           maxReputation: contract.maxStanding?.minReputation ?? null,
           standingName: contract.minStanding?.name ?? null,
@@ -559,6 +563,7 @@ export interface ContractMissionBrowseEntry {
   frequency: MissionFrequency | null
   rewardSplit?: RewardSplit | null
   notForRelease?: boolean
+  guildHall?: boolean
   poolKeys: string[]
   /** Lowest pool roll chance when any attached pool is < 100%. */
   minPoolChance: number
@@ -641,6 +646,7 @@ function buildContractBrowseCatalog(): ContractMissionBrowseEntry[] {
       frequency: contract.frequency ?? null,
       rewardSplit: rewardSplitForContract(contract.id),
       notForRelease: contract.notForRelease === true,
+      guildHall: contract.guildHall === true,
       poolKeys,
       minPoolChance,
       hasPartialPoolRoll: minPoolChance < 1,
