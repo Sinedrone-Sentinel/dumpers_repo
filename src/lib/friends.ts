@@ -241,6 +241,31 @@ export async function getFriendPersonalInventory(
   return { inventory: row.inventory ?? [] }
 }
 
+export type FriendGroupSection<T> = { id: string; label: string; people: T[] }
+
+/**
+ * Splits people into the viewer's friend groups, in the viewer's group order. Empty groups are
+ * dropped; anyone not found in the friends list lands in the default group.
+ */
+export function sectionByFriendGroup<T extends { userId: string }>(
+  people: T[],
+  friends: FriendListEntry[],
+  groups: FriendGroup[],
+): FriendGroupSection<T>[] {
+  const groupOf = new Map(friends.map((f) => [f.userId, f.groupId]))
+  const ordered = [...groups].sort((a, b) => a.sortOrder - b.sortOrder)
+  const fallback = ordered.find((g) => g.isDefault)?.id ?? ordered[0]?.id ?? ''
+  const known = new Set(ordered.map((g) => g.id))
+  const sections = ordered.map((g) => ({ id: g.id, label: g.label, people: [] as T[] }))
+  if (!known.has(fallback)) sections.push({ id: fallback, label: 'Friends', people: [] })
+  for (const person of people) {
+    const id = groupOf.get(person.userId)
+    const target = sections.find((s) => s.id === (id && known.has(id) ? id : fallback))
+    target?.people.push(person)
+  }
+  return sections.filter((s) => s.people.length > 0)
+}
+
 export function friendLabel(profile: FriendProfile): string {
   if (profile.rsiHandle) return profile.rsiHandle
   return profile.displayName || 'Member'

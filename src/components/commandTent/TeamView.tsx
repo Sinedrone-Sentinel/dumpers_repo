@@ -1,7 +1,8 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import SiteTooltip from '../SiteTooltip'
 import CommandTentPanel from './CommandTentPanel'
-import { ConfirmModal, InviteModal, ManageMemberModal, NameModal, RelinquishModal } from './TeamModals'
+import { ConfirmModal, InviteModal, ManageMemberModal, NameModal, RelinquishModal, type InviteFriend } from './TeamModals'
+import type { FriendGroupSection } from '../../lib/friends'
 import type { CommandTentFrame, SignalState } from '../../lib/commandTent'
 import { siteHud } from '../../lib/siteTheme'
 import {
@@ -42,7 +43,7 @@ interface TeamViewProps {
   viewerId: string
   /** Live frames for the people the viewer may see; everyone else shows no signal. */
   panelFor: (userId: string) => PanelData
-  friends: { userId: string; handle: string }[]
+  friendSections: FriendGroupSection<InviteFriend>[]
   selfFooter: ReactNode
   onChanged: () => void
 }
@@ -92,7 +93,7 @@ function cardOpens(card: CommandCard): { level: 'platoon' | 'squad'; id: string 
 }
 
 /** The Command view: you, your superior and peers, then the leaders you open, one level at a time. */
-export default function TeamView({ team, maxMembers, viewerId, panelFor, friends, selfFooter, onChanged }: TeamViewProps) {
+export default function TeamView({ team, maxMembers, viewerId, panelFor, friendSections, selfFooter, onChanged }: TeamViewProps) {
   const [modal, setModal] = useState<Modal | null>(null)
   const [busy, setBusy] = useState(false)
   const [actionError, setActionError] = useState<string | null>(null)
@@ -446,7 +447,7 @@ export default function TeamView({ team, maxMembers, viewerId, panelFor, friends
       ))}
 
       {modal?.kind === 'invite' && (
-        <InviteModal team={team} maxMembers={maxMembers} friends={friends} onChanged={onChanged} onClose={close} />
+        <InviteModal team={team} maxMembers={maxMembers} friendSections={friendSections} onChanged={onChanged} onClose={close} />
       )}
       {modal?.kind === 'manage' && (
         <ManageMemberModal team={team} viewerId={viewerId} member={modal.member} onChanged={onChanged} onClose={close} />

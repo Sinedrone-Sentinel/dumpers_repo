@@ -9,6 +9,7 @@ import {
   type CommandTentTeam,
   type TeamMember,
 } from '../../lib/commandTentTeam'
+import type { FriendGroupSection } from '../../lib/friends'
 
 type Run = (fn: () => Promise<{ error?: string }>) => Promise<boolean>
 
@@ -38,27 +39,58 @@ function CloseButton({ onClose, label = 'Close' }: { onClose: () => void; label?
   )
 }
 
+export type InviteFriend = { userId: string; handle: string }
+
 interface InviteModalProps {
   team: CommandTentTeam
   maxMembers: number
-  friends: { userId: string; handle: string }[]
+  friendSections: FriendGroupSection<InviteFriend>[]
   onChanged: () => void
   onClose: () => void
 }
 
-export function InviteModal({ team, maxMembers, friends, onChanged, onClose }: InviteModalProps) {
+export function InviteModal({ team, maxMembers, friendSections, onChanged, onClose }: InviteModalProps) {
   const { busy, error, run } = useRun()
   const [handle, setHandle] = useState('')
+  const [groupResult, setGroupResult] = useState<string | null>(null)
   const inTeam = new Set(team.members.map((m) => m.userId))
   const invited = new Set(team.invites.map((i) => i.inviteeId))
-  const choices = friends.filter((f) => !inTeam.has(f.userId))
+  const sections = friendSections
+    .map((s) => ({ ...s, people: s.people.filter((f) => !inTeam.has(f.userId)) }))
+    .filter((s) => s.people.length > 0)
   const full = team.members.length >= maxMembers
 
   const invite = async (target: { userId?: string; rsiHandle?: string }) => {
+    setGroupResult(null)
     if (await run(() => teamActions.invite(target))) {
       setHandle('')
       onChanged()
     }
+  }
+
+  // Anyone already in this team or already invited is skipped. One refusal does not stop the rest.
+  const inviteGroup = async (people: InviteFriend[]) => {
+    const pending = people.filter((f) => !inTeam.has(f.userId) && !invited.has(f.userId))
+    let sent = 0
+    const refused: string[] = []
+    setGroupResult(null)
+    await run(async () => {
+      for (const f of pending) {
+        const result = await teamActions.invite({ userId: f.userId })
+        if (!result.error) {
+          sent += 1
+        } else if (/full/i.test(result.error)) {
+          return { error: `Invited ${sent}. Your team is full.` }
+        } else {
+          refused.push(result.error)
+        }
+      }
+      return {}
+    })
+    if (sent > 0 || refused.length > 0) {
+      setGroupResult([`Invited ${sent}.`, ...refused].join(' '))
+    }
+    onChanged()
   }
 
   return (
@@ -92,30 +124,49 @@ export function InviteModal({ team, maxMembers, friends, onChanged, onClose }: I
           </button>
         </form>
 
-        {choices.length > 0 && (
-          <div>
-            <div className="site-label mb-1.5">Friends</div>
-            <ul className="space-y-1.5">
-              {choices.map((f) => (
-                <li key={f.userId} className="flex items-center justify-between gap-2">
-                  <span className="truncate text-sm text-white">{f.handle}</span>
-                  {invited.has(f.userId) ? (
-                    <span className="text-xs text-slate-400">Invited</span>
-                  ) : (
+        {sections.map((section) => {
+          const open = section.people.filter((f) => !invited.has(f.userId))
+          return (
+            <div key={section.id}>
+              <div className="mb-1.5 flex items-center justify-between gap-2">
+                <div className="site-label">{section.label}</div>
+                {open.length > 1 && (
+                  <SiteTooltip side="top" content="Invites everyone in this group who is not already in your team or invited.">
                     <button
                       type="button"
-                      className="site-btn-secondary px-2.5 py-1 text-xs"
+                      className="site-btn-accent px-2.5 py-1 text-xs"
                       disabled={busy || full}
-                      onClick={() => void invite({ userId: f.userId })}
+                      onClick={() => void inviteGroup(section.people)}
                     >
-                      Invite
+                      Invite group ({open.length})
                     </button>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+                  </SiteTooltip>
+                )}
+              </div>
+              <ul className="space-y-1.5">
+                {section.people.map((f) => (
+                  <li key={f.userId} className="flex items-center justify-between gap-2">
+                    <span className="truncate text-sm text-white">{f.handle}</span>
+                    {invited.has(f.userId) ? (
+                      <span className="text-xs text-slate-400">Invited</span>
+                    ) : (
+                      <button
+                        type="button"
+                        className="site-btn-secondary px-2.5 py-1 text-xs"
+                        disabled={busy || full}
+                        onClick={() => void invite({ userId: f.userId })}
+                      >
+                        Invite
+                      </button>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        })}
+
+        {groupResult && <p className="site-hint">{groupResult}</p>}
 
         {team.invites.length > 0 && (
           <div>
