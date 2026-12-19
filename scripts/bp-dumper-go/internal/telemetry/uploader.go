@@ -27,6 +27,7 @@ const (
 	settingsPoll    = 15 * time.Second
 	reconnectDelay  = 5 * time.Second
 	notAllowedDelay = 5 * time.Minute
+	quietNotAllowed = 30 * time.Minute
 	httpTimeout     = 10 * time.Second
 	uploadRPCPath   = "/rest/v1/rpc/command_tent_upload_telemetry"
 	clearRPCPath    = "/rest/v1/rpc/command_tent_clear_telemetry"
@@ -41,6 +42,9 @@ type Options struct {
 	SupabaseURL string
 	// APIKey is the member's existing dr_ key.
 	APIKey string
+	// Quiet is automatic mode: no note while game telemetry is off or the account has no
+	// access, and the "Reading game telemetry" note waits for the first accepted frame.
+	Quiet bool
 }
 
 // Uploader reads the game's local telemetry and uploads one reduced frame for this member.
@@ -100,6 +104,16 @@ func (u *Uploader) note(key, format string, args ...any) {
 	fmt.Printf("  [Command Tent] "+format+"\n", args...)
 }
 
+func (u *Uploader) noted(key string) bool {
+	u.mu.Lock()
+	defer u.mu.Unlock()
+	return u.notes[key]
+}
+
+func (u *Uploader) connectedNote(exposure string) {
+	u.note("connected", "%sReading game telemetry%s (%s). Uploading your frame for Command Tent.", colors.Green, colors.Reset, exposure)
+}
+
 func (u *Uploader) resetNote(keys ...string) {
 	u.mu.Lock()
 	for _, k := range keys {
@@ -128,7 +142,9 @@ func (u *Uploader) run() {
 
 		settings := ReadGameSettings(u.opts.ChannelDir)
 		if !settings.Enabled || settings.Passphrase == "" {
-			u.note("off", "%sGame telemetry is off.%s In Star Citizen open Options, Comms, FOIP, VR & Head Tracking and turn on Game Telemetry. It is picked up the next time the game starts.", colors.Yellow, colors.Reset)
+			if !u.opts.Quiet {
+				u.note("off", "%sGame telemetry is off.%s In Star Citizen open Options, Comms, FOIP, VR & Head Tracking and turn on Game Telemetry. It is picked up the next time the game starts.", colors.Yellow, colors.Reset)
+			}
 			if !u.sleep(settingsPoll) {
 				return
 			}
@@ -195,7 +211,7 @@ func (u *Uploader) session(settings GameSettings, endpoint, exposure string) tim
 	for {
 		resp, err := stream.Recv()
 		if err != nil {
-			if connected {
+			if connected && u.noted("connected") {
 				u.note("closed", "Game telemetry stopped.")
 				u.resetNote("connected")
 			}
@@ -204,7 +220,9 @@ func (u *Uploader) session(settings GameSettings, endpoint, exposure string) tim
 		if !connected {
 			connected = true
 			u.resetNote("closed")
-			u.note("connected", "%sReading game telemetry%s (%s). Uploading your frame for Command Tent.", colors.Green, colors.Reset, exposure)
+			if !u.opts.Quiet {
+				u.connectedNote(exposure)
+			}
 		}
 
 		if until := blockedUntil.Load(); until > 0 {
@@ -247,8 +265,13 @@ func (u *Uploader) session(settings GameSettings, endpoint, exposure string) tim
 			switch u.upload(payload) {
 			case "ok":
 				u.sentAny.Store(true)
+				u.connectedNote(exposure)
 			case "not_allowed":
-				blockedUntil.Store(time.Now().Add(notAllowedDelay).UnixNano())
+				wait := notAllowedDelay
+				if u.opts.Quiet {
+					wait = quietNotAllowed
+				}
+				blockedUntil.Store(time.Now().Add(wait).UnixNano())
 			}
 		}(body)
 	}
@@ -279,6 +302,9 @@ func (u *Uploader) upload(frame []byte) string {
 	case "rate_limited":
 		return "rate_limited"
 	case "not_allowed":
+		if u.opts.Quiet {
+			break
+		}
 		u.note("not_allowed", "%sCommand Tent is only open to verified officers right now.%s Telemetry upload is paused.", colors.Yellow, colors.Reset)
 	case "handle_mismatch":
 		u.note("handle_mismatch", "%sYour in-game name does not match your verified RSI handle.%s Nothing is uploaded until they match.", colors.Yellow, colors.Reset)
