@@ -6,6 +6,7 @@ import {
   fullnessPercent,
   locationLabel,
   quantumLabel,
+  SHARE_ENABLED_TIP,
   statusLine,
   temperatureLevel,
   type CommandTentFrame,
@@ -29,6 +30,8 @@ interface CommandTentPanelProps {
   orders?: ReactNode
   /** Buttons along the bottom right, such as Share settings and Take Command. */
   footer?: ReactNode
+  /** Your own panel only: the signal light turns sharing with friends and team on or off. */
+  sharing?: { on: boolean; busy?: boolean; onToggle: () => void }
 }
 
 const SIGNAL_TEXT: Record<SignalState, string> = {
@@ -103,6 +106,7 @@ export default function CommandTentPanel({
   offlineHint,
   orders,
   footer,
+  sharing,
 }: CommandTentPanelProps) {
   const [collapsed, setCollapsed] = useState(true)
   const offline = signal === 'offline'
@@ -123,7 +127,23 @@ export default function CommandTentPanel({
   return (
     <article className={`${siteHud.monitor} flex flex-col`} data-state={signal} aria-label={`${handle} panel`}>
       <header className={siteHud.monitorHeader}>
-        <span className={siteHud.monitorSignal} data-state={signal} aria-hidden />
+        {sharing ? (
+          <SiteTooltip side="top" content={sharing.on ? SHARE_ENABLED_TIP.on : SHARE_ENABLED_TIP.off}>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={sharing.on}
+              aria-label="Share telemetry with friends and team"
+              disabled={sharing.busy}
+              onClick={sharing.onToggle}
+              className="-m-1.5 flex shrink-0 items-center rounded-full p-1.5 hover:bg-slate-700/50 disabled:opacity-60"
+            >
+              <span className={siteHud.monitorSignal} data-state={sharing.on ? signal : 'offline'} aria-hidden />
+            </button>
+          </SiteTooltip>
+        ) : (
+          <span className={siteHud.monitorSignal} data-state={signal} aria-hidden />
+        )}
         <h2 className="min-w-0 flex-1 text-sm font-semibold uppercase tracking-wide text-white">
           <SiteTooltip side="top" content={collapsed ? 'Show their full status.' : 'Show only their health.'}>
             <button
@@ -139,6 +159,7 @@ export default function CommandTentPanel({
             </button>
           </SiteTooltip>
         </h2>
+        {sharing && !sharing.on && <span className="site-badge-slate shrink-0 text-[10px] uppercase">Hidden</span>}
         {differentShard && !offline && (
           <SiteTooltip side="top" content="They are in another copy of the universe, so you cannot meet them in game right now.">
             <span className="site-badge-amber shrink-0 text-[10px] uppercase">Different shard</span>

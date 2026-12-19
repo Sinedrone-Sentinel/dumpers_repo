@@ -52,6 +52,7 @@ interface TeamViewProps {
   panelFor: (userId: string) => PanelData
   friendSections: FriendGroupSection<InviteFriend>[]
   selfFooter: ReactNode
+  selfSharing: { on: boolean; busy?: boolean; onToggle: () => void }
   onChanged: () => void
 }
 
@@ -100,7 +101,7 @@ function cardOpens(card: CommandCard): { level: 'platoon' | 'squad'; id: string 
 }
 
 /** The Command view: you, your superior and peers, then the leaders you open, one level at a time. */
-export default function TeamView({ team, maxMembers, viewerId, panelFor, friendSections, selfFooter, onChanged }: TeamViewProps) {
+export default function TeamView({ team, maxMembers, viewerId, panelFor, friendSections, selfFooter, selfSharing, onChanged }: TeamViewProps) {
   const [modal, setModal] = useState<Modal | null>(null)
   const [busy, setBusy] = useState(false)
   const [actionError, setActionError] = useState<string | null>(null)
@@ -259,6 +260,7 @@ export default function TeamView({ team, maxMembers, viewerId, panelFor, friendS
         frame={data.frame}
         signal={data.signal}
         differentShard={data.differentShard}
+        sharing={isSelf ? selfSharing : undefined}
         post={postLabel(postOf(team, member.userId))}
         orders={
           <OrdersStrip

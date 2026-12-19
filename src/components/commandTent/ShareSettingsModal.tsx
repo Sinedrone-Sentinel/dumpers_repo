@@ -1,7 +1,6 @@
-import React from 'react'
 import AppModal from '../layout/AppModal'
 import SiteTooltip from '../SiteTooltip'
-import { SHARE_GROUPS, type CommandTentSharePrefs } from '../../lib/commandTent'
+import { SHARE_ENABLED_TIP, SHARE_GROUPS, type CommandTentSharePrefs } from '../../lib/commandTent'
 
 interface ShareSettingsModalProps {
   prefs: CommandTentSharePrefs
@@ -23,7 +22,20 @@ export default function ShareSettingsModal({ prefs, saving, onChange, onClose }:
         </button>
       }
     >
-      <ul className="space-y-3">
+      <SiteTooltip side="right" content={prefs.share_enabled ? SHARE_ENABLED_TIP.on : SHARE_ENABLED_TIP.off}>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={prefs.share_enabled}
+          onClick={() => onChange({ share_enabled: !prefs.share_enabled })}
+          className="mb-3 flex w-full items-center gap-3 border-b border-slate-700/70 pb-3 text-left"
+        >
+          <div className="site-toggle" data-on={prefs.share_enabled ? 'true' : 'false'} aria-hidden />
+          <span className="text-sm font-semibold text-white">Share telemetry</span>
+          {!prefs.share_enabled && <span className="text-xs text-slate-400">You show as No signal</span>}
+        </button>
+      </SiteTooltip>
+      <ul className={`space-y-3 ${prefs.share_enabled ? '' : 'opacity-50'}`}>
         <li>
           <SiteTooltip side="right" content="Whether you are in game, in a menu, on foot or flying. Always shared so your monitor works.">
             <div className="flex items-center gap-3 opacity-70">
