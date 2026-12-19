@@ -10,6 +10,26 @@ const BHG_NYX_DIFFICULTY_LABELS: Record<string, string> = {
 
 const BHG_PAF_DISPLAY_TITLE = 'Verified Bounty · Hathor · Planetary Alignment Facility'
 
+/** In-game Danger labels for generic BHG bounty titles. */
+const BHG_BOARD_DANGER_LABELS: Record<string, string> = {
+  veryeasy: 'Very Low-Risk Target',
+  easy: 'Low-Risk Target',
+  medium: 'Moderate-Risk Target',
+  hard: 'High-Risk Target',
+  veryhard: 'Very High-Risk Target',
+  super: 'Extreme-Risk Target',
+}
+
+function bhgBoardBountyTitle(debugName: string): string | null {
+  const match = debugName.match(
+    /BountyHuntersGuild_Bounty_(VeryEasy|Easy|Medium|Hard|VeryHard|Super)_(Planet|Space)$/i
+  )
+  if (!match) return null
+  const danger = BHG_BOARD_DANGER_LABELS[match[1].toLowerCase()]
+  if (!danger) return null
+  return `Verified Bounty: [Target] | ${danger}`
+}
+
 function isUnresolvedDisplayName(name: string | null | undefined): boolean {
   if (!name?.trim()) return true
   const trimmed = name.trim()
@@ -143,9 +163,15 @@ function resolveTemplateTitle(raw: string): string | null {
 
 /** Member-facing mission title for browse cards and tracker rows. */
 export function formatMissionDisplayTitle(input: MissionDisplayTitleInput): string {
+  const debugName = input.debugName || ''
+  const recoveredBoardTitle = bhgBoardBountyTitle(debugName)
+
   const displayTitle = input.displayTitle?.trim()
   if (displayTitle) {
     if (!displayTitle.includes('~mission') && !displayTitle.includes('~(')) {
+      if (recoveredBoardTitle && displayTitle === humanizeContractDebugName(debugName)) {
+        return recoveredBoardTitle
+      }
       return displayTitle
     }
     // displayTitle still carries an unresolved template token — recover intent.
@@ -154,9 +180,12 @@ export function formatMissionDisplayTitle(input: MissionDisplayTitleInput): stri
   }
 
   const title = (input.title || '').replace(/\\n/g, '').replace(/\n/g, '').trim()
-  const debugName = input.debugName || ''
   const debugLower = debugName.toLowerCase()
   const titleLower = title.toLowerCase()
+
+  if (recoveredBoardTitle && (!title || title === debugName || title === humanizeContractDebugName(debugName))) {
+    return recoveredBoardTitle
+  }
 
   const nyxBhgMatch = debugName.match(/^BountyHuntersGuild_Bounty_Nyx_(.+)$/i)
   if (nyxBhgMatch) {
