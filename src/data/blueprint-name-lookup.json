@@ -1,11 +1,11 @@
 {
   "_source": "Generated from game-blueprints.json + contract data",
-  "_extracted": "2026-11-20T00:39:49.219Z",
+  "_extracted": "2026-12-19T02:05:27.156Z",
   "stats": {
-    "internalNames": 1634,
-    "displayNames": 1624,
+    "internalNames": 1721,
+    "displayNames": 1711,
     "ambiguousDisplayNames": 10,
-    "contractDefinitions": 2007
+    "contractDefinitions": 2137
   },
   "byInternalName": {
     "behr_lmg_ballistic_01_mag": {
@@ -52,6 +52,10 @@
       "blueprintName": "A03 Sniper Rifle Magazine (15 cap)",
       "categoryName": "Ammo"
     },
+    "hdgw_pistol_ballistic_01_mag": {
+      "blueprintName": "Salvo Frag Pistol Magazine (8 cap)",
+      "categoryName": "Ammo"
+    },
     "ksar_pistol_ballistic_01_mag": {
       "blueprintName": "Coda Pistol Magazine (6 cap)",
       "categoryName": "Ammo"
@@ -67,6 +71,18 @@
     "none_rifle_multi_01_mag": {
       "blueprintName": "Killshot Rifle Magazine (45 Cap)",
       "categoryName": "Ammo"
+    },
+    "crlf_medgun_vial_01": {
+      "blueprintName": "ParaMed Refill",
+      "categoryName": "FPSWeapons"
+    },
+    "grin_multitool_resource_healing_01": {
+      "blueprintName": "LifeGuard Refill",
+      "categoryName": "FPSWeapons"
+    },
+    "grin_tool_resource_salvage_repair_01_filled": {
+      "blueprintName": "Cambio SRT Canister",
+      "categoryName": "FPSWeapons"
     },
     "lbco_pistol_energy_01_mag": {
       "blueprintName": "Yubarev Pistol Battery (10 cap)",
@@ -86,6 +102,10 @@
     },
     "volt_sniper_energy_01_mag": {
       "blueprintName": "Zenith Laser Sniper Rifle Battery (22 Cap)",
+      "categoryName": "Ammo"
+    },
+    "asad_rifle_energy_01_mag": {
+      "blueprintName": "Model-K2 Rifle Battery (40 cap)",
       "categoryName": "Ammo"
     },
     "klwe_lmg_energy_01_mag": {
@@ -108,6 +128,10 @@
       "blueprintName": "Arrowhead Sniper Rifle Battery (16 cap)",
       "categoryName": "Ammo"
     },
+    "ksar_lmg_energy_01_mag": {
+      "blueprintName": "Verdict LMG Battery (75 cap)",
+      "categoryName": "Ammo"
+    },
     "ksar_smg_energy_01_mag": {
       "blueprintName": "Custodian SMG Magazine (60 cap)",
       "categoryName": "Ammo"
@@ -122,6 +146,10 @@
     },
     "volt_smg_energy_01_mag": {
       "blueprintName": "Quartz Energy SMG Battery (45 cap)",
+      "categoryName": "Ammo"
+    },
+    "ksar_pistol_energy_01_mag": {
+      "blueprintName": "Hellion Pistol Plasma Round",
       "categoryName": "Ammo"
     },
     "ksar_rifle_energy_01_mag": {
@@ -2108,6 +2136,22 @@
       "blueprintName": "MacFlex \"Rucksack\" Backpack",
       "categoryName": "FPSArmours"
     },
+    "ruso_armor_light_arms_01_01_01": {
+      "blueprintName": "Venture Arms \"Rust Society\"",
+      "categoryName": "FPSArmours"
+    },
+    "ruso_armor_light_core_01_01_01": {
+      "blueprintName": "Venture Core \"Rust Society\"",
+      "categoryName": "FPSArmours"
+    },
+    "ruso_armor_light_helmet_01_01_01": {
+      "blueprintName": "Venture Helmet \"Rust Society\"",
+      "categoryName": "FPSArmours"
+    },
+    "ruso_armor_light_legs_01_01_01": {
+      "blueprintName": "Venture Legs \"Rust Society\"",
+      "categoryName": "FPSArmours"
+    },
     "omc_utility_heavy_arms_01_01_01": {
       "blueprintName": "Corbel Arms Smolder",
       "categoryName": "FPSArmours"
@@ -3884,6 +3928,10 @@
       "blueprintName": "Venture Undersuit Base",
       "categoryName": "FPSArmours"
     },
+    "rsi_explorer_undersuit_01_01_ruso": {
+      "blueprintName": "Venture Undersuit \"Rust Society\"",
+      "categoryName": "FPSArmours"
+    },
     "rsi_odyssey_undersuit_01_01_01": {
       "blueprintName": "Odyssey II Undersuit Alpha",
       "categoryName": "FPSArmours"
@@ -3903,6 +3951,142 @@
     "vgl_undersuit_01_01_01": {
       "blueprintName": "ForceFlex Undersuit Black/Gold",
       "categoryName": "FPSArmours"
+    },
+    "arma_barrel_comp_s1": {
+      "blueprintName": "Sion Compensator1",
+      "categoryName": "FPSWeapons"
+    },
+    "arma_barrel_comp_s2": {
+      "blueprintName": "Sion Compensator2",
+      "categoryName": "FPSWeapons"
+    },
+    "arma_barrel_comp_s3": {
+      "blueprintName": "Sion Compensator3",
+      "categoryName": "FPSWeapons"
+    },
+    "arma_barrel_flhd_s1": {
+      "blueprintName": "Veil Flash Hider1",
+      "categoryName": "FPSWeapons"
+    },
+    "arma_barrel_flhd_s2": {
+      "blueprintName": "Veil Flash Hider2",
+      "categoryName": "FPSWeapons"
+    },
+    "arma_barrel_flhd_s3": {
+      "blueprintName": "Veil Flash Hider3",
+      "categoryName": "FPSWeapons"
+    },
+    "arma_barrel_stab_s1": {
+      "blueprintName": "Emod Stabilizer1",
+      "categoryName": "FPSWeapons"
+    },
+    "arma_barrel_stab_s2": {
+      "blueprintName": "Emod Stabilizer2",
+      "categoryName": "FPSWeapons"
+    },
+    "arma_barrel_supp_s1_03": {
+      "blueprintName": "Stoic Suppressor1",
+      "categoryName": "FPSWeapons"
+    },
+    "arma_barrel_supp_s2_03": {
+      "blueprintName": "Stoic Suppressor2",
+      "categoryName": "FPSWeapons"
+    },
+    "arma_barrel_supp_s3_03": {
+      "blueprintName": "Stoic Suppressor3",
+      "categoryName": "FPSWeapons"
+    },
+    "behr_optics_holo_x1_s1": {
+      "blueprintName": "PT1 (1x Holographic)",
+      "categoryName": "FPSWeapons"
+    },
+    "behr_optics_tsco_x16_s3": {
+      "blueprintName": "EE16 (16x Telescopic)",
+      "categoryName": "FPSWeapons"
+    },
+    "behr_optics_tsco_x8_s3": {
+      "blueprintName": "EE08 (8x Telescopic)",
+      "categoryName": "FPSWeapons"
+    },
+    "gmni_optics_tsco_x4_s2": {
+      "blueprintName": "OT4-RF (4x Telescopic)",
+      "categoryName": "FPSWeapons"
+    },
+    "hdgw_optics_tsco_x4_s2": {
+      "blueprintName": "Myers (4x Telescopic)",
+      "categoryName": "FPSWeapons"
+    },
+    "klwe_optics_disp_x8_s3": {
+      "blueprintName": "Touchstone (8x Monitor)",
+      "categoryName": "FPSWeapons"
+    },
+    "klwe_optics_rdot_x1_s1": {
+      "blueprintName": "RD-1 Jaeger (1x Red Dot)",
+      "categoryName": "FPSWeapons"
+    },
+    "klwe_optics_tsco_2_5x_s2": {
+      "blueprintName": "TS-25 Basara (2.5x Telescopic)",
+      "categoryName": "FPSWeapons"
+    },
+    "lbco_optics_tsco_x16_s3": {
+      "blueprintName": "Omarof (16x Telescopic)",
+      "categoryName": "FPSWeapons"
+    },
+    "nvtc_optics_holo_x3_s1": {
+      "blueprintName": "Gamma Plus (3x Holographic)",
+      "categoryName": "FPSWeapons"
+    },
+    "nvtc_optics_rdot_x1_s1_lamp": {
+      "blueprintName": "Delta LL (1x Reflex)",
+      "categoryName": "FPSWeapons"
+    },
+    "volt_optics_tsco_x8_s3": {
+      "blueprintName": "FarSight (8x Telescopic)",
+      "categoryName": "FPSWeapons"
+    },
+    "klwe_ubarrel_lasr_s1": {
+      "blueprintName": "Tracer Laser Pointer Orange",
+      "categoryName": "FPSWeapons"
+    },
+    "klwe_ubarrel_lasr_s1_02": {
+      "blueprintName": "Tracer Laser Pointer Green",
+      "categoryName": "FPSWeapons"
+    },
+    "nvtc_ubarrel_flsh_s1_03": {
+      "blueprintName": "FieldLite Flashlight Yellow",
+      "categoryName": "FPSWeapons"
+    },
+    "volt_ubarrel_flsh_s1": {
+      "blueprintName": "Lux Flashlight",
+      "categoryName": "FPSWeapons"
+    },
+    "grin_tractor_01": {
+      "blueprintName": "MaxLift Tractor Beam",
+      "categoryName": "Utility"
+    },
+    "mining_gadget_grin_optimax": {
+      "blueprintName": "OptiMax",
+      "categoryName": "Utility"
+    },
+    "mining_gadget_grin_waveshift": {
+      "blueprintName": "Waveshift",
+      "categoryName": "Utility"
+    },
+    "mining_gadget_shin_okunis": {
+      "blueprintName": "Okunis",
+      "categoryName": "Utility"
+    },
+    "mining_gadget_shin_sabir": {
+      "blueprintName": "Sabir",
+      "categoryName": "Utility"
+    },
+    "mining_gadget_thcn_boremax": {
+      "blueprintName": "BoreMax",
+      "categoryName": "Utility"
+    },
+    "mining_gadget_thcn_stalwart": {
+      "blueprintName": "Stalwart",
+      "categoryName": "Utility"
     },
     "apar_hmg_ballistic_01": {
       "blueprintName": "Vendetta HMG",
@@ -3926,6 +4110,14 @@
     },
     "utfl_crossbow_ballistic_01_tint03": {
       "blueprintName": "Novian \"Wildshot\" Crossbow",
+      "categoryName": "FPSWeapons"
+    },
+    "behr_glauncher_ballistic_01": {
+      "blueprintName": "GP-33 MOD Grenade Launcher",
+      "categoryName": "FPSWeapons"
+    },
+    "behr_glauncher_ballistic_01_cen01": {
+      "blueprintName": "GP-33 MOD \"Ashfall\" Grenade Launcher",
       "categoryName": "FPSWeapons"
     },
     "behr_lmg_ballistic_01": {
@@ -3972,6 +4164,42 @@
       "blueprintName": "Demeco \"Purgatory Camo\" LMG",
       "categoryName": "FPSWeapons"
     },
+    "ksar_lmg_energy_01": {
+      "blueprintName": "Verdict LMG",
+      "categoryName": "FPSWeapons"
+    },
+    "ksar_lmg_energy_01_lr01": {
+      "blueprintName": "Verdict \"Adder Camo\" LMG",
+      "categoryName": "FPSWeapons"
+    },
+    "ksar_lmg_energy_01_lr02": {
+      "blueprintName": "Verdict \"Urban Camo\" LMG",
+      "categoryName": "FPSWeapons"
+    },
+    "ksar_lmg_energy_01_lr03": {
+      "blueprintName": "Verdict \"Dire Camo\" LMG",
+      "categoryName": "FPSWeapons"
+    },
+    "ksar_lmg_energy_01_lr04": {
+      "blueprintName": "Verdict \"Copse Camo\" LMG",
+      "categoryName": "FPSWeapons"
+    },
+    "ksar_lmg_energy_01_store01": {
+      "blueprintName": "Verdict \"Derivation\" LMG",
+      "categoryName": "FPSWeapons"
+    },
+    "ksar_lmg_energy_01_tint01": {
+      "blueprintName": "Verdict \"Barricade\" LMG",
+      "categoryName": "FPSWeapons"
+    },
+    "ksar_lmg_energy_01_tint02": {
+      "blueprintName": "Verdict \"Rancor\" LMG",
+      "categoryName": "FPSWeapons"
+    },
+    "ksar_lmg_energy_01_tint03": {
+      "blueprintName": "Verdict \"Memoir\" LMG",
+      "categoryName": "FPSWeapons"
+    },
     "none_lmg_ballistic_01": {
       "blueprintName": "Pulverizer LMG",
       "categoryName": "FPSWeapons"
@@ -3990,6 +4218,14 @@
     },
     "volt_lmg_energy_01_tint03": {
       "blueprintName": "Fresnel \"Rockfall\" Energy LMG",
+      "categoryName": "FPSWeapons"
+    },
+    "utfl_melee_01": {
+      "blueprintName": "FSK-8 Combat Knife",
+      "categoryName": "FPSWeapons"
+    },
+    "utfl_melee_01_grey01": {
+      "blueprintName": "FSK-8 \"Ghost\" Combat Knife",
       "categoryName": "FPSWeapons"
     },
     "behr_pistol_ballistic_01": {
@@ -4014,6 +4250,10 @@
     },
     "gmni_pistol_ballistic_01_blue_white01": {
       "blueprintName": "LH86 \"Permafrost\" Pistol",
+      "categoryName": "FPSWeapons"
+    },
+    "gmni_pistol_ballistic_01_cen01": {
+      "blueprintName": "LH86 \"Voyager\" Pistol",
       "categoryName": "FPSWeapons"
     },
     "gmni_pistol_ballistic_01_firerats01": {
@@ -4104,6 +4344,38 @@
       "blueprintName": "Coda \"Big Boss\" Pistol",
       "categoryName": "FPSWeapons"
     },
+    "ksar_pistol_energy_01": {
+      "blueprintName": "Hellion Pistol",
+      "categoryName": "FPSWeapons"
+    },
+    "ksar_pistol_energy_01_lr01": {
+      "blueprintName": "Hellion \"Adder Camo\" Pistol",
+      "categoryName": "FPSWeapons"
+    },
+    "ksar_pistol_energy_01_lr02": {
+      "blueprintName": "Hellion \"Urban Camo\" Pistol",
+      "categoryName": "FPSWeapons"
+    },
+    "ksar_pistol_energy_01_lr03": {
+      "blueprintName": "Hellion \"Dire Camo\" Pistol",
+      "categoryName": "FPSWeapons"
+    },
+    "ksar_pistol_energy_01_lr04": {
+      "blueprintName": "Hellion \"Copse Camo\" Pistol",
+      "categoryName": "FPSWeapons"
+    },
+    "ksar_pistol_energy_01_tint01": {
+      "blueprintName": "Hellion \"Esquire\" Pistol",
+      "categoryName": "FPSWeapons"
+    },
+    "ksar_pistol_energy_01_tint02": {
+      "blueprintName": "Hellion \"Primetime\" Pistol",
+      "categoryName": "FPSWeapons"
+    },
+    "ksar_pistol_energy_01_tint03": {
+      "blueprintName": "Hellion \"Goodnite\" Pistol",
+      "categoryName": "FPSWeapons"
+    },
     "lbco_pistol_energy_01": {
       "blueprintName": "Yubarev Pistol",
       "categoryName": "FPSWeapons"
@@ -4134,6 +4406,42 @@
     },
     "volt_pistol_energy_01_tint02": {
       "blueprintName": "Pulse \"Rouge\" Pistol",
+      "categoryName": "FPSWeapons"
+    },
+    "asad_rifle_energy_01": {
+      "blueprintName": "Model-K2 Rifle",
+      "categoryName": "FPSWeapons"
+    },
+    "asad_rifle_energy_01_lr01": {
+      "blueprintName": "Model-K2 \"Adder Camo\" Rifle",
+      "categoryName": "FPSWeapons"
+    },
+    "asad_rifle_energy_01_lr02": {
+      "blueprintName": "Model-K2 \"Urban Camo\" Rifle",
+      "categoryName": "FPSWeapons"
+    },
+    "asad_rifle_energy_01_lr03": {
+      "blueprintName": "Model-K2 \"Dire Camo\" Rifle",
+      "categoryName": "FPSWeapons"
+    },
+    "asad_rifle_energy_01_lr04": {
+      "blueprintName": "Model-K2 \"Copse Camo\" Rifle",
+      "categoryName": "FPSWeapons"
+    },
+    "asad_rifle_energy_01_tint01": {
+      "blueprintName": "Model-K2 \"Metallic Gray\" Rifle",
+      "categoryName": "FPSWeapons"
+    },
+    "asad_rifle_energy_01_tint02": {
+      "blueprintName": "Model-K2 \"Dark Matter\" Rifle",
+      "categoryName": "FPSWeapons"
+    },
+    "asad_rifle_energy_01_tint03": {
+      "blueprintName": "Model-K2 \"Red and Black\" Rifle",
+      "categoryName": "FPSWeapons"
+    },
+    "asad_rifle_energy_01_tint04": {
+      "blueprintName": "Model-K2 \"Dark Gray\" Rifle",
       "categoryName": "FPSWeapons"
     },
     "behr_rifle_ballistic_01": {
@@ -4240,8 +4548,24 @@
       "blueprintName": "Karna \"Alpine Sunset\" Rifle",
       "categoryName": "FPSWeapons"
     },
+    "lbco_rifle_energy_01": {
+      "blueprintName": "Skarnov Rifle",
+      "categoryName": "FPSWeapons"
+    },
     "lbco_rifle_energy_01_mr01": {
       "blueprintName": "Skarnov \"Raider Camo\" Rifle",
+      "categoryName": "FPSWeapons"
+    },
+    "lbco_rifle_energy_01_tint01": {
+      "blueprintName": "Skarnov \"Ferrite\" Rifle",
+      "categoryName": "FPSWeapons"
+    },
+    "lbco_rifle_energy_01_tint02": {
+      "blueprintName": "Skarnov \"Relay\" Rifle",
+      "categoryName": "FPSWeapons"
+    },
+    "lbco_rifle_energy_01_tint03": {
+      "blueprintName": "Skarnov \"Sparkplug\" Rifle",
       "categoryName": "FPSWeapons"
     },
     "none_rifle_multi_01": {
@@ -4610,6 +4934,30 @@
     },
     "carryable_2h_cy_collectormaterial_001": {
       "blueprintName": "Metamaterial Test #146",
+      "categoryName": "MissionItem"
+    },
+    "carryable_2h_cy_collectormaterial_003": {
+      "blueprintName": "Metamaterial Test #173",
+      "categoryName": "MissionItem"
+    },
+    "carryable_2h_cy_collectormaterial_004": {
+      "blueprintName": "Metamaterial Test #174",
+      "categoryName": "MissionItem"
+    },
+    "carryable_2h_cy_collectormaterial_005": {
+      "blueprintName": "Metamaterial Test #176",
+      "categoryName": "MissionItem"
+    },
+    "carryable_2h_cy_collectormaterial_006": {
+      "blueprintName": "Metamaterial Test #188",
+      "categoryName": "MissionItem"
+    },
+    "carryable_2h_cy_collectormaterial_007": {
+      "blueprintName": "Metamaterial Test #191",
+      "categoryName": "MissionItem"
+    },
+    "carryable_2h_cy_collectormaterial_008": {
+      "blueprintName": "Metamaterial Test #192",
       "categoryName": "MissionItem"
     },
     "carryable_2h_fl_missionitem_microsatellite_a": {
@@ -6590,6 +6938,10 @@
       "internalName": "gmni_sniper_ballistic_01_mag",
       "blueprintName": "A03 Sniper Rifle Magazine (15 cap)"
     },
+    "salvo frag pistol magazine (8 cap)": {
+      "internalName": "hdgw_pistol_ballistic_01_mag",
+      "blueprintName": "Salvo Frag Pistol Magazine (8 cap)"
+    },
     "coda pistol magazine (6 cap)": {
       "internalName": "ksar_pistol_ballistic_01_mag",
       "blueprintName": "Coda Pistol Magazine (6 cap)"
@@ -6605,6 +6957,18 @@
     "killshot rifle magazine (45 cap)": {
       "internalName": "none_rifle_multi_01_mag",
       "blueprintName": "Killshot Rifle Magazine (45 Cap)"
+    },
+    "paramed refill": {
+      "internalName": "crlf_medgun_vial_01",
+      "blueprintName": "ParaMed Refill"
+    },
+    "lifeguard refill": {
+      "internalName": "grin_multitool_resource_healing_01",
+      "blueprintName": "LifeGuard Refill"
+    },
+    "cambio srt canister": {
+      "internalName": "grin_tool_resource_salvage_repair_01_filled",
+      "blueprintName": "Cambio SRT Canister"
     },
     "yubarev pistol battery (10 cap)": {
       "internalName": "lbco_pistol_energy_01_mag",
@@ -6626,6 +6990,10 @@
       "internalName": "volt_sniper_energy_01_mag",
       "blueprintName": "Zenith Laser Sniper Rifle Battery (22 Cap)"
     },
+    "model-k2 rifle battery (40 cap)": {
+      "internalName": "asad_rifle_energy_01_mag",
+      "blueprintName": "Model-K2 Rifle Battery (40 cap)"
+    },
     "demeco lmg battery (100 cap)": {
       "internalName": "klwe_lmg_energy_01_mag",
       "blueprintName": "Demeco LMG Battery (100 cap)"
@@ -6646,6 +7014,10 @@
       "internalName": "klwe_sniper_energy_01_mag",
       "blueprintName": "Arrowhead Sniper Rifle Battery (16 cap)"
     },
+    "verdict lmg battery (75 cap)": {
+      "internalName": "ksar_lmg_energy_01_mag",
+      "blueprintName": "Verdict LMG Battery (75 cap)"
+    },
     "custodian smg magazine (60 cap)": {
       "internalName": "ksar_smg_energy_01_mag",
       "blueprintName": "Custodian SMG Magazine (60 cap)"
@@ -6661,6 +7033,10 @@
     "quartz energy smg battery (45 cap)": {
       "internalName": "volt_smg_energy_01_mag",
       "blueprintName": "Quartz Energy SMG Battery (45 cap)"
+    },
+    "hellion pistol plasma round": {
+      "internalName": "ksar_pistol_energy_01_mag",
+      "blueprintName": "Hellion Pistol Plasma Round"
     },
     "karna rifle battery (35 cap)": {
       "internalName": "ksar_rifle_energy_01_mag",
@@ -8654,6 +9030,22 @@
       "internalName": "rsi_light_utility_backpack_01_01_01",
       "blueprintName": "MacFlex \"Rucksack\" Backpack"
     },
+    "venture arms \"rust society\"": {
+      "internalName": "ruso_armor_light_arms_01_01_01",
+      "blueprintName": "Venture Arms \"Rust Society\""
+    },
+    "venture core \"rust society\"": {
+      "internalName": "ruso_armor_light_core_01_01_01",
+      "blueprintName": "Venture Core \"Rust Society\""
+    },
+    "venture helmet \"rust society\"": {
+      "internalName": "ruso_armor_light_helmet_01_01_01",
+      "blueprintName": "Venture Helmet \"Rust Society\""
+    },
+    "venture legs \"rust society\"": {
+      "internalName": "ruso_armor_light_legs_01_01_01",
+      "blueprintName": "Venture Legs \"Rust Society\""
+    },
     "corbel arms smolder": {
       "internalName": "omc_utility_heavy_arms_01_01_01",
       "blueprintName": "Corbel Arms Smolder"
@@ -10470,6 +10862,10 @@
       "internalName": "rsi_explorer_undersuit_01_01_01",
       "blueprintName": "Venture Undersuit Base"
     },
+    "venture undersuit \"rust society\"": {
+      "internalName": "rsi_explorer_undersuit_01_01_ruso",
+      "blueprintName": "Venture Undersuit \"Rust Society\""
+    },
     "odyssey ii undersuit alpha": {
       "internalName": "rsi_odyssey_undersuit_01_01_01",
       "blueprintName": "Odyssey II Undersuit Alpha"
@@ -10489,6 +10885,142 @@
     "forceflex undersuit black/gold": {
       "internalName": "vgl_undersuit_01_01_01",
       "blueprintName": "ForceFlex Undersuit Black/Gold"
+    },
+    "sion compensator1": {
+      "internalName": "arma_barrel_comp_s1",
+      "blueprintName": "Sion Compensator1"
+    },
+    "sion compensator2": {
+      "internalName": "arma_barrel_comp_s2",
+      "blueprintName": "Sion Compensator2"
+    },
+    "sion compensator3": {
+      "internalName": "arma_barrel_comp_s3",
+      "blueprintName": "Sion Compensator3"
+    },
+    "veil flash hider1": {
+      "internalName": "arma_barrel_flhd_s1",
+      "blueprintName": "Veil Flash Hider1"
+    },
+    "veil flash hider2": {
+      "internalName": "arma_barrel_flhd_s2",
+      "blueprintName": "Veil Flash Hider2"
+    },
+    "veil flash hider3": {
+      "internalName": "arma_barrel_flhd_s3",
+      "blueprintName": "Veil Flash Hider3"
+    },
+    "emod stabilizer1": {
+      "internalName": "arma_barrel_stab_s1",
+      "blueprintName": "Emod Stabilizer1"
+    },
+    "emod stabilizer2": {
+      "internalName": "arma_barrel_stab_s2",
+      "blueprintName": "Emod Stabilizer2"
+    },
+    "stoic suppressor1": {
+      "internalName": "arma_barrel_supp_s1_03",
+      "blueprintName": "Stoic Suppressor1"
+    },
+    "stoic suppressor2": {
+      "internalName": "arma_barrel_supp_s2_03",
+      "blueprintName": "Stoic Suppressor2"
+    },
+    "stoic suppressor3": {
+      "internalName": "arma_barrel_supp_s3_03",
+      "blueprintName": "Stoic Suppressor3"
+    },
+    "pt1 (1x holographic)": {
+      "internalName": "behr_optics_holo_x1_s1",
+      "blueprintName": "PT1 (1x Holographic)"
+    },
+    "ee16 (16x telescopic)": {
+      "internalName": "behr_optics_tsco_x16_s3",
+      "blueprintName": "EE16 (16x Telescopic)"
+    },
+    "ee08 (8x telescopic)": {
+      "internalName": "behr_optics_tsco_x8_s3",
+      "blueprintName": "EE08 (8x Telescopic)"
+    },
+    "ot4-rf (4x telescopic)": {
+      "internalName": "gmni_optics_tsco_x4_s2",
+      "blueprintName": "OT4-RF (4x Telescopic)"
+    },
+    "myers (4x telescopic)": {
+      "internalName": "hdgw_optics_tsco_x4_s2",
+      "blueprintName": "Myers (4x Telescopic)"
+    },
+    "touchstone (8x monitor)": {
+      "internalName": "klwe_optics_disp_x8_s3",
+      "blueprintName": "Touchstone (8x Monitor)"
+    },
+    "rd-1 jaeger (1x red dot)": {
+      "internalName": "klwe_optics_rdot_x1_s1",
+      "blueprintName": "RD-1 Jaeger (1x Red Dot)"
+    },
+    "ts-25 basara (2.5x telescopic)": {
+      "internalName": "klwe_optics_tsco_2_5x_s2",
+      "blueprintName": "TS-25 Basara (2.5x Telescopic)"
+    },
+    "omarof (16x telescopic)": {
+      "internalName": "lbco_optics_tsco_x16_s3",
+      "blueprintName": "Omarof (16x Telescopic)"
+    },
+    "gamma plus (3x holographic)": {
+      "internalName": "nvtc_optics_holo_x3_s1",
+      "blueprintName": "Gamma Plus (3x Holographic)"
+    },
+    "delta ll (1x reflex)": {
+      "internalName": "nvtc_optics_rdot_x1_s1_lamp",
+      "blueprintName": "Delta LL (1x Reflex)"
+    },
+    "farsight (8x telescopic)": {
+      "internalName": "volt_optics_tsco_x8_s3",
+      "blueprintName": "FarSight (8x Telescopic)"
+    },
+    "tracer laser pointer orange": {
+      "internalName": "klwe_ubarrel_lasr_s1",
+      "blueprintName": "Tracer Laser Pointer Orange"
+    },
+    "tracer laser pointer green": {
+      "internalName": "klwe_ubarrel_lasr_s1_02",
+      "blueprintName": "Tracer Laser Pointer Green"
+    },
+    "fieldlite flashlight yellow": {
+      "internalName": "nvtc_ubarrel_flsh_s1_03",
+      "blueprintName": "FieldLite Flashlight Yellow"
+    },
+    "lux flashlight": {
+      "internalName": "volt_ubarrel_flsh_s1",
+      "blueprintName": "Lux Flashlight"
+    },
+    "maxlift tractor beam": {
+      "internalName": "grin_tractor_01",
+      "blueprintName": "MaxLift Tractor Beam"
+    },
+    "optimax": {
+      "internalName": "mining_gadget_grin_optimax",
+      "blueprintName": "OptiMax"
+    },
+    "waveshift": {
+      "internalName": "mining_gadget_grin_waveshift",
+      "blueprintName": "Waveshift"
+    },
+    "okunis": {
+      "internalName": "mining_gadget_shin_okunis",
+      "blueprintName": "Okunis"
+    },
+    "sabir": {
+      "internalName": "mining_gadget_shin_sabir",
+      "blueprintName": "Sabir"
+    },
+    "boremax": {
+      "internalName": "mining_gadget_thcn_boremax",
+      "blueprintName": "BoreMax"
+    },
+    "stalwart": {
+      "internalName": "mining_gadget_thcn_stalwart",
+      "blueprintName": "Stalwart"
     },
     "vendetta hmg": {
       "internalName": "apar_hmg_ballistic_01",
@@ -10513,6 +11045,14 @@
     "novian \"wildshot\" crossbow": {
       "internalName": "utfl_crossbow_ballistic_01_tint03",
       "blueprintName": "Novian \"Wildshot\" Crossbow"
+    },
+    "gp-33 mod grenade launcher": {
+      "internalName": "behr_glauncher_ballistic_01",
+      "blueprintName": "GP-33 MOD Grenade Launcher"
+    },
+    "gp-33 mod \"ashfall\" grenade launcher": {
+      "internalName": "behr_glauncher_ballistic_01_cen01",
+      "blueprintName": "GP-33 MOD \"Ashfall\" Grenade Launcher"
     },
     "fs-9 lmg": {
       "internalName": "behr_lmg_ballistic_01",
@@ -10558,6 +11098,42 @@
       "internalName": "klwe_lmg_energy_01_mr01",
       "blueprintName": "Demeco \"Purgatory Camo\" LMG"
     },
+    "verdict lmg": {
+      "internalName": "ksar_lmg_energy_01",
+      "blueprintName": "Verdict LMG"
+    },
+    "verdict \"adder camo\" lmg": {
+      "internalName": "ksar_lmg_energy_01_lr01",
+      "blueprintName": "Verdict \"Adder Camo\" LMG"
+    },
+    "verdict \"urban camo\" lmg": {
+      "internalName": "ksar_lmg_energy_01_lr02",
+      "blueprintName": "Verdict \"Urban Camo\" LMG"
+    },
+    "verdict \"dire camo\" lmg": {
+      "internalName": "ksar_lmg_energy_01_lr03",
+      "blueprintName": "Verdict \"Dire Camo\" LMG"
+    },
+    "verdict \"copse camo\" lmg": {
+      "internalName": "ksar_lmg_energy_01_lr04",
+      "blueprintName": "Verdict \"Copse Camo\" LMG"
+    },
+    "verdict \"derivation\" lmg": {
+      "internalName": "ksar_lmg_energy_01_store01",
+      "blueprintName": "Verdict \"Derivation\" LMG"
+    },
+    "verdict \"barricade\" lmg": {
+      "internalName": "ksar_lmg_energy_01_tint01",
+      "blueprintName": "Verdict \"Barricade\" LMG"
+    },
+    "verdict \"rancor\" lmg": {
+      "internalName": "ksar_lmg_energy_01_tint02",
+      "blueprintName": "Verdict \"Rancor\" LMG"
+    },
+    "verdict \"memoir\" lmg": {
+      "internalName": "ksar_lmg_energy_01_tint03",
+      "blueprintName": "Verdict \"Memoir\" LMG"
+    },
     "pulverizer lmg": {
       "internalName": "none_lmg_ballistic_01",
       "blueprintName": "Pulverizer LMG"
@@ -10577,6 +11153,14 @@
     "fresnel \"rockfall\" energy lmg": {
       "internalName": "volt_lmg_energy_01_tint03",
       "blueprintName": "Fresnel \"Rockfall\" Energy LMG"
+    },
+    "fsk-8 combat knife": {
+      "internalName": "utfl_melee_01",
+      "blueprintName": "FSK-8 Combat Knife"
+    },
+    "fsk-8 \"ghost\" combat knife": {
+      "internalName": "utfl_melee_01_grey01",
+      "blueprintName": "FSK-8 \"Ghost\" Combat Knife"
     },
     "s-38 pistol": {
       "internalName": "behr_pistol_ballistic_01",
@@ -10601,6 +11185,10 @@
     "lh86 \"permafrost\" pistol": {
       "internalName": "gmni_pistol_ballistic_01_blue_white01",
       "blueprintName": "LH86 \"Permafrost\" Pistol"
+    },
+    "lh86 \"voyager\" pistol": {
+      "internalName": "gmni_pistol_ballistic_01_cen01",
+      "blueprintName": "LH86 \"Voyager\" Pistol"
     },
     "lh86 \"scorched\" pistol": {
       "internalName": "gmni_pistol_ballistic_01_firerats01",
@@ -10690,6 +11278,38 @@
       "internalName": "ksar_pistol_ballistic_01_yellow_black01",
       "blueprintName": "Coda \"Big Boss\" Pistol"
     },
+    "hellion pistol": {
+      "internalName": "ksar_pistol_energy_01",
+      "blueprintName": "Hellion Pistol"
+    },
+    "hellion \"adder camo\" pistol": {
+      "internalName": "ksar_pistol_energy_01_lr01",
+      "blueprintName": "Hellion \"Adder Camo\" Pistol"
+    },
+    "hellion \"urban camo\" pistol": {
+      "internalName": "ksar_pistol_energy_01_lr02",
+      "blueprintName": "Hellion \"Urban Camo\" Pistol"
+    },
+    "hellion \"dire camo\" pistol": {
+      "internalName": "ksar_pistol_energy_01_lr03",
+      "blueprintName": "Hellion \"Dire Camo\" Pistol"
+    },
+    "hellion \"copse camo\" pistol": {
+      "internalName": "ksar_pistol_energy_01_lr04",
+      "blueprintName": "Hellion \"Copse Camo\" Pistol"
+    },
+    "hellion \"esquire\" pistol": {
+      "internalName": "ksar_pistol_energy_01_tint01",
+      "blueprintName": "Hellion \"Esquire\" Pistol"
+    },
+    "hellion \"primetime\" pistol": {
+      "internalName": "ksar_pistol_energy_01_tint02",
+      "blueprintName": "Hellion \"Primetime\" Pistol"
+    },
+    "hellion \"goodnite\" pistol": {
+      "internalName": "ksar_pistol_energy_01_tint03",
+      "blueprintName": "Hellion \"Goodnite\" Pistol"
+    },
     "yubarev pistol": {
       "internalName": "lbco_pistol_energy_01",
       "blueprintName": "Yubarev Pistol"
@@ -10721,6 +11341,42 @@
     "pulse \"rouge\" pistol": {
       "internalName": "volt_pistol_energy_01_tint02",
       "blueprintName": "Pulse \"Rouge\" Pistol"
+    },
+    "model-k2 rifle": {
+      "internalName": "asad_rifle_energy_01",
+      "blueprintName": "Model-K2 Rifle"
+    },
+    "model-k2 \"adder camo\" rifle": {
+      "internalName": "asad_rifle_energy_01_lr01",
+      "blueprintName": "Model-K2 \"Adder Camo\" Rifle"
+    },
+    "model-k2 \"urban camo\" rifle": {
+      "internalName": "asad_rifle_energy_01_lr02",
+      "blueprintName": "Model-K2 \"Urban Camo\" Rifle"
+    },
+    "model-k2 \"dire camo\" rifle": {
+      "internalName": "asad_rifle_energy_01_lr03",
+      "blueprintName": "Model-K2 \"Dire Camo\" Rifle"
+    },
+    "model-k2 \"copse camo\" rifle": {
+      "internalName": "asad_rifle_energy_01_lr04",
+      "blueprintName": "Model-K2 \"Copse Camo\" Rifle"
+    },
+    "model-k2 \"metallic gray\" rifle": {
+      "internalName": "asad_rifle_energy_01_tint01",
+      "blueprintName": "Model-K2 \"Metallic Gray\" Rifle"
+    },
+    "model-k2 \"dark matter\" rifle": {
+      "internalName": "asad_rifle_energy_01_tint02",
+      "blueprintName": "Model-K2 \"Dark Matter\" Rifle"
+    },
+    "model-k2 \"red and black\" rifle": {
+      "internalName": "asad_rifle_energy_01_tint03",
+      "blueprintName": "Model-K2 \"Red and Black\" Rifle"
+    },
+    "model-k2 \"dark gray\" rifle": {
+      "internalName": "asad_rifle_energy_01_tint04",
+      "blueprintName": "Model-K2 \"Dark Gray\" Rifle"
     },
     "p4-ar rifle": {
       "internalName": "behr_rifle_ballistic_01",
@@ -10826,9 +11482,25 @@
       "internalName": "ksar_rifle_energy_01_red_green01",
       "blueprintName": "Karna \"Alpine Sunset\" Rifle"
     },
+    "skarnov rifle": {
+      "internalName": "lbco_rifle_energy_01",
+      "blueprintName": "Skarnov Rifle"
+    },
     "skarnov \"raider camo\" rifle": {
       "internalName": "lbco_rifle_energy_01_mr01",
       "blueprintName": "Skarnov \"Raider Camo\" Rifle"
+    },
+    "skarnov \"ferrite\" rifle": {
+      "internalName": "lbco_rifle_energy_01_tint01",
+      "blueprintName": "Skarnov \"Ferrite\" Rifle"
+    },
+    "skarnov \"relay\" rifle": {
+      "internalName": "lbco_rifle_energy_01_tint02",
+      "blueprintName": "Skarnov \"Relay\" Rifle"
+    },
+    "skarnov \"sparkplug\" rifle": {
+      "internalName": "lbco_rifle_energy_01_tint03",
+      "blueprintName": "Skarnov \"Sparkplug\" Rifle"
     },
     "killshot rifle": {
       "internalName": "none_rifle_multi_01",
@@ -11197,6 +11869,30 @@
     "metamaterial test #146": {
       "internalName": "carryable_2h_cy_collectormaterial_001",
       "blueprintName": "Metamaterial Test #146"
+    },
+    "metamaterial test #173": {
+      "internalName": "carryable_2h_cy_collectormaterial_003",
+      "blueprintName": "Metamaterial Test #173"
+    },
+    "metamaterial test #174": {
+      "internalName": "carryable_2h_cy_collectormaterial_004",
+      "blueprintName": "Metamaterial Test #174"
+    },
+    "metamaterial test #176": {
+      "internalName": "carryable_2h_cy_collectormaterial_005",
+      "blueprintName": "Metamaterial Test #176"
+    },
+    "metamaterial test #188": {
+      "internalName": "carryable_2h_cy_collectormaterial_006",
+      "blueprintName": "Metamaterial Test #188"
+    },
+    "metamaterial test #191": {
+      "internalName": "carryable_2h_cy_collectormaterial_007",
+      "blueprintName": "Metamaterial Test #191"
+    },
+    "metamaterial test #192": {
+      "internalName": "carryable_2h_cy_collectormaterial_008",
+      "blueprintName": "Metamaterial Test #192"
     },
     "probe": {
       "internalName": "carryable_2h_fl_missionitem_microsatellite_a",
@@ -13200,6 +13896,12 @@
       "kap_combat_heavy_helmet_02_08_01",
       "gmni_shotgun_ballistic_01_mag"
     ],
+    "b685ea2f-14b8-4bec-9467-d41375b08d04": [
+      "mining_gadget_thcn_boremax"
+    ],
+    "cb_aos_r_rayari_rank0_puchweed": [
+      "mining_gadget_thcn_boremax"
+    ],
     "cb582593-5230-4146-9e15-6e04e8cdcdac": [
       "volt_pistol_energy_01",
       "volt_pistol_energy_01_tint01",
@@ -13360,6 +14062,24 @@
       "clda_utility_heavy_suit_03_01_01",
       "clda_utility_heavy_helmet_03_01_01",
       "volt_shotgun_energy_01_mag"
+    ],
+    "e1bef9a9-15ab-453f-a88c-18f0f458cdc6": [
+      "ksar_shotgun_energy_01_tan01"
+    ],
+    "cb_itg_covalex_s_haulcargo_1to3_resourcerequired_reverse_bulk": [
+      "ksar_shotgun_energy_01_tan01"
+    ],
+    "large multi-pickup supply run": [
+      "ksar_shotgun_energy_01_tan01"
+    ],
+    "017a47e2-00ba-446f-bacc-db1c1a899958": [
+      "grin_tractor_01"
+    ],
+    "cb_itg_covalex_g_haulcargo_3to1_aidconstruction_bulk": [
+      "grin_tractor_01"
+    ],
+    "large multi-pickup construction run": [
+      "grin_tractor_01"
     ],
     "c3d7f66e-ca09-45f7-97de-0e9121f58639": [
       "qdrv_wetk_s01_vk00",
@@ -13756,6 +14476,12 @@
       "shld_basl_s01_palisade",
       "shld_basl_s02_rampart",
       "shld_basl_s03_parapet"
+    ],
+    "af2cd896-2671-48bf-8050-d93fcfcf207d": [
+      "gmni_pistol_ballistic_01_mag"
+    ],
+    "cb_itg_l_ftl_courier_nyx_localsupplies_1box": [
+      "gmni_pistol_ballistic_01_mag"
     ],
     "8419c7de-5b76-4e15-af19-6e1e54f13989": [
       "qdrv_just_s01_colossus",
@@ -14197,6 +14923,15 @@
       "powr_just_s01_endurance",
       "powr_just_s02_sedulity"
     ],
+    "61173591-555c-45c6-9103-8a15013b53a5": [
+      "hdgw_pistol_ballistic_01_mag"
+    ],
+    "itg_s_ftl_courier_nyx_localsupplies_1box": [
+      "hdgw_pistol_ballistic_01_mag"
+    ],
+    "courier needed: supply – exp: u": [
+      "hdgw_pistol_ballistic_01_mag"
+    ],
     "4472405b-dc81-4b7e-8845-bbd4b66554cf": [
       "qdrv_raco_s01_spectre",
       "qdrv_raco_s01_zephyr",
@@ -14358,6 +15093,66 @@
       "shld_basl_s01_guardian",
       "shld_basl_s02_citadel",
       "shld_basl_s03_barbican"
+    ],
+    "8baf30e0-5fc6-42fe-983f-57f82399c970": [
+      "hdgw_pistol_ballistic_01"
+    ],
+    "cb_itg_r_redwind_recoverlostcargo_food_1box_24scu": [
+      "hdgw_pistol_ballistic_01"
+    ],
+    "recover lost cargo": [
+      "hdgw_pistol_ballistic_01"
+    ],
+    "e9960eed-beaa-4597-8ff2-b9a8c407e067": [
+      "gmni_pistol_ballistic_01_tan01"
+    ],
+    "cb_itg_l_redwind_recoverlostcargo_booze_1box_16scu": [
+      "gmni_pistol_ballistic_01_tan01"
+    ],
+    "recover missing haul": [
+      "gmni_pistol_ballistic_01_tan01"
+    ],
+    "c855c55f-097b-4a0c-ab55-7b048345b168": [
+      "cds_legacy_armor_medium_helmet_01_01_02"
+    ],
+    "cb_mg_r_bountyhuntersguild_bounty_hard_planet": [
+      "cds_legacy_armor_medium_helmet_01_01_02"
+    ],
+    "cb mg r bounty hunters guild bounty hard planet": [
+      "cds_legacy_armor_medium_helmet_01_01_02"
+    ],
+    "ee83d18f-52ea-4ff2-90ac-0d2316015722": [
+      "arma_barrel_flhd_s1",
+      "arma_barrel_flhd_s2",
+      "arma_barrel_flhd_s3"
+    ],
+    "cb_mg_r_bountyhuntersguild_bounty_veryhard_planet": [
+      "arma_barrel_flhd_s1",
+      "arma_barrel_flhd_s2",
+      "arma_barrel_flhd_s3"
+    ],
+    "cb mg r bounty hunters guild bounty very hard planet": [
+      "arma_barrel_flhd_s1",
+      "arma_barrel_flhd_s2",
+      "arma_barrel_flhd_s3"
+    ],
+    "e1f99602-9a28-4d0e-b1a8-109ea8d9cd9b": [
+      "cds_legacy_armor_medium_legs_01_01_02"
+    ],
+    "cb_mg_r_bountyhuntersguild_bounty_hard_space": [
+      "cds_legacy_armor_medium_legs_01_01_02"
+    ],
+    "cb mg r bounty hunters guild bounty hard space": [
+      "cds_legacy_armor_medium_legs_01_01_02"
+    ],
+    "fc1d77fc-94a9-49f3-b937-995958991bf4": [
+      "lbco_optics_tsco_x16_s3"
+    ],
+    "cb_mg_r_bountyhuntersguild_bounty_veryhard_space": [
+      "lbco_optics_tsco_x16_s3"
+    ],
+    "cb mg r bounty hunters guild bounty very hard space": [
+      "lbco_optics_tsco_x16_s3"
     ],
     "b0d4d762-5186-40e1-9869-130ce90109d2": [
       "behr_rifle_ballistic_02_civilian",
@@ -14854,6 +15649,33 @@
       "kap_combat_heavy_legs_02_08_01",
       "kap_combat_heavy_helmet_02_08_01",
       "gmni_shotgun_ballistic_01_mag"
+    ],
+    "53fdc831-0647-4dfd-9f49-ff3b17a2fcae": [
+      "cds_legacy_armor_medium_arms_01_01_02"
+    ],
+    "mg_s_bountyhuntersguild_bounty_hard_planet": [
+      "cds_legacy_armor_medium_arms_01_01_02"
+    ],
+    "mg s bounty hunters guild bounty hard planet": [
+      "cds_legacy_armor_medium_arms_01_01_02"
+    ],
+    "9e2730df-6f50-487e-aa4c-c30ab9bdf512": [
+      "cds_legacy_armor_medium_core_01_01_02"
+    ],
+    "mg_s_bountyhuntersguild_bounty_hard_space": [
+      "cds_legacy_armor_medium_core_01_01_02"
+    ],
+    "mg s bounty hunters guild bounty hard space": [
+      "cds_legacy_armor_medium_core_01_01_02"
+    ],
+    "a13a4d05-22b1-4bef-a8b1-8aa126868e76": [
+      "cds_legacy_armor_medium_arms_01_01_02"
+    ],
+    "mg_s_bountyhuntersguild_bounty_veryhard_space": [
+      "cds_legacy_armor_medium_arms_01_01_02"
+    ],
+    "mg s bounty hunters guild bounty very hard space": [
+      "cds_legacy_armor_medium_arms_01_01_02"
     ],
     "cc66e468-7ab9-4a89-8888-3c3aa75ab36f": [
       "gmni_shotgun_ballistic_01",
@@ -15481,7 +16303,7 @@
       "behr_shotgun_ballistic_01_mag",
       "klwe_rifle_energy_01_mag"
     ],
-    "cfp_pyro_regiona_rank0_ve_1asteroidbase_criminals_sabotage": [
+    "cfp_pyro_regiona_rank0_ve_1asteroidbase_criminals_sabotage(nfr)": [
       "behr_lmg_ballistic_01",
       "behr_shotgun_ballistic_01",
       "klwe_rifle_energy_01",
@@ -15513,7 +16335,7 @@
       "behr_shotgun_ballistic_01_mag",
       "klwe_rifle_energy_01_mag"
     ],
-    "cfp_pyro_regiona_ve_1asteroidbase_criminals_sabotage": [
+    "cfp_pyro_regiona_ve_1asteroidbase_criminals_sabotage(nfr)": [
       "behr_lmg_ballistic_01",
       "behr_shotgun_ballistic_01",
       "klwe_rifle_energy_01",
@@ -15577,7 +16399,7 @@
       "behr_shotgun_ballistic_01_mag",
       "klwe_rifle_energy_01_mag"
     ],
-    "cfp_pyro_regiona_m_2asteroidbase_criminals_sabotage": [
+    "cfp_pyro_regiona_m_2asteroidbase_criminals_sabotage(nfr)": [
       "behr_lmg_ballistic_01",
       "behr_shotgun_ballistic_01",
       "klwe_rifle_energy_01",
@@ -15609,7 +16431,7 @@
       "behr_shotgun_ballistic_01_mag",
       "klwe_rifle_energy_01_mag"
     ],
-    "cfp_pyro_regionb_rank0_ve_1asteroidbase_criminals_sabotage": [
+    "cfp_pyro_regionb_rank0_ve_1asteroidbase_criminals_sabotage(nfr)": [
       "behr_lmg_ballistic_01",
       "behr_shotgun_ballistic_01",
       "klwe_rifle_energy_01",
@@ -15641,7 +16463,7 @@
       "behr_shotgun_ballistic_01_mag",
       "klwe_rifle_energy_01_mag"
     ],
-    "cfp_pyro_regionb_ve_1asteroidbase_criminals_sabotage": [
+    "cfp_pyro_regionb_ve_1asteroidbase_criminals_sabotage(nfr)": [
       "behr_lmg_ballistic_01",
       "behr_shotgun_ballistic_01",
       "klwe_rifle_energy_01",
@@ -15705,7 +16527,7 @@
       "behr_shotgun_ballistic_01_mag",
       "klwe_rifle_energy_01_mag"
     ],
-    "cfp_pyro_regionb_m_2asteroidbase_criminals_sabotage": [
+    "cfp_pyro_regionb_m_2asteroidbase_criminals_sabotage(nfr)": [
       "behr_lmg_ballistic_01",
       "behr_shotgun_ballistic_01",
       "klwe_rifle_energy_01",
@@ -15735,7 +16557,7 @@
       "gmni_sniper_ballistic_01_mag",
       "behr_sniper_ballistic_01_mag"
     ],
-    "cfp_pyro_regionc_rank0_ve_1asteroidbase_criminals_sabotage": [
+    "cfp_pyro_regionc_rank0_ve_1asteroidbase_criminals_sabotage(nfr)": [
       "behr_sniper_ballistic_01",
       "gmni_sniper_ballistic_01",
       "cds_legacy_armor_light_helmet_01_01_01",
@@ -15763,7 +16585,7 @@
       "gmni_sniper_ballistic_01_mag",
       "behr_sniper_ballistic_01_mag"
     ],
-    "cfp_pyro_regionc_ve_1asteroidbase_criminals_sabotage": [
+    "cfp_pyro_regionc_ve_1asteroidbase_criminals_sabotage(nfr)": [
       "behr_sniper_ballistic_01",
       "gmni_sniper_ballistic_01",
       "cds_legacy_armor_light_helmet_01_01_01",
@@ -15861,7 +16683,7 @@
       "gmni_sniper_ballistic_01_mag",
       "behr_sniper_ballistic_01_mag"
     ],
-    "cfp_pyro_regionc_m_2asteroidbase_criminals_sabotage": [
+    "cfp_pyro_regionc_m_2asteroidbase_criminals_sabotage(nfr)": [
       "behr_sniper_ballistic_01",
       "gmni_sniper_ballistic_01",
       "cds_legacy_armor_light_helmet_01_01_01",
@@ -15903,7 +16725,7 @@
       "gmni_sniper_ballistic_01_mag",
       "behr_sniper_ballistic_01_mag"
     ],
-    "cfp_pyro_regiond_rank0_ve_1asteroidbase_criminals_sabotage": [
+    "cfp_pyro_regiond_rank0_ve_1asteroidbase_criminals_sabotage(nfr)": [
       "behr_sniper_ballistic_01",
       "gmni_sniper_ballistic_01",
       "cds_legacy_armor_light_helmet_01_01_01",
@@ -15931,7 +16753,7 @@
       "gmni_sniper_ballistic_01_mag",
       "behr_sniper_ballistic_01_mag"
     ],
-    "cfp_pyro_regiond_ve_1asteroidbase_criminals_sabotage": [
+    "cfp_pyro_regiond_ve_1asteroidbase_criminals_sabotage(nfr)": [
       "behr_sniper_ballistic_01",
       "gmni_sniper_ballistic_01",
       "cds_legacy_armor_light_helmet_01_01_01",
@@ -15987,7 +16809,7 @@
       "gmni_sniper_ballistic_01_mag",
       "behr_sniper_ballistic_01_mag"
     ],
-    "cfp_pyro_regiond_m_2asteroidbase_criminals_sabotage": [
+    "cfp_pyro_regiond_m_2asteroidbase_criminals_sabotage(nfr)": [
       "behr_sniper_ballistic_01",
       "gmni_sniper_ballistic_01",
       "cds_legacy_armor_light_helmet_01_01_01",
@@ -16209,7 +17031,7 @@
       "behr_shotgun_ballistic_01_mag",
       "klwe_rifle_energy_01_mag"
     ],
-    "cfp_pyro_regiona_m_2asteroidbase_criminals_bombingrun_sabotage": [
+    "cfp_pyro_regiona_m_2asteroidbase_criminals_bombingrun_sabotage(nfr)": [
       "behr_lmg_ballistic_01",
       "behr_shotgun_ballistic_01",
       "klwe_rifle_energy_01",
@@ -16241,7 +17063,7 @@
       "behr_shotgun_ballistic_01_mag",
       "klwe_rifle_energy_01_mag"
     ],
-    "cfp_pyro_regionb_m_2asteroidbase_criminals_bombingrun_sabotage": [
+    "cfp_pyro_regionb_m_2asteroidbase_criminals_bombingrun_sabotage(nfr)": [
       "behr_lmg_ballistic_01",
       "behr_shotgun_ballistic_01",
       "klwe_rifle_energy_01",
@@ -16271,7 +17093,7 @@
       "gmni_sniper_ballistic_01_mag",
       "behr_sniper_ballistic_01_mag"
     ],
-    "cfp_pyro_regionc_m_2asteroidbase_criminals_bombingrun_sabotage": [
+    "cfp_pyro_regionc_m_2asteroidbase_criminals_bombingrun_sabotage(nfr)": [
       "behr_sniper_ballistic_01",
       "gmni_sniper_ballistic_01",
       "cds_legacy_armor_light_helmet_01_01_01",
@@ -16313,7 +17135,7 @@
       "gmni_sniper_ballistic_01_mag",
       "behr_sniper_ballistic_01_mag"
     ],
-    "cfp_pyro_regiond_m_2asteroidbase_criminals_bombingrun_sabotage": [
+    "cfp_pyro_regiond_m_2asteroidbase_criminals_bombingrun_sabotage(nfr)": [
       "behr_sniper_ballistic_01",
       "gmni_sniper_ballistic_01",
       "cds_legacy_armor_light_helmet_01_01_01",
@@ -17443,6 +18265,154 @@
       "gmni_smg_ballistic_01_mag",
       "gmni_rifle_ballistic_01_mag"
     ],
+    "9cc6bd14-3f44-4aaa-9864-d26f5d6549b6": [
+      "behr_optics_holo_x1_s1",
+      "behr_optics_tsco_x16_s3",
+      "behr_optics_tsco_x8_s3"
+    ],
+    "cb_mg_g_eckhart_locate-killhvt_h": [
+      "behr_optics_holo_x1_s1",
+      "behr_optics_tsco_x16_s3",
+      "behr_optics_tsco_x8_s3"
+    ],
+    "chase down [target]": [
+      "behr_optics_holo_x1_s1",
+      "behr_optics_tsco_x16_s3",
+      "behr_optics_tsco_x8_s3"
+    ],
+    "chase down ~mission(targetname)": [
+      "behr_optics_holo_x1_s1",
+      "behr_optics_tsco_x16_s3",
+      "behr_optics_tsco_x8_s3"
+    ],
+    "09886653-acfa-49bc-bc9e-fa6208c4f493": [
+      "gmni_optics_tsco_x4_s2",
+      "hdgw_optics_tsco_x4_s2",
+      "klwe_optics_disp_x8_s3",
+      "arma_barrel_stab_s1",
+      "arma_barrel_stab_s2"
+    ],
+    "cb_mg_g_eckhart_locate-killhvt_vh": [
+      "gmni_optics_tsco_x4_s2",
+      "hdgw_optics_tsco_x4_s2",
+      "klwe_optics_disp_x8_s3",
+      "arma_barrel_stab_s1",
+      "arma_barrel_stab_s2"
+    ],
+    "pursue wanted criminal: [target]": [
+      "gmni_optics_tsco_x4_s2",
+      "hdgw_optics_tsco_x4_s2",
+      "klwe_optics_disp_x8_s3",
+      "arma_barrel_stab_s1",
+      "arma_barrel_stab_s2"
+    ],
+    "pursue wanted criminal: ~mission(targetname)": [
+      "gmni_optics_tsco_x4_s2",
+      "hdgw_optics_tsco_x4_s2",
+      "klwe_optics_disp_x8_s3",
+      "arma_barrel_stab_s1",
+      "arma_barrel_stab_s2"
+    ],
+    "e7aee279-fcbe-4cfc-b29d-591d7f84f500": [
+      "klwe_ubarrel_lasr_s1_02",
+      "klwe_ubarrel_lasr_s1",
+      "klwe_optics_rdot_x1_s1",
+      "klwe_optics_tsco_2_5x_s2",
+      "nvtc_optics_holo_x3_s1"
+    ],
+    "cb_mg_g_eckhart_locate_locked-killhvt_h": [
+      "klwe_ubarrel_lasr_s1_02",
+      "klwe_ubarrel_lasr_s1",
+      "klwe_optics_rdot_x1_s1",
+      "klwe_optics_tsco_2_5x_s2",
+      "nvtc_optics_holo_x3_s1"
+    ],
+    "0145d1aa-2a65-49d3-b6a8-ba94fd561774": [
+      "rrs_specialist_heavy_arms_01_02_01",
+      "rrs_specialist_heavy_core_01_02_01",
+      "rrs_specialist_heavy_helmet_01_02_01",
+      "rrs_specialist_heavy_legs_01_02_01"
+    ],
+    "cb_mg_g_eckhart_locate-killhvt_locked_h": [
+      "rrs_specialist_heavy_arms_01_02_01",
+      "rrs_specialist_heavy_core_01_02_01",
+      "rrs_specialist_heavy_helmet_01_02_01",
+      "rrs_specialist_heavy_legs_01_02_01"
+    ],
+    "1b84720a-cfbe-4f79-910f-55c208566936": [
+      "arma_barrel_comp_s1",
+      "arma_barrel_comp_s2",
+      "arma_barrel_comp_s3",
+      "nvtc_ubarrel_flsh_s1_03",
+      "volt_ubarrel_flsh_s1"
+    ],
+    "cb_mg_g_eckhart_multikillhvt_h": [
+      "arma_barrel_comp_s1",
+      "arma_barrel_comp_s2",
+      "arma_barrel_comp_s3",
+      "nvtc_ubarrel_flsh_s1_03",
+      "volt_ubarrel_flsh_s1"
+    ],
+    "ff98e0da-ac78-4e81-9e1a-031d90fabad3": [
+      "klwe_lmg_energy_01"
+    ],
+    "cb_mg_r_eckhart_multikillhvt_m": [
+      "klwe_lmg_energy_01"
+    ],
+    "crash the party": [
+      "klwe_lmg_energy_01"
+    ],
+    "9fb393dd-ff74-43e8-a0f2-ab64b921028d": [
+      "asad_rifle_energy_01",
+      "asad_rifle_energy_01_tint01",
+      "asad_rifle_energy_01_tint02",
+      "asad_rifle_energy_01_tint03",
+      "asad_rifle_energy_01_tint04",
+      "asad_rifle_energy_01_lr01",
+      "asad_rifle_energy_01_lr02",
+      "asad_rifle_energy_01_lr03",
+      "asad_rifle_energy_01_lr04",
+      "asad_rifle_energy_01_mag"
+    ],
+    "cb_mg_r_eckhart_locatemultichain-killhvt_multi_m": [
+      "asad_rifle_energy_01",
+      "asad_rifle_energy_01_tint01",
+      "asad_rifle_energy_01_tint02",
+      "asad_rifle_energy_01_tint03",
+      "asad_rifle_energy_01_tint04",
+      "asad_rifle_energy_01_lr01",
+      "asad_rifle_energy_01_lr02",
+      "asad_rifle_energy_01_lr03",
+      "asad_rifle_energy_01_lr04",
+      "asad_rifle_energy_01_mag"
+    ],
+    "clear the board": [
+      "asad_rifle_energy_01",
+      "asad_rifle_energy_01_tint01",
+      "asad_rifle_energy_01_tint02",
+      "asad_rifle_energy_01_tint03",
+      "asad_rifle_energy_01_tint04",
+      "asad_rifle_energy_01_lr01",
+      "asad_rifle_energy_01_lr02",
+      "asad_rifle_energy_01_lr03",
+      "asad_rifle_energy_01_lr04",
+      "asad_rifle_energy_01_mag"
+    ],
+    "7f35c10a-1e6b-4c15-ac4c-e2bb768102d3": [
+      "crlf_medgun_vial_01"
+    ],
+    "cb_mg_l_eckhart_locate-killhvt_e": [
+      "crlf_medgun_vial_01"
+    ],
+    "28b42ffb-eb44-4296-8bf1-2c507ec59141": [
+      "klwe_lmg_energy_01_mag"
+    ],
+    "cb_mg_l_eckhart_attackonallfronts_ve": [
+      "klwe_lmg_energy_01_mag"
+    ],
+    "remove hostile forces": [
+      "klwe_lmg_energy_01_mag"
+    ],
     "34a577e6-134c-4d1d-8a6c-db3e6f20e10c": [
       "gmni_shotgun_ballistic_01",
       "kap_combat_heavy_arms_02_01_01",
@@ -18006,6 +18976,38 @@
       "krig_ballisticgatling_s2",
       "apar_ballisticgatling_s4",
       "apar_ballisticgatling_s6"
+    ],
+    "d72219a7-c03b-4c92-95bc-eba04c4a7422": [
+      "qdrv_just_s01_colossus",
+      "qdrv_just_s02_huracan",
+      "qdrv_just_s03_agni",
+      "powr_just_s00_defiant",
+      "powr_just_s01_endurance",
+      "powr_just_s02_sedulity"
+    ],
+    "eckhartsecurity_retrieveitem_rank3": [
+      "qdrv_just_s01_colossus",
+      "qdrv_just_s02_huracan",
+      "qdrv_just_s03_agni",
+      "powr_just_s00_defiant",
+      "powr_just_s01_endurance",
+      "powr_just_s02_sedulity"
+    ],
+    "eckhart security retrieve item rank3": [
+      "qdrv_just_s01_colossus",
+      "qdrv_just_s02_huracan",
+      "qdrv_just_s03_agni",
+      "powr_just_s00_defiant",
+      "powr_just_s01_endurance",
+      "powr_just_s02_sedulity"
+    ],
+    "@eckhartsecurity_retrieveitem_title": [
+      "qdrv_just_s01_colossus",
+      "qdrv_just_s02_huracan",
+      "qdrv_just_s03_agni",
+      "powr_just_s00_defiant",
+      "powr_just_s01_endurance",
+      "powr_just_s02_sedulity"
     ],
     "e25f601a-6734-4703-944c-69991778367d": [
       "powr_tydt_s01_soniclite",
@@ -19004,26 +20006,6 @@
       "qrt_specialist_heavy_legs_01_02_16"
     ],
     "foxwellenforcement_eliminatespecific": [
-      "qrt_specialist_heavy_arms_01_01_13",
-      "qrt_specialist_heavy_core_01_01_13",
-      "qrt_specialist_heavy_legs_01_01_13",
-      "qrt_specialist_heavy_helmet_01_01_13",
-      "qrt_specialist_heavy_helmet_01_02_16",
-      "qrt_specialist_heavy_arms_01_02_16",
-      "qrt_specialist_heavy_core_01_02_16",
-      "qrt_specialist_heavy_legs_01_02_16"
-    ],
-    "track down [target]": [
-      "qrt_specialist_heavy_arms_01_01_13",
-      "qrt_specialist_heavy_core_01_01_13",
-      "qrt_specialist_heavy_legs_01_01_13",
-      "qrt_specialist_heavy_helmet_01_01_13",
-      "qrt_specialist_heavy_helmet_01_02_16",
-      "qrt_specialist_heavy_arms_01_02_16",
-      "qrt_specialist_heavy_core_01_02_16",
-      "qrt_specialist_heavy_legs_01_02_16"
-    ],
-    "track down ~mission(targetname)": [
       "qrt_specialist_heavy_arms_01_01_13",
       "qrt_specialist_heavy_core_01_01_13",
       "qrt_specialist_heavy_legs_01_01_13",
@@ -21377,6 +22359,144 @@
       "klwe_laserrepeater_s6",
       "radr_grnp_s00_v6026"
     ],
+    "07822c10-00ab-4134-afb5-6a944ad4e569": [
+      "nvtc_optics_rdot_x1_s1_lamp"
+    ],
+    "cb_mg_g_hockrow_espionage_download_multi_h": [
+      "nvtc_optics_rdot_x1_s1_lamp"
+    ],
+    "multi-location data recovery": [
+      "nvtc_optics_rdot_x1_s1_lamp"
+    ],
+    "2fd7c652-d323-433e-8c1e-45e60933b6db": [
+      "volt_optics_tsco_x8_s3"
+    ],
+    "cb_mg_g_hockrow_espionage_download_multi_m": [
+      "volt_optics_tsco_x8_s3"
+    ],
+    "recover data from multiple locations": [
+      "volt_optics_tsco_x8_s3"
+    ],
+    "a1dc2e88-2c1c-4c5d-bad9-97c998ddd6f2": [
+      "vgl_armor_light_legs_01_01_02",
+      "vgl_armor_light_core_01_01_02"
+    ],
+    "cb_mg_g_hockrow_espionage_upload_single_h": [
+      "vgl_armor_light_legs_01_01_02",
+      "vgl_armor_light_core_01_01_02"
+    ],
+    "install server killer": [
+      "vgl_armor_light_legs_01_01_02",
+      "vgl_armor_light_core_01_01_02"
+    ],
+    "39ce1d41-af04-49c9-b58f-c954e8e07e06": [
+      "arma_barrel_supp_s1_03",
+      "arma_barrel_supp_s2_03",
+      "arma_barrel_supp_s3_03"
+    ],
+    "cb_mg_g_hockrow_sabotage_generators_single_h": [
+      "arma_barrel_supp_s1_03",
+      "arma_barrel_supp_s2_03",
+      "arma_barrel_supp_s3_03"
+    ],
+    "generator strike": [
+      "arma_barrel_supp_s1_03",
+      "arma_barrel_supp_s2_03",
+      "arma_barrel_supp_s3_03"
+    ],
+    "aea98a6e-097e-4679-aade-ca8d7c4da08b": [
+      "ruso_armor_light_core_01_01_01",
+      "ruso_armor_light_arms_01_01_01",
+      "ruso_armor_light_legs_01_01_01",
+      "ruso_armor_light_helmet_01_01_01",
+      "rsi_explorer_undersuit_01_01_ruso",
+      "behr_glauncher_ballistic_01_cen01",
+      "klwe_sniper_energy_01_cen01",
+      "gmni_pistol_ballistic_01_cen01",
+      "ksar_shotgun_energy_01_cen01",
+      "utfl_melee_01_grey01"
+    ],
+    "cb_mg_g_hockrow_sabotage_servers_multi_h_locked": [
+      "ruso_armor_light_core_01_01_01",
+      "ruso_armor_light_arms_01_01_01",
+      "ruso_armor_light_legs_01_01_01",
+      "ruso_armor_light_helmet_01_01_01",
+      "rsi_explorer_undersuit_01_01_ruso",
+      "behr_glauncher_ballistic_01_cen01",
+      "klwe_sniper_energy_01_cen01",
+      "gmni_pistol_ballistic_01_cen01",
+      "ksar_shotgun_energy_01_cen01",
+      "utfl_melee_01_grey01"
+    ],
+    "multi-location demolition run": [
+      "ruso_armor_light_core_01_01_01",
+      "ruso_armor_light_arms_01_01_01",
+      "ruso_armor_light_legs_01_01_01",
+      "ruso_armor_light_helmet_01_01_01",
+      "rsi_explorer_undersuit_01_01_ruso",
+      "behr_glauncher_ballistic_01_cen01",
+      "klwe_sniper_energy_01_cen01",
+      "gmni_pistol_ballistic_01_cen01",
+      "ksar_shotgun_energy_01_cen01",
+      "utfl_melee_01_grey01"
+    ],
+    "d13c01d2-def1-4860-a476-7554983994f4": [
+      "vgl_armor_light_arms_01_01_02",
+      "vgl_armor_light_helmet_01_01_02"
+    ],
+    "cb_mg_r_hockrow_espionage_upload_single_m": [
+      "vgl_armor_light_arms_01_01_02",
+      "vgl_armor_light_helmet_01_01_02"
+    ],
+    "server purge": [
+      "vgl_armor_light_arms_01_01_02",
+      "vgl_armor_light_helmet_01_01_02"
+    ],
+    "e619760d-cda1-44fb-bf41-2995d6b35251": [
+      "ruso_armor_light_core_01_01_01",
+      "ruso_armor_light_arms_01_01_01",
+      "ruso_armor_light_legs_01_01_01",
+      "ruso_armor_light_helmet_01_01_01",
+      "rsi_explorer_undersuit_01_01_ruso",
+      "behr_glauncher_ballistic_01_cen01",
+      "klwe_sniper_energy_01_cen01",
+      "gmni_pistol_ballistic_01_cen01",
+      "ksar_shotgun_energy_01_cen01",
+      "utfl_melee_01_grey01"
+    ],
+    "cb_mg_r_hockrow_recover_multi_m": [
+      "ruso_armor_light_core_01_01_01",
+      "ruso_armor_light_arms_01_01_01",
+      "ruso_armor_light_legs_01_01_01",
+      "ruso_armor_light_helmet_01_01_01",
+      "rsi_explorer_undersuit_01_01_ruso",
+      "behr_glauncher_ballistic_01_cen01",
+      "klwe_sniper_energy_01_cen01",
+      "gmni_pistol_ballistic_01_cen01",
+      "ksar_shotgun_energy_01_cen01",
+      "utfl_melee_01_grey01"
+    ],
+    "return stolen goods to owner": [
+      "ruso_armor_light_core_01_01_01",
+      "ruso_armor_light_arms_01_01_01",
+      "ruso_armor_light_legs_01_01_01",
+      "ruso_armor_light_helmet_01_01_01",
+      "rsi_explorer_undersuit_01_01_ruso",
+      "behr_glauncher_ballistic_01_cen01",
+      "klwe_sniper_energy_01_cen01",
+      "gmni_pistol_ballistic_01_cen01",
+      "ksar_shotgun_energy_01_cen01",
+      "utfl_melee_01_grey01"
+    ],
+    "ec687d0c-f110-4b8f-b53e-b2c79b072221": [
+      "grin_multitool_resource_healing_01"
+    ],
+    "cb_mg_l_hockrow_sabotage_generators_single_e": [
+      "grin_multitool_resource_healing_01"
+    ],
+    "generator demolition contract": [
+      "grin_multitool_resource_healing_01"
+    ],
     "bbb52b26-4a27-4afa-aac5-9299fde95dbf": [
       "volt_sniper_energy_01_tint01",
       "volt_lmg_energy_01_tint01",
@@ -22566,6 +23686,39 @@
       "vgl_flightsuit_helmet_01_03_01",
       "vgl_flightsuit_helmet_01_06_01"
     ],
+    "09102059-1f8d-48b2-90a2-8954f7ef5c0c": [
+      "ksar_pistol_energy_01",
+      "ksar_pistol_energy_01_tint01",
+      "ksar_pistol_energy_01_tint02",
+      "ksar_pistol_energy_01_tint03",
+      "ksar_pistol_energy_01_lr01",
+      "ksar_pistol_energy_01_lr02",
+      "ksar_pistol_energy_01_lr03",
+      "ksar_pistol_energy_01_lr04",
+      "ksar_pistol_energy_01_mag"
+    ],
+    "cb_mg_r_northrock_attacksupplies_npcretaliation_single_medium_m": [
+      "ksar_pistol_energy_01",
+      "ksar_pistol_energy_01_tint01",
+      "ksar_pistol_energy_01_tint02",
+      "ksar_pistol_energy_01_tint03",
+      "ksar_pistol_energy_01_lr01",
+      "ksar_pistol_energy_01_lr02",
+      "ksar_pistol_energy_01_lr03",
+      "ksar_pistol_energy_01_lr04",
+      "ksar_pistol_energy_01_mag"
+    ],
+    "outlaw supply raid": [
+      "ksar_pistol_energy_01",
+      "ksar_pistol_energy_01_tint01",
+      "ksar_pistol_energy_01_tint02",
+      "ksar_pistol_energy_01_tint03",
+      "ksar_pistol_energy_01_lr01",
+      "ksar_pistol_energy_01_lr02",
+      "ksar_pistol_energy_01_lr03",
+      "ksar_pistol_energy_01_lr04",
+      "ksar_pistol_energy_01_mag"
+    ],
     "4d51db6a-ec13-dad7-6f58-0cd8fe90bf89": [
       "gmni_lmg_ballistic_01",
       "gmni_pistol_ballistic_01",
@@ -23753,21 +24906,84 @@
       "kap_combat_heavy_backpack_01_04_01"
     ],
     "d4d26850-d4f4-4549-a0af-a478ee0be480": [
-      "carryable_2h_cy_collectormaterial_001"
+      "carryable_2h_sq_collectormaterial_002"
     ],
     "thecollector_vehicle_l22_wolf": [
-      "carryable_2h_cy_collectormaterial_001"
+      "carryable_2h_sq_collectormaterial_002"
     ],
     "extra special wolf": [
-      "carryable_2h_cy_collectormaterial_001"
+      "carryable_2h_sq_collectormaterial_002"
     ],
     "41231c57-f186-4c5e-ae51-524fc1e1d9a3": [
-      "carryable_2h_sq_collectormaterial_002"
+      "carryable_2h_cy_collectormaterial_001"
     ],
     "thecollector_vehicle_drakeclipper": [
-      "carryable_2h_sq_collectormaterial_002"
+      "carryable_2h_cy_collectormaterial_001"
     ],
     "clipper fight now": [
+      "carryable_2h_cy_collectormaterial_001"
+    ],
+    "f6f90f0d-7916-4901-821d-8d0ff4129901": [
+      "carryable_2h_cy_collectormaterial_003"
+    ],
+    "thecollector_vehicle_pitbull": [
+      "carryable_2h_cy_collectormaterial_003"
+    ],
+    "pitbull no bark": [
+      "carryable_2h_cy_collectormaterial_003"
+    ],
+    "49e002d4-3699-4a28-b82e-5d8d1ef9ac38": [
+      "carryable_2h_cy_collectormaterial_001",
+      "carryable_2h_cy_collectormaterial_003",
+      "carryable_2h_cy_collectormaterial_006"
+    ],
+    "thecollector_vehicle_ironcladbase": [
+      "carryable_2h_cy_collectormaterial_001",
+      "carryable_2h_cy_collectormaterial_003",
+      "carryable_2h_cy_collectormaterial_006"
+    ],
+    "ironclad work harder": [
+      "carryable_2h_cy_collectormaterial_001",
+      "carryable_2h_cy_collectormaterial_003",
+      "carryable_2h_cy_collectormaterial_006"
+    ],
+    "c62bb3cd-b71a-419f-b660-df7efa850aa4": [
+      "carryable_2h_sq_collectormaterial_002",
+      "carryable_2h_cy_collectormaterial_003",
+      "carryable_2h_cy_collectormaterial_006"
+    ],
+    "thecollector_vehicle_ironcladassault": [
+      "carryable_2h_sq_collectormaterial_002",
+      "carryable_2h_cy_collectormaterial_003",
+      "carryable_2h_cy_collectormaterial_006"
+    ],
+    "ironclad fight better": [
+      "carryable_2h_sq_collectormaterial_002",
+      "carryable_2h_cy_collectormaterial_003",
+      "carryable_2h_cy_collectormaterial_006"
+    ],
+    "1dcfe63d-c3bd-4d07-8f3f-8f37e5e13934": [
+      "carryable_2h_cy_collectormaterial_003",
+      "carryable_2h_cy_collectormaterial_006"
+    ],
+    "thecollector_vehicle_tiburon": [
+      "carryable_2h_cy_collectormaterial_003",
+      "carryable_2h_cy_collectormaterial_006"
+    ],
+    "tiburon? you want?": [
+      "carryable_2h_cy_collectormaterial_003",
+      "carryable_2h_cy_collectormaterial_006"
+    ],
+    "5b1c4812-4fda-4e6c-9540-905d99c72dc8": [
+      "carryable_2h_cy_collectormaterial_001",
+      "carryable_2h_sq_collectormaterial_002"
+    ],
+    "thecollector_vehicle_starlite": [
+      "carryable_2h_cy_collectormaterial_001",
+      "carryable_2h_sq_collectormaterial_002"
+    ],
+    "starlite shine brighter": [
+      "carryable_2h_cy_collectormaterial_001",
       "carryable_2h_sq_collectormaterial_002"
     ],
     "6c88a1b4-493c-47f7-bfde-bbd7fcde8d2a": [
@@ -29353,6 +30569,15 @@
       "kap_combat_heavy_helmet_02_06_01",
       "gmni_shotgun_ballistic_01_mag"
     ],
+    "65c83c03-5110-402c-9956-50019eea5650": [
+      "mining_gadget_grin_waveshift"
+    ],
+    "cb_urw_r_adagio_rc_quantumdrive": [
+      "mining_gadget_grin_waveshift"
+    ],
+    "salvaged quantum drive pick-up": [
+      "mining_gadget_grin_waveshift"
+    ],
     "76ed5ffe-32b6-473a-9605-19f82c5d879e": [
       "salvage_modifier_scraper_large",
       "salvage_modifier_scraper_medium",
@@ -29829,6 +31054,51 @@
       "salvage_modifier_scraper_salvation_small",
       "salvage_modifier_scraper_small"
     ],
+    "549b203a-8043-4fae-8e18-40a80a4f22df": [
+      "ksar_lmg_energy_01",
+      "ksar_lmg_energy_01_tint01",
+      "ksar_lmg_energy_01_tint02",
+      "ksar_lmg_energy_01_tint03",
+      "ksar_lmg_energy_01_lr01",
+      "ksar_lmg_energy_01_lr02",
+      "ksar_lmg_energy_01_lr03",
+      "ksar_lmg_energy_01_lr04",
+      "ksar_lmg_energy_01_store01",
+      "ksar_lmg_energy_01_mag"
+    ],
+    "cb_urwg_g_cornerstone_poweron-relay_3location_h": [
+      "ksar_lmg_energy_01",
+      "ksar_lmg_energy_01_tint01",
+      "ksar_lmg_energy_01_tint02",
+      "ksar_lmg_energy_01_tint03",
+      "ksar_lmg_energy_01_lr01",
+      "ksar_lmg_energy_01_lr02",
+      "ksar_lmg_energy_01_lr03",
+      "ksar_lmg_energy_01_lr04",
+      "ksar_lmg_energy_01_store01",
+      "ksar_lmg_energy_01_mag"
+    ],
+    "need a few batteries hooked up to relays": [
+      "ksar_lmg_energy_01",
+      "ksar_lmg_energy_01_tint01",
+      "ksar_lmg_energy_01_tint02",
+      "ksar_lmg_energy_01_tint03",
+      "ksar_lmg_energy_01_lr01",
+      "ksar_lmg_energy_01_lr02",
+      "ksar_lmg_energy_01_lr03",
+      "ksar_lmg_energy_01_lr04",
+      "ksar_lmg_energy_01_store01",
+      "ksar_lmg_energy_01_mag"
+    ],
+    "3d9e6eda-b0f1-4464-9abc-db61e2b77012": [
+      "grin_tool_resource_salvage_repair_01_filled"
+    ],
+    "cb_urwg_l_cornerstone_poweron-extractor_single_e": [
+      "grin_tool_resource_salvage_repair_01_filled"
+    ],
+    "help with a mining extractor": [
+      "grin_tool_resource_salvage_repair_01_filled"
+    ],
     "b420cb29-8e79-4965-ba20-78047e8fd265": [
       "gmni_shotgun_ballistic_01_pink_red01",
       "gmni_shotgun_ballistic_01_red_black01",
@@ -29906,6 +31176,36 @@
       "kap_combat_heavy_core_02_04_01",
       "kap_combat_heavy_arms_02_04_01",
       "gmni_shotgun_ballistic_01_mag"
+    ],
+    "981b2b43-8b0c-4663-ab56-6ff5d72af08b": [
+      "mining_gadget_thcn_stalwart"
+    ],
+    "cb_urw_r_shubin_rg_smine_nyx_lowquantity_bexa_heph_hub": [
+      "mining_gadget_thcn_stalwart"
+    ],
+    "4b814090-b404-4ffa-9846-dc2fc7d0073c": [
+      "mining_gadget_shin_okunis"
+    ],
+    "cb_urw_r_shubin_rg_smine_nyx_lowquantity_quar_tin_hub": [
+      "mining_gadget_shin_okunis"
+    ],
+    "small purchase order: ship mined materials": [
+      "mining_gadget_shin_okunis"
+    ],
+    "6f9f4703-d103-4e26-8b44-9518de1a00e3": [
+      "mining_gadget_shin_sabir"
+    ],
+    "cb_urw_r_shubin_rg_smine_nyx_mediumquantity_alum_copp_tin_hub": [
+      "mining_gadget_shin_sabir"
+    ],
+    "e6070d10-3528-432f-a996-a8a9979417c6": [
+      "mining_gadget_grin_optimax"
+    ],
+    "cb_urw_r_shubin_rg_smine_nyx_mediumquantity_lara_hub": [
+      "mining_gadget_grin_optimax"
+    ],
+    "med. purchase order: ship mined materials": [
+      "mining_gadget_grin_optimax"
     ],
     "81b50195-3314-42fe-9ba4-551430f88d5d": [
       "klwe_pistol_energy_01_black01",
@@ -37924,6 +39224,22 @@
       "mxox_neutronrepeater_s1",
       "mxox_neutronrepeater_s2",
       "mxox_neutronrepeater_s3"
+    ],
+    "bridged_redwind_careerboard": [
+      "wep_tractorbeam_s1_utility_1",
+      "wep_tractorbeam_s2_utility_1",
+      "wep_tractorbeam_s3_utility_1",
+      "powr_just_s01_breton",
+      "powr_just_s02_genoa",
+      "powr_just_s03_durango"
+    ],
+    "redwind_careerboard_global": [
+      "wep_tractorbeam_s1_utility_1",
+      "wep_tractorbeam_s2_utility_1",
+      "wep_tractorbeam_s3_utility_1",
+      "powr_just_s01_breton",
+      "powr_just_s02_genoa",
+      "powr_just_s03_durango"
     ],
     "bridged_redwind_hauling": [
       "wep_tractorbeam_s1_utility_1",
