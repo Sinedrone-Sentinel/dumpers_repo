@@ -38,7 +38,8 @@ export default function PlanBoard({ team, plan }: PlanBoardProps) {
         {mission?.publishedAt && <Status plan={plan} item={mission} />}
       </div>
       {directives.length > 0 && (
-        <div className="site-section-body grid grid-cols-1 gap-3 lg:grid-cols-2">
+        <div className="site-section-body">
+          <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
           {directives.map((d) => {
             const subs = childrenOf(plan, d.id).filter((s) => s.publishedAt)
             return (
@@ -84,6 +85,7 @@ export default function PlanBoard({ team, plan }: PlanBoardProps) {
               </div>
             )
           })}
+          </div>
         </div>
       )}
     </div>

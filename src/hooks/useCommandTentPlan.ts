@@ -29,7 +29,7 @@ export function useCommandTentPlan(teamId: string | null, reloadKey: string) {
     const [items, tasks, saved] = await Promise.all([
       supabase.from('command_tent_plan_items').select('*').eq('team_id', teamId),
       supabase.from('command_tent_tasks').select('*').eq('team_id', teamId),
-      supabase.from('command_tent_plan_templates').select('id, name, updated_at').order('name'),
+      supabase.from('command_tent_plan_templates').select('id, name, updated_at, structure').order('name'),
     ])
     if (items.error || tasks.error) {
       console.error('Command Tent plan failed:', items.error ?? tasks.error)
