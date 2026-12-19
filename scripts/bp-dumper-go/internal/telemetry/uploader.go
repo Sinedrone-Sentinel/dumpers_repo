@@ -21,11 +21,17 @@ import (
 	pb "github.com/Sinedrone-Sentinel/dumpers_repo/scripts/bp-dumper-go/internal/telemetry/telemetrypb"
 )
 
+// Package variables so tests can shorten the waits.
+var (
+	reconnectDelay   = 5 * time.Second
+	streamSilence    = 30 * time.Second
+	streamCheckEvery = 5 * time.Second
+)
+
 const (
 	minSendGap      = 1100 * time.Millisecond // the site refuses frames closer than 1s
 	heartbeatEvery  = 15 * time.Second
 	settingsPoll    = 15 * time.Second
-	reconnectDelay  = 5 * time.Second
 	notAllowedDelay = 5 * time.Minute
 	quietNotAllowed = 30 * time.Minute
 	httpTimeout     = 10 * time.Second
@@ -192,6 +198,27 @@ func (u *Uploader) session(settings GameSettings, endpoint, exposure string) tim
 	}
 	defer conn.Close()
 
+	// The game streams many frames a second. A long silence, including a connect that never
+	// finishes, is a stream that died without closing (death, respawn, server change), so drop
+	// it and reconnect.
+	var lastRecv atomic.Int64
+	lastRecv.Store(time.Now().UnixNano())
+	go func() {
+		tick := time.NewTicker(streamCheckEvery)
+		defer tick.Stop()
+		for {
+			select {
+			case <-ctx.Done():
+				return
+			case <-tick.C:
+				if time.Since(time.Unix(0, lastRecv.Load())) > streamSilence {
+					cancel()
+					return
+				}
+			}
+		}
+	}()
+
 	callCtx := metadata.AppendToOutgoingContext(ctx, "authorization", "Bearer "+settings.Passphrase)
 	stream, err := pb.NewGameTelemetryServiceClient(conn).TelemetryStream(callCtx, &pb.TelemetryStreamRequest{})
 	if err != nil {
@@ -217,6 +244,7 @@ func (u *Uploader) session(settings GameSettings, endpoint, exposure string) tim
 			}
 			return reconnectDelay
 		}
+		lastRecv.Store(time.Now().UnixNano())
 		if !connected {
 			connected = true
 			u.resetNote("closed")
@@ -305,7 +333,7 @@ func (u *Uploader) upload(frame []byte) string {
 		if u.opts.Quiet {
 			break
 		}
-		u.note("not_allowed", "%sCommand Tent is only open to verified officers right now.%s Telemetry upload is paused.", colors.Yellow, colors.Reset)
+		u.note("not_allowed", "%sCommand Tent needs a verified RSI handle on your site account.%s Telemetry upload is paused.", colors.Yellow, colors.Reset)
 	case "handle_mismatch":
 		u.note("handle_mismatch", "%sYour in-game name does not match your verified RSI handle.%s Nothing is uploaded until they match.", colors.Yellow, colors.Reset)
 	case "invalid_key":

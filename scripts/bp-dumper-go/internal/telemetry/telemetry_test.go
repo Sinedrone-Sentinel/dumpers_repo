@@ -308,3 +308,106 @@ func TestUploaderStaysQuietWhenTelemetryIsOff(t *testing.T) {
 		t.Fatalf("nothing should upload while telemetry is off, got %d", hits)
 	}
 }
+
+// droppingGame ends or freezes its first stream after a few frames, the way the game does when
+// the player dies and respawns, then streams normally.
+type droppingGame struct {
+	pb.UnimplementedGameTelemetryServiceServer
+	freeze bool
+	mu     sync.Mutex
+	conns  int
+}
+
+func (g *droppingGame) TelemetryStream(_ *pb.TelemetryStreamRequest, s grpc.ServerStreamingServer[pb.TelemetryStreamResponse]) error {
+	g.mu.Lock()
+	g.conns++
+	n := g.conns
+	g.mu.Unlock()
+	for i := 0; ; i++ {
+		if n == 1 && i == 3 {
+			if g.freeze {
+				<-s.Context().Done()
+			}
+			return nil
+		}
+		err := s.Send(&pb.TelemetryStreamResponse{
+			Game: &pb.GameFrame{State: pb.GameState_GAME_STATE_IN_GAME},
+			Actor: &pb.ActorFrame{
+				Vitals: &pb.ActorVitals{Health: &pb.Gauge{Current: 100, Max: 100}},
+				State:  &pb.ActorState{PlayerName: "Sinedrone", UecBalance: int64(100 * n)},
+			},
+		})
+		if err != nil {
+			return err
+		}
+		select {
+		case <-s.Context().Done():
+			return nil
+		case <-time.After(25 * time.Millisecond):
+		}
+	}
+}
+
+func TestUploaderReconnectsAfterStreamDrops(t *testing.T) {
+	oldDelay, oldSilence, oldCheck := reconnectDelay, streamSilence, streamCheckEvery
+	reconnectDelay, streamSilence, streamCheckEvery = 100*time.Millisecond, 600*time.Millisecond, 50*time.Millisecond
+	defer func() { reconnectDelay, streamSilence, streamCheckEvery = oldDelay, oldSilence, oldCheck }()
+
+	for _, freeze := range []bool{false, true} {
+		game := &droppingGame{freeze: freeze}
+		lis, err := net.Listen("tcp", "127.0.0.1:0")
+		if err != nil {
+			t.Fatal(err)
+		}
+		srv := grpc.NewServer()
+		pb.RegisterGameTelemetryServiceServer(srv, game)
+		go func() { _ = srv.Serve(lis) }()
+
+		var mu sync.Mutex
+		var balances []string
+		site := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			raw, _ := io.ReadAll(r.Body)
+			if strings.HasSuffix(r.URL.Path, uploadRPCPath) {
+				var body struct {
+					Frame struct {
+						Wallet json.RawMessage `json:"wallet"`
+					} `json:"p_frame"`
+				}
+				_ = json.Unmarshal(raw, &body)
+				mu.Lock()
+				balances = append(balances, string(body.Frame.Wallet))
+				mu.Unlock()
+			}
+			_, _ = w.Write([]byte(`{"ok":true}`))
+		}))
+
+		dir := t.TempDir()
+		writeLog(t, dir, lis.Addr().String())
+		writeSettings(t, dir, `<Attr name="GameTelemetryEnabled" value="1"/><Attr name="GameTelemetryPassphrase" value="p"/>`, "")
+
+		u := Start(Options{ChannelDir: dir, SupabaseURL: site.URL, APIKey: "dr_abc"})
+		deadline := time.Now().Add(5 * time.Second)
+		for time.Now().Before(deadline) {
+			mu.Lock()
+			got := strings.Join(balances, " ")
+			mu.Unlock()
+			if strings.Contains(got, `"auec":200`) {
+				break
+			}
+			time.Sleep(50 * time.Millisecond)
+		}
+		u.Close()
+		srv.Stop()
+		site.Close()
+
+		mu.Lock()
+		got := strings.Join(balances, " ")
+		mu.Unlock()
+		game.mu.Lock()
+		conns := game.conns
+		game.mu.Unlock()
+		if conns < 2 || !strings.Contains(got, `"auec":200`) {
+			t.Errorf("freeze=%v: no upload after the stream came back (connections %d, uploads %s)", freeze, conns, got)
+		}
+	}
+}
