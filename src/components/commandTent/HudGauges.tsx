@@ -265,7 +265,7 @@ export function CrimeStatGauge({ level, armistice }: { level?: number; armistice
           ? `CrimeStat ${cs}. Security attacks on sight and bounties are posted.`
           : cs > 0
             ? `CrimeStat ${cs}. You can pay the fine at a Fines and Citations terminal.`
-            : 'Your CrimeStat. No marker means you are clean.'
+            : 'Your CrimeStat. 0 means you are clean.'
       }
     >
       <figure className="flex flex-col items-center gap-1" aria-label={`CrimeStat ${value}`}>
@@ -298,8 +298,8 @@ export function CrimeStatGauge({ level, armistice }: { level?: number; armistice
                 />
               </g>
             ))}
-            {cs > 0 && (
-              <text x="24" y="31" textAnchor="middle" fontSize="19" fontWeight="900" fill={color}>
+            {known && (
+              <text x="24" y="31" textAnchor="middle" fontSize="19" fontWeight="900" fill={cs > 0 ? color : '#64748b'}>
                 {cs}
               </text>
             )}
