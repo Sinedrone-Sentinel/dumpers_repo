@@ -124,6 +124,8 @@ export const teamActions = {
     call('command_tent_assign', { p_user_id: userId, p_role: role, p_unit_id: unitId ?? null }),
   /** Commander or platoon leader leading a squad on top of their post; null steps down. */
   leadSquad: (squadId: string | null) => call('command_tent_lead_squad', { p_squad_id: squadId }),
+  /** Commander leading a platoon on top of command; null steps down. */
+  leadPlatoon: (platoonId: string | null) => call('command_tent_lead_platoon', { p_platoon_id: platoonId }),
   discharge: (userId: string) => call('command_tent_discharge', { p_user_id: userId }),
   remove: (userId: string) => call('command_tent_remove_member', { p_user_id: userId }),
   leave: () => call('command_tent_leave'),
@@ -134,7 +136,7 @@ export const teamActions = {
 }
 
 export type TeamPost =
-  | { kind: 'commander'; alsoLeads: TeamSquad | null }
+  | { kind: 'commander'; platoon: TeamPlatoon | null; alsoLeads: TeamSquad | null }
   | { kind: 'platoon_leader'; platoon: TeamPlatoon; alsoLeads: TeamSquad | null }
   | { kind: 'squad_leader'; squad: TeamSquad; platoon: TeamPlatoon | null }
   | { kind: 'squad_member'; squad: TeamSquad; platoon: TeamPlatoon | null }
@@ -143,8 +145,8 @@ export type TeamPost =
 
 export function postOf(team: CommandTentTeam, userId: string): TeamPost {
   const ledSquad = team.squads.find((s) => s.leaderId === userId) ?? null
-  if (team.commanderId === userId) return { kind: 'commander', alsoLeads: ledSquad }
   const led = team.platoons.find((p) => p.leaderId === userId)
+  if (team.commanderId === userId) return { kind: 'commander', platoon: led ?? null, alsoLeads: ledSquad }
   if (led) return { kind: 'platoon_leader', platoon: led, alsoLeads: ledSquad }
   const member = team.members.find((m) => m.userId === userId)
   const squad = member?.squadId ? team.squads.find((s) => s.id === member.squadId) : undefined
@@ -160,7 +162,13 @@ export function postOf(team: CommandTentTeam, userId: string): TeamPost {
 export function postLabel(post: TeamPost): string {
   switch (post.kind) {
     case 'commander':
-      return post.alsoLeads ? `Commander / Squad Leader, ${post.alsoLeads.name}` : 'Commander'
+      return [
+        'Commander',
+        post.platoon ? `Platoon Leader, ${post.platoon.name}` : '',
+        post.alsoLeads ? `Squad Leader, ${post.alsoLeads.name}` : '',
+      ]
+        .filter(Boolean)
+        .join(' / ')
     case 'platoon_leader':
       return post.alsoLeads
         ? `Platoon Leader, ${post.platoon.name} / Squad Leader, ${post.alsoLeads.name}`
@@ -309,14 +317,42 @@ function memberCards(ids: (string | null | undefined)[]): CommandCard[] {
   return cards
 }
 
+/** One card per person. Someone who also leads a unit on this row keeps that unit's Open button. */
 function dedupeCards(cards: CommandCard[]): CommandCard[] {
-  const seen = new Set<string>()
-  return cards.filter((c) => {
-    if (c.kind !== 'member') return true
-    if (seen.has(c.userId)) return false
-    seen.add(c.userId)
-    return true
-  })
+  const byUser = new Map<string, CommandCard & { kind: 'member' }>()
+  const out: CommandCard[] = []
+  for (const c of cards) {
+    if (c.kind !== 'member') {
+      out.push(c)
+      continue
+    }
+    const kept = byUser.get(c.userId)
+    if (!kept) {
+      const copy = { ...c }
+      byUser.set(c.userId, copy)
+      out.push(copy)
+    } else if (!kept.opens && c.opens) {
+      kept.opens = c.opens
+    }
+  }
+  return out
+}
+
+/** Who takes command if the Commander leaves: first platoon's leader, first squad leader, longest member. */
+export function nextCommander(team: CommandTentTeam): TeamMember | null {
+  const me = team.commanderId
+  const byId = (id: string | null | undefined) => (id && id !== me ? team.members.find((m) => m.userId === id) ?? null : null)
+  for (const p of team.platoons) {
+    const found = byId(p.leaderId)
+    if (found) return found
+  }
+  for (const p of team.platoons) {
+    for (const s of team.squads.filter((sq) => sq.platoonId === p.id)) {
+      const found = byId(s.leaderId)
+      if (found) return found
+    }
+  }
+  return team.members.find((m) => m.userId !== me) ?? null
 }
 
 /** Your own monitor, your superior and peers, and your direct reports, by post. */
@@ -325,6 +361,7 @@ export function topRow(team: CommandTentTeam, viewerId: string): CommandLevel {
   const ledPlatoon = team.platoons.find((p) => p.leaderId === viewerId)
 
   if (team.commanderId === viewerId) {
+    // The Commander's card opens a platoon they also lead (merged in dedupeCards).
     const cards: CommandCard[] = [{ kind: 'member', userId: viewerId }]
     for (const p of team.platoons) {
       const count = platoonCount(team, p)

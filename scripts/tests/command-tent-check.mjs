@@ -214,6 +214,26 @@ assert.equal(tm.canDeleteSquad(team, 'pl1', alphaOneSquad(team)), true, 'platoon
 assert.equal(tm.canDeleteSquad(team, 'sl1', alphaOneSquad(team)), false)
 assert.equal(tm.canDeleteSquad(team, 'cmd', alphaOneSquad(team)), true)
 
+// Maximum scenario: Commander, Platoon Leader and Squad Leader at once
+const stacked = {
+  ...team,
+  platoons: team.platoons.map((p) => (p.id === 'p2' ? { ...p, leaderId: 'cmd' } : p)),
+  squads: [{ ...alphaOneSquad(team), leaderId: 'cmd' }],
+}
+assert.equal(tm.postLabel(tm.postOf(stacked, 'cmd')), 'Commander / Platoon Leader, Bravo / Squad Leader, Alpha One')
+const stackedTop = tm.topRow(stacked, 'cmd')
+assert.equal(stackedTop.cards.filter((c) => c.kind === 'member' && c.userId === 'cmd').length, 1, 'one card for the Commander')
+assert.equal(stackedTop.cards[0].opens?.id, 'p2', 'the Commander card opens the platoon they lead')
+assert.equal(tm.platoonLevel(stacked, 'p1').cards[0].userId, 'cmd', 'and they lead a squad inside another platoon')
+
+// Who takes command when the Commander leaves
+assert.equal(tm.nextCommander(team)?.userId, 'pl1', 'first platoon leader')
+const noPlatoonLeads = { ...team, platoons: team.platoons.map((p) => ({ ...p, leaderId: null })) }
+assert.equal(tm.nextCommander(noPlatoonLeads)?.userId, 'sl1', 'then the first squad leader')
+const noLeads = { ...noPlatoonLeads, squads: [] }
+assert.equal(tm.nextCommander(noLeads)?.userId, 'pl1', 'then whoever joined first')
+assert.equal(tm.nextCommander({ ...team, members: [team.members[0]] }), null, 'alone: the team is disbanded')
+
 // Commander and platoon leaders can lead a squad on top of their post
 const alphaOne = team.squads[0]
 assert.equal(tm.canLeadSquad(team, 'cmd', alphaOne), true)

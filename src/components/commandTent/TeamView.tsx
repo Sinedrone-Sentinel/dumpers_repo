@@ -12,6 +12,7 @@ import {
   canRenameSquad,
   canStepDownFromSquad,
   holdsLowerPost,
+  nextCommander,
   platoonLevel,
   postLabel,
   postOf,
@@ -110,6 +111,7 @@ export default function TeamView({ team, maxMembers, viewerId, panelFor, friends
   const candidates = relinquishCandidates(team, viewerId)
   const lowerPost = holdsLowerPost(team, viewerId)
   const holdsPost = isCommander || lowerPost
+  const successor = isCommander ? nextCommander(team) : null
   const viewerPost = postOf(team, viewerId)
   const ownPlatoon = viewerPost.kind === 'platoon_leader' ? viewerPost.platoon : null
   const ownSquad = viewerPost.kind === 'squad_leader' ? viewerPost.squad : null
@@ -173,6 +175,18 @@ export default function TeamView({ team, maxMembers, viewerId, panelFor, friends
             </div>
             <div className="text-base font-semibold text-slate-500">Open post</div>
             <div className="mt-auto flex flex-wrap justify-end gap-2 pt-2">
+              {card.kind === 'open_platoon' && isCommander && (
+                <SiteTooltip side="top" content="You lead this platoon and keep command.">
+                  <button
+                    type="button"
+                    className="site-btn-secondary px-2.5 py-1 text-xs"
+                    disabled={busy}
+                    onClick={() => void runAction(() => teamActions.leadPlatoon(card.platoon.id))}
+                  >
+                    Lead this platoon
+                  </button>
+                </SiteTooltip>
+              )}
               {card.kind === 'open_squad' && canLeadSquad(team, viewerId, card.squad) && (
                 <SiteTooltip side="top" content="You lead this squad and keep your post.">
                   <button
@@ -250,6 +264,30 @@ export default function TeamView({ team, maxMembers, viewerId, panelFor, friends
       if (!platoon || !canEditPlatoon(team, viewerId, platoon)) return null
       return (
         <>
+          {isCommander && platoon.leaderId !== viewerId && (
+            <SiteTooltip side="top" content="You lead this platoon and keep command. Its current leader stays in it, unassigned.">
+              <button
+                type="button"
+                className="site-btn-secondary px-2.5 py-1 text-xs"
+                disabled={busy}
+                onClick={() => void runAction(() => teamActions.leadPlatoon(platoon.id))}
+              >
+                Lead this platoon
+              </button>
+            </SiteTooltip>
+          )}
+          {isCommander && platoon.leaderId === viewerId && (
+            <SiteTooltip side="top" content="Stop leading this platoon. You keep command.">
+              <button
+                type="button"
+                className="site-btn-ghost px-2.5 py-1 text-xs"
+                disabled={busy}
+                onClick={() => void runAction(() => teamActions.leadPlatoon(null))}
+              >
+                Step down
+              </button>
+            </SiteTooltip>
+          )}
           <button type="button" className="site-btn-secondary px-2.5 py-1 text-xs" onClick={() => setModal({ kind: 'add-squad', platoon })}>
             Add squad
           </button>
@@ -351,13 +389,12 @@ export default function TeamView({ team, maxMembers, viewerId, panelFor, friends
                 </button>
               </SiteTooltip>
             )}
-            {isCommander ? (
+            <button type="button" className="site-btn-danger px-3 py-1.5 text-xs" onClick={() => setModal({ kind: 'leave' })}>
+              Leave
+            </button>
+            {isCommander && (
               <button type="button" className="site-btn-danger px-3 py-1.5 text-xs" onClick={() => setModal({ kind: 'disband' })}>
                 Disband
-              </button>
-            ) : (
-              <button type="button" className="site-btn-danger px-3 py-1.5 text-xs" onClick={() => setModal({ kind: 'leave' })}>
-                Leave
               </button>
             )}
           </div>
@@ -435,7 +472,15 @@ export default function TeamView({ team, maxMembers, viewerId, panelFor, friends
       {modal?.kind === 'leave' && (
         <ConfirmModal title="Leave this Command Tent?" confirmLabel="Leave" onConfirm={teamActions.leave} onDone={onChanged} onClose={close}>
           <p>You will need a new invite to come back.</p>
-          {lowerPost && <p>The next person in line takes over your post.</p>}
+          {isCommander ? (
+            successor ? (
+              <p>{successor.handle} becomes Commander and keeps the posts they hold.</p>
+            ) : (
+              <p>You are the only one here, so leaving disbands the team.</p>
+            )
+          ) : (
+            lowerPost && <p>The next person in line takes over your post.</p>
+          )}
         </ConfirmModal>
       )}
       {modal?.kind === 'add-platoon' && (
