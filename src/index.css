@@ -896,7 +896,7 @@
   }
 
   .site-monitor-screen {
-    @apply px-4 py-4 space-y-3 lg:px-6 lg:py-6;
+    @apply px-3 py-3 space-y-2;
   }
 
   .site-monitor-signal {
