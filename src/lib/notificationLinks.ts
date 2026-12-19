@@ -100,6 +100,14 @@ export function getNotificationActionLink(
     return { to: '/', label: 'Open Friends', openFriendsMenu: true }
   }
 
+  // The invite uses Accept/Decline buttons in NotificationBody.
+  if (type === 'command_tent_joined') {
+    return { to: '/command-tent', label: 'Open Command Tent' }
+  }
+  if (type === 'command_tent_invite' || type === 'command_tent_removed') {
+    return null
+  }
+
   // friend_request / friend_request_sent use Accept/Deny/Cancel buttons in NotificationBody
   if (type === 'friend_request' || type === 'friend_request_sent') {
     return null

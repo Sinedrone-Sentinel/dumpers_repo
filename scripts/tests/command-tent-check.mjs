@@ -98,3 +98,78 @@ assert.equal(ct.exposureBanner(null), 'none')
 assert.equal(ct.exposureBanner({ exposure: 'local', actions_enabled: 'true' }), 'none')
 assert.equal(ct.exposureBanner({ exposure: 'external', actions_enabled: 'false' }), 'external')
 assert.equal(ct.exposureBanner({ exposure: 'external', actions_enabled: 'true' }), 'external_actions')
+
+// Team chain of command (mirrors the checks in migration 234)
+await esbuild.build({
+  entryPoints: [path.join(root, 'src/lib/commandTentTeam.ts')],
+  bundle: true,
+  platform: 'node',
+  format: 'esm',
+  outdir: outDir,
+  outExtension: { '.js': '.mjs' },
+  plugins: [
+    {
+      name: 'stub-supabase',
+      setup(build) {
+        build.onResolve({ filter: /\/supabase$/ }, () => ({ path: 'supabase-stub', namespace: 'stub' }))
+        build.onLoad({ filter: /.*/, namespace: 'stub' }, () => ({ contents: 'export const supabase = {}', loader: 'js' }))
+      },
+    },
+  ],
+})
+const tm = await import(pathToFileURL(path.join(outDir, 'commandTentTeam.mjs')).href)
+
+const team = tm.parseTeamState({
+  max_members: 20,
+  invites_to_me: [],
+  team: {
+    id: 't',
+    commander_id: 'cmd',
+    platoons: [
+      { id: 'p1', name: 'Alpha', leader_id: 'pl1' },
+      { id: 'p2', name: 'Bravo', leader_id: null },
+    ],
+    squads: [{ id: 's1', platoon_id: 'p1', name: 'Alpha One', leader_id: 'sl1' }],
+    members: [
+      { user_id: 'cmd', handle: 'Boss' },
+      { user_id: 'pl1', handle: 'Lead', platoon_id: 'p1' },
+      { user_id: 'sl1', handle: 'Sarge', platoon_id: 'p1', squad_id: 's1' },
+      { user_id: 'm1', handle: 'Grunt', platoon_id: 'p1', squad_id: 's1' },
+      { user_id: 'loose', handle: 'Loose' },
+      { user_id: 'b1', handle: 'Other', platoon_id: 'p2' },
+    ],
+    invites: [],
+  },
+}).team
+
+assert.equal(tm.postLabel(tm.postOf(team, 'cmd')), 'Commander')
+assert.equal(tm.postLabel(tm.postOf(team, 'pl1')), 'Platoon Leader, Alpha')
+assert.equal(tm.postLabel(tm.postOf(team, 'sl1')), 'Squad Leader, Alpha One')
+assert.equal(tm.postLabel(tm.postOf(team, 'm1')), 'Alpha One')
+assert.equal(tm.postLabel(tm.postOf(team, 'b1')), 'Bravo, unassigned')
+assert.equal(tm.postLabel(tm.postOf(team, 'loose')), 'Unassigned')
+
+const cmdOnLoose = tm.teamPermissions(team, 'cmd', 'loose')
+assert.ok(cmdOnLoose.assignOptions.some((o) => o.role === 'platoon_leader'), 'Commander can name platoon leaders')
+assert.equal(cmdOnLoose.canRemove, true)
+assert.equal(cmdOnLoose.canDischarge, false, 'already unassigned at the top')
+
+const plOnGrunt = tm.teamPermissions(team, 'pl1', 'm1')
+assert.equal(plOnGrunt.canDischarge, true)
+assert.equal(plOnGrunt.canRemove, false, 'only the Commander removes')
+assert.ok(plOnGrunt.assignOptions.length > 0)
+assert.ok(!plOnGrunt.assignOptions.some((o) => o.role === 'platoon_leader' || o.role === 'unassigned'))
+assert.equal(tm.teamPermissions(team, 'pl1', 'b1').assignOptions.length, 0, 'not in their platoon')
+assert.equal(tm.teamPermissions(team, 'pl1', 'b1').canDischarge, false)
+
+const slOnGrunt = tm.teamPermissions(team, 'sl1', 'm1')
+assert.equal(slOnGrunt.canDischarge, true, 'squad leader discharges their members')
+assert.equal(slOnGrunt.assignOptions.length, 0, 'squad leader cannot assign')
+assert.equal(tm.teamPermissions(team, 'm1', 'sl1').canDischarge, false)
+assert.equal(tm.teamPermissions(team, 'pl1', 'cmd').canDischarge, false, 'no one moves the Commander')
+
+assert.equal(tm.canRenameSquad(team, 'sl1', team.squads[0]), true)
+assert.equal(tm.canEditPlatoon(team, 'sl1', team.platoons[0]), false)
+assert.equal(tm.relinquishCandidates(team, 'cmd').length, 5)
+assert.ok(!tm.relinquishCandidates(team, 'pl1').some((m) => m.userId === 'cmd'))
+assert.equal(tm.relinquishCandidates(team, 'm1').length, 0, 'no post to hand over')

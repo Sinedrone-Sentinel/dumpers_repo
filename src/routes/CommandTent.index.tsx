@@ -1,41 +1,79 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import SiteTooltip from '../components/SiteTooltip'
 import CommandTentPanel from '../components/commandTent/CommandTentPanel'
 import CommandTentStatsBar from '../components/commandTent/CommandTentStatsBar'
 import ShareSettingsModal from '../components/commandTent/ShareSettingsModal'
+import TeamView from '../components/commandTent/TeamView'
 import { useAuth } from '../contexts/AuthContext'
 import { useCommandTentSelf } from '../hooks/useCommandTentSelf'
 import { useCommandTentRoster } from '../hooks/useCommandTentRoster'
+import { useCommandTentTeam } from '../hooks/useCommandTentTeam'
+import { notifyNotificationsChanged } from '../hooks/useNotificationInbox'
 import { setAnalyticsSubTool } from '../lib/analytics'
 import { DUMPER_APPS_DISPLAY_NAME } from '../config/bpDumper'
 import { EXPOSURE_TEXT } from '../lib/commandTent'
+import { teamActions } from '../lib/commandTentTeam'
 
 export default function CommandTentRoute() {
-  const { profile } = useAuth()
+  const { user, profile } = useAuth()
   const { loading, error, frame, signal, banner, prefs, saving, savePrefs } = useCommandTentSelf()
   const { roster, error: rosterError } = useCommandTentRoster()
+  const { team, maxMembers, invitesToMe, error: teamError, refresh } = useCommandTentTeam()
   const [shareOpen, setShareOpen] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [actionError, setActionError] = useState<string | null>(null)
 
   useEffect(() => {
-    setAnalyticsSubTool('monitors')
-  }, [])
+    setAnalyticsSubTool(team ? 'team' : 'monitors')
+  }, [team])
 
   const handle = profile?.rsi_handle?.trim() || 'You'
   const verified = Boolean(profile?.rsi_handle_verified)
   const me = roster.find((m) => m.isSelf)
   const friends = roster.filter((m) => !m.isSelf)
-  const pageError = error || rosterError
+  const pageError = error || rosterError || teamError || actionError
+
+  const run = async (fn: () => Promise<{ error?: string }>) => {
+    setBusy(true)
+    setActionError(null)
+    const result = await fn()
+    setBusy(false)
+    if (result.error) {
+      setActionError(result.error)
+      return
+    }
+    notifyNotificationsChanged()
+    void refresh()
+  }
+
+  const panelFor = useCallback(
+    (userId: string) => {
+      if (userId === user?.id) return { frame: me ? me.frame : frame, signal: me ? me.signal : signal }
+      const friend = roster.find((m) => m.userId === userId)
+      return friend ? { frame: friend.frame, signal: friend.signal } : { frame: null, signal: 'offline' as const }
+    },
+    [user?.id, me, frame, signal, roster]
+  )
+
+  const shareButton = (
+    <SiteTooltip side="top" content="Choose which parts of your status your friends and team can see.">
+      <button type="button" className="site-btn-secondary px-2.5 py-1 text-xs" onClick={() => setShareOpen(true)}>
+        Share settings
+      </button>
+    </SiteTooltip>
+  )
 
   const selfFooter = (
     <>
-      <SiteTooltip side="top" content="Choose which parts of your status your friends and team can see.">
-        <button type="button" className="site-btn-secondary px-2.5 py-1 text-xs" onClick={() => setShareOpen(true)}>
-          Share settings
-        </button>
-      </SiteTooltip>
+      {shareButton}
       <SiteTooltip side="top" content="Start a Command Tent with you as Commander.">
-        <button type="button" className="site-btn-primary px-2.5 py-1 text-xs" disabled>
+        <button
+          type="button"
+          className="site-btn-primary px-2.5 py-1 text-xs"
+          disabled={busy}
+          onClick={() => void run(teamActions.takeCommand)}
+        >
           Take Command
         </button>
       </SiteTooltip>
@@ -50,7 +88,7 @@ export default function CommandTentRoute() {
         </div>
       ) : (
         <>
-          {(banner !== 'none' || pageError) && (
+          {(banner !== 'none' || pageError || (!team && invitesToMe.length > 0)) && (
             <div className="space-y-2 px-4 pt-4">
               {banner !== 'none' && (
                 <div className={banner === 'external_actions' ? 'site-banner-error' : 'site-banner-warn'} role="alert">
@@ -59,31 +97,68 @@ export default function CommandTentRoute() {
                 </div>
               )}
               {pageError && <div className="site-banner-error">{pageError}</div>}
+              {!team &&
+                invitesToMe.map((invite) => (
+                  <div key={invite.id} className="site-banner-info flex flex-wrap items-center gap-2">
+                    <span className="flex-1">{invite.fromHandle} invited you to their Command Tent.</span>
+                    <button
+                      type="button"
+                      className="site-btn-success px-2.5 py-1 text-xs"
+                      disabled={busy}
+                      onClick={() => void run(() => teamActions.respondInvite(invite.id, true))}
+                    >
+                      Accept
+                    </button>
+                    <button
+                      type="button"
+                      className="site-btn-danger px-2.5 py-1 text-xs"
+                      disabled={busy}
+                      onClick={() => void run(() => teamActions.respondInvite(invite.id, false))}
+                    >
+                      Decline
+                    </button>
+                  </div>
+                ))}
             </div>
           )}
 
-          <div className="grid flex-1 grid-cols-[repeat(auto-fill,minmax(17rem,1fr))] content-start gap-3 p-4">
-            <CommandTentPanel
-              handle={me?.handle ?? handle}
-              frame={me ? me.frame : frame}
-              signal={me ? me.signal : signal}
-              footer={selfFooter}
-              offlineHint={
-                loading ? null : (
-                  <>
-                    Turn on Game Telemetry in Star Citizen under Options, Comms, FOIP, VR &amp; Head Tracking, then play
-                    with {DUMPER_APPS_DISPLAY_NAME} running and your panel lights up.{' '}
-                    <Link to="/dumper-apps" search={{ app: 'bp-dumper' }} className="text-orange-300 underline">
-                      Get {DUMPER_APPS_DISPLAY_NAME}
-                    </Link>
-                  </>
-                )
-              }
+          {team && user?.id ? (
+            <TeamView
+              team={team}
+              maxMembers={maxMembers}
+              viewerId={user.id}
+              panelFor={panelFor}
+              friends={friends.map((f) => ({ userId: f.userId, handle: f.handle }))}
+              selfFooter={shareButton}
+              onChanged={() => {
+                notifyNotificationsChanged()
+                void refresh()
+              }}
             />
-            {friends.map((m) => (
-              <CommandTentPanel key={m.userId} handle={m.handle} frame={m.frame} signal={m.signal} />
-            ))}
-          </div>
+          ) : (
+            <div className="grid flex-1 grid-cols-[repeat(auto-fill,minmax(17rem,1fr))] content-start gap-3 p-4">
+              <CommandTentPanel
+                handle={me?.handle ?? handle}
+                frame={me ? me.frame : frame}
+                signal={me ? me.signal : signal}
+                footer={selfFooter}
+                offlineHint={
+                  loading ? null : (
+                    <>
+                      Turn on Game Telemetry in Star Citizen under Options, Comms, FOIP, VR &amp; Head Tracking, then play
+                      with {DUMPER_APPS_DISPLAY_NAME} running and your panel lights up.{' '}
+                      <Link to="/dumper-apps" search={{ app: 'bp-dumper' }} className="text-orange-300 underline">
+                        Get {DUMPER_APPS_DISPLAY_NAME}
+                      </Link>
+                    </>
+                  )
+                }
+              />
+              {friends.map((m) => (
+                <CommandTentPanel key={m.userId} handle={m.handle} frame={m.frame} signal={m.signal} />
+              ))}
+            </div>
+          )}
 
           <CommandTentStatsBar frame={frame} signal={signal} />
         </>
