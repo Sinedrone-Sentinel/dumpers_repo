@@ -141,8 +141,14 @@ async function main() {
   for (const filePath of walkJson(path.join(extracted, 'scitem/ships'))) {
     itemFiles.set(path.basename(filePath, '.json').toLowerCase(), filePath)
   }
+  for (const filePath of walkJson(path.join(extracted, 'scitem/vehicles'))) {
+    itemFiles.set(path.basename(filePath, '.json').toLowerCase(), filePath)
+  }
   const shipFiles = new Map()
   for (const filePath of walkJson(path.join(extracted, 'spaceships'))) {
+    shipFiles.set(path.basename(filePath, '.json').toLowerCase(), filePath)
+  }
+  for (const filePath of walkJson(path.join(extracted, 'groundvehicles'))) {
     shipFiles.set(path.basename(filePath, '.json').toLowerCase(), filePath)
   }
 

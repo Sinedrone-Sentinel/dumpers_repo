@@ -28,6 +28,10 @@ assert.equal(ruled[1].exclusiveHull, undefined)
 assert.equal(ruled[2].exclusiveHull, undefined)
 assert.equal(ruled[3].exclusiveHull, undefined)
 assert.equal(ruled[4].exclusiveHull, undefined)
+assert.equal(applyShipPartRules(
+  [{ id: 'misc_raptor', manufacturerCode: 'MISC', manufacturer: 'Musashi Industrial' }],
+  [{ entityClass: 'misl_s04_em_taln_raptor', displayName: 'Raptor IV Missile', kind: 'missile', requiredTags: '' }],
+)[0].exclusiveHull, undefined)
 
 const ships = JSON.parse(readFileSync('src/data/game-ships.json', 'utf8')).ships
 const items = JSON.parse(readFileSync('src/data/game-ship-item-stats.json', 'utf8')).items
@@ -231,6 +235,12 @@ assert.equal(mpuv.ports.some((port) => port.kind === 'radar'), true)
 const glaive = ships.find((ship) => ship.id === 'vncl_glaive')
 assert.equal(glaive.ports.some((port) => port.kind === 'weapon'), true)
 assert.equal(ships.some((ship) => ship.id.startsWith('eaobjective') || ship.id.includes('derelict')), false)
+const cyclone = ships.find((ship) => ship.id === 'tmbl_cyclone')
+assert.ok(cyclone?.isGroundVehicle, 'Cyclone is a ground vehicle in Fuzy\'s Ship Shop')
+assert.ok(cyclone.ports.length > 0, 'Cyclone has shop hardpoints')
+const roc = ships.find((ship) => ship.id === 'grin_roc')
+assert.ok(roc?.isGroundVehicle, 'ROC is a ground vehicle in Fuzy\'s Ship Shop')
+assert.equal(ships.some((ship) => ship.id.includes('unmanned') || ship.id.includes('_ai_')), false)
 
 const idris = ships.find((ship) => ship.id === 'aegs_idris_m')
 const idrisNose = idris.ports.find((port) => port.id === 'hardpoint_nose_railgun')

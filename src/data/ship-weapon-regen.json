@@ -35,6 +35,9 @@
   "anvl_gladiator": {
     "ammo": 2.5
   },
+  "anvl_centurion": {
+    "ammo": 6
+  },
   "anvl_hurricane": {
     "ammo": 2.5
   },

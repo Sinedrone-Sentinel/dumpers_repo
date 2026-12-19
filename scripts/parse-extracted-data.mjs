@@ -5466,7 +5466,7 @@ async function main() {
   
   const shipShop = parseShipShop({ extractedRoot: EXTRACTED_DATA, localization })
   saveJson('game-ships.json', {
-    _source: 'Star Citizen Game Files (extracted spaceships)',
+    _source: 'Star Citizen Game Files (extracted spaceships and ground vehicles)',
     ships: shipShop.ships,
   })
   saveJson('game-ship-item-stats.json', {

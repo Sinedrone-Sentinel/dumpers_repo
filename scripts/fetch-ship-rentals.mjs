@@ -15,6 +15,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const root = path.join(__dirname, '..')
 const outPath = path.join(root, 'src/data/ship-rentals.json')
 const shipDir = path.join(root, 'extracted-data/libs/foundry/records/entities/spaceships')
+const groundDir = path.join(root, 'extracted-data/libs/foundry/records/entities/groundvehicles')
 
 const UEX = 'https://api.uexcorp.space/2.0'
 const SYSTEM_ORDER = ['Stanton', 'Pyro', 'Nyx']
@@ -78,6 +79,9 @@ async function main() {
   const ships = JSON.parse(fs.readFileSync(path.join(root, 'src/data/game-ships.json'), 'utf8')).ships || []
   const shipFiles = new Map()
   for (const filePath of walkJson(shipDir)) {
+    shipFiles.set(path.basename(filePath, '.json').toLowerCase(), filePath)
+  }
+  for (const filePath of walkJson(groundDir)) {
     shipFiles.set(path.basename(filePath, '.json').toLowerCase(), filePath)
   }
 
