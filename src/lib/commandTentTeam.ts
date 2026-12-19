@@ -126,6 +126,7 @@ export const teamActions = {
   leadSquad: (squadId: string | null) => call('command_tent_lead_squad', { p_squad_id: squadId }),
   /** Commander leading a platoon on top of command; null steps down. */
   leadPlatoon: (platoonId: string | null) => call('command_tent_lead_platoon', { p_platoon_id: platoonId }),
+  relieve: (kind: 'platoon' | 'squad', id: string) => call('command_tent_relieve', { p_kind: kind, p_id: id }),
   discharge: (userId: string) => call('command_tent_discharge', { p_user_id: userId }),
   remove: (userId: string) => call('command_tent_remove_member', { p_user_id: userId }),
   leave: () => call('command_tent_leave'),
@@ -260,6 +261,22 @@ export function canLeadSquad(team: CommandTentTeam, viewerId: string, squad: Tea
   if (squad.leaderId === viewerId) return false
   if (team.commanderId === viewerId) return true
   return team.platoons.some((p) => p.id === squad.platoonId && p.leaderId === viewerId)
+}
+
+/**
+ * Relieving is a leadership power, down your own chain only: the Commander relieves any platoon
+ * or squad leader; a platoon leader relieves a squad leader in their platoon (the Commander too,
+ * when they lead a squad there). Squad leaders and members cannot relieve anyone.
+ */
+export function canRelieve(team: CommandTentTeam, viewerId: string, kind: 'platoon' | 'squad', id: string): boolean {
+  const isCommander = team.commanderId === viewerId
+  if (kind === 'platoon') {
+    const platoon = team.platoons.find((p) => p.id === id)
+    return !!platoon?.leaderId && platoon.leaderId !== viewerId && isCommander
+  }
+  const squad = team.squads.find((s) => s.id === id)
+  if (!squad?.leaderId || squad.leaderId === viewerId) return false
+  return isCommander || team.platoons.some((p) => p.id === squad.platoonId && p.leaderId === viewerId)
 }
 
 /** A Commander or platoon leader stepping down from a squad they lead on top of their post. */
@@ -446,9 +463,11 @@ export function holdsLowerPost(team: CommandTentTeam, viewerId: string): boolean
 
 /** Commander, platoon leader or squad leader: the people the viewer can hand their post to. */
 export function relinquishCandidates(team: CommandTentTeam, viewerId: string): TeamMember[] {
+  const others = team.members.filter((m) => m.userId !== viewerId && m.userId !== team.commanderId)
   if (team.commanderId === viewerId) return team.members.filter((m) => m.userId !== viewerId)
-  const holdsPost =
-    team.platoons.some((p) => p.leaderId === viewerId) || team.squads.some((s) => s.leaderId === viewerId)
-  if (!holdsPost) return []
-  return team.members.filter((m) => m.userId !== viewerId && m.userId !== team.commanderId)
+  const platoon = team.platoons.find((p) => p.leaderId === viewerId)
+  if (platoon) return others.filter((m) => m.platoonId === platoon.id)
+  const squad = team.squads.find((s) => s.leaderId === viewerId)
+  if (squad) return others.filter((m) => m.squadId === squad.id)
+  return []
 }

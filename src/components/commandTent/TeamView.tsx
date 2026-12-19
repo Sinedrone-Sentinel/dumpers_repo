@@ -9,6 +9,7 @@ import {
   canEditPlatoon,
   canLeadSquad,
   canOpenUnit,
+  canRelieve,
   canRenameSquad,
   canStepDownFromSquad,
   holdsLowerPost,
@@ -58,6 +59,7 @@ type Modal =
   | { kind: 'add-squad'; platoon: TeamPlatoon }
   | { kind: 'edit-squad'; squad: TeamSquad }
   | { kind: 'delete-unit'; unit: 'platoon' | 'squad'; id: string; name: string }
+  | { kind: 'relieve'; unit: 'platoon' | 'squad'; id: string; name: string; leaderId: string }
 
 interface OpenedLevel {
   kind: 'platoon' | 'squad'
@@ -112,6 +114,7 @@ export default function TeamView({ team, maxMembers, viewerId, panelFor, friends
   const lowerPost = holdsLowerPost(team, viewerId)
   const holdsPost = isCommander || lowerPost
   const successor = isCommander ? nextCommander(team) : null
+  const handleOf = (userId: string) => team.members.find((m) => m.userId === userId)?.handle ?? 'This leader'
   const viewerPost = postOf(team, viewerId)
   const ownPlatoon = viewerPost.kind === 'platoon_leader' ? viewerPost.platoon : null
   const ownSquad = viewerPost.kind === 'squad_leader' ? viewerPost.squad : null
@@ -288,6 +291,17 @@ export default function TeamView({ team, maxMembers, viewerId, panelFor, friends
               </button>
             </SiteTooltip>
           )}
+          {platoon.leaderId && canRelieve(team, viewerId, 'platoon', platoon.id) && (
+            <button
+              type="button"
+              className="site-btn-ghost px-2.5 py-1 text-xs"
+              onClick={() =>
+                setModal({ kind: 'relieve', unit: 'platoon', id: platoon.id, name: platoon.name, leaderId: platoon.leaderId! })
+              }
+            >
+              Relieve
+            </button>
+          )}
           <button type="button" className="site-btn-secondary px-2.5 py-1 text-xs" onClick={() => setModal({ kind: 'add-squad', platoon })}>
             Add squad
           </button>
@@ -333,6 +347,15 @@ export default function TeamView({ team, maxMembers, viewerId, panelFor, friends
               Step down
             </button>
           </SiteTooltip>
+        )}
+        {squad.leaderId && canRelieve(team, viewerId, 'squad', squad.id) && (
+          <button
+            type="button"
+            className="site-btn-ghost px-2.5 py-1 text-xs"
+            onClick={() => setModal({ kind: 'relieve', unit: 'squad', id: squad.id, name: squad.name, leaderId: squad.leaderId! })}
+          >
+            Relieve
+          </button>
         )}
         {canRenameSquad(team, viewerId, squad) && (
           <button type="button" className="site-btn-ghost px-2.5 py-1 text-xs" onClick={() => setModal({ kind: 'edit-squad', squad })}>
@@ -454,6 +477,20 @@ export default function TeamView({ team, maxMembers, viewerId, panelFor, friends
             {modal.unit === 'platoon'
               ? 'Everyone in this platoon and its squads becomes unassigned under the Commander.'
               : 'Everyone in this squad becomes unassigned in its platoon.'}
+          </p>
+        </ConfirmModal>
+      )}
+      {modal?.kind === 'relieve' && (
+        <ConfirmModal
+          title={`Relieve ${handleOf(modal.leaderId)}?`}
+          confirmLabel="Relieve"
+          onConfirm={() => teamActions.relieve(modal.unit, modal.id)}
+          onDone={onChanged}
+          onClose={close}
+        >
+          <p>
+            {handleOf(modal.leaderId)} no longer leads {modal.name}. They stay in the team and keep any other post they hold.
+            The post is left open.
           </p>
         </ConfirmModal>
       )}

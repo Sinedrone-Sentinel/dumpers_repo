@@ -173,6 +173,25 @@ assert.equal(tm.canEditPlatoon(team, 'sl1', team.platoons[0]), false)
 assert.equal(tm.relinquishCandidates(team, 'cmd').length, 5)
 assert.ok(!tm.relinquishCandidates(team, 'pl1').some((m) => m.userId === 'cmd'))
 assert.equal(tm.relinquishCandidates(team, 'm1').length, 0, 'no post to hand over')
+assert.deepEqual(
+  tm.relinquishCandidates(team, 'pl1').map((m) => m.userId).sort(),
+  ['m1', 'sl1'],
+  'a platoon leader hands over only to people in their platoon',
+)
+assert.deepEqual(tm.relinquishCandidates(team, 'sl1').map((m) => m.userId), ['m1'], 'a squad leader only to their squad')
+
+// Relieving is a leadership power, down your own chain
+assert.equal(tm.canRelieve(team, 'pl1', 'squad', 's1'), true, 'platoon leader relieves a squad leader in their platoon')
+assert.equal(tm.canRelieve(team, 'cmd', 'squad', 's1'), true)
+assert.equal(tm.canRelieve(team, 'cmd', 'platoon', 'p1'), true, 'the Commander relieves a platoon leader')
+assert.equal(tm.canRelieve(team, 'pl1', 'platoon', 'p1'), false, 'not yourself')
+assert.equal(tm.canRelieve(team, 'sl1', 'squad', 's1'), false)
+assert.equal(tm.canRelieve(team, 'm1', 'squad', 's1'), false, 'members cannot relieve')
+assert.equal(tm.canRelieve(team, 'cmd', 'platoon', 'p2'), false, 'nothing to relieve on a leaderless platoon')
+const cmdLeadsS1 = { ...team, squads: team.squads.map((s) => (s.id === 's1' ? { ...s, leaderId: 'cmd' } : s)) }
+assert.equal(tm.canRelieve(cmdLeadsS1, 'pl1', 'squad', 's1'), true, 'platoon leader relieves the Commander in their platoon')
+assert.equal(tm.canRelieve(cmdLeadsS1, 'sl1', 'squad', 's1'), false, 'a squad leader cannot')
+assert.equal(tm.canRelieve(cmdLeadsS1, 'b1', 'squad', 's1'), false, 'another platoon cannot')
 assert.equal(tm.holdsLowerPost(team, 'pl1'), true, 'a platoon leader can step down')
 assert.equal(tm.holdsLowerPost(team, 'sl1'), true)
 assert.equal(tm.holdsLowerPost(team, 'cmd'), false, 'the Commander hands over or disbands')
