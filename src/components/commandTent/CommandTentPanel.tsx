@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import {
   fillLevel,
   formatAuec,
@@ -67,6 +67,32 @@ function Stat({ label, value, level = 'ok' }: { label: string; value: string; le
   )
 }
 
+const BAR_FILL: Record<GaugeLevel, string> = {
+  ok: 'bg-emerald-500',
+  warn: 'bg-amber-400',
+  crit: 'bg-red-500',
+}
+
+function HealthBar({ value }: { value: number }) {
+  const width = Math.max(0, Math.min(100, value))
+  return (
+    <div className="flex items-center gap-2 text-sm">
+      <span className="w-16 shrink-0 text-xs uppercase tracking-wide text-slate-500">Health</span>
+      <div
+        className="h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-slate-700/80"
+        role="meter"
+        aria-label="Health"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={Math.round(width)}
+      >
+        <div className={`h-full rounded-full ${BAR_FILL[fillLevel(value)]}`} style={{ width: `${width}%` }} />
+      </div>
+      <span className={`w-10 shrink-0 text-right font-mono text-xs ${LEVEL_TEXT[fillLevel(value)]}`}>{Math.round(width)}%</span>
+    </div>
+  )
+}
+
 /** One person on the Command Tent grid: what they are doing and the groups they share, as plain text. */
 export default function CommandTentPanel({
   handle,
@@ -78,6 +104,7 @@ export default function CommandTentPanel({
   orders,
   footer,
 }: CommandTentPanelProps) {
+  const [collapsed, setCollapsed] = useState(true)
   const offline = signal === 'offline'
   const f = offline ? null : frame
   const v = f?.vitals
@@ -97,7 +124,21 @@ export default function CommandTentPanel({
     <article className={`${siteHud.monitor} flex flex-col`} data-state={signal} aria-label={`${handle} panel`}>
       <header className={siteHud.monitorHeader}>
         <span className={siteHud.monitorSignal} data-state={signal} aria-hidden />
-        <h2 className="min-w-0 flex-1 truncate text-sm font-semibold uppercase tracking-wide text-white">{handle}</h2>
+        <h2 className="min-w-0 flex-1 text-sm font-semibold uppercase tracking-wide text-white">
+          <SiteTooltip side="top" content={collapsed ? 'Show their full status.' : 'Show only their health.'}>
+            <button
+              type="button"
+              className="flex max-w-full items-center gap-1.5 text-left uppercase hover:text-orange-200"
+              aria-expanded={!collapsed}
+              onClick={() => setCollapsed((c) => !c)}
+            >
+              <span className={`shrink-0 text-[10px] text-slate-400 transition-transform ${collapsed ? '' : 'rotate-90'}`} aria-hidden>
+                &#9654;
+              </span>
+              <span className="truncate">{handle}</span>
+            </button>
+          </SiteTooltip>
+        </h2>
         {differentShard && !offline && (
           <SiteTooltip side="top" content="They are in another copy of the universe, so you cannot meet them in game right now.">
             <span className="site-badge-amber shrink-0 text-[10px] uppercase">Different shard</span>
@@ -114,14 +155,16 @@ export default function CommandTentPanel({
 
         {offline && offlineHint ? <div className="text-sm text-slate-400">{offlineHint}</div> : null}
 
-        {place && (
+        {collapsed && v?.health != null && Number.isFinite(v.health) && <HealthBar value={v.health} />}
+
+        {!collapsed && place && (
           <Row label="Location">
             <span className="break-words">{place}</span>
             {f?.location?.armistice && <span className="ml-1.5 text-xs text-sky-300">Armistice</span>}
           </Row>
         )}
 
-        {v && (
+        {!collapsed && v && (
           <Row label="Vitals">
             <span className="flex flex-wrap gap-x-3 gap-y-0.5">
               <Stat label="Health" value={pct(v.health)} level={fillLevel(v.health)} />
@@ -134,7 +177,7 @@ export default function CommandTentPanel({
           </Row>
         )}
 
-        {ship?.name && (
+        {!collapsed && ship?.name && (
           <Row label="Ship">
             <span className="block truncate">{ship.name}</span>
             <span className="flex flex-wrap gap-x-3 gap-y-0.5">
@@ -148,7 +191,7 @@ export default function CommandTentPanel({
           </Row>
         )}
 
-        {traveling && (
+        {!collapsed && traveling && (
           <Row label="Quantum">
             {quantumLabel(quantum?.state)}
             {quantum?.destination ? ` to ${quantum.destination}` : ''}
@@ -156,14 +199,14 @@ export default function CommandTentPanel({
           </Row>
         )}
 
-        {contract?.title && (
+        {!collapsed && contract?.title && (
           <Row label="Contract">
             {contract.title}
             {contract.total ? <span className="ml-1 font-mono text-slate-400">{contract.done ?? 0}/{contract.total}</span> : null}
           </Row>
         )}
 
-        {weapons && (weapons.preset || weapons.total) ? (
+        {!collapsed && weapons && (weapons.preset || weapons.total) ? (
           <Row label="Weapons">
             {[
               weapons.preset,
@@ -176,7 +219,7 @@ export default function CommandTentPanel({
           </Row>
         ) : null}
 
-        {crimestat != null && Number.isFinite(crimestat) && (
+        {!collapsed && crimestat != null && Number.isFinite(crimestat) && (
           <Row label="CrimeStat">
             <span className={`font-mono font-semibold ${CRIMESTAT_TEXT[Math.max(0, Math.min(5, Math.round(crimestat)))]}`}>
               {Math.round(crimestat)}
