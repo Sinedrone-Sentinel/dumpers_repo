@@ -50,12 +50,12 @@ export const RSI_PLUS_CHROME_STORE_URL =
   'https://chromewebstore.google.com/detail/rsi+/jpdcafgdkkhgffohcddpebmippacbide' as const
 
 /**
- * Bob SC Deck (scdeck.nerdswork.net). Downloads link to the author's site; bump the
+ * SC Deck (scdeck.nerdswork.net). Downloads link to the author's site; bump the
  * version, date, sizes and SHA-256 here when a new build ships there.
  * Screenshots are copied into public/dumper-apps/sc-deck/ because the author's site
  * serves images only after its browser check, so hotlinked images would not load.
  */
-export const SC_DECK_DISPLAY_NAME = 'Bob SC Deck' as const
+export const SC_DECK_DISPLAY_NAME = 'SC Deck' as const
 export const SC_DECK_SITE_URL = 'https://scdeck.nerdswork.net/' as const
 export const SC_DECK_VERSION = '0.3.3' as const
 export const SC_DECK_RELEASE_DATE = '2026-12-19' as const

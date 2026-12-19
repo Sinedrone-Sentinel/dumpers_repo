@@ -106,7 +106,7 @@ const SCREENSHOT_GROUPS: ScreenshotGroup[] = [
       'theme-aopoa-flight',
       'theme-argo-flight',
       'theme-banu-flight',
-      'theme-bob-flight',
+      'theme-generic-flight',
       'theme-cnou-flight',
       'theme-crusader-flight',
       'theme-drake-flight',
@@ -254,9 +254,9 @@ const CHANGELOG: { version: string; items: string[] }[] = [
     items: [
       'Find my PC reworked for phones: BACK and TRY DEMO at the top, the phone\'s back gesture returns to the DEMO / FIND MY PC choice, no error before you press CHECK, compact field with CHECK and SCAN AGAIN below it, "Not on your home Wi-Fi? Try DEMO" hint.',
       'Demo bar, layout editor and Settings fit small phones (360 dp): buttons wrap instead of being cut off.',
-      'SEND FEEDBACK can now send straight to Bob (your note + up to 3 screenshots, shrunk before upload); SHARE ELSEWHERE still opens the share sheet.',
+      'SEND FEEDBACK can now send straight to the developer (your note + up to 3 screenshots, shrunk before upload); SHARE ELSEWHERE still opens the share sheet.',
       'GET THE DESKTOP APP (Find my PC and Settings): link to the PC bridge download with copy and share buttons.',
-      "Updates now also come from Bob's update server, so the app can update without a paired PC (a paired PC still wins).",
+      "Updates now also come from the SC Deck update server, so the app can update without a paired PC (a paired PC still wins).",
     ],
   },
   {
@@ -289,7 +289,7 @@ const CHANGELOG: { version: string; items: string[] }[] = [
   {
     version: '0.2.0 (versionCode 2, stable) - 2026-12-19',
     items: [
-      "Manufacturer MFD themes: 17 manufacturers + the generic Bob theme, picked from the ship's manufacturer (or class prefix), switched live with the ship; owner override in Settings > MFD theme. Themes live in themes.json on the PC.",
+      "Manufacturer MFD themes: 17 manufacturers + a generic theme, picked from the ship's manufacturer (or class prefix), switched live with the ship; owner override in Settings > MFD theme. Themes live in themes.json on the PC.",
       '(Manual install; no updater yet.)',
     ],
   },
@@ -310,7 +310,7 @@ export default function ScDeckPanel() {
     <div className="space-y-8">
       <header className="space-y-2">
         <span className="site-badge-amber text-[10px] font-semibold uppercase tracking-wide">Fan-made tool</span>
-        <h2 className="text-xl font-bold tracking-wide text-white">BOB SC DECK</h2>
+        <h2 className="text-xl font-bold tracking-wide text-white">SC DECK</h2>
         <p className={BODY}>
           Turn a phone or tablet into cockpit MFD touch panels for Star Citizen: live flight, power, quantum,
           mining and status readouts plus soft-keys that press the game&apos;s own actions. Fan-made, free, not
@@ -431,7 +431,7 @@ export default function ScDeckPanel() {
           </div>
           <p className={BODY}>
             Then on the PC: Start menu &gt;{' '}
-            <b className="text-slate-200">Bob SC Deck - Save passphrase from clipboard</b>.
+            <b className="text-slate-200">SC Deck - Save passphrase from clipboard</b>.
           </p>
         </div>
 
@@ -439,7 +439,7 @@ export default function ScDeckPanel() {
           <h4 className={H3}>4. Pair</h4>
           <ol className="list-decimal space-y-1 pl-5 text-sm text-slate-400">
             <li>
-              PC: Start menu &gt; <b className="text-slate-200">Bob SC Deck - Show pairing code</b> (6 digits, valid
+              PC: Start menu &gt; <b className="text-slate-200">SC Deck - Show pairing code</b> (6 digits, valid
               2 minutes).
             </li>
             <li>
@@ -514,7 +514,7 @@ export default function ScDeckPanel() {
       </section>
 
       <footer className="site-divider pt-4 text-xs text-slate-500 leading-relaxed">
-        Bob SC Deck is a fan project. Star Citizen is a trademark of Cloud Imperium Rights LLC; this project is not
+        SC Deck is a fan project. Star Citizen is a trademark of Cloud Imperium Rights LLC; this project is not
         endorsed by or affiliated with Cloud Imperium Games or Roberts Space Industries. No game assets are used;
         all images are drawn by the app.
       </footer>
