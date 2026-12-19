@@ -35,6 +35,8 @@ export interface PlanTemplate {
   id: string
   name: string
   updatedAt: string
+  /** Keeps the platoons and squads as well as the plan. */
+  hasUnits: boolean
 }
 
 export interface CommandTentPlan {
@@ -79,7 +81,12 @@ export function parsePlanTask(row: Row): PlanTask {
 }
 
 export function parsePlanTemplate(row: Row): PlanTemplate {
-  return { id: String(row.id ?? ''), name: String(row.name ?? ''), updatedAt: String(row.updated_at ?? '') }
+  return {
+    id: String(row.id ?? ''),
+    name: String(row.name ?? ''),
+    updatedAt: String(row.updated_at ?? ''),
+    hasUnits: Array.isArray((row.structure as Row | null)?.platoons),
+  }
 }
 
 async function call(fn: string, args?: Record<string, unknown>): Promise<{ error?: string }> {
@@ -97,8 +104,7 @@ export const planActions = {
       p_unit_id: p.unitId ?? null,
     }),
   deleteItem: (id: string) => call('command_tent_delete_plan_item', { p_id: id }),
-  publishItem: (id: string, published: boolean) =>
-    call('command_tent_set_plan_item_published', { p_id: id, p_published: published }),
+  setLive: (live: boolean) => call('command_tent_set_plan_live', { p_live: live }),
   setItemDone: (id: string, done: boolean) => call('command_tent_set_plan_item_done', { p_id: id, p_done: done }),
   upsertTask: (p: {
     id?: string
@@ -118,10 +124,9 @@ export const planActions = {
     }),
   assignTask: (id: string, userId: string | null) => call('command_tent_assign_task', { p_id: id, p_user_id: userId }),
   deleteTask: (id: string) => call('command_tent_delete_task', { p_id: id }),
-  publishTask: (id: string, published: boolean) =>
-    call('command_tent_set_task_published', { p_id: id, p_published: published }),
   setTaskDone: (id: string, done: boolean) => call('command_tent_set_task_done', { p_id: id, p_done: done }),
-  saveTemplate: (name: string) => call('command_tent_save_template', { p_name: name }),
+  saveTemplate: (name: string, includeUnits: boolean) =>
+    call('command_tent_save_template', { p_name: name, p_include_units: includeUnits }),
   loadTemplate: (id: string) => call('command_tent_load_template', { p_template_id: id }),
   deleteTemplate: (id: string) => call('command_tent_delete_template', { p_template_id: id }),
 }

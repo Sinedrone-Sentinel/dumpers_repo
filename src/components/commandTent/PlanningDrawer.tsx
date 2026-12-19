@@ -33,11 +33,12 @@ interface PlanningDrawerProps {
 
 type Act = (fn: () => Promise<{ error?: string }>) => Promise<boolean>
 
-const PUBLISH_TIP = 'Published items show to the unit they are for and ring their leader or assignee. Drafts are seen only by you and those above you.'
+const LIVE_TIP =
+  'Live puts every directive, sub-directive and task in front of the people they are for, and rings the team. Draft hides the whole plan again. Anything added while live is live straight away.'
 
 function Toggle({ on, disabled, label, onToggle }: { on: boolean; disabled: boolean; label: string; onToggle: () => void }) {
   return (
-    <SiteTooltip side="top" content={PUBLISH_TIP}>
+    <SiteTooltip side="top" content={LIVE_TIP}>
       <button
         type="button"
         className="flex items-center gap-1.5 text-xs text-slate-300 disabled:opacity-50"
@@ -47,7 +48,7 @@ function Toggle({ on, disabled, label, onToggle }: { on: boolean; disabled: bool
         onClick={onToggle}
       >
         <span className="site-toggle" data-on={on ? 'true' : 'false'} aria-hidden />
-        {on ? 'Published' : 'Draft'}
+        {on ? 'Live' : 'Draft'}
       </button>
     </SiteTooltip>
   )
@@ -232,6 +233,7 @@ export default function PlanningDrawer({ team, plan, templates, viewerId, onChan
   const [editing, setEditing] = useState<string | null>(null)
   const [adding, setAdding] = useState<string | null>(null)
   const [templateName, setTemplateName] = useState('')
+  const [templateUnits, setTemplateUnits] = useState(true)
 
   const isCommander = team.commanderId === viewerId
   const mission = missionOf(plan)
@@ -301,17 +303,16 @@ export default function PlanningDrawer({ team, plan, templates, viewerId, onChan
         <div className="flex flex-wrap items-baseline gap-2">
           <span className="text-[11px] uppercase tracking-wide text-slate-500">{kindLabel}</span>
           <span className={`min-w-0 flex-1 font-semibold ${done ? 'text-slate-500 line-through' : 'text-white'}`}>{item.title}</span>
-          {!item.publishedAt && <span className="site-badge-slate text-[10px] uppercase">Draft</span>}
           {done && <span className="site-badge-green text-[10px] uppercase">Complete</span>}
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {unit}
-          {editable && (
+          {item.level === 'mission' && isCommander && (
             <Toggle
               on={Boolean(item.publishedAt)}
               disabled={busy}
-              label={`Publish ${item.title}`}
-              onToggle={() => void act(() => planActions.publishItem(item.id, !item.publishedAt))}
+              label="Plan live"
+              onToggle={() => void act(() => planActions.setLive(!item.publishedAt))}
             />
           )}
           {doneBox(item)}
@@ -427,7 +428,6 @@ export default function PlanningDrawer({ team, plan, templates, viewerId, onChan
             )}
             {task.note && <span className="block text-xs text-slate-400">{task.note}</span>}
           </span>
-          {!task.publishedAt && <span className="site-badge-slate text-[10px] uppercase">Draft</span>}
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {editable ? (
@@ -455,12 +455,6 @@ export default function PlanningDrawer({ team, plan, templates, viewerId, onChan
           )}
           {editable && (
             <>
-              <Toggle
-                on={Boolean(task.publishedAt)}
-                disabled={busy}
-                label={`Publish ${taskLabel(task)}`}
-                onToggle={() => void act(() => planActions.publishTask(task.id, !task.publishedAt))}
-              />
               <button type="button" className="site-btn-ghost px-2 py-1 text-xs" onClick={() => setEditing(task.id)}>
                 Edit
               </button>
@@ -564,26 +558,43 @@ export default function PlanningDrawer({ team, plan, templates, viewerId, onChan
               <div className="site-section-body space-y-2">
                 {mission && (
                   <form
-                    className="flex gap-2"
+                    className="space-y-2"
                     onSubmit={(e) => {
                       e.preventDefault()
                       const name = templateName.trim()
-                      if (name) void act(() => planActions.saveTemplate(name)).then((ok) => ok && setTemplateName(''))
+                      if (name) void act(() => planActions.saveTemplate(name, templateUnits)).then((ok) => ok && setTemplateName(''))
                     }}
                   >
-                    <SiteTooltip side="top" content="Keeps the structure and tasks only. No people, units or progress. Saving with an existing name replaces it.">
-                      <input
-                        className="site-input min-w-0 flex-1 px-2.5 py-1.5 text-sm"
-                        placeholder="Template name"
-                        maxLength={60}
-                        value={templateName}
-                        onChange={(e) => setTemplateName(e.target.value)}
-                        disabled={busy}
-                      />
+                    <div className="flex gap-2">
+                      <SiteTooltip side="top" content="Keeps the plan and its tasks. No people or progress. Saving with an existing name replaces it.">
+                        <input
+                          className="site-input min-w-0 flex-1 px-2.5 py-1.5 text-sm"
+                          placeholder="Template name"
+                          maxLength={60}
+                          value={templateName}
+                          onChange={(e) => setTemplateName(e.target.value)}
+                          disabled={busy}
+                        />
+                      </SiteTooltip>
+                      <button type="submit" className="site-btn-secondary px-2.5 py-1 text-xs" disabled={busy || !templateName.trim()}>
+                        Save as template
+                      </button>
+                    </div>
+                    <SiteTooltip
+                      side="top"
+                      content="Also keeps your platoons and squads with their names, and which unit each directive and sub-directive is for. Leaders are not saved."
+                    >
+                      <label className="flex w-fit items-center gap-2 text-sm text-slate-200">
+                        <input
+                          type="checkbox"
+                          className="site-checkbox"
+                          checked={templateUnits}
+                          disabled={busy}
+                          onChange={(e) => setTemplateUnits(e.target.checked)}
+                        />
+                        Platoons and squads
+                      </label>
                     </SiteTooltip>
-                    <button type="submit" className="site-btn-secondary px-2.5 py-1 text-xs" disabled={busy || !templateName.trim()}>
-                      Save as template
-                    </button>
                   </form>
                 )}
                 {templates.length === 0 ? (
@@ -593,7 +604,17 @@ export default function PlanningDrawer({ team, plan, templates, viewerId, onChan
                     {templates.map((t) => (
                       <li key={t.id} className="flex items-center gap-2">
                         <span className="min-w-0 flex-1 truncate text-sm text-white">{t.name}</span>
-                        <SiteTooltip side="top" content={mission ? 'Remove the current plan first.' : 'Fills the plan with this structure as drafts.'}>
+                        {t.hasUnits && <span className="site-badge-slate shrink-0 text-[10px] uppercase">Platoons and squads</span>}
+                        <SiteTooltip
+                          side="top"
+                          content={
+                            mission
+                              ? 'Remove the current plan first.'
+                              : t.hasUnits
+                                ? 'Builds the plan as a draft and adds any platoon or squad your team does not have yet.'
+                                : 'Builds the plan as a draft.'
+                          }
+                        >
                           <button
                             type="button"
                             className="site-btn-secondary px-2.5 py-1 text-xs"
