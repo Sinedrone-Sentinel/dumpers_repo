@@ -238,6 +238,41 @@ export function ordersFor(plan: CommandTentPlan, userId: string): Order[] {
     })
 }
 
+export interface UnitOrder {
+  item: PlanItem
+  unit: string
+}
+
+/** The published directives and sub-directives a person serves under: their platoon's and their squad's, or the units they lead. */
+export function unitOrdersFor(team: CommandTentTeam, plan: CommandTentPlan, userId: string): UnitOrder[] {
+  const member = team.members.find((m) => m.userId === userId)
+  const platoons = new Set(team.platoons.filter((p) => p.leaderId === userId).map((p) => p.id))
+  const squads = new Set(team.squads.filter((s) => s.leaderId === userId).map((s) => s.id))
+  if (member?.platoonId) platoons.add(member.platoonId)
+  if (member?.squadId) squads.add(member.squadId)
+  const out: UnitOrder[] = []
+  for (const directive of directivesOf(plan)) {
+    if (!directive.publishedAt) continue
+    if (directive.assignedPlatoonId && platoons.has(directive.assignedPlatoonId)) {
+      out.push({ item: directive, unit: team.platoons.find((p) => p.id === directive.assignedPlatoonId)?.name ?? 'Platoon' })
+    }
+    for (const sub of childrenOf(plan, directive.id)) {
+      if (!sub.publishedAt || !sub.assignedSquadId || !squads.has(sub.assignedSquadId)) continue
+      out.push({ item: sub, unit: team.squads.find((s) => s.id === sub.assignedSquadId)?.name ?? 'Squad' })
+    }
+  }
+  return out
+}
+
+/** Done / total of what sits directly under an item: tasks for a sub-directive, children otherwise. Published only. */
+export function progressOf(plan: CommandTentPlan, item: PlanItem): { done: number; total: number } {
+  const parts: { completedAt: string | null }[] =
+    item.level === 'sub_directive'
+      ? tasksOf(plan, item.id).filter((t) => t.publishedAt)
+      : childrenOf(plan, item.id).filter((c) => c.publishedAt)
+  return { done: parts.filter((p) => p.completedAt).length, total: parts.length }
+}
+
 /** Leaders (and the Commander) get the Planning drawer. */
 export function canPlan(team: CommandTentTeam, viewerId: string): boolean {
   return (
