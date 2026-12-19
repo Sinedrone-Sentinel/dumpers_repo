@@ -13,6 +13,7 @@ import { setAnalyticsSubTool } from '../../lib/analytics'
 import { getGuestFeatureCopy, GUEST_MEMBERSHIP_PITCH } from '../../lib/guestFeatureCopy'
 import BpDumperPanel from './BpDumperPanel'
 import RsiPlusPanel from './RsiPlusPanel'
+import ScDeckPanel from './ScDeckPanel'
 import StarOrgStringsPanel from './StarOrgStringsPanel'
 
 const TAB_CLASS =
@@ -35,8 +36,8 @@ function BpDumperLockPanel({ isPending }: { isPending: boolean }) {
         </p>
         <p className="mt-1 text-sm text-amber-200/90">
           {isPending
-            ? 'Your account is signed in but still pending officer approval. StarOrg-Strings and RSI+ stay open on the other tabs.'
-            : 'Downloads and your personal API key need a free member account. StarOrg-Strings and RSI+ stay open on the other tabs without signing in.'}
+            ? 'Your account is signed in but still pending officer approval. StarOrg-Strings, RSI+, and SC Deck stay open on the other tabs.'
+            : 'Downloads and your personal API key need a free member account. StarOrg-Strings, RSI+, and SC Deck stay open on the other tabs without signing in.'}
         </p>
       </div>
 
@@ -129,7 +130,7 @@ export default function DumperAppsPage() {
   return (
     <FeaturePageLayout
       title={DUMPER_APPS_DISPLAY_NAME}
-      seoIntro="BP Dumper, StarOrg Codex, and the RSI+ Chrome extension — companion apps for Dumper's Repo."
+      seoIntro="BP Dumper, StarOrg Codex, the RSI+ Chrome extension, and SC Deck — companion apps for Dumper's Repo."
       meta={<span className="text-slate-400">Companion tools by Dumper&apos;s Repo and StarOrg</span>}
     >
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[14rem_1fr] min-w-0">
@@ -162,6 +163,7 @@ export default function DumperAppsPage() {
           ) : null}
           {activeTab === 'starorg-strings' ? <StarOrgStringsPanel /> : null}
           {activeTab === 'rsi-plus' ? <RsiPlusPanel /> : null}
+          {activeTab === 'sc-deck' ? <ScDeckPanel /> : null}
         </div>
       </div>
     </FeaturePageLayout>

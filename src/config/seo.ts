@@ -158,9 +158,9 @@ const pages: Record<string, SeoPageConfig> = {
     canonicalPath: '/flight-profile/',
   },
   '/dumper-apps': {
-    title: "Dumper Apps — BP Dumper, StarOrg-Strings & RSI+ | Dumper's Repo",
+    title: "Dumper Apps — BP Dumper, StarOrg-Strings, RSI+ & SC Deck | Dumper's Repo",
     description:
-      'Download StarOrg-Strings and RSI+ in Offline Mode; BP Dumper downloads and API key need a free member account.',
+      'Download StarOrg-Strings, RSI+, and SC Deck in Offline Mode; BP Dumper downloads and API key need a free member account.',
     canonicalPath: '/dumper-apps/',
   },
   '/privacy': {
