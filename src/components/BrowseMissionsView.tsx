@@ -338,6 +338,9 @@ export default function BrowseMissionsView({
   const [hideCompleted, setHideCompleted] = useState(
     () => readMissionTrackerUiState().browse.hideCompleted
   )
+  const [guildHallOnly, setGuildHallOnly] = useState(
+    () => readMissionTrackerUiState().browse.guildHallOnly
+  )
   const [sortMode, setSortMode] = useState<BrowseSortMode>(
     () => readMissionTrackerUiState().browse.sortMode
   )
@@ -387,11 +390,12 @@ export default function BrowseMissionsView({
   const visibleInBrowse = useCallback(
     (mission: MissionDisplay, system: SystemFilter): boolean => {
       if (!missionVisibleInBrowse(mission, system, hideNfr)) return false
+      if (guildHallOnly && !mission.guildHall) return false
       if (!hideCompleted) return true
       const { acquiredCount, total } = getMissionBlueprintStats(mission)
       return total === 0 || acquiredCount < total
     },
-    [hideNfr, hideCompleted, getMissionBlueprintStats]
+    [hideNfr, hideCompleted, guildHallOnly, getMissionBlueprintStats]
   )
 
   const missionsByFaction = useMemo(() => {
@@ -446,10 +450,11 @@ export default function BrowseMissionsView({
         searchTerm,
         hideNfr,
         hideCompleted,
+        guildHallOnly,
         sortMode,
       },
     })
-  }, [selectedFaction, selectedMissionKey, searchTerm, hideNfr, hideCompleted, sortMode])
+  }, [selectedFaction, selectedMissionKey, searchTerm, hideNfr, hideCompleted, guildHallOnly, sortMode])
 
   useEffect(() => {
     setSelectedTagIds([])
@@ -845,6 +850,20 @@ export default function BrowseMissionsView({
     </label></SiteTooltip>
   )
 
+  const renderGuildHallToggle = () => (
+    <SiteTooltip content="Show only factions and contracts offered at a Guild Hall on Nyx I"><label
+      className="inline-flex items-center gap-2 cursor-pointer select-none"
+    >
+      <input
+        type="checkbox"
+        className="site-checkbox"
+        checked={guildHallOnly}
+        onChange={(event) => setGuildHallOnly(event.target.checked)}
+      />
+      <span className="text-xs text-slate-300">Guild Hall</span>
+    </label></SiteTooltip>
+  )
+
   const renderHideCompletedToggle = () => (
     <SiteTooltip content="Hide contracts where you already have every blueprint reward"><label
       className="inline-flex items-center gap-2 cursor-pointer select-none"
@@ -1012,6 +1031,7 @@ export default function BrowseMissionsView({
 
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             {renderSystemFilter()}
+            {renderGuildHallToggle()}
             {renderHideNfrToggle()}
             {renderHideCompletedToggle()}
           </div>
@@ -1020,6 +1040,7 @@ export default function BrowseMissionsView({
             <p className="text-sm text-slate-500 py-6 text-center">
               No factions have missions
               {systemFilter !== 'all' ? ` in ${SYSTEM_LABELS[systemFilter]}` : ''}
+              {guildHallOnly ? ' at a Guild Hall' : ''}
               {hiddenFiltersSuffix ? ` with ${hiddenFiltersSuffix} hidden` : ''}.
             </p>
           )}
@@ -1128,6 +1149,7 @@ export default function BrowseMissionsView({
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             {renderSystemFilter()}
             {renderSortToggle()}
+            {renderGuildHallToggle()}
             {renderHideNfrToggle()}
             {renderHideCompletedToggle()}
             {renderFactionTagFilters()}
@@ -1265,6 +1287,11 @@ export default function BrowseMissionsView({
                       isAcquired={bp.isAcquired}
                       isTracked={bp.isTracked}
                       dropChance={bp.dropChance}
+                      standingLabel={
+                        selectedMission.minStanding
+                          ? `${selectedMission.minStanding.name} (${selectedMission.minStanding.minReputation.toLocaleString()} rep)`
+                          : null
+                      }
                     />
                   </div>
                   {!bp.isAcquired && bp.fullBlueprint && (

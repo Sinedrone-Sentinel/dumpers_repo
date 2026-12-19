@@ -4,15 +4,18 @@ interface BlueprintMissionMetaProps {
   isAcquired: boolean
   isTracked: boolean
   dropChance?: number | null
+  /** Standing required to take the contract that drops this blueprint. */
+  standingLabel?: string | null
 }
 
 export default function BlueprintMissionMeta({
   isAcquired,
   isTracked,
   dropChance,
+  standingLabel,
 }: BlueprintMissionMetaProps) {
   const dropLabel = !isAcquired ? formatBlueprintDropChance(dropChance) : null
-  const hasMeta = isAcquired || (isTracked && !isAcquired) || dropLabel
+  const hasMeta = isAcquired || (isTracked && !isAcquired) || dropLabel || standingLabel
 
   if (!hasMeta) return null
 
@@ -26,6 +29,9 @@ export default function BlueprintMissionMeta({
       )}
       {dropLabel && (
         <span className="text-[10px] text-amber-400/80">{dropLabel}</span>
+      )}
+      {standingLabel && (
+        <span className="text-[10px] text-cyan-300/90">{standingLabel}</span>
       )}
     </div>
   )
