@@ -5,6 +5,7 @@ import { ConfirmModal, InviteModal, ManageMemberModal, NameModal, RelinquishModa
 import type { CommandTentFrame, SignalState } from '../../lib/commandTent'
 import { siteHud } from '../../lib/siteTheme'
 import {
+  canDeleteSquad,
   canEditPlatoon,
   canLeadSquad,
   canOpenUnit,
@@ -55,6 +56,7 @@ type Modal =
   | { kind: 'edit-platoon'; platoon: TeamPlatoon }
   | { kind: 'add-squad'; platoon: TeamPlatoon }
   | { kind: 'edit-squad'; squad: TeamSquad }
+  | { kind: 'delete-unit'; unit: 'platoon' | 'squad'; id: string; name: string }
 
 interface OpenedLevel {
   kind: 'platoon' | 'squad'
@@ -254,6 +256,15 @@ export default function TeamView({ team, maxMembers, viewerId, panelFor, friends
           <button type="button" className="site-btn-ghost px-2.5 py-1 text-xs" onClick={() => setModal({ kind: 'edit-platoon', platoon })}>
             Rename
           </button>
+          {isCommander && (
+            <button
+              type="button"
+              className="site-btn-danger px-2.5 py-1 text-xs"
+              onClick={() => setModal({ kind: 'delete-unit', unit: 'platoon', id: platoon.id, name: platoon.name })}
+            >
+              Delete
+            </button>
+          )}
         </>
       )
     }
@@ -288,6 +299,15 @@ export default function TeamView({ team, maxMembers, viewerId, panelFor, friends
         {canRenameSquad(team, viewerId, squad) && (
           <button type="button" className="site-btn-ghost px-2.5 py-1 text-xs" onClick={() => setModal({ kind: 'edit-squad', squad })}>
             Rename
+          </button>
+        )}
+        {canDeleteSquad(team, viewerId, squad) && (
+          <button
+            type="button"
+            className="site-btn-danger px-2.5 py-1 text-xs"
+            onClick={() => setModal({ kind: 'delete-unit', unit: 'squad', id: squad.id, name: squad.name })}
+          >
+            Delete
           </button>
         )}
       </>
@@ -382,7 +402,22 @@ export default function TeamView({ team, maxMembers, viewerId, panelFor, friends
       )}
       {modal?.kind === 'step-down' && (
         <ConfirmModal title="Step down?" confirmLabel="Step down" onConfirm={teamActions.stepDown} onDone={onChanged} onClose={close}>
-          <p>You give up your post and stay in your unit, unassigned. The Commander can name a new leader.</p>
+          <p>You give up your post and stay in your unit. The next person in line takes over.</p>
+        </ConfirmModal>
+      )}
+      {modal?.kind === 'delete-unit' && (
+        <ConfirmModal
+          title={`Delete ${modal.name}?`}
+          confirmLabel="Delete"
+          onConfirm={() => teamActions.deleteUnit(modal.unit, modal.id)}
+          onDone={onChanged}
+          onClose={close}
+        >
+          <p>
+            {modal.unit === 'platoon'
+              ? 'Everyone in this platoon and its squads becomes unassigned under the Commander.'
+              : 'Everyone in this squad becomes unassigned in its platoon.'}
+          </p>
         </ConfirmModal>
       )}
       {modal?.kind === 'disband' && (
@@ -400,6 +435,7 @@ export default function TeamView({ team, maxMembers, viewerId, panelFor, friends
       {modal?.kind === 'leave' && (
         <ConfirmModal title="Leave this Command Tent?" confirmLabel="Leave" onConfirm={teamActions.leave} onDone={onChanged} onClose={close}>
           <p>You will need a new invite to come back.</p>
+          {lowerPost && <p>The next person in line takes over your post.</p>}
         </ConfirmModal>
       )}
       {modal?.kind === 'add-platoon' && (

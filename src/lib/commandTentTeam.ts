@@ -241,6 +241,12 @@ export function canRenameSquad(team: CommandTentTeam, viewerId: string, squad: T
   return team.commanderId === viewerId || platoon?.leaderId === viewerId || squad.leaderId === viewerId
 }
 
+/** The Commander or the squad's platoon leader. Its people become unassigned in the platoon. */
+export function canDeleteSquad(team: CommandTentTeam, viewerId: string, squad: TeamSquad): boolean {
+  if (team.commanderId === viewerId) return true
+  return team.platoons.some((p) => p.id === squad.platoonId && p.leaderId === viewerId)
+}
+
 /** The Commander may lead any squad; a platoon leader a squad in their own platoon. */
 export function canLeadSquad(team: CommandTentTeam, viewerId: string, squad: TeamSquad): boolean {
   if (squad.leaderId === viewerId) return false

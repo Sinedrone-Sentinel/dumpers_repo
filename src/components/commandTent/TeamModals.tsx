@@ -281,7 +281,7 @@ export function RelinquishModal({ team, candidates, onStepDown, onChanged, onClo
       footer={
         <div className="flex w-full flex-wrap items-center gap-2">
           {onStepDown && (
-            <SiteTooltip side="top" content="Give up your post without handing it to anyone. You stay in your unit, unassigned.">
+            <SiteTooltip side="top" content="Give up your post without choosing who gets it. The next person in line takes over and you stay in your unit.">
               <button
                 type="button"
                 className="site-btn-ghost mr-auto px-3 py-2 text-sm"

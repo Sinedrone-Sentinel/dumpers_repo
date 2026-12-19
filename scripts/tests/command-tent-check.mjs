@@ -190,6 +190,8 @@ const twoPerson = tm.parseTeamState({
 assert.equal(tm.relinquishCandidates(twoPerson, 'pl1').length, 0, 'no one to hand to')
 assert.equal(tm.holdsLowerPost(twoPerson, 'pl1'), true, 'but they can still step down')
 
+const alphaOneSquad = (t) => t.squads.find((s) => s.id === 's1')
+
 // Command view: top row by post, then drill down
 const ids = (level) => level.cards.map((c) => (c.kind === 'member' ? c.userId : `${c.kind}:${c.kind === 'open_platoon' ? c.platoon.id : c.squad.id}`))
 assert.deepEqual(ids(tm.topRow(team, 'cmd')), ['cmd', 'pl1', 'open_platoon:p2'], 'Commander: self, platoon leaders, open posts')
@@ -207,6 +209,10 @@ assert.equal(tm.canOpenUnit(team, 'cmd', 'platoon', 'p1'), true)
 assert.equal(tm.canOpenUnit(team, 'pl1', 'platoon', 'p1'), false)
 assert.equal(tm.canOpenUnit(team, 'pl1', 'squad', 's1'), true)
 assert.equal(tm.canOpenUnit(team, 'sl1', 'squad', 's1'), false)
+
+assert.equal(tm.canDeleteSquad(team, 'pl1', alphaOneSquad(team)), true, 'platoon leader deletes their squads')
+assert.equal(tm.canDeleteSquad(team, 'sl1', alphaOneSquad(team)), false)
+assert.equal(tm.canDeleteSquad(team, 'cmd', alphaOneSquad(team)), true)
 
 // Commander and platoon leaders can lead a squad on top of their post
 const alphaOne = team.squads[0]
