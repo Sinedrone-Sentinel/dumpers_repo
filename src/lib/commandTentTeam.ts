@@ -122,26 +122,30 @@ export const teamActions = {
   deleteUnit: (kind: UnitKind, id: string) => call('command_tent_delete_unit', { p_kind: kind, p_id: id }),
   assign: (userId: string, role: AssignRole, unitId?: string) =>
     call('command_tent_assign', { p_user_id: userId, p_role: role, p_unit_id: unitId ?? null }),
+  /** Commander or platoon leader leading a squad on top of their post; null steps down. */
+  leadSquad: (squadId: string | null) => call('command_tent_lead_squad', { p_squad_id: squadId }),
   discharge: (userId: string) => call('command_tent_discharge', { p_user_id: userId }),
   remove: (userId: string) => call('command_tent_remove_member', { p_user_id: userId }),
   leave: () => call('command_tent_leave'),
+  stepDown: () => call('command_tent_step_down'),
   relinquish: (toUserId: string) => call('command_tent_relinquish', { p_to_user: toUserId }),
   disband: () => call('command_tent_disband'),
   setMaxMembers: (max: number) => call('admin_set_command_tent_max_members', { p_max: max }),
 }
 
 export type TeamPost =
-  | { kind: 'commander' }
-  | { kind: 'platoon_leader'; platoon: TeamPlatoon }
+  | { kind: 'commander'; alsoLeads: TeamSquad | null }
+  | { kind: 'platoon_leader'; platoon: TeamPlatoon; alsoLeads: TeamSquad | null }
   | { kind: 'squad_leader'; squad: TeamSquad; platoon: TeamPlatoon | null }
   | { kind: 'squad_member'; squad: TeamSquad; platoon: TeamPlatoon | null }
   | { kind: 'platoon_member'; platoon: TeamPlatoon }
   | { kind: 'unassigned' }
 
 export function postOf(team: CommandTentTeam, userId: string): TeamPost {
-  if (team.commanderId === userId) return { kind: 'commander' }
+  const ledSquad = team.squads.find((s) => s.leaderId === userId) ?? null
+  if (team.commanderId === userId) return { kind: 'commander', alsoLeads: ledSquad }
   const led = team.platoons.find((p) => p.leaderId === userId)
-  if (led) return { kind: 'platoon_leader', platoon: led }
+  if (led) return { kind: 'platoon_leader', platoon: led, alsoLeads: ledSquad }
   const member = team.members.find((m) => m.userId === userId)
   const squad = member?.squadId ? team.squads.find((s) => s.id === member.squadId) : undefined
   if (squad) {
@@ -156,9 +160,11 @@ export function postOf(team: CommandTentTeam, userId: string): TeamPost {
 export function postLabel(post: TeamPost): string {
   switch (post.kind) {
     case 'commander':
-      return 'Commander'
+      return post.alsoLeads ? `Commander / Squad Leader, ${post.alsoLeads.name}` : 'Commander'
     case 'platoon_leader':
-      return `Platoon Leader, ${post.platoon.name}`
+      return post.alsoLeads
+        ? `Platoon Leader, ${post.platoon.name} / Squad Leader, ${post.alsoLeads.name}`
+        : `Platoon Leader, ${post.platoon.name}`
     case 'squad_leader':
       return `Squad Leader, ${post.squad.name}`
     case 'squad_member':
@@ -233,6 +239,25 @@ export function canEditPlatoon(team: CommandTentTeam, viewerId: string, platoon:
 export function canRenameSquad(team: CommandTentTeam, viewerId: string, squad: TeamSquad): boolean {
   const platoon = team.platoons.find((p) => p.id === squad.platoonId)
   return team.commanderId === viewerId || platoon?.leaderId === viewerId || squad.leaderId === viewerId
+}
+
+/** The Commander may lead any squad; a platoon leader a squad in their own platoon. */
+export function canLeadSquad(team: CommandTentTeam, viewerId: string, squad: TeamSquad): boolean {
+  if (squad.leaderId === viewerId) return false
+  if (team.commanderId === viewerId) return true
+  return team.platoons.some((p) => p.id === squad.platoonId && p.leaderId === viewerId)
+}
+
+/** A Commander or platoon leader stepping down from a squad they lead on top of their post. */
+export function canStepDownFromSquad(team: CommandTentTeam, viewerId: string, squad: TeamSquad): boolean {
+  if (squad.leaderId !== viewerId) return false
+  return team.commanderId === viewerId || team.platoons.some((p) => p.leaderId === viewerId)
+}
+
+/** A platoon or squad leader (not the Commander), who can step down or hand the post over. */
+export function holdsLowerPost(team: CommandTentTeam, viewerId: string): boolean {
+  if (team.commanderId === viewerId) return false
+  return team.platoons.some((p) => p.leaderId === viewerId) || team.squads.some((s) => s.leaderId === viewerId)
 }
 
 /** Commander, platoon leader or squad leader: the people the viewer can hand their post to. */

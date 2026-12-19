@@ -9,7 +9,7 @@ Use this guide when standing up or catching up the **official** Dumper's Repo Su
 3. In **SQL Editor**, run only the migration files you are **missing**, **in numeric order** (see full list below).
 4. Each file is idempotent where practical. Errors about existing objects usually mean that step already ran - verify with the sanity checks at the end.
 
-**Latest migration:** `234_command_tent_teams.sql` (Command Tent teams: take command, invites, platoons and squads). Apply missing files in numeric order if catching up. Bot setup: [`docs/DUMPER_SERVICES_BOT.md`](DUMPER_SERVICES_BOT.md).
+**Latest migration:** `235_command_tent_lead_own_squad.sql` (Command Tent: the Commander and platoon leaders can also lead a squad). Apply missing files in numeric order if catching up. Bot setup: [`docs/DUMPER_SERVICES_BOT.md`](DUMPER_SERVICES_BOT.md).
 
 ---
 
@@ -266,6 +266,7 @@ In **SQL Editor**, run these files **in order** from `supabase/migrations/`:
 | 195 | `232_admin_search_users.sql` | Admin Panel search. `admin_search_users(p_query, p_limit, p_offset)` matches RSI handle, Google name or email across every role and verification state (at least 2 characters, `%` and `_` typed literally). Officer / super-admin only via `admin_require_officer`. Apply after **231**. No Edge Function change |
 | 196 | `233_command_tent_friends_grid.sql` | Command Tent friends grid. `command_tent_can_view_row` now also allows an accepted friend, so friends receive each other's share-filtered `command_tent_telemetry_live` row (never the full frame). `get_command_tent_roster()` returns the caller and accepted friends with their live frames. Both sides still need Command Tent access. Apply after **232**. No Edge Function change |
 | 197 | `234_command_tent_teams.sql` | Command Tent teams. Tables `command_tent_settings` (team size limit, default 20), `command_tent_teams`, `command_tent_platoons`, `command_tent_squads`, `command_tent_members` (one team per person), `command_tent_invites`. Members only SELECT their own team; every write is a SECURITY DEFINER RPC: `command_tent_take_command`, `command_tent_invite`, `command_tent_respond_invite`, `command_tent_cancel_invite`, `command_tent_upsert_unit`, `command_tent_delete_unit`, `command_tent_assign`, `command_tent_discharge`, `command_tent_remove_member`, `command_tent_leave`, `command_tent_relinquish`, `command_tent_disband`, `admin_set_command_tent_max_members` (super-admin), and the read `get_command_tent_team`. Invites arrive as a `command_tent_invite` bell notification. Team tables join the `supabase_realtime` publication. Telemetry visibility is unchanged (friends, from 233). Apply after **233**. No Edge Function change |
+| 198 | `235_command_tent_lead_own_squad.sql` | Command Tent: `command_tent_lead_squad(p_squad_id)` lets the Commander lead any squad and a platoon leader a squad in their own platoon, on top of their post (null steps down). `command_tent_step_down()` lets a platoon or squad leader give up the post with no one to hand it to. `command_tent_relinquish` is replaced so someone handing over their main post stays in the squad they still lead. Apply after **234**. No Edge Function change |
 
 ### pg_cron (migrations 054, 065-068, 144, 147, 178, 179, 196)
 
