@@ -27,6 +27,14 @@ export const BLUEPRINT_MISSION_TRACKING_EXCLUSIONS = [
   'cds_combat_heavy_core_01_02_02',
   'cds_combat_heavy_helmet_01_02_02',
   'cds_combat_heavy_legs_01_02_02',
+  /** 5.0 Nyx board pools with no contract link; P4-AR rifle/mag are also starter BPs. */
+  'behr_rifle_ballistic_01_mag',
+  'behr_rifle_ballistic_01',
+  /** 5.0 Wikelo collector materials with pool records but no contract or trade. */
+  'carryable_2h_cy_collectormaterial_004',
+  'carryable_2h_cy_collectormaterial_005',
+  'carryable_2h_cy_collectormaterial_007',
+  'carryable_2h_cy_collectormaterial_008',
 ]
 
 /** Reward pool keys excluded from mission tracking (mirrors exclusions above). */
@@ -66,6 +74,20 @@ export const REWARD_POOL_TRACKING_EXCLUSIONS = [
   'bp_reward_cds_combat_heavy_core_01_02_02',
   'bp_reward_cds_combat_heavy_helmet_01_02_02',
   'bp_reward_cds_combat_heavy_legs_01_02_02',
+  /**
+   * 5.0: Nyx mission-board pools for starter P4-AR rifle/mag exist, but no
+   * contractgenerator links them. Re-check next patch.
+   */
+  'nyx_missionboard_04',
+  'nyx_missionboard_06',
+  /**
+   * 5.0: Wikelo collector material BP pools 004/005/007/008 shipped with no
+   * contract or trade link. 001/002/003/006 stay tracked.
+   */
+  'bp_reward_collectormaterial_004',
+  'bp_reward_collectormaterial_005',
+  'bp_reward_collectormaterial_007',
+  'bp_reward_collectormaterial_008',
 ]
 
 /** Red Wind pool exists in game data but has no BlueprintRewards on hauling contracts. */

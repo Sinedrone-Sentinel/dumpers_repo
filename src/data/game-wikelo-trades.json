@@ -1,6 +1,6 @@
 {
   "_source": "Star Citizen Game Files (TheCollector contract generator)",
-  "_extracted": "2026-11-20T00:34:24.537Z",
+  "_extracted": "2026-12-19T02:05:27.881Z",
   "trades": [
     {
       "id": "5bf19672-f057-4ccf-bdd4-d309edfeea15",
@@ -271,8 +271,8 @@
       "subCategory": "ship",
       "costs": [
         {
-          "entityClass": "carryable_2h_sq_collectormaterial_002",
-          "name": "Metamaterial Test #152",
+          "entityClass": "carryable_2h_cy_collectormaterial_001",
+          "name": "Metamaterial Test #146",
           "amount": 1
         }
       ],
@@ -285,9 +285,9 @@
         }
       ],
       "blueprintPools": [
-        "bp_reward_collectormaterial_002"
+        "bp_reward_collectormaterial_001"
       ],
-      "repReward": 0,
+      "repReward": 100,
       "minStanding": null,
       "maxStanding": null,
       "requiresIntro": false,
@@ -304,8 +304,8 @@
       "subCategory": "ship",
       "costs": [
         {
-          "entityClass": "carryable_2h_cy_collectormaterial_001",
-          "name": "Metamaterial Test #146",
+          "entityClass": "carryable_2h_sq_collectormaterial_002",
+          "name": "Metamaterial Test #152",
           "amount": 1
         }
       ],
@@ -318,7 +318,7 @@
         }
       ],
       "blueprintPools": [
-        "bp_reward_collectormaterial_001"
+        "bp_reward_collectormaterial_002"
       ],
       "repReward": 0,
       "minStanding": null,
@@ -628,6 +628,96 @@
       ],
       "blueprintPools": [],
       "repReward": 100,
+      "minStanding": null,
+      "maxStanding": null,
+      "requiresIntro": false,
+      "maxPerPlayer": 1,
+      "isVehicleReward": true,
+      "notForRelease": false
+    },
+    {
+      "id": "c62bb3cd-b71a-419f-b660-df7efa850aa4",
+      "debugName": "TheCollector_Vehicle_IroncladAssault",
+      "title": "Ironclad Fight Better",
+      "description": "Ironclad a good ship. Assault fight very hard. Wikelo know how to make it fight harder. Wikelo very good at job. Bring me what I want and the blueprint can be for trade.",
+      "category": "vehicle",
+      "subCategory": "ship",
+      "costs": [
+        {
+          "entityClass": "carryable_2h_sq_collectormaterial_002",
+          "name": "Metamaterial Test #152",
+          "amount": 12
+        },
+        {
+          "entityClass": "carryable_2h_cy_collectormaterial_003",
+          "name": "Metamaterial Test #173",
+          "amount": 7
+        },
+        {
+          "entityClass": "carryable_2h_cy_collectormaterial_006",
+          "name": "Metamaterial Test #188",
+          "amount": 10
+        }
+      ],
+      "rewards": [
+        {
+          "entityClass": "drak_ironclad_assault_collector_military",
+          "name": "Drake Ironclad Assault Wikelo War Special",
+          "amount": 1,
+          "kind": "vehicle"
+        }
+      ],
+      "blueprintPools": [
+        "bp_reward_collectormaterial_002",
+        "bp_reward_collectormaterial_003",
+        "bp_reward_collectormaterial_006"
+      ],
+      "repReward": 500,
+      "minStanding": null,
+      "maxStanding": null,
+      "requiresIntro": false,
+      "maxPerPlayer": 1,
+      "isVehicleReward": true,
+      "notForRelease": false
+    },
+    {
+      "id": "49e002d4-3699-4a28-b82e-5d8d1ef9ac38",
+      "debugName": "TheCollector_Vehicle_IroncladBase",
+      "title": "Ironclad Work Harder",
+      "description": "Ironclad a good ship. But even good ship can be better. Wikelo know just how to make. Bring what Wikelo want and I trade better Ironclad blueprint to you.",
+      "category": "vehicle",
+      "subCategory": "ship",
+      "costs": [
+        {
+          "entityClass": "carryable_2h_cy_collectormaterial_001",
+          "name": "Metamaterial Test #146",
+          "amount": 15
+        },
+        {
+          "entityClass": "carryable_2h_cy_collectormaterial_003",
+          "name": "Metamaterial Test #173",
+          "amount": 7
+        },
+        {
+          "entityClass": "carryable_2h_cy_collectormaterial_006",
+          "name": "Metamaterial Test #188",
+          "amount": 3
+        }
+      ],
+      "rewards": [
+        {
+          "entityClass": "drak_ironclad_collector_industrial",
+          "name": "Drake Ironclad Wikelo Work Special",
+          "amount": 1,
+          "kind": "vehicle"
+        }
+      ],
+      "blueprintPools": [
+        "bp_reward_collectormaterial_001",
+        "bp_reward_collectormaterial_003",
+        "bp_reward_collectormaterial_006"
+      ],
+      "repReward": 500,
       "minStanding": null,
       "maxStanding": null,
       "requiresIntro": false,
@@ -1133,6 +1223,39 @@
       ],
       "blueprintPools": [],
       "repReward": 30,
+      "minStanding": null,
+      "maxStanding": null,
+      "requiresIntro": false,
+      "maxPerPlayer": 1,
+      "isVehicleReward": true,
+      "notForRelease": false
+    },
+    {
+      "id": "f6f90f0d-7916-4901-821d-8d0ff4129901",
+      "debugName": "TheCollector_Vehicle_Pitbull",
+      "title": "Pitbull No Bark",
+      "description": "Wikelo know pitbull one time. Very loud. Even for Banu ears. Always barking. When Wikelo meet Drake Pitbull think I should make this one no bark. Extra stealth now. I can trade for the ship blueprint.",
+      "category": "vehicle",
+      "subCategory": "ship",
+      "costs": [
+        {
+          "entityClass": "carryable_2h_cy_collectormaterial_003",
+          "name": "Metamaterial Test #173",
+          "amount": 1
+        }
+      ],
+      "rewards": [
+        {
+          "entityClass": "drak_pitbull_collector_stealth",
+          "name": "Drake Pitbull Wikelo Sneak Special",
+          "amount": 1,
+          "kind": "vehicle"
+        }
+      ],
+      "blueprintPools": [
+        "bp_reward_collectormaterial_003"
+      ],
+      "repReward": 20,
       "minStanding": null,
       "maxStanding": null,
       "requiresIntro": false,
@@ -1784,6 +1907,84 @@
       "notForRelease": false
     },
     {
+      "id": "5b1c4812-4fda-4e6c-9540-905d99c72dc8",
+      "debugName": "TheCollector_Vehicle_Starlite",
+      "title": "Starlite Shine Brighter",
+      "description": "When no fuel, MISC Starlite bring more. That is a very good thing. Big hero ship, yes? Wikelo make it help better. Big, big hero ship now. Give you blueprint for trade.",
+      "category": "vehicle",
+      "subCategory": "ship",
+      "costs": [
+        {
+          "entityClass": "carryable_2h_cy_collectormaterial_001",
+          "name": "Metamaterial Test #146",
+          "amount": 1
+        },
+        {
+          "entityClass": "carryable_2h_sq_collectormaterial_002",
+          "name": "Metamaterial Test #152",
+          "amount": 1
+        }
+      ],
+      "rewards": [
+        {
+          "entityClass": "misc_starlite_collector_industrial",
+          "name": "MISC Starlite Wikelo Work Special",
+          "amount": 1,
+          "kind": "vehicle"
+        }
+      ],
+      "blueprintPools": [
+        "bp_reward_collectormaterial_001",
+        "bp_reward_collectormaterial_002"
+      ],
+      "repReward": 30,
+      "minStanding": null,
+      "maxStanding": null,
+      "requiresIntro": false,
+      "maxPerPlayer": 1,
+      "isVehicleReward": true,
+      "notForRelease": false
+    },
+    {
+      "id": "1dcfe63d-c3bd-4d07-8f3f-8f37e5e13934",
+      "debugName": "TheCollector_Vehicle_Tiburon",
+      "title": "Tiburon? You want?",
+      "description": "Human company make new version of Hammerhead ship. Not sure what name Tiburon mean, but very impressive. Very big gun. Wikelo study very well. Know all about. Can give you blueprint of skin and make for you.\n\nWe can trade. Bring me and I give to you.",
+      "category": "vehicle",
+      "subCategory": "ship",
+      "costs": [
+        {
+          "entityClass": "carryable_2h_cy_collectormaterial_003",
+          "name": "Metamaterial Test #173",
+          "amount": 11
+        },
+        {
+          "entityClass": "carryable_2h_cy_collectormaterial_006",
+          "name": "Metamaterial Test #188",
+          "amount": 11
+        }
+      ],
+      "rewards": [
+        {
+          "entityClass": "aegs_tiburon_collector_military",
+          "name": "Aegis Tiburon Wikelo War Special",
+          "amount": 1,
+          "kind": "vehicle"
+        }
+      ],
+      "blueprintPools": [
+        "bp_reward_collectormaterial_003",
+        "bp_reward_collectormaterial_006"
+      ],
+      "repReward": 500,
+      "minStanding": null,
+      "maxStanding": null,
+      "requiresIntro": false,
+      "maxPerPlayer": 1,
+      "isVehicleReward": true,
+      "notForRelease": false
+    },
+    {
       "id": "c55c9f61-84d9-4180-8715-eab2fe524deb",
       "debugName": "TheCollector_Vehicle_Small_Intrepid",
       "title": "Upgrade Intrepid",
@@ -2030,7 +2231,7 @@
       "rewards": [
         {
           "entityClass": "rsi_zeus_cl_collector_indust",
-          "name": "RSI Zeus Mk II CL",
+          "name": "RSI Zeus Mk II CL Wikelo Work Special",
           "amount": 1,
           "kind": "vehicle"
         }
@@ -4737,8 +4938,8 @@
     }
   },
   "summary": {
-    "totalTrades": 88,
-    "vehicleTrades": 42,
+    "totalTrades": 93,
+    "vehicleTrades": 47,
     "gearTrades": 39,
     "favorTrades": 5
   }

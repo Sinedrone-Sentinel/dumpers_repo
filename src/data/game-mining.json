@@ -1,6 +1,6 @@
 {
   "_source": "Star Citizen Game Files (extracted)",
-  "_extracted": "2026-11-20T00:34:24.494Z",
+  "_extracted": "2026-12-19T02:05:27.171Z",
   "mineableElements": [
     {
       "id": "d61d6c33-e428-4014-9326-0b06034de16a",
@@ -697,7 +697,7 @@
       "catastrophicChargeWindowRateModifier": 0,
       "throttleLerpSpeed": 7,
       "throttleMinimum": 0.2,
-      "tags": "flightReady weaponMountUsable miningMount"
+      "tags": "flightReady weaponMountUsable miningMount $DRAK_Golem"
     },
     {
       "id": "b4da575a-64cc-45c5-8936-a8ca4f62f181",

@@ -33,6 +33,7 @@ export const SPAWN_CODE_GUIDE_NAMES = {
   Pyro5d: 'Fairo',
   Pyro5e: 'Fuego',
   Pyro5f: 'Vuur',
+  Nyx1: 'Nyx I',
   'Aaron Halo': 'Aaron Halo',
   'Akiro Cluster': 'Akiro Cluster',
   'Glaciem Ring': 'Glaciem Ring',

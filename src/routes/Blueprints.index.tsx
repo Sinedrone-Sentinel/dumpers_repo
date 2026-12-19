@@ -34,6 +34,7 @@ import {
 } from '../lib/blueprintsUiState'
 import { stashBrowseMissionFromReward } from '../lib/missionTrackerUiState'
 import {
+  FPS_GUN_TYPE_OPTIONS,
   FPS_WEAPON_TYPE_OPTIONS,
   formatSubtypeLabel,
   getArmorSlot as getArmorSlotFromPath,
@@ -91,7 +92,7 @@ const VEHICLE_SIZE_OPTIONS = {
 }
 const STATIC_SUBTYPE_OPTIONS = {
   'FPS Weapons': FPS_WEAPON_TYPE_OPTIONS,
-  'Ammo': FPS_WEAPON_TYPE_OPTIONS,
+  'Ammo': FPS_GUN_TYPE_OPTIONS,
   'FPS Armour': [
     'standard',
     'flightsuit',

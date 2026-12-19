@@ -12,7 +12,7 @@
       "x": 0,
       "y": 0,
       "z": 0,
-      "radiusM": 57072000,
+      "radiusM": 365600000,
       "innerRadiusM": null,
       "outerRadiusM": null,
       "toSystem": null,
@@ -21,24 +21,6 @@
       "parentName": null,
       "id": "nyx:nyx",
       "jurisdiction": "Ungoverned"
-    },
-    {
-      "systemId": "nyx",
-      "name": "Transit Point Glaciem Charlie",
-      "aliases": [],
-      "kind": "transit",
-      "description": "Transit point for circumnavigating around the Glaciem Ring.",
-      "x": 9640231386,
-      "y": 11488779851,
-      "z": 0,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "nyx:transit-point-glaciem-charlie"
     },
     {
       "systemId": "nyx",
@@ -59,6 +41,24 @@
       ],
       "parentName": null,
       "id": "nyx:qv-breaker-station-brk-235"
+    },
+    {
+      "systemId": "nyx",
+      "name": "Transit Point Glaciem Charlie",
+      "aliases": [],
+      "kind": "transit",
+      "description": "Transit point for circumnavigating around the Glaciem Ring.",
+      "x": 9640231386,
+      "y": 11488779851,
+      "z": 0,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "nyx:transit-point-glaciem-charlie"
     },
     {
       "systemId": "nyx",
@@ -98,24 +98,6 @@
     },
     {
       "systemId": "nyx",
-      "name": "Nyx II",
-      "aliases": [],
-      "kind": "planet",
-      "description": "[NOT CURRENTLY ACCESSIBLE] A high-pressure atmosphere and thick clouds of acid and carbon dioxide make Nyx II not worth terraforming.",
-      "x": -3591210931,
-      "y": 9866771447,
-      "z": 0,
-      "radiusM": 1000000,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "nyx:nyx-ii"
-    },
-    {
-      "systemId": "nyx",
       "name": "Transit Point Glaciem Bravo",
       "aliases": [],
       "kind": "transit",
@@ -152,10 +134,10 @@
     },
     {
       "systemId": "nyx",
-      "name": "Nyx - Castra Jump Point",
+      "name": "Nyx - Stanton Jump Point",
       "aliases": [],
       "kind": "jump_point",
-      "description": "This jump point connects Nyx to the UEE controlled Castra system.",
+      "description": "This jump point connects Nyx to the UEE controlled Stanton system. (TEMPORARY)",
       "x": -13499935650,
       "y": -23382715138,
       "z": 0,
@@ -163,10 +145,10 @@
       "innerRadiusM": null,
       "outerRadiusM": null,
       "toSystem": "castra",
-      "toMarkerName": "Nyx - Castra Jump Point",
+      "toMarkerName": "Nyx - Stanton Jump Point",
       "notes": [],
       "parentName": null,
-      "id": "nyx:nyx-castra-jump-point",
+      "id": "nyx:nyx-stanton-jump-point",
       "jurisdiction": "UEE",
       "amenities": [
         "Clinic",
@@ -227,26 +209,6 @@
     },
     {
       "systemId": "nyx",
-      "name": "QV Breaker Station BRK-546",
-      "aliases": [],
-      "kind": "qv",
-      "description": "This shuttered breaker station was built by the now defunct QV Planetary System to process and mine asteroids.",
-      "x": 16416937214,
-      "y": 45105181259,
-      "z": 0,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [
-        "Moves with the belt. Access is paid before you can QT to it."
-      ],
-      "parentName": null,
-      "id": "nyx:qv-breaker-station-brk-546"
-    },
-    {
-      "systemId": "nyx",
       "name": "People's Service Station Theta",
       "aliases": [],
       "kind": "pa_station",
@@ -265,13 +227,13 @@
     },
     {
       "systemId": "nyx",
-      "name": "QV Breaker Station BRK-304",
+      "name": "QV Breaker Station BRK-546",
       "aliases": [],
       "kind": "qv",
       "description": "This shuttered breaker station was built by the now defunct QV Planetary System to process and mine asteroids.",
-      "x": -45281518527,
-      "y": 15909237276,
-      "z": 397131,
+      "x": 16416937214,
+      "y": 45105181259,
+      "z": 0,
       "radiusM": null,
       "innerRadiusM": null,
       "outerRadiusM": null,
@@ -281,7 +243,7 @@
         "Moves with the belt. Access is paid before you can QT to it."
       ],
       "parentName": null,
-      "id": "nyx:qv-breaker-station-brk-304"
+      "id": "nyx:qv-breaker-station-brk-546"
     },
     {
       "systemId": "nyx",
@@ -322,6 +284,26 @@
       ],
       "parentName": null,
       "id": "nyx:qv-breaker-station-brk-320"
+    },
+    {
+      "systemId": "nyx",
+      "name": "QV Breaker Station BRK-304",
+      "aliases": [],
+      "kind": "qv",
+      "description": "This shuttered breaker station was built by the now defunct QV Planetary System to process and mine asteroids.",
+      "x": -45281518527,
+      "y": 15909237276,
+      "z": 397131,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [
+        "Moves with the belt. Access is paid before you can QT to it."
+      ],
+      "parentName": null,
+      "id": "nyx:qv-breaker-station-brk-304"
     },
     {
       "systemId": "nyx",
@@ -385,42 +367,6 @@
     },
     {
       "systemId": "nyx",
-      "name": "People's Service Station Alpha",
-      "aliases": [],
-      "kind": "pa_station",
-      "description": null,
-      "x": -45804334389,
-      "y": -14351323863,
-      "z": 6763,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "nyx:people-s-service-station-alpha"
-    },
-    {
-      "systemId": "nyx",
-      "name": "People's Service Station Delta",
-      "aliases": [],
-      "kind": "pa_station",
-      "description": null,
-      "x": -6432482103,
-      "y": -47567013485,
-      "z": 6763,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "nyx:people-s-service-station-delta"
-    },
-    {
-      "systemId": "nyx",
       "name": "People's Service Station Lambda",
       "aliases": [],
       "kind": "pa_station",
@@ -439,30 +385,30 @@
     },
     {
       "systemId": "nyx",
-      "name": "Nyx I",
+      "name": "People's Service Station Alpha",
       "aliases": [],
-      "kind": "planet",
-      "description": "[NOT CURRENTLY ACCESSIBLE] Nyx I is a coreless planet that orbits closest to the sun in the Nyx system. Once considered impossible to terraform, Nyx I has undergone a drastic transformation thanks to new experimental technology developed by Genesis Terraforming.",
-      "x": 6495194199,
-      "y": -3749995462,
-      "z": 0,
-      "radiusM": 1000000,
+      "kind": "pa_station",
+      "description": null,
+      "x": -45804334389,
+      "y": -14351323863,
+      "z": 6763,
+      "radiusM": null,
       "innerRadiusM": null,
       "outerRadiusM": null,
       "toSystem": null,
       "toMarkerName": null,
       "notes": [],
       "parentName": null,
-      "id": "nyx:nyx-i"
+      "id": "nyx:people-s-service-station-alpha"
     },
     {
       "systemId": "nyx",
-      "name": "Nyx III",
+      "name": "Nyx I",
       "aliases": [],
       "kind": "planet",
-      "description": "[NOT CURRENTLY ACCESSIBLE] Nyx III is an ice giant that lacks a breathable atmosphere or any valuable minerals.",
-      "x": -29109694336,
-      "y": -24425930756,
+      "description": "Nyx I is a coreless planet that orbits closest to the sun in the Nyx system. Once considered impossible to terraform, Nyx I has undergone a drastic transformation thanks to new experimental technology developed by Genesis Terraforming.",
+      "x": 6469339220,
+      "y": -3794425469,
       "z": 0,
       "radiusM": 1000000,
       "innerRadiusM": null,
@@ -471,7 +417,34 @@
       "toMarkerName": null,
       "notes": [],
       "parentName": null,
-      "id": "nyx:nyx-iii"
+      "environment": {
+        "temperatureC": -7,
+        "pressureBar": 1.1,
+        "humidityPct": 65,
+        "atmosphere": [
+          {
+            "gas": "Nitrogen",
+            "symbol": "N",
+            "percent": 78.1
+          },
+          {
+            "gas": "Oxygen",
+            "symbol": "O2",
+            "percent": 20.9
+          },
+          {
+            "gas": "Argon",
+            "symbol": "Ar",
+            "percent": 0.9
+          },
+          {
+            "gas": "Carbon Dioxide",
+            "symbol": "CO2",
+            "percent": 0
+          }
+        ]
+      },
+      "id": "nyx:nyx-i"
     },
     {
       "systemId": "nyx",

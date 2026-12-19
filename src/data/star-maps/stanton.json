@@ -24,6 +24,1017 @@
     },
     {
       "systemId": "stanton",
+      "name": "microTech",
+      "aliases": [],
+      "kind": "planet",
+      "description": "A terraforming error left the planet with an unnaturally dense cloud cover and a colder than average climate making it an ideal location for owner microTech to house its heat-sensitive computing and manufacturing centers.",
+      "x": 22462085252,
+      "y": 37185744965,
+      "z": 0,
+      "radiusM": 1000000,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "environment": {
+        "gravityG": 1,
+        "dayHours": 4.12,
+        "temperatureC": -7,
+        "pressureBar": 1.1,
+        "humidityPct": 65
+      },
+      "caveOnly": [
+        "Ranta Dung",
+        "Amioshi Plague",
+        "Bluemoon Fungus"
+      ],
+      "id": "stanton:microtech",
+      "jurisdiction": "microTech",
+      "services": [
+        {
+          "place": "Calhoun Pass Emergency Shelter",
+          "amenities": [
+            "Landing Pad (M)",
+            "Vehicle Services",
+            "Commodity Trading"
+          ]
+        },
+        {
+          "place": "Clear View Emergency Shelter",
+          "amenities": [
+            "Landing Pad (M)",
+            "Vehicle Services",
+            "Commodity Trading"
+          ]
+        },
+        {
+          "place": "Covalex Distribution Centre S4DC05",
+          "amenities": [
+            "Landing Pad (M)",
+            "Hangar (L)",
+            "Vehicle Services",
+            "Commodity Trading"
+          ]
+        },
+        {
+          "place": "Cry-Astro Processing Plant 19-02",
+          "amenities": [
+            "Landing Pad (M)",
+            "Hangar (L)",
+            "Vehicle Services",
+            "Commodity Trading"
+          ]
+        },
+        {
+          "place": "Cry-Astro Processing Plant 34-12",
+          "amenities": [
+            "Landing Pad (M)",
+            "Hangar (L)",
+            "Vehicle Services",
+            "Commodity Trading"
+          ]
+        },
+        {
+          "place": "Greycat Stanton IV Production Complex-A",
+          "amenities": [
+            "Landing Pad (M)",
+            "Hangar (L)",
+            "Vehicle Services",
+            "Commodity Trading"
+          ]
+        },
+        {
+          "place": "microTech Logistics Depot S4LD01",
+          "amenities": [
+            "Landing Pad (M)",
+            "Hangar (L)",
+            "Vehicle Services",
+            "Commodity Trading"
+          ]
+        },
+        {
+          "place": "microTech Logistics Depot S4LD13",
+          "amenities": [
+            "Landing Pad (M)",
+            "Hangar (L)",
+            "Vehicle Services",
+            "Commodity Trading"
+          ]
+        },
+        {
+          "place": "New Babbage",
+          "amenities": [
+            "Hospital",
+            "Hangar (XL)",
+            "Garage",
+            "Vehicle Services",
+            "Commodity Trading",
+            "Buy Weapons",
+            "Buy Ship Items/Weapons",
+            "Buy Armor",
+            "Buy Clothing",
+            "Rent Vehicles",
+            "Food Court"
+          ]
+        },
+        {
+          "place": "Nuiqsut Emergency Shelter",
+          "amenities": [
+            "Landing Pad (M)",
+            "Vehicle Services",
+            "Commodity Trading"
+          ]
+        },
+        {
+          "place": "Point Wain Emergency Shelter",
+          "amenities": [
+            "Landing Pad (M)",
+            "Vehicle Services",
+            "Commodity Trading"
+          ]
+        },
+        {
+          "place": "Rayari Deltana Research Outpost",
+          "amenities": [
+            "Landing Pad (M)",
+            "Vehicle Services",
+            "Commodity Trading"
+          ]
+        },
+        {
+          "place": "Sakura Sun Goldenrod Workcenter",
+          "amenities": [
+            "Landing Pad (M)",
+            "Hangar (L)",
+            "Vehicle Services",
+            "Commodity Trading"
+          ]
+        },
+        {
+          "place": "Shubin Mining Facility SM0-10",
+          "amenities": [
+            "Landing Pad (M)",
+            "Vehicle Services",
+            "Commodity Trading"
+          ]
+        },
+        {
+          "place": "Shubin Mining Facility SM0-13",
+          "amenities": [
+            "Landing Pad (M)",
+            "Vehicle Services",
+            "Commodity Trading"
+          ]
+        },
+        {
+          "place": "Shubin Mining Facility SM0-18",
+          "amenities": [
+            "Landing Pad (M)",
+            "Vehicle Services",
+            "Commodity Trading"
+          ]
+        },
+        {
+          "place": "Shubin Mining Facility SM0-22",
+          "amenities": [
+            "Landing Pad (M)",
+            "Vehicle Services",
+            "Commodity Trading"
+          ]
+        }
+      ]
+    },
+    {
+      "systemId": "stanton",
+      "name": "Euterpe",
+      "aliases": [],
+      "kind": "moon",
+      "description": "Named after the ancient Greek muse of music to supposedly remind those gazing upon the moon from microTech to be guided by ‘the natural rhythm of the universe in their designs.’",
+      "x": 22488109736,
+      "y": 37081123565,
+      "z": 0,
+      "radiusM": 212833,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": "microTech",
+      "environment": {
+        "gravityG": 0.36,
+        "dayHours": 4.28,
+        "temperatureC": -73,
+        "pressureBar": 0.8,
+        "humidityPct": 30,
+        "atmosphere": [
+          {
+            "gas": "Oxygen",
+            "symbol": "O2",
+            "percent": 99.8
+          },
+          {
+            "gas": "Water Vapour",
+            "symbol": "H2O",
+            "percent": 0.2
+          }
+        ]
+      },
+      "caveOnly": [
+        "Ranta Dung",
+        "Amioshi Plague",
+        "Bluemoon Fungus"
+      ],
+      "id": "stanton:euterpe"
+    },
+    {
+      "systemId": "stanton",
+      "name": "Comm Array ST4-64",
+      "aliases": [],
+      "kind": "comm_array",
+      "description": "Owned and operated by Aciedo, this communication array provides comm coverage and ECN services to this sector of space.",
+      "x": 22488541520,
+      "y": 37081331599,
+      "z": 24000,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "stanton:comm-array-st4-64"
+    },
+    {
+      "systemId": "stanton",
+      "name": "Calliope",
+      "aliases": [],
+      "kind": "moon",
+      "description": "Named after the ancient Greek muse who inspires eloquence to supposedly remind those gazing upon the moon from microTech to ‘strive for pure expression of thought.’",
+      "x": 22398369308,
+      "y": 37168840679,
+      "z": 0,
+      "radiusM": 240333,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": "microTech",
+      "environment": {
+        "gravityG": 0.36,
+        "dayHours": 4.59,
+        "temperatureC": -50,
+        "pressureBar": 0.8,
+        "humidityPct": 50,
+        "atmosphere": [
+          {
+            "gas": "Oxygen",
+            "symbol": "O2",
+            "percent": 99.8
+          },
+          {
+            "gas": "Water Vapour",
+            "symbol": "H2O",
+            "percent": 0.2
+          }
+        ]
+      },
+      "id": "stanton:calliope",
+      "services": [
+        {
+          "place": "Rayari Anvik Research Outpost",
+          "amenities": [
+            "Landing Pad (M)",
+            "Garage",
+            "Vehicle Services",
+            "Commodity Trading"
+          ]
+        },
+        {
+          "place": "Rayari Kaltag Research Outpost",
+          "amenities": [
+            "Landing Pad (M)",
+            "Garage",
+            "Vehicle Services",
+            "Commodity Trading"
+          ]
+        }
+      ]
+    },
+    {
+      "systemId": "stanton",
+      "name": "Comm Array ST4-31",
+      "aliases": [],
+      "kind": "comm_array",
+      "description": "Owned and operated by Aciedo, this communication array provides comm coverage and ECN services to this sector of space.",
+      "x": 22398627814,
+      "y": 37169314872,
+      "z": 24000,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "stanton:comm-array-st4-31"
+    },
+    {
+      "systemId": "stanton",
+      "name": "Clio",
+      "aliases": [],
+      "kind": "moon",
+      "description": "Named after the ancient Greek muse of history to supposedly remind those gazing upon the moon from microTech to remember that ‘their work stands on those who came before them.’",
+      "x": 22476728221,
+      "y": 37091020074,
+      "z": 0,
+      "radiusM": 337167,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": "microTech",
+      "environment": {
+        "gravityG": 0.36,
+        "dayHours": 3.25,
+        "temperatureC": -24,
+        "pressureBar": 0.7,
+        "humidityPct": 10,
+        "atmosphere": [
+          {
+            "gas": "Nitrogen",
+            "symbol": "N",
+            "percent": 99.2
+          },
+          {
+            "gas": "Oxygen",
+            "symbol": "O2",
+            "percent": 0.8
+          }
+        ]
+      },
+      "id": "stanton:clio",
+      "services": [
+        {
+          "place": "Rayari Cantwell Research Outpost",
+          "amenities": [
+            "Landing Pad (M)",
+            "Garage",
+            "Vehicle Services",
+            "Commodity Trading"
+          ]
+        },
+        {
+          "place": "Rayari McGrath Research Outpost",
+          "amenities": [
+            "Landing Pad (M)",
+            "Garage",
+            "Vehicle Services",
+            "Commodity Trading"
+          ]
+        }
+      ]
+    },
+    {
+      "systemId": "stanton",
+      "name": "Comm Array ST4-59",
+      "aliases": [],
+      "kind": "comm_array",
+      "description": "Owned and operated by Aciedo, this communication array provides comm coverage and ECN services to this sector of space.",
+      "x": 22476478957,
+      "y": 37091530237,
+      "z": 24000,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "stanton:comm-array-st4-59"
+    },
+    {
+      "systemId": "stanton",
+      "name": "Comm Array ST4-22",
+      "aliases": [],
+      "kind": "comm_array",
+      "description": "Owned and operated by Aciedo, this communication array provides comm coverage and ECN services to this sector of space.",
+      "x": 22463480440,
+      "y": 37187712709,
+      "z": 24000,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "stanton:comm-array-st4-22"
+    },
+    {
+      "systemId": "stanton",
+      "name": "ArcCorp",
+      "aliases": [],
+      "kind": "planet",
+      "description": "Buildings cover a majority of the planet’s surface with residential areas relegated to the poles while ArcCorp’s factories, business headquarters, financial and commercial districts are located in between.",
+      "x": 18587664740,
+      "y": -22151916920,
+      "z": 0,
+      "radiusM": 800000,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "environment": {
+        "gravityG": 1,
+        "dayHours": 3.11,
+        "temperatureC": 30,
+        "pressureBar": 0.9,
+        "humidityPct": 30
+      },
+      "id": "stanton:arccorp",
+      "jurisdiction": "ArcCorp",
+      "services": [
+        {
+          "place": "Area18",
+          "amenities": [
+            "Hospital",
+            "Hangar (XL)",
+            "Vehicle Services",
+            "Commodity Trading",
+            "Buy Weapons",
+            "Buy Ship Items/Weapons",
+            "Buy Armor",
+            "Buy Clothing",
+            "Buy/Rent Vehicles",
+            "Food Court"
+          ]
+        }
+      ]
+    },
+    {
+      "systemId": "stanton",
+      "name": "Wala",
+      "aliases": [],
+      "kind": "moon",
+      "description": "The low density of Wala is particularly susceptible to tidal forces which result in the moon being noticeably prolate.",
+      "x": 18379649310,
+      "y": -22000466768,
+      "z": 0,
+      "radiusM": 283833.344,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": "ArcCorp",
+      "environment": {
+        "gravityG": 0.36,
+        "dayHours": 6.32,
+        "temperatureC": -3,
+        "pressureBar": 0.1,
+        "humidityPct": 0,
+        "atmosphere": [
+          {
+            "gas": "Nitrogen",
+            "symbol": "N",
+            "percent": 77.4
+          },
+          {
+            "gas": "Oxygen",
+            "symbol": "O2",
+            "percent": 21.1
+          },
+          {
+            "gas": "Water Vapour",
+            "symbol": "H2O",
+            "percent": 1.5
+          }
+        ]
+      },
+      "caveOnly": [
+        "Ranta Dung",
+        "Amioshi Plague",
+        "Bluemoon Fungus"
+      ],
+      "id": "stanton:wala",
+      "services": [
+        {
+          "place": "ArcCorp Mining Area 045",
+          "amenities": [
+            "Landing Pad (L)",
+            "Vehicle Services",
+            "Commodity Trading"
+          ]
+        },
+        {
+          "place": "ArcCorp Mining Area 048",
+          "amenities": [
+            "Landing Pad (L)",
+            "Vehicle Services",
+            "Commodity Trading"
+          ]
+        },
+        {
+          "place": "ArcCorp Mining Area 056",
+          "amenities": [
+            "Landing Pad (L)",
+            "Vehicle Services",
+            "Commodity Trading"
+          ]
+        },
+        {
+          "place": "ArcCorp Mining Area 061",
+          "amenities": [
+            "Landing Pad (L)",
+            "Vehicle Services",
+            "Commodity Trading"
+          ]
+        }
+      ]
+    },
+    {
+      "systemId": "stanton",
+      "name": "Comm Array ST3-35",
+      "aliases": [],
+      "kind": "comm_array",
+      "description": "Owned and operated by Aciedo, this communication array provides comm coverage and ECN services to this sector of space.",
+      "x": 18380015131,
+      "y": -22000724176,
+      "z": 24000,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "stanton:comm-array-st3-35"
+    },
+    {
+      "systemId": "stanton",
+      "name": "Lyria",
+      "aliases": [],
+      "kind": "moon",
+      "description": "This icy moon features active cryogeysers and cryovolcanoes.",
+      "x": 18703607172,
+      "y": -22121650134,
+      "z": 0,
+      "radiusM": 223000,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": "ArcCorp",
+      "environment": {
+        "gravityG": 0.36,
+        "dayHours": 6.43,
+        "temperatureC": -5,
+        "pressureBar": 0.1,
+        "humidityPct": 0,
+        "atmosphere": [
+          {
+            "gas": "Oxygen",
+            "symbol": "O2",
+            "percent": 97.7
+          },
+          {
+            "gas": "Water Vapour",
+            "symbol": "H2O",
+            "percent": 1.5
+          },
+          {
+            "gas": "Ammonia",
+            "symbol": "NH3",
+            "percent": 0.8
+          }
+        ]
+      },
+      "id": "stanton:lyria",
+      "services": [
+        {
+          "place": "Humboldt Mines",
+          "amenities": [
+            "Landing Pad (M)",
+            "Garage",
+            "Vehicle Services",
+            "Commodity Trading"
+          ]
+        },
+        {
+          "place": "Shubin Mining Facility SAL-2",
+          "amenities": [
+            "Landing Pad (M)",
+            "Garage",
+            "Vehicle Services",
+            "Commodity Trading"
+          ]
+        },
+        {
+          "place": "Shubin Mining Facility SAL-5",
+          "amenities": [
+            "Landing Pad (M)",
+            "Garage",
+            "Vehicle Services",
+            "Commodity Trading"
+          ]
+        }
+      ]
+    },
+    {
+      "systemId": "stanton",
+      "name": "Comm Array ST3-18",
+      "aliases": [],
+      "kind": "comm_array",
+      "description": "Owned and operated by Aciedo, this communication array provides comm coverage and ECN services to this sector of space.",
+      "x": 18703224445,
+      "y": -22121617100,
+      "z": 24000,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "stanton:comm-array-st3-18"
+    },
+    {
+      "systemId": "stanton",
+      "name": "Comm Array ST3-90",
+      "aliases": [],
+      "kind": "comm_array",
+      "description": "Owned and operated by Aciedo, this communication array provides comm coverage and ECN services to this sector of space.",
+      "x": 18588423124,
+      "y": -22152553280,
+      "z": 24000,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "stanton:comm-array-st3-90"
+    },
+    {
+      "systemId": "stanton",
+      "name": "Crusader",
+      "aliases": [],
+      "kind": "planet",
+      "description": "A low mass gas giant that features a breathable atmosphere at high altitudes. This was an ideal situation for ship manufacturer Crusader, who now occupies the planet’s floating platforms to build massive ships like the Starliner.",
+      "x": -18962176000,
+      "y": -2664960000,
+      "z": 0,
+      "radiusM": 7450000,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "environment": {
+        "gravityG": 1,
+        "dayHours": 5.1,
+        "temperatureC": 77,
+        "pressureBar": 3,
+        "humidityPct": 50
+      },
+      "id": "stanton:crusader",
+      "jurisdiction": "Crusader Industries",
+      "services": [
+        {
+          "place": "Orison",
+          "amenities": [
+            "Hospital",
+            "Docking",
+            "Hangar (XL)",
+            "Vehicle Services",
+            "Commodity Trading",
+            "Buy Weapons",
+            "Buy Ship Items/Weapons",
+            "Buy Armor",
+            "Buy Clothing",
+            "Buy/Rent Vehicles",
+            "Food Court"
+          ]
+        }
+      ]
+    },
+    {
+      "systemId": "stanton",
+      "name": "Cellin",
+      "aliases": [],
+      "kind": "moon",
+      "description": "Named after the youngest of the three siblings featured in the 25th century children’s morality tale, 'A Gift for Baba,' this moon features over a hundred currently dormant volcanoes that are said to represent Cellin’s simmering anger.",
+      "x": -18987611119,
+      "y": -2709009661,
+      "z": 0,
+      "radiusM": 260333,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": "Crusader",
+      "environment": {
+        "gravityG": 0.36,
+        "dayHours": 4.45,
+        "temperatureC": 25,
+        "pressureBar": 0.2,
+        "humidityPct": 10,
+        "atmosphere": [
+          {
+            "gas": "Sulphur Dioxide",
+            "symbol": "SO2",
+            "percent": 90
+          },
+          {
+            "gas": "Sulphur Monoxide",
+            "symbol": "SO",
+            "percent": 7
+          },
+          {
+            "gas": "Oxygen",
+            "symbol": "O2",
+            "percent": 3
+          }
+        ]
+      },
+      "caveOnly": [
+        "Janalite",
+        "Ranta Dung",
+        "Amioshi Plague",
+        "Bluemoon Fungus"
+      ],
+      "id": "stanton:cellin",
+      "services": [
+        {
+          "place": "Hickes Research Outpost",
+          "amenities": [
+            "Landing Pad (M)",
+            "Garage",
+            "Vehicle Services",
+            "Commodity Trading"
+          ]
+        },
+        {
+          "place": "Terra Mills HydroFarm",
+          "amenities": [
+            "Landing Pad (M)",
+            "Garage",
+            "Vehicle Services",
+            "Commodity Trading"
+          ]
+        },
+        {
+          "place": "Tram & Myers Mining",
+          "amenities": [
+            "Landing Pad (M)",
+            "Garage",
+            "Vehicle Services",
+            "Commodity Trading"
+          ]
+        }
+      ]
+    },
+    {
+      "systemId": "stanton",
+      "name": "Security Post Kareah",
+      "aliases": [],
+      "kind": "station",
+      "description": "A brand new outpost built to house an extended Crusader Security presence in this sector. It is expected to be open and operating soon.",
+      "x": -18987599499,
+      "y": -2709429500,
+      "z": 200000,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "stanton:security-post-kareah"
+    },
+    {
+      "systemId": "stanton",
+      "name": "Comm Array ST2-28",
+      "aliases": [],
+      "kind": "comm_array",
+      "description": "Owned and operated by Aciedo, this communication array provides comm coverage and ECN services to this sector of space.",
+      "x": -18987368875,
+      "y": -2708662468,
+      "z": 24000,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "stanton:comm-array-st2-28"
+    },
+    {
+      "systemId": "stanton",
+      "name": "Daymar",
+      "aliases": [],
+      "kind": "moon",
+      "description": "Named after the middle brother of the three siblings featured in the 25th century children’s morality tale, 'A Gift for Baba,' this is the largest of Crusader’s moons. Daymar’s slightly eccentric orbit is said to represent his ease at getting lost in the story.",
+      "x": -18930539540,
+      "y": -2610158765,
+      "z": 0,
+      "radiusM": 295167,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": "Crusader",
+      "environment": {
+        "gravityG": 0.36,
+        "dayHours": 2.48,
+        "temperatureC": 160,
+        "pressureBar": 0.6,
+        "humidityPct": 0,
+        "atmosphere": [
+          {
+            "gas": "Nitrogen",
+            "symbol": "N",
+            "percent": 98.4
+          },
+          {
+            "gas": "Methane",
+            "symbol": "CH4",
+            "percent": 1.4
+          },
+          {
+            "gas": "Hydrogen",
+            "symbol": "H",
+            "percent": 0.2
+          }
+        ]
+      },
+      "caveOnly": [
+        "Janalite",
+        "Ranta Dung",
+        "Amioshi Plague",
+        "Bluemoon Fungus",
+        "Stone Bug Shell"
+      ],
+      "id": "stanton:daymar",
+      "services": [
+        {
+          "place": "ArcCorp Mining Area 141",
+          "amenities": [
+            "Landing Pad (M)",
+            "Garage",
+            "Vehicle Services",
+            "Commodity Trading"
+          ]
+        },
+        {
+          "place": "Shubin Mining Facility SCD-1",
+          "amenities": [
+            "Landing Pad (M)",
+            "Garage",
+            "Vehicle Services",
+            "Commodity Trading"
+          ]
+        }
+      ]
+    },
+    {
+      "systemId": "stanton",
+      "name": "Comm Array ST2-47",
+      "aliases": [],
+      "kind": "comm_array",
+      "description": "Owned and operated by Aciedo, this communication array provides comm coverage and ECN services to this sector of space.",
+      "x": -18930975157,
+      "y": -2610305761,
+      "z": 24000,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "stanton:comm-array-st2-47"
+    },
+    {
+      "systemId": "stanton",
+      "name": "Covalex Shipping Hub Gundo",
+      "aliases": [],
+      "kind": "station",
+      "description": "Formerly Covalex’s prime shipping hub for the system, Gundo suffered an unfortunate accident and have since moved operations to Orison directly for the time being.",
+      "x": -18930780738,
+      "y": -2609720788,
+      "z": -300000,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "stanton:covalex-shipping-hub-gundo"
+    },
+    {
+      "systemId": "stanton",
+      "name": "Yela",
+      "aliases": [],
+      "kind": "moon",
+      "description": "Named after the oldest of the three siblings featured in the 25th century children’s morality tale, 'A Gift for Baba,' this moon has a water-ice crust said to represent Yela’s cool and calculating mannerisms.",
+      "x": -19022916799,
+      "y": -2613996152,
+      "z": 0,
+      "radiusM": 313000,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": "Crusader",
+      "environment": {
+        "gravityG": 0.36,
+        "dayHours": 1.82,
+        "temperatureC": -23,
+        "pressureBar": 0.2,
+        "humidityPct": 20,
+        "atmosphere": [
+          {
+            "gas": "Oxygen",
+            "symbol": "O2",
+            "percent": 100
+          }
+        ]
+      },
+      "id": "stanton:yela",
+      "services": [
+        {
+          "place": "ArcCorp Mining Area 157",
+          "amenities": [
+            "Landing Pad (M)",
+            "Garage",
+            "Vehicle Services",
+            "Commodity Trading"
+          ]
+        },
+        {
+          "place": "Deakins Research Outpost",
+          "amenities": [
+            "Landing Pad (M)",
+            "Garage",
+            "Vehicle Services",
+            "Commodity Trading"
+          ]
+        }
+      ]
+    },
+    {
+      "systemId": "stanton",
+      "name": "Comm Array ST2-76",
+      "aliases": [],
+      "kind": "comm_array",
+      "description": "Owned and operated by Aciedo, this communication array provides comm coverage and ECN services to this sector of space.",
+      "x": -19022766463,
+      "y": -2614450580,
+      "z": 24000,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "stanton:comm-array-st2-76"
+    },
+    {
+      "systemId": "stanton",
+      "name": "Comm Array ST2-55",
+      "aliases": [],
+      "kind": "comm_array",
+      "description": "Owned and operated by Aciedo, this communication array provides comm coverage and ECN services to this sector of space.",
+      "x": -18963563917,
+      "y": -2656157796,
+      "z": 24000,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "stanton:comm-array-st2-55"
+    },
+    {
+      "systemId": "stanton",
       "name": "Hurston",
       "aliases": [],
       "kind": "planet",
@@ -375,92 +1386,6 @@
     },
     {
       "systemId": "stanton",
-      "name": "Ita",
-      "aliases": [],
-      "kind": "moon",
-      "description": "This moon was named after Ita Hurston, who died during the First Tevarin War, as a reminder of why “the products Hurston Dynamics makes are so important.”",
-      "x": 12830194716,
-      "y": 114913609,
-      "z": 0,
-      "radiusM": 325000,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": "Hurston",
-      "environment": {
-        "gravityG": 0.36,
-        "dayHours": 4.85,
-        "temperatureC": 10,
-        "pressureBar": 0.15,
-        "humidityPct": 0,
-        "atmosphere": [
-          {
-            "gas": "Nitrogen",
-            "symbol": "N",
-            "percent": 98.5
-          },
-          {
-            "gas": "Methane",
-            "symbol": "CH4",
-            "percent": 1.4
-          },
-          {
-            "gas": "Carbon Monoxide",
-            "symbol": "CO",
-            "percent": 0.1
-          }
-        ]
-      },
-      "caveOnly": [
-        "Janalite",
-        "Ranta Dung",
-        "Amioshi Plague",
-        "Bluemoon Fungus"
-      ],
-      "id": "stanton:ita",
-      "services": [
-        {
-          "place": "HDMS-Ryder",
-          "amenities": [
-            "Landing Pad (M)",
-            "Garage",
-            "Vehicle Services",
-            "Commodity Trading"
-          ]
-        },
-        {
-          "place": "HDMS-Woodruff",
-          "amenities": [
-            "Landing Pad (M)",
-            "Garage",
-            "Vehicle Services",
-            "Commodity Trading"
-          ]
-        }
-      ]
-    },
-    {
-      "systemId": "stanton",
-      "name": "Comm Array ST1-02",
-      "aliases": [],
-      "kind": "comm_array",
-      "description": "Owned and operated by Aciedo, this communication array provides comm coverage and ECN services to this sector of space.",
-      "x": 12830316869,
-      "y": 114437788,
-      "z": 24000,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "stanton:comm-array-st1-02"
-    },
-    {
-      "systemId": "stanton",
       "name": "Magda",
       "aliases": [],
       "kind": "moon",
@@ -552,6 +1477,92 @@
     },
     {
       "systemId": "stanton",
+      "name": "Ita",
+      "aliases": [],
+      "kind": "moon",
+      "description": "This moon was named after Ita Hurston, who died during the First Tevarin War, as a reminder of why “the products Hurston Dynamics makes are so important.”",
+      "x": 12830194716,
+      "y": 114913609,
+      "z": 0,
+      "radiusM": 325000,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": "Hurston",
+      "environment": {
+        "gravityG": 0.36,
+        "dayHours": 4.85,
+        "temperatureC": 10,
+        "pressureBar": 0.15,
+        "humidityPct": 0,
+        "atmosphere": [
+          {
+            "gas": "Nitrogen",
+            "symbol": "N",
+            "percent": 98.5
+          },
+          {
+            "gas": "Methane",
+            "symbol": "CH4",
+            "percent": 1.4
+          },
+          {
+            "gas": "Carbon Monoxide",
+            "symbol": "CO",
+            "percent": 0.1
+          }
+        ]
+      },
+      "caveOnly": [
+        "Janalite",
+        "Ranta Dung",
+        "Amioshi Plague",
+        "Bluemoon Fungus"
+      ],
+      "id": "stanton:ita",
+      "services": [
+        {
+          "place": "HDMS-Ryder",
+          "amenities": [
+            "Landing Pad (M)",
+            "Garage",
+            "Vehicle Services",
+            "Commodity Trading"
+          ]
+        },
+        {
+          "place": "HDMS-Woodruff",
+          "amenities": [
+            "Landing Pad (M)",
+            "Garage",
+            "Vehicle Services",
+            "Commodity Trading"
+          ]
+        }
+      ]
+    },
+    {
+      "systemId": "stanton",
+      "name": "Comm Array ST1-02",
+      "aliases": [],
+      "kind": "comm_array",
+      "description": "Owned and operated by Aciedo, this communication array provides comm coverage and ECN services to this sector of space.",
+      "x": 12830316869,
+      "y": 114437788,
+      "z": 24000,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "stanton:comm-array-st1-02"
+    },
+    {
+      "systemId": "stanton",
       "name": "Comm Array ST1-61",
       "aliases": [],
       "kind": "comm_array",
@@ -570,137 +1581,13 @@
     },
     {
       "systemId": "stanton",
-      "name": "ArcCorp",
+      "name": "Wikelo Emporium Dasi Station",
       "aliases": [],
-      "kind": "planet",
-      "description": "Buildings cover a majority of the planet’s surface with residential areas relegated to the poles while ArcCorp’s factories, business headquarters, financial and commercial districts are located in between.",
-      "x": 18587664740,
-      "y": -22151916920,
+      "kind": "wikelo",
+      "description": "Come to Wikelo Emporium for fine made things. Always looking for useful things. Will trade or make in return. Bye.",
+      "x": 14333387187,
+      "y": 2001161589,
       "z": 0,
-      "radiusM": 800000,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "environment": {
-        "gravityG": 1,
-        "dayHours": 3.11,
-        "temperatureC": 30,
-        "pressureBar": 0.9,
-        "humidityPct": 30
-      },
-      "id": "stanton:arccorp",
-      "jurisdiction": "ArcCorp",
-      "services": [
-        {
-          "place": "Area18",
-          "amenities": [
-            "Hospital",
-            "Hangar (XL)",
-            "Vehicle Services",
-            "Commodity Trading",
-            "Buy Weapons",
-            "Buy Ship Items/Weapons",
-            "Buy Armor",
-            "Buy Clothing",
-            "Buy/Rent Vehicles",
-            "Food Court"
-          ]
-        }
-      ]
-    },
-    {
-      "systemId": "stanton",
-      "name": "Wala",
-      "aliases": [],
-      "kind": "moon",
-      "description": "The low density of Wala is particularly susceptible to tidal forces which result in the moon being noticeably prolate.",
-      "x": 18379649310,
-      "y": -22000466768,
-      "z": 0,
-      "radiusM": 283833.344,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": "ArcCorp",
-      "environment": {
-        "gravityG": 0.36,
-        "dayHours": 6.32,
-        "temperatureC": -3,
-        "pressureBar": 0.1,
-        "humidityPct": 0,
-        "atmosphere": [
-          {
-            "gas": "Nitrogen",
-            "symbol": "N",
-            "percent": 77.4
-          },
-          {
-            "gas": "Oxygen",
-            "symbol": "O2",
-            "percent": 21.1
-          },
-          {
-            "gas": "Water Vapour",
-            "symbol": "H2O",
-            "percent": 1.5
-          }
-        ]
-      },
-      "caveOnly": [
-        "Ranta Dung",
-        "Amioshi Plague",
-        "Bluemoon Fungus"
-      ],
-      "id": "stanton:wala",
-      "services": [
-        {
-          "place": "ArcCorp Mining Area 045",
-          "amenities": [
-            "Landing Pad (L)",
-            "Vehicle Services",
-            "Commodity Trading"
-          ]
-        },
-        {
-          "place": "ArcCorp Mining Area 048",
-          "amenities": [
-            "Landing Pad (L)",
-            "Vehicle Services",
-            "Commodity Trading"
-          ]
-        },
-        {
-          "place": "ArcCorp Mining Area 056",
-          "amenities": [
-            "Landing Pad (L)",
-            "Vehicle Services",
-            "Commodity Trading"
-          ]
-        },
-        {
-          "place": "ArcCorp Mining Area 061",
-          "amenities": [
-            "Landing Pad (L)",
-            "Vehicle Services",
-            "Commodity Trading"
-          ]
-        }
-      ]
-    },
-    {
-      "systemId": "stanton",
-      "name": "Comm Array ST3-35",
-      "aliases": [],
-      "kind": "comm_array",
-      "description": "Owned and operated by Aciedo, this communication array provides comm coverage and ECN services to this sector of space.",
-      "x": 18380015131,
-      "y": -22000724176,
-      "z": 24000,
       "radiusM": null,
       "innerRadiusM": null,
       "outerRadiusM": null,
@@ -708,544 +1595,25 @@
       "toMarkerName": null,
       "notes": [],
       "parentName": null,
-      "id": "stanton:comm-array-st3-35"
+      "id": "stanton:wikelo-emporium-dasi-station"
     },
     {
       "systemId": "stanton",
-      "name": "Lyria",
-      "aliases": [],
-      "kind": "moon",
-      "description": "This icy moon features active cryogeysers and cryovolcanoes.",
-      "x": 18703607172,
-      "y": -22121650134,
-      "z": 0,
-      "radiusM": 223000,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": "ArcCorp",
-      "environment": {
-        "gravityG": 0.36,
-        "dayHours": 6.43,
-        "temperatureC": -5,
-        "pressureBar": 0.1,
-        "humidityPct": 0,
-        "atmosphere": [
-          {
-            "gas": "Oxygen",
-            "symbol": "O2",
-            "percent": 97.7
-          },
-          {
-            "gas": "Water Vapour",
-            "symbol": "H2O",
-            "percent": 1.5
-          },
-          {
-            "gas": "Ammonia",
-            "symbol": "NH3",
-            "percent": 0.8
-          }
-        ]
-      },
-      "id": "stanton:lyria",
-      "services": [
-        {
-          "place": "Humboldt Mines",
-          "amenities": [
-            "Landing Pad (M)",
-            "Garage",
-            "Vehicle Services",
-            "Commodity Trading"
-          ]
-        },
-        {
-          "place": "Shubin Mining Facility SAL-2",
-          "amenities": [
-            "Landing Pad (M)",
-            "Garage",
-            "Vehicle Services",
-            "Commodity Trading"
-          ]
-        },
-        {
-          "place": "Shubin Mining Facility SAL-5",
-          "amenities": [
-            "Landing Pad (M)",
-            "Garage",
-            "Vehicle Services",
-            "Commodity Trading"
-          ]
-        }
-      ]
-    },
-    {
-      "systemId": "stanton",
-      "name": "Comm Array ST3-18",
-      "aliases": [],
-      "kind": "comm_array",
-      "description": "Owned and operated by Aciedo, this communication array provides comm coverage and ECN services to this sector of space.",
-      "x": 18703224445,
-      "y": -22121617100,
-      "z": 24000,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "stanton:comm-array-st3-18"
-    },
-    {
-      "systemId": "stanton",
-      "name": "Comm Array ST3-90",
-      "aliases": [],
-      "kind": "comm_array",
-      "description": "Owned and operated by Aciedo, this communication array provides comm coverage and ECN services to this sector of space.",
-      "x": 18588423124,
-      "y": -22152553280,
-      "z": 24000,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "stanton:comm-array-st3-90"
-    },
-    {
-      "systemId": "stanton",
-      "name": "microTech",
-      "aliases": [],
-      "kind": "planet",
-      "description": "A terraforming error left the planet with an unnaturally dense cloud cover and a colder than average climate making it an ideal location for owner microTech to house its heat-sensitive computing and manufacturing centers.",
-      "x": 22462085252,
-      "y": 37185744965,
-      "z": 0,
-      "radiusM": 1000000,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "environment": {
-        "gravityG": 1,
-        "dayHours": 4.12,
-        "temperatureC": -7,
-        "pressureBar": 1.1,
-        "humidityPct": 65
-      },
-      "caveOnly": [
-        "Ranta Dung",
-        "Amioshi Plague",
-        "Bluemoon Fungus"
-      ],
-      "id": "stanton:microtech",
-      "jurisdiction": "microTech",
-      "services": [
-        {
-          "place": "Calhoun Pass Emergency Shelter",
-          "amenities": [
-            "Landing Pad (M)",
-            "Vehicle Services",
-            "Commodity Trading"
-          ]
-        },
-        {
-          "place": "Clear View Emergency Shelter",
-          "amenities": [
-            "Landing Pad (M)",
-            "Vehicle Services",
-            "Commodity Trading"
-          ]
-        },
-        {
-          "place": "Covalex Distribution Centre S4DC05",
-          "amenities": [
-            "Landing Pad (M)",
-            "Hangar (L)",
-            "Vehicle Services",
-            "Commodity Trading"
-          ]
-        },
-        {
-          "place": "Cry-Astro Processing Plant 19-02",
-          "amenities": [
-            "Landing Pad (M)",
-            "Hangar (L)",
-            "Vehicle Services",
-            "Commodity Trading"
-          ]
-        },
-        {
-          "place": "Cry-Astro Processing Plant 34-12",
-          "amenities": [
-            "Landing Pad (M)",
-            "Hangar (L)",
-            "Vehicle Services",
-            "Commodity Trading"
-          ]
-        },
-        {
-          "place": "Greycat Stanton IV Production Complex-A",
-          "amenities": [
-            "Landing Pad (M)",
-            "Hangar (L)",
-            "Vehicle Services",
-            "Commodity Trading"
-          ]
-        },
-        {
-          "place": "microTech Logistics Depot S4LD01",
-          "amenities": [
-            "Landing Pad (M)",
-            "Hangar (L)",
-            "Vehicle Services",
-            "Commodity Trading"
-          ]
-        },
-        {
-          "place": "microTech Logistics Depot S4LD13",
-          "amenities": [
-            "Landing Pad (M)",
-            "Hangar (L)",
-            "Vehicle Services",
-            "Commodity Trading"
-          ]
-        },
-        {
-          "place": "New Babbage",
-          "amenities": [
-            "Hospital",
-            "Hangar (XL)",
-            "Garage",
-            "Vehicle Services",
-            "Commodity Trading",
-            "Buy Weapons",
-            "Buy Ship Items/Weapons",
-            "Buy Armor",
-            "Buy Clothing",
-            "Rent Vehicles",
-            "Food Court"
-          ]
-        },
-        {
-          "place": "Nuiqsut Emergency Shelter",
-          "amenities": [
-            "Landing Pad (M)",
-            "Vehicle Services",
-            "Commodity Trading"
-          ]
-        },
-        {
-          "place": "Point Wain Emergency Shelter",
-          "amenities": [
-            "Landing Pad (M)",
-            "Vehicle Services",
-            "Commodity Trading"
-          ]
-        },
-        {
-          "place": "Rayari Deltana Research Outpost",
-          "amenities": [
-            "Landing Pad (M)",
-            "Vehicle Services",
-            "Commodity Trading"
-          ]
-        },
-        {
-          "place": "Sakura Sun Goldenrod Workcenter",
-          "amenities": [
-            "Landing Pad (M)",
-            "Hangar (L)",
-            "Vehicle Services",
-            "Commodity Trading"
-          ]
-        },
-        {
-          "place": "Shubin Mining Facility SM0-10",
-          "amenities": [
-            "Landing Pad (M)",
-            "Vehicle Services",
-            "Commodity Trading"
-          ]
-        },
-        {
-          "place": "Shubin Mining Facility SM0-13",
-          "amenities": [
-            "Landing Pad (M)",
-            "Vehicle Services",
-            "Commodity Trading"
-          ]
-        },
-        {
-          "place": "Shubin Mining Facility SM0-18",
-          "amenities": [
-            "Landing Pad (M)",
-            "Vehicle Services",
-            "Commodity Trading"
-          ]
-        },
-        {
-          "place": "Shubin Mining Facility SM0-22",
-          "amenities": [
-            "Landing Pad (M)",
-            "Vehicle Services",
-            "Commodity Trading"
-          ]
-        }
-      ]
-    },
-    {
-      "systemId": "stanton",
-      "name": "Calliope",
-      "aliases": [],
-      "kind": "moon",
-      "description": "Named after the ancient Greek muse who inspires eloquence to supposedly remind those gazing upon the moon from microTech to ‘strive for pure expression of thought.’",
-      "x": 22398369308,
-      "y": 37168840679,
-      "z": 0,
-      "radiusM": 240333,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": "microTech",
-      "environment": {
-        "gravityG": 0.36,
-        "dayHours": 4.59,
-        "temperatureC": -50,
-        "pressureBar": 0.8,
-        "humidityPct": 50,
-        "atmosphere": [
-          {
-            "gas": "Oxygen",
-            "symbol": "O2",
-            "percent": 99.8
-          },
-          {
-            "gas": "Water Vapour",
-            "symbol": "H2O",
-            "percent": 0.2
-          }
-        ]
-      },
-      "id": "stanton:calliope",
-      "services": [
-        {
-          "place": "Rayari Anvik Research Outpost",
-          "amenities": [
-            "Landing Pad (M)",
-            "Garage",
-            "Vehicle Services",
-            "Commodity Trading"
-          ]
-        },
-        {
-          "place": "Rayari Kaltag Research Outpost",
-          "amenities": [
-            "Landing Pad (M)",
-            "Garage",
-            "Vehicle Services",
-            "Commodity Trading"
-          ]
-        }
-      ]
-    },
-    {
-      "systemId": "stanton",
-      "name": "Comm Array ST4-31",
-      "aliases": [],
-      "kind": "comm_array",
-      "description": "Owned and operated by Aciedo, this communication array provides comm coverage and ECN services to this sector of space.",
-      "x": 22398627814,
-      "y": 37169314872,
-      "z": 24000,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "stanton:comm-array-st4-31"
-    },
-    {
-      "systemId": "stanton",
-      "name": "Euterpe",
-      "aliases": [],
-      "kind": "moon",
-      "description": "Named after the ancient Greek muse of music to supposedly remind those gazing upon the moon from microTech to be guided by ‘the natural rhythm of the universe in their designs.’",
-      "x": 22488109736,
-      "y": 37081123565,
-      "z": 0,
-      "radiusM": 212833,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": "microTech",
-      "environment": {
-        "gravityG": 0.36,
-        "dayHours": 4.28,
-        "temperatureC": -73,
-        "pressureBar": 0.8,
-        "humidityPct": 30,
-        "atmosphere": [
-          {
-            "gas": "Oxygen",
-            "symbol": "O2",
-            "percent": 99.8
-          },
-          {
-            "gas": "Water Vapour",
-            "symbol": "H2O",
-            "percent": 0.2
-          }
-        ]
-      },
-      "caveOnly": [
-        "Ranta Dung",
-        "Amioshi Plague",
-        "Bluemoon Fungus"
-      ],
-      "id": "stanton:euterpe"
-    },
-    {
-      "systemId": "stanton",
-      "name": "Comm Array ST4-64",
-      "aliases": [],
-      "kind": "comm_array",
-      "description": "Owned and operated by Aciedo, this communication array provides comm coverage and ECN services to this sector of space.",
-      "x": 22488541520,
-      "y": 37081331599,
-      "z": 24000,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "stanton:comm-array-st4-64"
-    },
-    {
-      "systemId": "stanton",
-      "name": "Clio",
-      "aliases": [],
-      "kind": "moon",
-      "description": "Named after the ancient Greek muse of history to supposedly remind those gazing upon the moon from microTech to remember that ‘their work stands on those who came before them.’",
-      "x": 22476728221,
-      "y": 37091020074,
-      "z": 0,
-      "radiusM": 337167,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": "microTech",
-      "environment": {
-        "gravityG": 0.36,
-        "dayHours": 3.25,
-        "temperatureC": -24,
-        "pressureBar": 0.7,
-        "humidityPct": 10,
-        "atmosphere": [
-          {
-            "gas": "Nitrogen",
-            "symbol": "N",
-            "percent": 99.2
-          },
-          {
-            "gas": "Oxygen",
-            "symbol": "O2",
-            "percent": 0.8
-          }
-        ]
-      },
-      "id": "stanton:clio",
-      "services": [
-        {
-          "place": "Rayari Cantwell Research Outpost",
-          "amenities": [
-            "Landing Pad (M)",
-            "Garage",
-            "Vehicle Services",
-            "Commodity Trading"
-          ]
-        },
-        {
-          "place": "Rayari McGrath Research Outpost",
-          "amenities": [
-            "Landing Pad (M)",
-            "Garage",
-            "Vehicle Services",
-            "Commodity Trading"
-          ]
-        }
-      ]
-    },
-    {
-      "systemId": "stanton",
-      "name": "Comm Array ST4-59",
-      "aliases": [],
-      "kind": "comm_array",
-      "description": "Owned and operated by Aciedo, this communication array provides comm coverage and ECN services to this sector of space.",
-      "x": 22476478957,
-      "y": 37091530237,
-      "z": 24000,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "stanton:comm-array-st4-59"
-    },
-    {
-      "systemId": "stanton",
-      "name": "Comm Array ST4-22",
-      "aliases": [],
-      "kind": "comm_array",
-      "description": "Owned and operated by Aciedo, this communication array provides comm coverage and ECN services to this sector of space.",
-      "x": 22463480440,
-      "y": 37187712709,
-      "z": 24000,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "stanton:comm-array-st4-22"
-    },
-    {
-      "systemId": "stanton",
-      "name": "Stanton - Magnus Jump Point",
+      "name": "Stanton - Terra Jump Point",
       "aliases": [],
       "kind": "jump_point",
-      "description": "This jump point connects Stanton to the Magnus system.",
-      "x": -62284282868,
-      "y": 23467602587,
-      "z": 20198396608,
+      "description": "This jump point connects Stanton to the Terra system.",
+      "x": 51118221617,
+      "y": -5269981303,
+      "z": -4339551619,
       "radiusM": null,
       "innerRadiusM": null,
       "outerRadiusM": null,
-      "toSystem": "magnus",
-      "toMarkerName": "Stanton - Magnus Jump Point",
+      "toSystem": "terra",
+      "toMarkerName": "Stanton - Terra Jump Point",
       "notes": [],
       "parentName": null,
-      "id": "stanton:stanton-magnus-jump-point",
+      "id": "stanton:stanton-terra-jump-point",
       "amenities": [
         "Clinic",
         "Docking",
@@ -1258,315 +1626,20 @@
         "Buy Weapons",
         "Buy Ship Items/Weapons",
         "Buy Armor",
+        "Buy Clothing",
         "Rent Vehicles",
         "Food Court"
       ]
     },
     {
       "systemId": "stanton",
-      "name": "Crusader",
-      "aliases": [],
-      "kind": "planet",
-      "description": "A low mass gas giant that features a breathable atmosphere at high altitudes. This was an ideal situation for ship manufacturer Crusader, who now occupies the planet’s floating platforms to build massive ships like the Starliner.",
-      "x": -18962176000,
-      "y": -2664960000,
-      "z": 0,
-      "radiusM": 7450000,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "environment": {
-        "gravityG": 1,
-        "dayHours": 5.1,
-        "temperatureC": 77,
-        "pressureBar": 3,
-        "humidityPct": 50
-      },
-      "id": "stanton:crusader",
-      "jurisdiction": "Crusader Industries",
-      "services": [
-        {
-          "place": "Orison",
-          "amenities": [
-            "Hospital",
-            "Docking",
-            "Hangar (XL)",
-            "Vehicle Services",
-            "Commodity Trading",
-            "Buy Weapons",
-            "Buy Ship Items/Weapons",
-            "Buy Armor",
-            "Buy Clothing",
-            "Buy/Rent Vehicles",
-            "Food Court"
-          ]
-        }
-      ]
-    },
-    {
-      "systemId": "stanton",
-      "name": "Yela",
-      "aliases": [],
-      "kind": "moon",
-      "description": "Named after the oldest of the three siblings featured in the 25th century children’s morality tale, 'A Gift for Baba,' this moon has a water-ice crust said to represent Yela’s cool and calculating mannerisms.",
-      "x": -19022916799,
-      "y": -2613996152,
-      "z": 0,
-      "radiusM": 313000,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": "Crusader",
-      "environment": {
-        "gravityG": 0.36,
-        "dayHours": 1.82,
-        "temperatureC": -23,
-        "pressureBar": 0.2,
-        "humidityPct": 20,
-        "atmosphere": [
-          {
-            "gas": "Oxygen",
-            "symbol": "O2",
-            "percent": 100
-          }
-        ]
-      },
-      "id": "stanton:yela",
-      "services": [
-        {
-          "place": "ArcCorp Mining Area 157",
-          "amenities": [
-            "Landing Pad (M)",
-            "Garage",
-            "Vehicle Services",
-            "Commodity Trading"
-          ]
-        },
-        {
-          "place": "Deakins Research Outpost",
-          "amenities": [
-            "Landing Pad (M)",
-            "Garage",
-            "Vehicle Services",
-            "Commodity Trading"
-          ]
-        }
-      ]
-    },
-    {
-      "systemId": "stanton",
-      "name": "Comm Array ST2-76",
-      "aliases": [],
-      "kind": "comm_array",
-      "description": "Owned and operated by Aciedo, this communication array provides comm coverage and ECN services to this sector of space.",
-      "x": -19022766463,
-      "y": -2614450580,
-      "z": 24000,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "stanton:comm-array-st2-76"
-    },
-    {
-      "systemId": "stanton",
-      "name": "Daymar",
-      "aliases": [],
-      "kind": "moon",
-      "description": "Named after the middle brother of the three siblings featured in the 25th century children’s morality tale, 'A Gift for Baba,' this is the largest of Crusader’s moons. Daymar’s slightly eccentric orbit is said to represent his ease at getting lost in the story.",
-      "x": -18930539540,
-      "y": -2610158765,
-      "z": 0,
-      "radiusM": 295167,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": "Crusader",
-      "environment": {
-        "gravityG": 0.36,
-        "dayHours": 2.48,
-        "temperatureC": 160,
-        "pressureBar": 0.6,
-        "humidityPct": 0,
-        "atmosphere": [
-          {
-            "gas": "Nitrogen",
-            "symbol": "N",
-            "percent": 98.4
-          },
-          {
-            "gas": "Methane",
-            "symbol": "CH4",
-            "percent": 1.4
-          },
-          {
-            "gas": "Hydrogen",
-            "symbol": "H",
-            "percent": 0.2
-          }
-        ]
-      },
-      "caveOnly": [
-        "Janalite",
-        "Ranta Dung",
-        "Amioshi Plague",
-        "Bluemoon Fungus",
-        "Stone Bug Shell"
-      ],
-      "id": "stanton:daymar",
-      "services": [
-        {
-          "place": "ArcCorp Mining Area 141",
-          "amenities": [
-            "Landing Pad (M)",
-            "Garage",
-            "Vehicle Services",
-            "Commodity Trading"
-          ]
-        },
-        {
-          "place": "Shubin Mining Facility SCD-1",
-          "amenities": [
-            "Landing Pad (M)",
-            "Garage",
-            "Vehicle Services",
-            "Commodity Trading"
-          ]
-        }
-      ]
-    },
-    {
-      "systemId": "stanton",
-      "name": "Comm Array ST2-47",
-      "aliases": [],
-      "kind": "comm_array",
-      "description": "Owned and operated by Aciedo, this communication array provides comm coverage and ECN services to this sector of space.",
-      "x": -18930975157,
-      "y": -2610305761,
-      "z": 24000,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "stanton:comm-array-st2-47"
-    },
-    {
-      "systemId": "stanton",
-      "name": "Covalex Shipping Hub Gundo",
+      "name": "CRU L4",
       "aliases": [],
       "kind": "station",
-      "description": "Formerly Covalex’s prime shipping hub for the system, Gundo suffered an unfortunate accident and have since moved operations to Orison directly for the time being.",
-      "x": -18930780738,
-      "y": -2609720788,
-      "z": -300000,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "stanton:covalex-shipping-hub-gundo"
-    },
-    {
-      "systemId": "stanton",
-      "name": "Cellin",
-      "aliases": [],
-      "kind": "moon",
-      "description": "Named after the youngest of the three siblings featured in the 25th century children’s morality tale, 'A Gift for Baba,' this moon features over a hundred currently dormant volcanoes that are said to represent Cellin’s simmering anger.",
-      "x": -18987611119,
-      "y": -2709009661,
+      "description": "A Lagrangian gravity well located in the orbit of Crusader. Beside being home to a collection of asteroids, a convenient R&R rest stop is available for refueling and repairs.",
+      "x": -7173168640,
+      "y": -17754204160,
       "z": 0,
-      "radiusM": 260333,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": "Crusader",
-      "environment": {
-        "gravityG": 0.36,
-        "dayHours": 4.45,
-        "temperatureC": 25,
-        "pressureBar": 0.2,
-        "humidityPct": 10,
-        "atmosphere": [
-          {
-            "gas": "Sulphur Dioxide",
-            "symbol": "SO2",
-            "percent": 90
-          },
-          {
-            "gas": "Sulphur Monoxide",
-            "symbol": "SO",
-            "percent": 7
-          },
-          {
-            "gas": "Oxygen",
-            "symbol": "O2",
-            "percent": 3
-          }
-        ]
-      },
-      "caveOnly": [
-        "Janalite",
-        "Ranta Dung",
-        "Amioshi Plague",
-        "Bluemoon Fungus"
-      ],
-      "id": "stanton:cellin",
-      "services": [
-        {
-          "place": "Hickes Research Outpost",
-          "amenities": [
-            "Landing Pad (M)",
-            "Garage",
-            "Vehicle Services",
-            "Commodity Trading"
-          ]
-        },
-        {
-          "place": "Terra Mills HydroFarm",
-          "amenities": [
-            "Landing Pad (M)",
-            "Garage",
-            "Vehicle Services",
-            "Commodity Trading"
-          ]
-        },
-        {
-          "place": "Tram & Myers Mining",
-          "amenities": [
-            "Landing Pad (M)",
-            "Garage",
-            "Vehicle Services",
-            "Commodity Trading"
-          ]
-        }
-      ]
-    },
-    {
-      "systemId": "stanton",
-      "name": "Security Post Kareah",
-      "aliases": [],
-      "kind": "station",
-      "description": "A brand new outpost built to house an extended Crusader Security presence in this sector. It is expected to be open and operating soon.",
-      "x": -18987599499,
-      "y": -2709429500,
-      "z": 200000,
       "radiusM": null,
       "innerRadiusM": null,
       "outerRadiusM": null,
@@ -1574,43 +1647,7 @@
       "toMarkerName": null,
       "notes": [],
       "parentName": null,
-      "id": "stanton:security-post-kareah"
-    },
-    {
-      "systemId": "stanton",
-      "name": "Comm Array ST2-28",
-      "aliases": [],
-      "kind": "comm_array",
-      "description": "Owned and operated by Aciedo, this communication array provides comm coverage and ECN services to this sector of space.",
-      "x": -18987368875,
-      "y": -2708662468,
-      "z": 24000,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "stanton:comm-array-st2-28"
-    },
-    {
-      "systemId": "stanton",
-      "name": "Comm Array ST2-55",
-      "aliases": [],
-      "kind": "comm_array",
-      "description": "Owned and operated by Aciedo, this communication array provides comm coverage and ECN services to this sector of space.",
-      "x": -18963563917,
-      "y": -2656157796,
-      "z": 24000,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "stanton:comm-array-st2-55"
+      "id": "stanton:cru-l4"
     },
     {
       "systemId": "stanton",
@@ -1632,12 +1669,12 @@
     },
     {
       "systemId": "stanton",
-      "name": "Wikelo Emporium Dasi Station",
+      "name": "Wikelo Emporium Selo Station",
       "aliases": [],
       "kind": "wikelo",
       "description": "Come to Wikelo Emporium for fine made things. Always looking for useful things. Will trade or make in return. Bye.",
-      "x": 14333387187,
-      "y": 2001161589,
+      "x": -20156591641,
+      "y": -1263139664,
       "z": 0,
       "radiusM": null,
       "innerRadiusM": null,
@@ -1646,7 +1683,7 @@
       "toMarkerName": null,
       "notes": [],
       "parentName": null,
-      "id": "stanton:wikelo-emporium-dasi-station"
+      "id": "stanton:wikelo-emporium-selo-station"
     },
     {
       "systemId": "stanton",
@@ -1686,21 +1723,36 @@
     },
     {
       "systemId": "stanton",
-      "name": "Wikelo Emporium Selo Station",
+      "name": "Stanton - Magnus Jump Point",
       "aliases": [],
-      "kind": "wikelo",
-      "description": "Come to Wikelo Emporium for fine made things. Always looking for useful things. Will trade or make in return. Bye.",
-      "x": -20156591641,
-      "y": -1263139664,
-      "z": 0,
+      "kind": "jump_point",
+      "description": "This jump point connects Stanton to the Magnus system.",
+      "x": -62284282868,
+      "y": 23467602587,
+      "z": 20198396608,
       "radiusM": null,
       "innerRadiusM": null,
       "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
+      "toSystem": "magnus",
+      "toMarkerName": "Stanton - Magnus Jump Point",
       "notes": [],
       "parentName": null,
-      "id": "stanton:wikelo-emporium-selo-station"
+      "id": "stanton:stanton-magnus-jump-point",
+      "amenities": [
+        "Clinic",
+        "Docking",
+        "Landing Pad (M)",
+        "Hangar (L)",
+        "Vehicle Services",
+        "Refinery",
+        "Commodity Trading",
+        "Loading Dock",
+        "Buy Weapons",
+        "Buy Ship Items/Weapons",
+        "Buy Armor",
+        "Rent Vehicles",
+        "Food Court"
+      ]
     },
     {
       "systemId": "stanton",
@@ -1722,12 +1774,48 @@
     },
     {
       "systemId": "stanton",
-      "name": "CRU L3",
+      "name": "ARC L5",
       "aliases": [],
       "kind": "station",
-      "description": "A Lagrangian gravity well located in the orbit of Crusader.",
-      "x": 18962164826,
-      "y": 2664965041,
+      "description": "A Lagrangian gravity well located in the orbit of ArcCorp.",
+      "x": -9890422516,
+      "y": -27173732225,
+      "z": 8077,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "stanton:arc-l5"
+    },
+    {
+      "systemId": "stanton",
+      "name": "ARC L2",
+      "aliases": [],
+      "kind": "station",
+      "description": "A Lagrangian gravity well located in the orbit of ArcCorp.",
+      "x": 20446718503,
+      "y": -24367450991,
+      "z": 8077,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "stanton:arc-l2"
+    },
+    {
+      "systemId": "stanton",
+      "name": "HUR L4",
+      "aliases": [],
+      "kind": "station",
+      "description": "A Lagrangian gravity well located in the orbit of Hurston. Beside being home to a collection of asteroids, a convenient R&R rest stop is available for refueling and repairs.",
+      "x": 6425228288,
+      "y": 11128823808,
       "z": 0,
       "radiusM": null,
       "innerRadiusM": null,
@@ -1736,41 +1824,7 @@
       "toMarkerName": null,
       "notes": [],
       "parentName": null,
-      "id": "stanton:cru-l3"
-    },
-    {
-      "systemId": "stanton",
-      "name": "Stanton - Terra Jump Point",
-      "aliases": [],
-      "kind": "jump_point",
-      "description": "This jump point connects Stanton to the Terra system.",
-      "x": 51118221617,
-      "y": -5269981303,
-      "z": -4339551619,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": "terra",
-      "toMarkerName": "Stanton - Terra Jump Point",
-      "notes": [],
-      "parentName": null,
-      "id": "stanton:stanton-terra-jump-point",
-      "amenities": [
-        "Clinic",
-        "Docking",
-        "Landing Pad (M)",
-        "Hangar (L)",
-        "Vehicle Services",
-        "Refinery",
-        "Commodity Trading",
-        "Loading Dock",
-        "Buy Weapons",
-        "Buy Ship Items/Weapons",
-        "Buy Armor",
-        "Buy Clothing",
-        "Rent Vehicles",
-        "Food Court"
-      ]
+      "id": "stanton:hur-l4"
     },
     {
       "systemId": "stanton",
@@ -1792,6 +1846,42 @@
     },
     {
       "systemId": "stanton",
+      "name": "MIC L2",
+      "aliases": [],
+      "kind": "station",
+      "description": "A Lagrangian gravity well located in the orbit of microTech.",
+      "x": 24708827153,
+      "y": 40905202459,
+      "z": 0,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "stanton:mic-l2"
+    },
+    {
+      "systemId": "stanton",
+      "name": "CRU L3",
+      "aliases": [],
+      "kind": "station",
+      "description": "A Lagrangian gravity well located in the orbit of Crusader.",
+      "x": 18962164826,
+      "y": 2664965041,
+      "z": 0,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "stanton:cru-l3"
+    },
+    {
+      "systemId": "stanton",
       "name": "HUR L5",
       "aliases": [],
       "kind": "station",
@@ -1810,12 +1900,12 @@
     },
     {
       "systemId": "stanton",
-      "name": "CRU L4",
+      "name": "MIC L1",
       "aliases": [],
       "kind": "station",
-      "description": "A Lagrangian gravity well located in the orbit of Crusader. Beside being home to a collection of asteroids, a convenient R&R rest stop is available for refueling and repairs.",
-      "x": -7173168640,
-      "y": -17754204160,
+      "description": "A Lagrangian gravity well located in the orbit of microTech. Beside being home to a collection of asteroids, a convenient R&R rest stop is available for refueling and repairs.",
+      "x": 20215824238,
+      "y": 33467065008,
       "z": 0,
       "radiusM": null,
       "innerRadiusM": null,
@@ -1824,61 +1914,7 @@
       "toMarkerName": null,
       "notes": [],
       "parentName": null,
-      "id": "stanton:cru-l4"
-    },
-    {
-      "systemId": "stanton",
-      "name": "HUR L3",
-      "aliases": [],
-      "kind": "station",
-      "description": "A Lagrangian gravity well located in the orbit of Hurston. Beside being home to a collection of asteroids, a convenient R&R rest stop is available for refueling and repairs.",
-      "x": -12850457600,
-      "y": -1123,
-      "z": 0,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "stanton:hur-l3"
-    },
-    {
-      "systemId": "stanton",
-      "name": "ARC L5",
-      "aliases": [],
-      "kind": "station",
-      "description": "A Lagrangian gravity well located in the orbit of ArcCorp.",
-      "x": -9890422516,
-      "y": -27173732225,
-      "z": 8077,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "stanton:arc-l5"
-    },
-    {
-      "systemId": "stanton",
-      "name": "HUR L2",
-      "aliases": [],
-      "kind": "station",
-      "description": "A Lagrangian gravity well located in the orbit of Hurston.",
-      "x": 14135502848,
-      "y": 0,
-      "z": 0,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "stanton:hur-l2"
+      "id": "stanton:mic-l1"
     },
     {
       "systemId": "stanton",
@@ -1915,132 +1951,6 @@
       "notes": [],
       "parentName": null,
       "id": "stanton:cru-l5"
-    },
-    {
-      "systemId": "stanton",
-      "name": "MIC L2",
-      "aliases": [],
-      "kind": "station",
-      "description": "A Lagrangian gravity well located in the orbit of microTech.",
-      "x": 24708827153,
-      "y": 40905202459,
-      "z": 0,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "stanton:mic-l2"
-    },
-    {
-      "systemId": "stanton",
-      "name": "HUR L4",
-      "aliases": [],
-      "kind": "station",
-      "description": "A Lagrangian gravity well located in the orbit of Hurston. Beside being home to a collection of asteroids, a convenient R&R rest stop is available for refueling and repairs.",
-      "x": 6425228288,
-      "y": 11128823808,
-      "z": 0,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "stanton:hur-l4"
-    },
-    {
-      "systemId": "stanton",
-      "name": "ARC L2",
-      "aliases": [],
-      "kind": "station",
-      "description": "A Lagrangian gravity well located in the orbit of ArcCorp.",
-      "x": 20446718503,
-      "y": -24367450991,
-      "z": 8077,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "stanton:arc-l2"
-    },
-    {
-      "systemId": "stanton",
-      "name": "ARC L4",
-      "aliases": [],
-      "kind": "station",
-      "description": "A Lagrangian gravity well located in the orbit of ArcCorp.",
-      "x": 28478354916,
-      "y": 5021502483,
-      "z": 8077,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "stanton:arc-l4"
-    },
-    {
-      "systemId": "stanton",
-      "name": "ARC L1",
-      "aliases": [],
-      "kind": "station",
-      "description": "A Lagrangian gravity well located in the orbit of ArcCorp. Beside being home to a collection of asteroids, a convenient R&R rest stop is available for refueling and repairs.",
-      "x": 16729134637,
-      "y": -19937006925,
-      "z": 8077,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "stanton:arc-l1"
-    },
-    {
-      "systemId": "stanton",
-      "name": "ARC L3",
-      "aliases": [],
-      "kind": "station",
-      "description": "A Lagrangian gravity well located in the orbit of ArcCorp.",
-      "x": -25043446884,
-      "y": 14458841788,
-      "z": 8077,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "stanton:arc-l3"
-    },
-    {
-      "systemId": "stanton",
-      "name": "MIC L1",
-      "aliases": [],
-      "kind": "station",
-      "description": "A Lagrangian gravity well located in the orbit of microTech. Beside being home to a collection of asteroids, a convenient R&R rest stop is available for refueling and repairs.",
-      "x": 20215824238,
-      "y": 33467065008,
-      "z": 0,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "stanton:mic-l1"
     },
     {
       "systemId": "stanton",
@@ -2116,6 +2026,96 @@
     },
     {
       "systemId": "stanton",
+      "name": "HUR L2",
+      "aliases": [],
+      "kind": "station",
+      "description": "A Lagrangian gravity well located in the orbit of Hurston.",
+      "x": 14135502848,
+      "y": 0,
+      "z": 0,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "stanton:hur-l2"
+    },
+    {
+      "systemId": "stanton",
+      "name": "HUR L3",
+      "aliases": [],
+      "kind": "station",
+      "description": "A Lagrangian gravity well located in the orbit of Hurston. Beside being home to a collection of asteroids, a convenient R&R rest stop is available for refueling and repairs.",
+      "x": -12850457600,
+      "y": -1123,
+      "z": 0,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "stanton:hur-l3"
+    },
+    {
+      "systemId": "stanton",
+      "name": "ARC L1",
+      "aliases": [],
+      "kind": "station",
+      "description": "A Lagrangian gravity well located in the orbit of ArcCorp. Beside being home to a collection of asteroids, a convenient R&R rest stop is available for refueling and repairs.",
+      "x": 16729134637,
+      "y": -19937006925,
+      "z": 8077,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "stanton:arc-l1"
+    },
+    {
+      "systemId": "stanton",
+      "name": "ARC L4",
+      "aliases": [],
+      "kind": "station",
+      "description": "A Lagrangian gravity well located in the orbit of ArcCorp.",
+      "x": 28478354916,
+      "y": 5021502483,
+      "z": 8077,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "stanton:arc-l4"
+    },
+    {
+      "systemId": "stanton",
+      "name": "ARC L3",
+      "aliases": [],
+      "kind": "station",
+      "description": "A Lagrangian gravity well located in the orbit of ArcCorp.",
+      "x": -25043446884,
+      "y": 14458841788,
+      "z": 8077,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "stanton:arc-l3"
+    },
+    {
+      "systemId": "stanton",
       "name": "Yela Ring",
       "aliases": [
         "Yela Asteroid Ring"
@@ -2133,48 +2133,6 @@
       "notes": [],
       "parentName": "Yela",
       "id": "stanton:yela-ring"
-    },
-    {
-      "systemId": "stanton",
-      "name": "HUR-L1 Green Glade Station",
-      "aliases": [
-        "HUR L1",
-        "HUR-L1"
-      ],
-      "kind": "station",
-      "description": null,
-      "x": 11565411328,
-      "y": 0,
-      "z": 0,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "stanton:hur-l1-green-glade-station"
-    },
-    {
-      "systemId": "stanton",
-      "name": "HUR-L5 High Course Station",
-      "aliases": [
-        "HUR L5",
-        "HUR-L5"
-      ],
-      "kind": "station",
-      "description": null,
-      "x": 6425227776,
-      "y": -11128823808,
-      "z": 0,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "stanton:hur-l5-high-course-station"
     },
     {
       "systemId": "stanton",
@@ -2199,27 +2157,6 @@
     },
     {
       "systemId": "stanton",
-      "name": "HUR-L3 Thundering Express Station",
-      "aliases": [
-        "HUR L3",
-        "HUR-L3"
-      ],
-      "kind": "station",
-      "description": null,
-      "x": -12850457600,
-      "y": -1123,
-      "z": 0,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "stanton:hur-l3-thundering-express-station"
-    },
-    {
-      "systemId": "stanton",
       "name": "ARC-L5 Yellow Core Station",
       "aliases": [
         "ARC L5",
@@ -2238,90 +2175,6 @@
       "notes": [],
       "parentName": null,
       "id": "stanton:arc-l5-yellow-core-station"
-    },
-    {
-      "systemId": "stanton",
-      "name": "HUR-L2 Faithful Dream Station",
-      "aliases": [
-        "HUR L2",
-        "HUR-L2"
-      ],
-      "kind": "station",
-      "description": null,
-      "x": 14135502848,
-      "y": 0,
-      "z": 0,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "stanton:hur-l2-faithful-dream-station"
-    },
-    {
-      "systemId": "stanton",
-      "name": "CRU-L5 Beautiful Glen Station",
-      "aliases": [
-        "CRU L5",
-        "CRU-L5"
-      ],
-      "kind": "station",
-      "description": null,
-      "x": -11789008988,
-      "y": 15089246107,
-      "z": 0,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "stanton:cru-l5-beautiful-glen-station"
-    },
-    {
-      "systemId": "stanton",
-      "name": "MIC-L2 Long Forest Station",
-      "aliases": [
-        "MIC L2",
-        "MIC-L2"
-      ],
-      "kind": "station",
-      "description": null,
-      "x": 24708827153,
-      "y": 40905202459,
-      "z": 0,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "stanton:mic-l2-long-forest-station"
-    },
-    {
-      "systemId": "stanton",
-      "name": "HUR-L4 Melodic Fields Station",
-      "aliases": [
-        "HUR L4",
-        "HUR-L4"
-      ],
-      "kind": "station",
-      "description": null,
-      "x": 6425228288,
-      "y": 11128823808,
-      "z": 0,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "stanton:hur-l4-melodic-fields-station"
     },
     {
       "systemId": "stanton",
@@ -2346,16 +2199,16 @@
     },
     {
       "systemId": "stanton",
-      "name": "ARC-L4 Faint Glen Station",
+      "name": "HUR-L4 Melodic Fields Station",
       "aliases": [
-        "ARC L4",
-        "ARC-L4"
+        "HUR L4",
+        "HUR-L4"
       ],
       "kind": "station",
       "description": null,
-      "x": 28478354916,
-      "y": 5021502483,
-      "z": 8077,
+      "x": 6425228288,
+      "y": 11128823808,
+      "z": 0,
       "radiusM": null,
       "innerRadiusM": null,
       "outerRadiusM": null,
@@ -2363,20 +2216,20 @@
       "toMarkerName": null,
       "notes": [],
       "parentName": null,
-      "id": "stanton:arc-l4-faint-glen-station"
+      "id": "stanton:hur-l4-melodic-fields-station"
     },
     {
       "systemId": "stanton",
-      "name": "ARC-L1 Wide Forest Station",
+      "name": "HUR-L1 Green Glade Station",
       "aliases": [
-        "ARC L1",
-        "ARC-L1"
+        "HUR L1",
+        "HUR-L1"
       ],
       "kind": "station",
       "description": null,
-      "x": 16729134637,
-      "y": -19937006925,
-      "z": 8077,
+      "x": 11565411328,
+      "y": 0,
+      "z": 0,
       "radiusM": null,
       "innerRadiusM": null,
       "outerRadiusM": null,
@@ -2384,20 +2237,20 @@
       "toMarkerName": null,
       "notes": [],
       "parentName": null,
-      "id": "stanton:arc-l1-wide-forest-station"
+      "id": "stanton:hur-l1-green-glade-station"
     },
     {
       "systemId": "stanton",
-      "name": "ARC-L3 Modern Express Station",
+      "name": "MIC-L2 Long Forest Station",
       "aliases": [
-        "ARC L3",
-        "ARC-L3"
+        "MIC L2",
+        "MIC-L2"
       ],
       "kind": "station",
       "description": null,
-      "x": -25043446884,
-      "y": 14458841788,
-      "z": 8077,
+      "x": 24708827153,
+      "y": 40905202459,
+      "z": 0,
       "radiusM": null,
       "innerRadiusM": null,
       "outerRadiusM": null,
@@ -2405,7 +2258,28 @@
       "toMarkerName": null,
       "notes": [],
       "parentName": null,
-      "id": "stanton:arc-l3-modern-express-station"
+      "id": "stanton:mic-l2-long-forest-station"
+    },
+    {
+      "systemId": "stanton",
+      "name": "HUR-L5 High Course Station",
+      "aliases": [
+        "HUR L5",
+        "HUR-L5"
+      ],
+      "kind": "station",
+      "description": null,
+      "x": 6425227776,
+      "y": -11128823808,
+      "z": 0,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "stanton:hur-l5-high-course-station"
     },
     {
       "systemId": "stanton",
@@ -2427,6 +2301,27 @@
       "notes": [],
       "parentName": null,
       "id": "stanton:mic-l1-shallow-frontier-station"
+    },
+    {
+      "systemId": "stanton",
+      "name": "CRU-L5 Beautiful Glen Station",
+      "aliases": [
+        "CRU L5",
+        "CRU-L5"
+      ],
+      "kind": "station",
+      "description": null,
+      "x": -11789008988,
+      "y": 15089246107,
+      "z": 0,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "stanton:cru-l5-beautiful-glen-station"
     },
     {
       "systemId": "stanton",
@@ -2514,13 +2409,16 @@
     },
     {
       "systemId": "stanton",
-      "name": "Everus Harbor",
-      "aliases": [],
+      "name": "HUR-L2 Faithful Dream Station",
+      "aliases": [
+        "HUR L2",
+        "HUR-L2"
+      ],
       "kind": "station",
       "description": null,
-      "x": 12849949351,
-      "y": -903464,
-      "z": 496489,
+      "x": 14135502848,
+      "y": 0,
+      "z": 0,
       "radiusM": null,
       "innerRadiusM": null,
       "outerRadiusM": null,
@@ -2528,7 +2426,109 @@
       "toMarkerName": null,
       "notes": [],
       "parentName": null,
-      "id": "stanton:everus-harbor",
+      "id": "stanton:hur-l2-faithful-dream-station"
+    },
+    {
+      "systemId": "stanton",
+      "name": "HUR-L3 Thundering Express Station",
+      "aliases": [
+        "HUR L3",
+        "HUR-L3"
+      ],
+      "kind": "station",
+      "description": null,
+      "x": -12850457600,
+      "y": -1123,
+      "z": 0,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "stanton:hur-l3-thundering-express-station"
+    },
+    {
+      "systemId": "stanton",
+      "name": "ARC-L1 Wide Forest Station",
+      "aliases": [
+        "ARC L1",
+        "ARC-L1"
+      ],
+      "kind": "station",
+      "description": null,
+      "x": 16729134637,
+      "y": -19937006925,
+      "z": 8077,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "stanton:arc-l1-wide-forest-station"
+    },
+    {
+      "systemId": "stanton",
+      "name": "ARC-L4 Faint Glen Station",
+      "aliases": [
+        "ARC L4",
+        "ARC-L4"
+      ],
+      "kind": "station",
+      "description": null,
+      "x": 28478354916,
+      "y": 5021502483,
+      "z": 8077,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "stanton:arc-l4-faint-glen-station"
+    },
+    {
+      "systemId": "stanton",
+      "name": "ARC-L3 Modern Express Station",
+      "aliases": [
+        "ARC L3",
+        "ARC-L3"
+      ],
+      "kind": "station",
+      "description": null,
+      "x": -25043446884,
+      "y": 14458841788,
+      "z": 8077,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "stanton:arc-l3-modern-express-station"
+    },
+    {
+      "systemId": "stanton",
+      "name": "Port Tressler",
+      "aliases": [],
+      "kind": "station",
+      "description": null,
+      "x": 22461523781,
+      "y": 37185199112,
+      "z": 808832,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "stanton:port-tressler",
       "amenities": [
         "Clinic",
         "Docking",
@@ -2568,36 +2568,6 @@
         "Commodity Trading",
         "Loading Dock",
         "Buy Weapons",
-        "Buy Armor",
-        "Buy Clothing",
-        "Food Court"
-      ]
-    },
-    {
-      "systemId": "stanton",
-      "name": "Port Tressler",
-      "aliases": [],
-      "kind": "station",
-      "description": null,
-      "x": 22461523781,
-      "y": 37185199112,
-      "z": 808832,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "stanton:port-tressler",
-      "amenities": [
-        "Clinic",
-        "Docking",
-        "Landing Pad (M)",
-        "Hangar (L)",
-        "Vehicle Services",
-        "Commodity Trading",
-        "Loading Dock",
         "Buy Armor",
         "Buy Clothing",
         "Food Court"
@@ -2659,6 +2629,36 @@
         "Commodity Trading",
         "Buy Weapons",
         "Buy Ship Items/Weapons",
+        "Buy Armor",
+        "Buy Clothing",
+        "Food Court"
+      ]
+    },
+    {
+      "systemId": "stanton",
+      "name": "Everus Harbor",
+      "aliases": [],
+      "kind": "station",
+      "description": null,
+      "x": 12849949351,
+      "y": -903464,
+      "z": 496489,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "stanton:everus-harbor",
+      "amenities": [
+        "Clinic",
+        "Docking",
+        "Landing Pad (M)",
+        "Hangar (L)",
+        "Vehicle Services",
+        "Commodity Trading",
+        "Loading Dock",
         "Buy Armor",
         "Buy Clothing",
         "Food Court"

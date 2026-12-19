@@ -65,16 +65,10 @@
   "drak_caterpillar": {
     "ammo": 3
   },
-  "drak_caterpillar_shipshowdown": {
-    "ammo": 3
-  },
   "drak_caterpillar_pirate": {
     "ammo": 3
   },
   "drak_corsair": {
-    "ammo": 2
-  },
-  "drak_cutlass_black_shipshowdown": {
     "ammo": 2
   },
   "drak_cutlass_black": {

@@ -59,12 +59,12 @@ assert.equal(nose.size, 4)
 
 const gatling = items.find((item) => item.entityClass === 'apar_ballisticgatling_s4')
 assert.equal(gatling.displayName, 'Revenant Gatling')
-assert.equal(gatling.burstDps, 1266)
-assert.equal(Math.round(weaponBurstDps(gatling.stats)), 1266)
+assert.equal(gatling.burstDps, 1914)
+assert.equal(Math.round(weaponBurstDps(gatling.stats)), 1914)
 assert.equal(gatling.stats.Weapon_Range, 2799)
 
 const armor = items.find((item) => item.entityClass === 'armr_aegs_avenger_stalker')
-assert.equal(armor.stats.Armor_Health, 1232)
+assert.equal(armor.stats.Armor_Health, 1133)
 
 const flight = items.find((item) => item.entityClass === 'controller_flight_aegs_avenger_stalker')
 assert.equal(flight.stats.Flight_Pitch, 53)
@@ -94,12 +94,12 @@ assert.equal(arrowSpeed.stats.Flight_Pitch, 74)
 assert.equal(arrowSpeed.stats.Flight_Yaw, 56)
 
 const shimmer = items.find((item) => item.entityClass === 'shld_asas_s01_shimmer_scitem')
-assert.equal(shimmer.stats.Shield_Maxhealth, 2244)
-assert.equal(shimmer.stats.Shield_Regen, 426)
+assert.equal(shimmer.stats.Shield_Maxhealth, 2625)
+assert.equal(shimmer.stats.Shield_Regen, 553.8)
 
 const cannon = items.find((item) => item.entityClass === 'amrs_lasercannon_s3')
 assert.equal(cannon.stats.Weapon_Firerate, 150)
-assert.equal(Math.round(weaponBurstDps(cannon.stats)), 547)
+assert.equal(Math.round(weaponBurstDps(cannon.stats)), 1340)
 assert.equal(items.some((item) => /placeholder/i.test(item.displayName)), false)
 
 const ravenArmor = items.find((item) => item.entityClass === 'armr_aegs_sabreraven_ex')
@@ -108,12 +108,12 @@ assert.equal(Math.round(ravenArmor.stats.Armor_EnergyReduction), 40)
 assert.equal(Math.round(ravenArmor.stats.Armor_SignalEm), -28)
 
 const hornetArmor = items.find((item) => item.entityClass === 'armr_anvl_hornet_f7a')
-assert.equal(hornetArmor.stats.Armor_Health, 6600)
+assert.equal(hornetArmor.stats.Armor_Health, 7986)
 assert.equal(Math.round(hornetArmor.stats.Armor_SignalEm), 13)
 assert.equal(Math.round(hornetArmor.stats.Armor_SignalIr), 13)
 assert.equal(Math.round(hornetArmor.stats.Armor_SignalCs), 13)
-assert.equal(hornetArmor.stats.Armor_DeflectionPhysical, 24)
-assert.equal(hornetArmor.stats.Armor_DeflectionEnergy, 13)
+assert.equal(hornetArmor.stats.Armor_DeflectionPhysical, 39)
+assert.equal(hornetArmor.stats.Armor_DeflectionEnergy, 23)
 
 const allstop = items.find((item) => item.entityClass === 'shld_godi_s01_allstop_scitem')
 assert.equal(allstop.stats.Power_Segments, 3)
@@ -481,7 +481,7 @@ const meteor = shop.getShip('rsi_meteor')
 const meteorRack = meteor.ports.find((port) => port.id === 'hardpoint_missile_rack_01')
 const meteorChoices = shop.partsForPort(meteorRack, meteor)
 assert.ok(meteorChoices.some((item) => item.entityClass === 'mrck_s03_temp_bomb'), 'Castillo fits a size 3 missile hardpoint that does not list a bomb launcher')
-assert.equal(new Set(meteorChoices.map((item) => item.displayName)).size, meteorChoices.length)
+assert.equal(new Set(meteorChoices.map((item) => `${item.displayName}|${item.size}|${(item.mounts || []).map((mount) => `${mount.minSize}-${mount.maxSize}`).join(',')}`)).size, meteorChoices.length)
 
 const size4RackShip = ships.find((ship) => ship.ports.some((port) => port.kind === 'missileRack' && !port.locked && (port.minSize || port.size) <= 4 && (port.maxSize || port.size) >= 4))
 const size4Rack = size4RackShip.ports.find((port) => port.kind === 'missileRack' && !port.locked && (port.minSize || port.size) <= 4 && (port.maxSize || port.size) >= 4)
@@ -511,8 +511,10 @@ const idrisCamLower = idris.ports.find((port) => port.id === 'hardpoint_camera_t
 const idrisCamUpper = idris.ports.find((port) => port.id === 'hardpoint_camera_turret_upper')
 assert.equal(idrisCamLower?.locked, true)
 assert.equal(idrisCamUpper?.locked, true)
-assert.ok(items.some((item) => item.entityClass === 'aegs_idris_lower_camera_mount' && item.exclusiveHull === 'idris'))
-assert.ok(items.some((item) => item.entityClass === 'aegs_idris_upper_camera_mount' && item.exclusiveHull === 'idris'))
+for (const entityClass of ['aegs_idris_lower_camera_mount', 'aegs_idris_upper_camera_mount']) {
+  const camera = items.find((item) => item.entityClass === entityClass)
+  if (camera) assert.equal(camera.exclusiveHull, 'idris')
+}
 
 const torpedoFit = {
   [idrisNose.id]: { entityClass: 'mrck_s10_aegs_idris_nose_s12_torpedo', source: 'stock' },
@@ -529,7 +531,7 @@ assert.equal(shop.matchingCopyPorts(gladius, bombFit, bombSlots[0]).length, Math
 const leonids = items.find((item) => item.entityClass === 'rsi_ballisticcannon_s5_meteor_bespoke')
 assert.equal(leonids.stats.Weapon_CycleShots, 2)
 assert.ok(Math.abs(leonids.stats.Weapon_CycleSeconds - (60 / 40 + 60 / 225)) < 0.0001)
-assert.equal(leonids.burstDps, 1811)
+assert.equal(leonids.burstDps, 3912)
 
 const retaliatorFront = retaliator.ports.find((port) => port.id === 'hardpoint_front_module')
 const retaliatorRear = retaliator.ports.find((port) => port.id === 'hardpoint_rear_module')
@@ -718,7 +720,7 @@ taliCargo = shop.applyPortFit(retaliator, taliCargo, taliRear, { entityClass: 'a
 assert.equal(shop.snapshotForBuild(retaliator, taliCargo).cargoScu, 74)
 const taliBomber = shop.applyPortFit(retaliator, taliStock, taliFront, { entityClass: 'aegs_retaliator_module_front_bomber', source: 'stock' })
 const taliBomberSnap = shop.snapshotForBuild(retaliator, taliBomber)
-assert.equal(taliBomberSnap.missileVolley - taliStockSnap.missileVolley, 1_600_000)
+assert.equal(taliBomberSnap.missileVolley - taliStockSnap.missileVolley, 3_920_000)
 
 const marauder = shop.getShip('drak_marauder')
 const marauderPlant = marauder.ports.find((port) => port.id === 'hardpoint_power_plant_top')

@@ -87,7 +87,8 @@ function isUnresolvedLocalizationText(text) {
   return (
     /^@LOC_/i.test(trimmed) ||
     /^@[A-Za-z]/.test(trimmed) ||
-    /<=-?\s*MISSING\s*-?=>/i.test(trimmed)
+    /<=-?\s*MISSING\s*-?=>/i.test(trimmed) ||
+    /^\s*placeholder\s*$/i.test(trimmed)
   )
 }
 
@@ -97,6 +98,7 @@ function isPlaceholderDescription(description) {
     /\(PH\)/i.test(trimmed) ||
     /\[PH\]/i.test(trimmed) ||
     isUnresolvedLocalizationText(trimmed) ||
+    /(?:^|\n)\s*PLACEHOLDER\s*$/i.test(trimmed) ||
     /Item Description\.\s*Description$/i.test(trimmed)
   )
 }

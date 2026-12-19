@@ -436,6 +436,9 @@ function inferSystemFromContractSignals(contractSignals) {
   if (/_nyx(?:_|$|\d|\s)/.test(lower) || /(?:^|_)nyx$/.test(lower)) {
     return 'Nyx'
   }
+  if (lower.includes('nyx_missionboard') || /(?:^|[^a-z])nyx(?:[^a-z]|$)/.test(lower)) {
+    return 'Nyx'
+  }
   if (/_nyx\//.test(lower)) {
     return 'Nyx'
   }
@@ -3985,6 +3988,13 @@ function parseBlueprintDefinitions(localization = {}) {
       }
       if (!subtype && ecLower.includes('mag')) subtype = 'magazine'
       if (!subtype && ecLower.includes('frag')) subtype = 'grenade'
+      if (!subtype && (ecLower.includes('_optics_') || ecLower.includes('optics_'))) subtype = 'optics'
+      if (!subtype && ecLower.includes('_barrel_')) subtype = 'attachment'
+      if (!subtype && ecLower.includes('_ubarrel_')) subtype = 'underbarrel'
+      if (!subtype && ecLower.includes('glauncher')) subtype = 'launcher'
+      if (!subtype && ecLower.includes('melee')) subtype = 'melee'
+      if (!subtype && (ecLower.includes('medgun') || ecLower.includes('healing'))) subtype = 'medical'
+      if (!subtype && ecLower.includes('salvage')) subtype = 'salvage'
     }
     if (category === 'FPSArmours') {
       const nameForSlot = (internalName || entityClass || '').toLowerCase()

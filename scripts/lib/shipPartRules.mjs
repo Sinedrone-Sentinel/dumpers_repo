@@ -69,20 +69,34 @@ export function tokenInName(value, tokens) {
   return null
 }
 
+function hullTokenMatchesItemMaker(item, token, ships) {
+  const maker = String(item?.manufacturer || '').trim().toLowerCase()
+  if (!maker || !ships?.length) return true
+  const makers = makerCodesFor(ships)
+  const hits = ships.filter((ship) => hullTokensForShip(ship.id, makers).includes(token))
+  if (!hits.length) return true
+  return hits.some((ship) => {
+    const shipMaker = String(ship.manufacturer || ship.manufacturerCode || '').trim().toLowerCase()
+    return Boolean(shipMaker) && shipMaker === maker
+  })
+}
+
 /** Hull a part is locked to, or null when it can fit any ship that accepts its type. */
-export function exclusiveHullFor(item, tokens) {
+export function exclusiveHullFor(item, tokens, ships = []) {
   if (requirementTags(item?.requiredTags).length > 0) return null
   const tags = String(item?.tags || '')
   if (tags.split(/\s+/).some((tag) => tag.replace(/^\$/, '').toLowerCase() === 'weaponmountusable')) return null
   const fromClass = tokenInName(item?.entityClass, tokens)
-  if (fromClass) return fromClass
-  return tokenInName(item?.displayName, tokens)
+  if (fromClass && hullTokenMatchesItemMaker(item, fromClass, ships)) return fromClass
+  const fromName = tokenInName(item?.displayName, tokens)
+  if (fromName && item?.manufacturer && hullTokenMatchesItemMaker(item, fromName, ships)) return fromName
+  return null
 }
 
 export function applyShipPartRules(ships, catalog) {
   const tokens = hullTokenList(ships)
   for (const item of catalog) {
-    const hull = exclusiveHullFor(item, tokens)
+    const hull = exclusiveHullFor(item, tokens, ships)
     if (hull) item.exclusiveHull = hull
     else delete item.exclusiveHull
   }

@@ -154,6 +154,26 @@ function extractWeaponDamage(entityJson, entityFile, recordIndex, extractedDataR
 
   if (damage != null) return damage
 
+  let meleeCombatRef = null
+  walkObjectTree(entityJson?._RecordValue_, (node) => {
+    if (!meleeCombatRef && node._Type_ === 'SMeleeWeaponComponentParams' && node.meleeCombatConfig) {
+      meleeCombatRef = node.meleeCombatConfig
+    }
+  })
+  if (meleeCombatRef) {
+    const meleePath = resolveRecordRef(meleeCombatRef, entityFile, recordIndex, extractedDataRoot)
+    const meleeJson = meleePath ? readJson(meleePath) : null
+    walkObjectTree(meleeJson?._RecordValue_ ?? meleeJson, (node) => {
+      if (damage != null) return
+      if (node._Type_ === 'DamageInfo') {
+        if (node.DamageEnergy > 0) damage = node.DamageEnergy
+        else if (node.DamagePhysical > 0) damage = node.DamagePhysical
+        else if (node.DamageDistortion > 0) damage = node.DamageDistortion
+      }
+    })
+    if (damage != null) return damage
+  }
+
   const ammoParamsRef = resolveAmmoParamsRef(entityJson, entityFile, recordIndex, extractedDataRoot)
   if (!ammoParamsRef) return null
 

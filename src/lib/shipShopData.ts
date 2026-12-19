@@ -411,9 +411,9 @@ function limitBespoke(port: ShipPort, items: ShipItemStats[]): ShipItemStats[] {
   const kind = effectivePortKind(port)
   if (!BESPOKE_KINDS.has(port.kind) && !BESPOKE_KINDS.has(kind)) return items
   const stock = port.defaultEntityClass ? getShipItem(port.defaultEntityClass) : null
-  const stockToken = stock ? bespokeHullToken(stock.entityClass) : null
-  if (stockToken) return items.filter((item) => bespokeHullToken(item.entityClass) === stockToken)
-  return items.filter((item) => !bespokeHullToken(item.entityClass))
+  const stockToken = stock ? itemBespokeHullToken(stock) : null
+  if (stockToken) return items.filter((item) => itemBespokeHullToken(item) === stockToken)
+  return items.filter((item) => !itemBespokeHullToken(item))
 }
 
 const CASTILLO_RACK = 'mrck_s03_temp_bomb'
@@ -430,12 +430,32 @@ function nameHullToken(value: string | null | undefined): string | null {
  * product name, so the Banu Defender's Singe Cannon still fits other ships.
  * Parts that already list required tags stay on the tag rule.
  */
+function hullTokenMatchesItemMaker(item: ShipItemStats, token: string): boolean {
+  const maker = String(item.manufacturer || '').trim().toLowerCase()
+  if (!maker) return true
+  const hits = SHIPS.filter((ship) => shipHullTokens(ship.id).includes(token))
+  if (hits.length === 0) return true
+  return hits.some((ship) => {
+    const shipMaker = String(ship.manufacturer || ship.manufacturerCode || '').trim().toLowerCase()
+    return Boolean(shipMaker) && shipMaker === maker
+  })
+}
+
+function itemBespokeHullToken(item: ShipItemStats): string | null {
+  const token = bespokeHullToken(item.entityClass)
+  if (!token) return null
+  if (!hullTokenMatchesItemMaker(item, token)) return null
+  return token
+}
+
 function namedHullLock(item: ShipItemStats): string | null {
   if (tagList(item.requiredTags).length > 0) return null
   if (hasRawTag(item.tags, 'weaponMountUsable')) return null
   const fromClass = nameHullToken(item.entityClass)
-  if (fromClass) return fromClass
-  return nameHullToken(item.displayName)
+  if (fromClass && hullTokenMatchesItemMaker(item, fromClass)) return fromClass
+  const fromName = nameHullToken(item.displayName)
+  if (fromName && item.manufacturer && hullTokenMatchesItemMaker(item, fromName)) return fromName
+  return null
 }
 
 function keepHullParts(ship: GameShip | null | undefined, items: ShipItemStats[]): ShipItemStats[] {
@@ -456,7 +476,7 @@ function choiceRank(item: ShipItemStats): number {
 }
 
 /** Same display name on a gimbal or rack is one choice. The stock part wins when it is in the set. */
-function collapseSameChoice(port: ShipPort, items: ShipItemStats[]): ShipItemStats[] {
+function collapseSameChoice(port: ShipPort, items: ShipItemStats[], ship?: GameShip | null): ShipItemStats[] {
   const groups = new Map<string, ShipItemStats[]>()
   const rest: ShipItemStats[] = []
   for (const item of items) {
@@ -466,7 +486,9 @@ function collapseSameChoice(port: ShipPort, items: ShipItemStats[]): ShipItemSta
     }
     const child = item.kind === 'turret'
       ? (item.mounts || []).map((mount) => mount.defaultEntityClass || '').sort().join(',')
-      : ''
+      : item.kind === 'missileRack'
+        ? (item.mounts || []).map((mount) => `${mount.minSize}-${mount.maxSize}`).join(',')
+        : ''
     const key = `${item.kind}|${item.size}|${item.displayName.trim().toLowerCase()}|${child}`
     const group = groups.get(key)
     if (group) group.push(item)
@@ -474,6 +496,15 @@ function collapseSameChoice(port: ShipPort, items: ShipItemStats[]): ShipItemSta
   }
   const kept: ShipItemStats[] = []
   for (const group of groups.values()) {
+    const shipTokens = ship ? shipHullTokens(ship.id) : []
+    const hullMatches = group.filter((item) => {
+      const token = namedHullLock(item)
+      return Boolean(token && shipTokens.includes(token))
+    })
+    if (hullMatches.length > 0) {
+      kept.push(...hullMatches)
+      continue
+    }
     const stock = group.find((item) => item.entityClass === port.defaultEntityClass)
     if (stock) {
       kept.push(stock)
@@ -547,8 +578,8 @@ const GENERIC_PORT_TAGS = new Set(['flightready', 'weaponmountusable'])
 function tagList(value: string | null | undefined): string[] {
   return (value || '')
     .split(/\s+/)
-    .map((tag) => tag.replace(/^\$/, ''))
-    .filter((tag) => tag && !GENERIC_PORT_TAGS.has(tag.toLowerCase()))
+    .map((tag) => tag.replace(/^\$/, '').toLowerCase())
+    .filter((tag) => tag && !GENERIC_PORT_TAGS.has(tag))
 }
 
 function hasRawTag(value: string | null | undefined, tag: string): boolean {
@@ -692,12 +723,18 @@ function listPartsForPort(port: ShipPort, ship?: GameShip | null): ShipItemStats
   const pool = portPool(port)
   if (port.kind === 'flight') {
     const stock = port.defaultEntityClass ? getShipItem(port.defaultEntityClass) : null
-    if (!stock) return []
-    const family = flightBladeFamily(stock.entityClass, stock.tags, stock.requiredTags)
+    const family = stock
+      ? flightBladeFamily(stock.entityClass, stock.tags, stock.requiredTags)
+      : flightBladeFamily('', `${port.requiredTags || ''} ${port.portTags || ''}`, '')
+    if (!family) return []
     return keepHullParts(ship, pool.filter((item) => flightBladeFamily(item.entityClass, item.tags, item.requiredTags) === family))
       .sort((a, b) => a.displayName.localeCompare(b.displayName) || a.entityClass.localeCompare(b.entityClass))
   }
   let matched = pool.filter((item) => itemFitsPort(item, port))
+  const stockItem = port.defaultEntityClass ? getShipItem(port.defaultEntityClass) : null
+  if (stockItem && itemIsEquippable(stockItem) && !matched.some((item) => item.entityClass === stockItem.entityClass)) {
+    matched.push(stockItem)
+  }
   const mountPort = port.kind === 'weaponMount' || port.kind === 'turret' || effectivePortKind(port) === 'weaponMount'
   if (ship && mountPort) {
     const family = shipFamilyTokens(ship)
@@ -715,7 +752,7 @@ function listPartsForPort(port: ShipPort, ship?: GameShip | null): ShipItemStats
       ? pool.filter((item) => tagList(item.tags).some((tag) => stockTags.includes(tag)))
       : pool.filter((item) => item.entityClass === port.defaultEntityClass)
   }
-  return collapseSameChoice(port, withCastillo(port, keepHullParts(ship, limitBespoke(port, matched))))
+  return collapseSameChoice(port, withCastillo(port, keepHullParts(ship, limitBespoke(port, matched))), ship)
     .sort((a, b) => a.displayName.localeCompare(b.displayName) || a.entityClass.localeCompare(b.entityClass))
 }
 
@@ -759,7 +796,7 @@ function listingPorts(): Array<{ ship: GameShip; port: ShipPort }> {
       seen.add(key)
       rows.push({ ship, port })
       const choices = partsForPort(port, ship)
-      const rackPort = port.kind === 'missileRack' || port.kind === 'torpedo' || effectivePortKind(port) === 'missileRack'
+      const rackPort = port.kind === 'missileRack' || port.kind === 'torpedo' || effectivePortKind(port) === 'missileRack' || choices.some((item) => item.kind === 'missileRack')
       if (rackPort) {
         for (const rack of choices) {
           if (rack.kind !== 'missileRack') continue
@@ -771,7 +808,7 @@ function listingPorts(): Array<{ ship: GameShip; port: ShipPort }> {
       const mountPort = port.kind === 'weaponMount' || port.kind === 'turret' || effectivePortKind(port) === 'weaponMount'
       if (mountPort) {
         for (const mount of choices) {
-          if (mount.kind !== 'weaponMount') continue
+          if (mount.kind !== 'weaponMount' && mount.kind !== 'turret') continue
           for (const child of mount.mounts || []) queue.push(slotFromMount(ship, port.id, child))
         }
       }
@@ -1682,7 +1719,9 @@ export function portForPicker(ship: GameShip, fitted: Record<string, FittedPart>
   const ports = fitted || {}
   const generated = new Map<string, ShipPort>()
   const visit = (port: ShipPort) => {
-    if (port.kind !== 'missileRack' && port.kind !== 'torpedo') return
+    const fittedItem = getShipItem(ports[port.id]?.entityClass)
+    const rackPort = port.kind === 'missileRack' || port.kind === 'torpedo' || fittedItem?.kind === 'missileRack'
+    if (!rackPort) return
     if (!ship.ports.some((row) => row.id === port.id)) generated.set(port.id, port)
     for (const slot of missileSlotsForRack(ship, port, ports[port.id])) generated.set(slot.id, slot)
   }

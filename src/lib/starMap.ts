@@ -241,7 +241,7 @@ export function starMapMarkerShown(marker: StarMapMarker, enabled: Readonly<Reco
 /**
  * System a jump point opens for the member. Stanton's Magnus jump is the live
  * route to Nyx, so it reads as Nyx while the record name stays Magnus.
- * Nyx's Castra file is the live Stanton jump until that system exists.
+ * Nyx's Stanton jump still uses the Castra destination id in the game files.
  */
 export function starMapJumpDestination(marker: StarMapMarker): string | null {
   if (marker.kind !== 'jump_point') return null

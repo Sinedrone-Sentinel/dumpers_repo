@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T00:24:20.955Z",
+  "generatedAt": "2026-12-19T02:06:03.326Z",
   "bodies": [
     {
       "id": "stanton1a",
@@ -212,13 +212,6 @@
     },
     {
       "bodyId": "stanton1b",
-      "name": "HDMS-Anderson",
-      "x": -26950.1,
-      "y": 180220.8,
-      "z": 206879.1
-    },
-    {
-      "bodyId": "stanton1b",
       "name": "Ruptura PAF-II",
       "x": -141271,
       "y": 69075.6,
@@ -226,10 +219,17 @@
     },
     {
       "bodyId": "stanton1b",
-      "name": "The Grove",
-      "x": -187075.4,
-      "y": 169927.1,
-      "z": -108364.4
+      "name": "HDMS-Anderson",
+      "x": -26950.1,
+      "y": 180220.8,
+      "z": 206879.1
+    },
+    {
+      "bodyId": "stanton1b",
+      "name": "RSI Event Platform",
+      "x": -86434,
+      "y": -213258.3,
+      "z": 150982.4
     },
     {
       "bodyId": "stanton1b",
@@ -237,20 +237,6 @@
       "x": 54340.8,
       "y": 217120.5,
       "z": -159881.1
-    },
-    {
-      "bodyId": "stanton1b",
-      "name": "Ruptura OLP",
-      "x": -143762.8,
-      "y": 75499.3,
-      "z": 237375.4
-    },
-    {
-      "bodyId": "stanton1b",
-      "name": "Boondoggle",
-      "x": 134848.6,
-      "y": -191270.1,
-      "z": -144286.9
     },
     {
       "bodyId": "stanton1b",
@@ -265,6 +251,27 @@
       "x": -141571.9,
       "y": 195318.2,
       "z": 132097.6
+    },
+    {
+      "bodyId": "stanton1b",
+      "name": "Ruptura OLP",
+      "x": -143762.8,
+      "y": 75499.3,
+      "z": 237375.4
+    },
+    {
+      "bodyId": "stanton1b",
+      "name": "The Grove",
+      "x": -187075.4,
+      "y": 169927.1,
+      "z": -108364.4
+    },
+    {
+      "bodyId": "stanton1b",
+      "name": "Boondoggle",
+      "x": 134848.6,
+      "y": -191270.1,
+      "z": -144286.9
     },
     {
       "bodyId": "stanton1c",
@@ -282,17 +289,17 @@
     },
     {
       "bodyId": "stanton1c",
-      "name": "HDMS-Perlman",
-      "x": -140696,
-      "y": 287921.6,
-      "z": -116687.8
-    },
-    {
-      "bodyId": "stanton1c",
       "name": "HDMS-Hahn",
       "x": -147383.6,
       "y": -292216.5,
       "z": 95247.3
+    },
+    {
+      "bodyId": "stanton1c",
+      "name": "HDMS-Perlman",
+      "x": -140696,
+      "y": 287921.6,
+      "z": -116687.8
     },
     {
       "bodyId": "stanton1d",
@@ -324,10 +331,17 @@
     },
     {
       "bodyId": "stanton2a",
-      "name": "Security Post Chilad",
-      "x": -223496.3,
-      "y": -115735,
-      "z": 66944.5
+      "name": "Security Post Lespin",
+      "x": -214292.7,
+      "y": -149183.8,
+      "z": 4122.6
+    },
+    {
+      "bodyId": "stanton2a",
+      "name": "Ashburn Channel Aid Shelter",
+      "x": 3023.8,
+      "y": -257942.1,
+      "z": -37129.2
     },
     {
       "bodyId": "stanton2a",
@@ -338,13 +352,6 @@
     },
     {
       "bodyId": "stanton2a",
-      "name": "Security Post Birbari",
-      "x": -152438.1,
-      "y": -195542.4,
-      "z": 81448.5
-    },
-    {
-      "bodyId": "stanton2a",
       "name": "Security Post Awala",
       "x": 241707.6,
       "y": 32955.7,
@@ -352,17 +359,17 @@
     },
     {
       "bodyId": "stanton2a",
-      "name": "Security Post Lespin",
-      "x": -214292.7,
-      "y": -149183.8,
-      "z": 4122.6
+      "name": "Security Post Sharga",
+      "x": 102724.8,
+      "y": -55537.5,
+      "z": 233874.3
     },
     {
       "bodyId": "stanton2a",
-      "name": "Mogote Aid Shelter",
-      "x": -198664.4,
-      "y": 50789.7,
-      "z": 160874.8
+      "name": "Security Post Birbari",
+      "x": -152438.1,
+      "y": -195542.4,
+      "z": 81448.5
     },
     {
       "bodyId": "stanton2a",
@@ -380,34 +387,6 @@
     },
     {
       "bodyId": "stanton2a",
-      "name": "Security Post Gandan",
-      "x": 43975.7,
-      "y": -179168,
-      "z": 184168.4
-    },
-    {
-      "bodyId": "stanton2a",
-      "name": "Stone's Throw",
-      "x": -187392.8,
-      "y": -71584.6,
-      "z": -166115.1
-    },
-    {
-      "bodyId": "stanton2a",
-      "name": "Security Post Pakote",
-      "x": 94224.2,
-      "y": -71326.6,
-      "z": 232358.8
-    },
-    {
-      "bodyId": "stanton2a",
-      "name": "Consumption",
-      "x": 64287.5,
-      "y": -237508.6,
-      "z": 85093.1
-    },
-    {
-      "bodyId": "stanton2a",
       "name": "Security Post Saktigar",
       "x": 126781.4,
       "y": -71927.7,
@@ -415,24 +394,10 @@
     },
     {
       "bodyId": "stanton2a",
-      "name": "Security Post Sharga",
-      "x": 102724.8,
-      "y": -55537.5,
-      "z": 233874.3
-    },
-    {
-      "bodyId": "stanton2a",
-      "name": "Security Post Kota",
-      "x": 67248.5,
-      "y": -95145.6,
-      "z": 232974.6
-    },
-    {
-      "bodyId": "stanton2a",
-      "name": "Ashburn Channel Aid Shelter",
-      "x": 3023.8,
-      "y": -257942.1,
-      "z": -37129.2
+      "name": "Mogote Aid Shelter",
+      "x": -198664.4,
+      "y": 50789.7,
+      "z": 160874.8
     },
     {
       "bodyId": "stanton2a",
@@ -440,13 +405,6 @@
       "x": 100136.9,
       "y": 27700.7,
       "z": 239024.4
-    },
-    {
-      "bodyId": "stanton2a",
-      "name": "Fetch",
-      "x": 241760.7,
-      "y": -47093.9,
-      "z": -84846.4
     },
     {
       "bodyId": "stanton2a",
@@ -492,24 +450,59 @@
     },
     {
       "bodyId": "stanton2a",
+      "name": "Security Post Kota",
+      "x": 67248.5,
+      "y": -95145.6,
+      "z": 232974.6
+    },
+    {
+      "bodyId": "stanton2a",
+      "name": "Security Post Gandan",
+      "x": 43975.7,
+      "y": -179168,
+      "z": 184168.4
+    },
+    {
+      "bodyId": "stanton2a",
+      "name": "Security Post Chilad",
+      "x": -223496.3,
+      "y": -115735,
+      "z": 66944.5
+    },
+    {
+      "bodyId": "stanton2a",
+      "name": "Fetch",
+      "x": 241760.7,
+      "y": -47093.9,
+      "z": -84846.4
+    },
+    {
+      "bodyId": "stanton2a",
+      "name": "Consumption",
+      "x": 64287.5,
+      "y": -237508.6,
+      "z": 85093.1
+    },
+    {
+      "bodyId": "stanton2a",
       "name": "The Hollows",
       "x": 2938.4,
       "y": 201303.5,
       "z": 165520.3
     },
     {
-      "bodyId": "stanton2b",
-      "name": "Jumptown",
-      "x": 80439.1,
-      "y": 242715.6,
-      "z": -147633.5
+      "bodyId": "stanton2a",
+      "name": "Stone's Throw",
+      "x": -187392.8,
+      "y": -71584.6,
+      "z": -166115.1
     },
     {
-      "bodyId": "stanton2b",
-      "name": "The Garden",
-      "x": -175970.1,
-      "y": 146722.5,
-      "z": 186025.5
+      "bodyId": "stanton2a",
+      "name": "Security Post Pakote",
+      "x": 94224.2,
+      "y": -71326.6,
+      "z": 232358.8
     },
     {
       "bodyId": "stanton2b",
@@ -517,6 +510,13 @@
       "x": -6981.3,
       "y": -89665.4,
       "z": 281360
+    },
+    {
+      "bodyId": "stanton2b",
+      "name": "NT-999-XVI",
+      "x": 250895.1,
+      "y": 154055.3,
+      "z": -24262.7
     },
     {
       "bodyId": "stanton2b",
@@ -534,24 +534,17 @@
     },
     {
       "bodyId": "stanton2b",
-      "name": "Attritus PAF-I",
-      "x": -65555.4,
-      "y": 129835.9,
-      "z": 256574.6
-    },
-    {
-      "bodyId": "stanton2b",
-      "name": "Security Post Moluto",
-      "x": 188858.1,
-      "y": 33746.4,
-      "z": -224162.9
-    },
-    {
-      "bodyId": "stanton2b",
       "name": "Attritus PAF-II",
       "x": -57973,
       "y": 131036.1,
       "z": 257945.6
+    },
+    {
+      "bodyId": "stanton2b",
+      "name": "The Garden",
+      "x": -175970.1,
+      "y": 146722.5,
+      "z": 186025.5
     },
     {
       "bodyId": "stanton2b",
@@ -562,24 +555,17 @@
     },
     {
       "bodyId": "stanton2b",
-      "name": "NT-999-XVI",
-      "x": 250895.1,
-      "y": 154055.3,
-      "z": -24262.7
+      "name": "Lamina PAF-III",
+      "x": -81511,
+      "y": -259065,
+      "z": -116456.8
     },
     {
       "bodyId": "stanton2b",
-      "name": "Security Post Yafa",
-      "x": 150045.6,
-      "y": -250093.3,
-      "z": -48435.4
-    },
-    {
-      "bodyId": "stanton2b",
-      "name": "Security Post Menian",
-      "x": 119404.1,
-      "y": -263294.1,
-      "z": -62655.4
+      "name": "Jumptown",
+      "x": 80439.1,
+      "y": 242715.6,
+      "z": -147633.5
     },
     {
       "bodyId": "stanton2b",
@@ -590,17 +576,24 @@
     },
     {
       "bodyId": "stanton2b",
+      "name": "Attritus PAF-III",
+      "x": -60601.4,
+      "y": 122899,
+      "z": 261369.3
+    },
+    {
+      "bodyId": "stanton2b",
+      "name": "Security Post Moluto",
+      "x": 188858.1,
+      "y": 33746.4,
+      "z": -224162.9
+    },
+    {
+      "bodyId": "stanton2b",
       "name": "Security Post Erden",
       "x": 114598,
       "y": -269977.6,
       "z": 32110
-    },
-    {
-      "bodyId": "stanton2b",
-      "name": "Lamina PAF-III",
-      "x": -81511,
-      "y": -259065,
-      "z": -116456.8
     },
     {
       "bodyId": "stanton2b",
@@ -611,10 +604,17 @@
     },
     {
       "bodyId": "stanton2b",
-      "name": "Attritus PAF-III",
-      "x": -60601.4,
-      "y": 122899,
-      "z": 261369.3
+      "name": "Attritus PAF-I",
+      "x": -65555.4,
+      "y": 129835.9,
+      "z": 256574.6
+    },
+    {
+      "bodyId": "stanton2b",
+      "name": "Security Post Yafa",
+      "x": 150045.6,
+      "y": -250093.3,
+      "z": -48435.4
     },
     {
       "bodyId": "stanton2b",
@@ -622,6 +622,20 @@
       "x": 105286.6,
       "y": -262019.4,
       "z": -87861.6
+    },
+    {
+      "bodyId": "stanton2b",
+      "name": "Security Post Menian",
+      "x": 119404.1,
+      "y": -263294.1,
+      "z": -62655.4
+    },
+    {
+      "bodyId": "stanton2b",
+      "name": "Security Post Tavan",
+      "x": 154634.7,
+      "y": -238234.2,
+      "z": -82130.8
     },
     {
       "bodyId": "stanton2b",
@@ -695,20 +709,6 @@
     },
     {
       "bodyId": "stanton2b",
-      "name": "Security Post Tavan",
-      "x": 154634.7,
-      "y": -238234.2,
-      "z": -82130.8
-    },
-    {
-      "bodyId": "stanton2b",
-      "name": "Attritus OLP",
-      "x": -63544.7,
-      "y": 132860.4,
-      "z": 269974.4
-    },
-    {
-      "bodyId": "stanton2b",
       "name": "Brio's Breaker Yard",
       "x": -176973.5,
       "y": -160953.2,
@@ -743,130 +743,11 @@
       "z": 211215
     },
     {
-      "bodyId": "stanton2c",
-      "name": "NT-999-XX",
-      "x": -205658.6,
-      "y": -73987.8,
-      "z": 224324.6
-    },
-    {
-      "bodyId": "stanton2c",
-      "name": "Security Post Opal",
-      "x": 241072.9,
-      "y": 96291.3,
-      "z": -175019.2
-    },
-    {
-      "bodyId": "stanton2c",
-      "name": "Security Post Peska",
-      "x": 139436.9,
-      "y": 168322.8,
-      "z": 224701.7
-    },
-    {
-      "bodyId": "stanton2c",
-      "name": "Deakins Research Outpost",
-      "x": 231587,
-      "y": -210279.3,
-      "z": 13277.5
-    },
-    {
-      "bodyId": "stanton2c",
-      "name": "Benson Mining Outpost",
-      "x": 48998.1,
-      "y": -275606.3,
-      "z": -140136
-    },
-    {
-      "bodyId": "stanton2c",
-      "name": "Talarine Divide Aid Shelter",
-      "x": -21221.1,
-      "y": 310789.8,
-      "z": 30932.3
-    },
-    {
-      "bodyId": "stanton2c",
-      "name": "Afterlife",
-      "x": -254263.5,
-      "y": -153389.9,
-      "z": 99058
-    },
-    {
-      "bodyId": "stanton2c",
-      "name": "Nakamura Valley Aid Shelter",
-      "x": -275722.2,
-      "y": 124073.7,
-      "z": 81717.3
-    },
-    {
-      "bodyId": "stanton2c",
-      "name": "Kosso Basin Aid Shelter",
-      "x": -31289.5,
-      "y": -118130.2,
-      "z": 288314
-    },
-    {
-      "bodyId": "stanton2c",
-      "name": "Security Post Triolet",
-      "x": 121569.6,
-      "y": 151520.8,
-      "z": 245998.6
-    },
-    {
-      "bodyId": "stanton2c",
-      "name": "Utopia",
-      "x": -172.6,
-      "y": -1850.7,
-      "z": -313079.8
-    },
-    {
-      "bodyId": "stanton2c",
-      "name": "Aston Ridge Aid Shelter",
-      "x": 207943.9,
-      "y": 24050.6,
-      "z": -232784.6
-    },
-    {
-      "bodyId": "stanton2c",
-      "name": "Security Post Hasik",
-      "x": 208441.8,
-      "y": 95446.6,
-      "z": 213177.1
-    },
-    {
-      "bodyId": "stanton2c",
-      "name": "ArcCorp Mining Area 157",
-      "x": 6023,
-      "y": 222356.2,
-      "z": 220312.8
-    },
-    {
-      "bodyId": "stanton2c",
-      "name": "Mainline",
-      "x": -68610.5,
-      "y": 302162.1,
-      "z": -46108.8
-    },
-    {
-      "bodyId": "stanton2c",
-      "name": "Security Post Moka",
-      "x": 187694.6,
-      "y": 136652.7,
-      "z": 210118.2
-    },
-    {
-      "bodyId": "stanton2c",
-      "name": "Rolo's Crater",
-      "x": -124437.5,
-      "y": -191254.8,
-      "z": -214861.1
-    },
-    {
-      "bodyId": "stanton2c",
-      "name": "Half Stack",
-      "x": 241300.6,
-      "y": -10195.7,
-      "z": -199122.5
+      "bodyId": "stanton2b",
+      "name": "Attritus OLP",
+      "x": -63544.7,
+      "y": 132860.4,
+      "z": 269974.4
     },
     {
       "bodyId": "stanton2c",
@@ -877,6 +758,27 @@
     },
     {
       "bodyId": "stanton2c",
+      "name": "Security Post Opal",
+      "x": 241072.9,
+      "y": 96291.3,
+      "z": -175019.2
+    },
+    {
+      "bodyId": "stanton2c",
+      "name": "Security Post Moka",
+      "x": 187694.6,
+      "y": 136652.7,
+      "z": 210118.2
+    },
+    {
+      "bodyId": "stanton2c",
+      "name": "Security Post Triolet",
+      "x": 121569.6,
+      "y": 151520.8,
+      "z": 245998.6
+    },
+    {
+      "bodyId": "stanton2c",
       "name": "NT-999-XXII",
       "x": 54564.8,
       "y": 55938.8,
@@ -884,10 +786,17 @@
     },
     {
       "bodyId": "stanton2c",
-      "name": "Connor's",
-      "x": -139770.3,
-      "y": -254309.6,
-      "z": 118129.3
+      "name": "Utopia",
+      "x": -172.6,
+      "y": -1850.7,
+      "z": -313079.8
+    },
+    {
+      "bodyId": "stanton2c",
+      "name": "Kosso Basin Aid Shelter",
+      "x": -31289.5,
+      "y": -118130.2,
+      "z": 288314
     },
     {
       "bodyId": "stanton2c",
@@ -898,6 +807,20 @@
     },
     {
       "bodyId": "stanton2c",
+      "name": "Security Post Hasik",
+      "x": 208441.8,
+      "y": 95446.6,
+      "z": 213177.1
+    },
+    {
+      "bodyId": "stanton2c",
+      "name": "NT-999-XX",
+      "x": -205658.6,
+      "y": -73987.8,
+      "z": 224324.6
+    },
+    {
+      "bodyId": "stanton2c",
       "name": "Security Post Walvis",
       "x": 102466.1,
       "y": 162700.4,
@@ -905,10 +828,101 @@
     },
     {
       "bodyId": "stanton2c",
+      "name": "Afterlife",
+      "x": -254263.5,
+      "y": -153389.9,
+      "z": 99058
+    },
+    {
+      "bodyId": "stanton2c",
+      "name": "Security Post Peska",
+      "x": 139436.9,
+      "y": 168322.8,
+      "z": 224701.7
+    },
+    {
+      "bodyId": "stanton2c",
       "name": "Security Post Iteke",
       "x": 193746,
       "y": 106799.7,
       "z": 221442.8
+    },
+    {
+      "bodyId": "stanton2c",
+      "name": "Talarine Divide Aid Shelter",
+      "x": -21221.1,
+      "y": 310789.8,
+      "z": 30932.3
+    },
+    {
+      "bodyId": "stanton2c",
+      "name": "Connor's",
+      "x": -139770.3,
+      "y": -254309.6,
+      "z": 118129.3
+    },
+    {
+      "bodyId": "stanton2c",
+      "name": "Mainline",
+      "x": -68610.5,
+      "y": 302162.1,
+      "z": -46108.8
+    },
+    {
+      "bodyId": "stanton2c",
+      "name": "Deakins Research Outpost",
+      "x": 231587,
+      "y": -210279.3,
+      "z": 13277.5
+    },
+    {
+      "bodyId": "stanton2c",
+      "name": "Rolo's Crater",
+      "x": -124437.5,
+      "y": -191254.8,
+      "z": -214861.1
+    },
+    {
+      "bodyId": "stanton2c",
+      "name": "Benson Mining Outpost",
+      "x": 48998.1,
+      "y": -275606.3,
+      "z": -140136
+    },
+    {
+      "bodyId": "stanton2c",
+      "name": "Nakamura Valley Aid Shelter",
+      "x": -275722.2,
+      "y": 124073.7,
+      "z": 81717.3
+    },
+    {
+      "bodyId": "stanton2c",
+      "name": "ArcCorp Mining Area 157",
+      "x": 6023,
+      "y": 222356.2,
+      "z": 220312.8
+    },
+    {
+      "bodyId": "stanton2c",
+      "name": "Aston Ridge Aid Shelter",
+      "x": 207943.9,
+      "y": 24050.6,
+      "z": -232784.6
+    },
+    {
+      "bodyId": "stanton2c",
+      "name": "Half Stack",
+      "x": 241300.6,
+      "y": -10195.7,
+      "z": -199122.5
+    },
+    {
+      "bodyId": "stanton3a",
+      "name": "ArcCorp Security Post 011",
+      "x": -208537.2,
+      "y": 82098.5,
+      "z": 229.9
     },
     {
       "bodyId": "stanton3a",
@@ -919,10 +933,31 @@
     },
     {
       "bodyId": "stanton3a",
+      "name": "Shubin Processing Facility SPAL-9",
+      "x": 146676.4,
+      "y": -169035.5,
+      "z": 8340.5
+    },
+    {
+      "bodyId": "stanton3a",
       "name": "Rock Bottom",
       "x": 81649.7,
       "y": 139798.1,
       "z": 154660.2
+    },
+    {
+      "bodyId": "stanton3a",
+      "name": "ArcCorp Security Post 042",
+      "x": -174728.7,
+      "y": -26066.5,
+      "z": 137582.8
+    },
+    {
+      "bodyId": "stanton3a",
+      "name": "\"Wheeler's\"",
+      "x": -53369.5,
+      "y": -209899.7,
+      "z": -57123.4
     },
     {
       "bodyId": "stanton3a",
@@ -933,10 +968,24 @@
     },
     {
       "bodyId": "stanton3a",
+      "name": "\"The Pit\"",
+      "x": 59094.3,
+      "y": 68115,
+      "z": 204996.6
+    },
+    {
+      "bodyId": "stanton3a",
       "name": "ArcCorp Security Post 024",
       "x": -199653.1,
       "y": 7718.4,
       "z": 101345.4
+    },
+    {
+      "bodyId": "stanton3a",
+      "name": "ArcCorp Security Post 052",
+      "x": -161869.5,
+      "y": -68342.6,
+      "z": 138930.3
     },
     {
       "bodyId": "stanton3a",
@@ -954,10 +1003,17 @@
     },
     {
       "bodyId": "stanton3a",
-      "name": "\"The Pit\"",
-      "x": 59094.3,
-      "y": 68115,
-      "z": 204996.6
+      "name": "Shubin Processing Facility SPAL-12",
+      "x": -173502.8,
+      "y": 124810.4,
+      "z": 66783.9
+    },
+    {
+      "bodyId": "stanton3a",
+      "name": "Operations Depot Lyria-5",
+      "x": -147803.8,
+      "y": -17445.3,
+      "z": 167339.6
     },
     {
       "bodyId": "stanton3a",
@@ -968,73 +1024,10 @@
     },
     {
       "bodyId": "stanton3a",
-      "name": "\"Wheeler's\"",
-      "x": -53369.5,
-      "y": -209899.7,
-      "z": -57123.4
-    },
-    {
-      "bodyId": "stanton3a",
-      "name": "ArcCorp Security Post 052",
-      "x": -161869.5,
-      "y": -68342.6,
-      "z": 138930.3
-    },
-    {
-      "bodyId": "stanton3a",
-      "name": "Buckets",
-      "x": -194038.5,
-      "y": -67996.8,
-      "z": -89479.9
-    },
-    {
-      "bodyId": "stanton3a",
-      "name": "Shubin Processing Facility SPAL-21",
-      "x": -19526.9,
-      "y": 13461.7,
-      "z": 222715.9
-    },
-    {
-      "bodyId": "stanton3a",
-      "name": "ArcCorp Security Post 042",
-      "x": -174728.7,
-      "y": -26066.5,
-      "z": 137582.8
-    },
-    {
-      "bodyId": "stanton3a",
-      "name": "Balto's Blind",
-      "x": -80960.1,
-      "y": -208719,
-      "z": 596.2
-    },
-    {
-      "bodyId": "stanton3a",
-      "name": "Shubin Processing Facility SPAL-12",
-      "x": -173502.8,
-      "y": 124810.4,
-      "z": 66783.9
-    },
-    {
-      "bodyId": "stanton3a",
-      "name": "Shubin Processing Facility SPAL-9",
-      "x": 146676.4,
-      "y": -169035.5,
-      "z": 8340.5
-    },
-    {
-      "bodyId": "stanton3a",
       "name": "Teddy's Playhouse",
       "x": 95428.9,
       "y": 160939.7,
       "z": -122845.6
-    },
-    {
-      "bodyId": "stanton3a",
-      "name": "ArcCorp Security Post 045",
-      "x": -180818.1,
-      "y": -31263.1,
-      "z": 128529
     },
     {
       "bodyId": "stanton3a",
@@ -1045,24 +1038,24 @@
     },
     {
       "bodyId": "stanton3a",
-      "name": "ArcCorp Security Post 038",
-      "x": -173070.3,
-      "y": 23745.3,
-      "z": 140530.4
+      "name": "Shubin Processing Facility SPAL-21",
+      "x": -19526.9,
+      "y": 13461.7,
+      "z": 222715.9
     },
     {
       "bodyId": "stanton3a",
-      "name": "ArcCorp Security Post 060",
-      "x": -17078.1,
-      "y": 142644.4,
-      "z": 172037.2
+      "name": "Loveridge Mineral Reserve",
+      "x": 181799.5,
+      "y": 128166.5,
+      "z": 24939.9
     },
     {
       "bodyId": "stanton3a",
-      "name": "ArcCorp Security Post 011",
-      "x": -208537.2,
-      "y": 82098.5,
-      "z": 229.9
+      "name": "Balto's Blind",
+      "x": -80960.1,
+      "y": -208719,
+      "z": 596.2
     },
     {
       "bodyId": "stanton3a",
@@ -1080,6 +1073,20 @@
     },
     {
       "bodyId": "stanton3a",
+      "name": "Buckets",
+      "x": -194038.5,
+      "y": -67996.8,
+      "z": -89479.9
+    },
+    {
+      "bodyId": "stanton3a",
+      "name": "ArcCorp Security Post 045",
+      "x": -180818.1,
+      "y": -31263.1,
+      "z": 128529
+    },
+    {
+      "bodyId": "stanton3a",
       "name": "ArcCorp Security Post 033",
       "x": -168833.2,
       "y": 30067.7,
@@ -1094,17 +1101,24 @@
     },
     {
       "bodyId": "stanton3a",
+      "name": "ArcCorp Security Post 038",
+      "x": -173070.3,
+      "y": 23745.3,
+      "z": 140530.4
+    },
+    {
+      "bodyId": "stanton3a",
+      "name": "ArcCorp Security Post 060",
+      "x": -17078.1,
+      "y": 142644.4,
+      "z": 172037.2
+    },
+    {
+      "bodyId": "stanton3a",
       "name": "Shubin Mining Facility SAL-5",
       "x": 98070,
       "y": 78361,
       "z": 185820.6
-    },
-    {
-      "bodyId": "stanton3a",
-      "name": "Loveridge Mineral Reserve",
-      "x": 181799.5,
-      "y": 128166.5,
-      "z": 24939.9
     },
     {
       "bodyId": "stanton3a",
@@ -1206,6 +1220,13 @@
     },
     {
       "bodyId": "stanton3b",
+      "name": "ArcCorp Security Post 089",
+      "x": 77120.9,
+      "y": 268302.7,
+      "z": 46800.8
+    },
+    {
+      "bodyId": "stanton3b",
       "name": "Samson & Son's Salvage Center",
       "x": -42600,
       "y": 279055.2,
@@ -1224,13 +1245,6 @@
       "x": 65502.7,
       "y": 249177.5,
       "z": 117531
-    },
-    {
-      "bodyId": "stanton3b",
-      "name": "ArcCorp Security Post 089",
-      "x": 77120.9,
-      "y": 268302.7,
-      "z": 46800.8
     },
     {
       "bodyId": "stanton3b",
@@ -1318,17 +1332,24 @@
     },
     {
       "bodyId": "stanton4a",
-      "name": "MT SecurityCenter 6EE-GVH-9",
-      "x": -153563.7,
-      "y": 183493.8,
-      "z": -21655.1
+      "name": "Shubin Processing Facility SPMC-11",
+      "x": 72651.9,
+      "y": -187770,
+      "z": 131024.5
     },
     {
       "bodyId": "stanton4a",
-      "name": "Shubin Processing Facility SPMC-5",
-      "x": -230045.6,
-      "y": 66603.7,
-      "z": 19440.9
+      "name": "Shubin Processing Facility SPMC-3",
+      "x": 239598.2,
+      "y": -11470,
+      "z": 8829.6
+    },
+    {
+      "bodyId": "stanton4a",
+      "name": "MT SecurityCenter FQ5-URX-8",
+      "x": -106028,
+      "y": 199821.5,
+      "z": -81201.8
     },
     {
       "bodyId": "stanton4a",
@@ -1339,17 +1360,31 @@
     },
     {
       "bodyId": "stanton4a",
-      "name": "Shubin Processing Facility SPMC-11",
-      "x": 72651.9,
-      "y": -187770,
-      "z": 131024.5
+      "name": "Shubin Processing Facility SPMC-5",
+      "x": -230045.6,
+      "y": 66603.7,
+      "z": 19440.9
     },
     {
       "bodyId": "stanton4a",
-      "name": "MT SecurityCenter FQ5-URX-8",
-      "x": -106028,
-      "y": 199821.5,
-      "z": -81201.8
+      "name": "MT SecurityCenter DXC-25G-L",
+      "x": -124929.6,
+      "y": 202287.6,
+      "z": -33289.1
+    },
+    {
+      "bodyId": "stanton4a",
+      "name": "MT SecurityCenter H36-YBG-R",
+      "x": -68550.1,
+      "y": 206512.9,
+      "z": -101299.7
+    },
+    {
+      "bodyId": "stanton4a",
+      "name": "Shubin Processing Facility SPMC-10",
+      "x": -222947.3,
+      "y": -74155,
+      "z": -48946.1
     },
     {
       "bodyId": "stanton4a",
@@ -1367,17 +1402,10 @@
     },
     {
       "bodyId": "stanton4a",
-      "name": "MT SecurityCenter DXC-25G-L",
-      "x": -124929.6,
-      "y": 202287.6,
-      "z": -33289.1
-    },
-    {
-      "bodyId": "stanton4a",
-      "name": "Shubin Processing Facility SPMC-10",
-      "x": -222947.3,
-      "y": -74155,
-      "z": -48946.1
+      "name": "MT SecurityCenter JWB-D9L-4",
+      "x": -45161.1,
+      "y": 215401.4,
+      "z": -95894.7
     },
     {
       "bodyId": "stanton4a",
@@ -1388,31 +1416,10 @@
     },
     {
       "bodyId": "stanton4a",
-      "name": "MT SecurityCenter H36-YBG-R",
-      "x": -68550.1,
-      "y": 206512.9,
-      "z": -101299.7
-    },
-    {
-      "bodyId": "stanton4a",
-      "name": "Regiment Downs",
-      "x": -60059.1,
-      "y": 226417.6,
-      "z": -52740.3
-    },
-    {
-      "bodyId": "stanton4a",
-      "name": "MT SecurityCenter JWB-D9L-4",
-      "x": -45161.1,
-      "y": 215401.4,
-      "z": -95894.7
-    },
-    {
-      "bodyId": "stanton4a",
-      "name": "Shubin Processing Facility SPMC-3",
-      "x": 239598.2,
-      "y": -11470,
-      "z": 8829.6
+      "name": "MT SecurityCenter 6EE-GVH-9",
+      "x": -153563.7,
+      "y": 183493.8,
+      "z": -21655.1
     },
     {
       "bodyId": "stanton4a",
@@ -1423,10 +1430,10 @@
     },
     {
       "bodyId": "stanton4a",
-      "name": "Rayari Anvik Research Outpost",
-      "x": -184632.3,
-      "y": -127794.3,
-      "z": 84723.9
+      "name": "Shubin Mining Facility SMCa-8",
+      "x": 160165.8,
+      "y": 168986.6,
+      "z": -58400.3
     },
     {
       "bodyId": "stanton4a",
@@ -1437,17 +1444,10 @@
     },
     {
       "bodyId": "stanton4a",
-      "name": "Blighter's Run",
-      "x": 206787.8,
-      "y": -51687,
-      "z": 110564.4
-    },
-    {
-      "bodyId": "stanton4a",
-      "name": "Hasbin Hall",
-      "x": 181913.5,
-      "y": -149785.4,
-      "z": -46792.1
+      "name": "Rayari Anvik Research Outpost",
+      "x": -184632.3,
+      "y": -127794.3,
+      "z": 84723.9
     },
     {
       "bodyId": "stanton4a",
@@ -1458,17 +1458,31 @@
     },
     {
       "bodyId": "stanton4a",
-      "name": "Shubin Mining Facility SMCa-8",
-      "x": 160165.8,
-      "y": 168986.6,
-      "z": -58400.3
-    },
-    {
-      "bodyId": "stanton4a",
       "name": "Hard Knocks",
       "x": -218837.3,
       "y": -52591.1,
       "z": 84530.5
+    },
+    {
+      "bodyId": "stanton4a",
+      "name": "Regiment Downs",
+      "x": -60059.1,
+      "y": 226417.6,
+      "z": -52740.3
+    },
+    {
+      "bodyId": "stanton4a",
+      "name": "Hasbin Hall",
+      "x": 181913.5,
+      "y": -149785.4,
+      "z": -46792.1
+    },
+    {
+      "bodyId": "stanton4a",
+      "name": "Blighter's Run",
+      "x": 206787.8,
+      "y": -51687,
+      "z": 110564.4
     },
     {
       "bodyId": "stanton4b",
@@ -1500,27 +1514,6 @@
     },
     {
       "bodyId": "stanton4c",
-      "name": "Adair's Retreat",
-      "x": -165447.3,
-      "y": 134814.3,
-      "z": -4200
-    },
-    {
-      "bodyId": "stanton4c",
-      "name": "Shanks",
-      "x": 212586,
-      "y": -4557.8,
-      "z": 18228.6
-    },
-    {
-      "bodyId": "stanton4c",
-      "name": "Devlin Scrap & Salvage",
-      "x": 14886.5,
-      "y": 211191.6,
-      "z": 25984.6
-    },
-    {
-      "bodyId": "stanton4c",
       "name": "The Icebreaker",
       "x": -42104,
       "y": 198137.9,
@@ -1534,11 +1527,39 @@
       "z": 115270.9
     },
     {
+      "bodyId": "stanton4c",
+      "name": "Devlin Scrap & Salvage",
+      "x": 14886.5,
+      "y": 211191.6,
+      "z": 25984.6
+    },
+    {
+      "bodyId": "stanton4c",
+      "name": "Adair's Retreat",
+      "x": -165447.3,
+      "y": 134814.3,
+      "z": -4200
+    },
+    {
+      "bodyId": "stanton4c",
+      "name": "Shanks",
+      "x": 212586,
+      "y": -4557.8,
+      "z": 18228.6
+    },
+    {
       "bodyId": "pyro1",
-      "name": "Stag's Rut",
-      "x": -383465.8,
-      "y": 106779.8,
-      "z": -103639.2
+      "name": "Lazarus Transport Hub Tithonus-II",
+      "x": 229527.5,
+      "y": -265424.3,
+      "z": -216913.5
+    },
+    {
+      "bodyId": "pyro1",
+      "name": "Lazarus Transport Hub Phoenix-II",
+      "x": -139636.3,
+      "y": 368426.4,
+      "z": 120664.2
     },
     {
       "bodyId": "pyro1",
@@ -1549,10 +1570,17 @@
     },
     {
       "bodyId": "pyro1",
-      "name": "Lazarus Transport Hub Tithonus-III",
-      "x": 199110.3,
-      "y": -330692.6,
-      "z": -143833.7
+      "name": "Stag's Rut",
+      "x": -383465.8,
+      "y": 106779.8,
+      "z": -103639.2
+    },
+    {
+      "bodyId": "pyro1",
+      "name": "Lazarus Transport Hub Phoenix-I",
+      "x": -141000.9,
+      "y": 311698.7,
+      "z": 229268.7
     },
     {
       "bodyId": "pyro1",
@@ -1570,31 +1598,17 @@
     },
     {
       "bodyId": "pyro1",
+      "name": "Lazarus Transport Hub Tithonus-III",
+      "x": 199110.3,
+      "y": -330692.6,
+      "z": -143833.7
+    },
+    {
+      "bodyId": "pyro1",
       "name": "Lazarus Transport Hub Tithonus-I",
       "x": 98459.9,
       "y": -339139.7,
       "z": -211926.9
-    },
-    {
-      "bodyId": "pyro1",
-      "name": "Lazarus Transport Hub Phoenix-I",
-      "x": -141000.9,
-      "y": 311698.7,
-      "z": 229268.7
-    },
-    {
-      "bodyId": "pyro1",
-      "name": "Lazarus Transport Hub Phoenix-II",
-      "x": -139636.3,
-      "y": 368426.4,
-      "z": 120664.2
-    },
-    {
-      "bodyId": "pyro1",
-      "name": "Lazarus Transport Hub Tithonus-II",
-      "x": 229527.5,
-      "y": -265424.3,
-      "z": -216913.5
     }
   ],
   "facilities": [

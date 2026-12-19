@@ -6,7 +6,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { basename, join } from 'node:path'
 import { extractShipItemStats, weaponBurstDps } from './shipItemStats.mjs'
-import { applyShipPartRules } from './shipPartRules.mjs'
+import { applyShipPartRules, hullTokensForShip, makerCodesFor } from './shipPartRules.mjs'
 
 // Trailing `_gs` alone is the player ship for some hulls (Andromeda, Aquila, Hammerhead).
 // Still skip `_gs_…` AI/PU/template variants via the `gs_` token below.
@@ -1092,6 +1092,190 @@ function countermeasureCounts(json) {
   return { noise: 0, decoy: 0 }
 }
 
+const GENERIC_SHOP_TAGS = new Set(['flightready', 'weaponmountusable'])
+
+function shopTagList(value) {
+  return String(value || '')
+    .split(/\s+/)
+    .map((tag) => tag.replace(/^\$/, '').toLowerCase())
+    .filter((tag) => tag && !GENERIC_SHOP_TAGS.has(tag))
+}
+
+function stockClassKey(entityClass) {
+  return String(entityClass || '')
+    .toLowerCase()
+    .replace(/_scitem$/, '')
+}
+
+function shopItemFitsPort(item, port) {
+  if (port.locked) return false
+  const min = Number(port.minSize || port.size) || 0
+  const max = Number(port.maxSize || port.size) || 0
+  if (min && (item.size < min || item.size > max)) return false
+  const kind = port.kind
+  const accepts = port.accepts || []
+  if (kind === 'missile' || kind === 'torpedo' || kind === 'bomb') {
+    if (item.kind !== 'missile') return false
+  } else if (accepts.length === 0 && item.kind !== kind && !(kind === 'turret' && item.kind === 'weaponMount')) {
+    return false
+  }
+  const itemNeeds = shopTagList(item.requiredTags)
+  const portGives = shopTagList(`${port.portTags || ''} ${port.requiredTags || ''}`)
+  if (itemNeeds.length > 0 && !itemNeeds.every((tag) => portGives.includes(tag))) return false
+  const portNeeds = shopTagList(port.requiredTags)
+  const itemGives = shopTagList(item.tags)
+  if (portNeeds.length > 0 && !portNeeds.some((tag) => itemGives.includes(tag))) return false
+  if (accepts.length > 0) {
+    const type = String(item.attachType || '').toLowerCase()
+    const subtype = String(item.attachSubType || '').toLowerCase()
+    if (!type) return false
+    const ok = accepts.some((rule) => {
+      if (String(rule.type || '').toLowerCase() !== type) return false
+      const subtypes = (rule.subtypes || []).filter((entry) => {
+        const text = String(entry || '').trim()
+        return text && text.toLowerCase() !== 'undefined' && !text.startsWith('$')
+      })
+      if (subtypes.length === 0 || !subtype || subtype === 'undefined') return true
+      return subtypes.some((entry) => String(entry).toLowerCase() === subtype)
+    })
+    if (!ok) return false
+  }
+  return true
+}
+
+function flightBladeFamily(item) {
+  const tag = `${item.tags || ''} ${item.requiredTags || ''}`
+    .split(/\s+/)
+    .map((entry) => entry.replace(/^\$/, ''))
+    .find(Boolean)
+  if (tag) return tag.toLowerCase()
+  return String(item.entityClass || '')
+    .toLowerCase()
+    .replace(/(?:_flight)?_blade_(?:hnd|spd)$/, '')
+    .replace(/_mm(?:_[a-z0-9]+)+$/, '')
+}
+
+function mountAsPort(mount, parent) {
+  let max = Number(mount.maxSize || mount.minSize || mount.size) || 0
+  let min = Number(mount.minSize || max) || 0
+  const cap = Number(parent?.size) || 0
+  if (cap > 0 && (parent.kind === 'weaponMount' || parent.kind === 'turret') && max > cap) {
+    max = cap
+    if (min > max) min = max
+  }
+  return {
+    kind: mount.kind,
+    size: max || min,
+    minSize: min,
+    maxSize: max,
+    defaultEntityClass: mount.defaultEntityClass || null,
+    locked: Boolean(mount.locked),
+    requiredTags: mount.requiredTags,
+    portTags: mount.portTags,
+    accepts: mount.accepts,
+  }
+}
+
+function groundVehiclePart(item) {
+  return /groundvehicle/i.test(`${item.attachType || ''} ${item.attachSubType || ''}`)
+}
+
+function itemFitsPorts(item, ports) {
+  const hull = item.exclusiveHull || null
+  return ports.some(({ port, tokens }) => {
+    if (hull && !tokens.has(hull)) return false
+    return shopItemFitsPort(item, port)
+  })
+}
+
+/** Drop catalog rows that no flyable ship can list, including locked-port leftovers. */
+function pruneUnlistedShopItems(ships, catalog, catalogByKey) {
+  const stocked = new Set()
+  const makers = makerCodesFor(ships)
+  const ports = []
+  const rememberStock = (entityClass) => {
+    if (!entityClass) return
+    stocked.add(String(entityClass).toLowerCase())
+    stocked.add(stockClassKey(entityClass))
+  }
+  for (const ship of ships) {
+    const tokens = new Set(hullTokensForShip(ship.id, makers))
+    for (const port of ship.ports || []) {
+      ports.push({ port, tokens })
+      rememberStock(port.defaultEntityClass)
+    }
+  }
+  const expanded = new Set()
+  let grew = true
+  while (grew) {
+    grew = false
+    for (const item of catalog) {
+      const key = String(item.entityClass || '').toLowerCase()
+      if (expanded.has(key) || !(item.mounts || []).length) continue
+      const stockedItem = stocked.has(key) || stocked.has(stockClassKey(key))
+      if (groundVehiclePart(item) && !stockedItem) continue
+      if (!stockedItem && !itemFitsPorts(item, ports)) continue
+      expanded.add(key)
+      const tokens = new Set()
+      for (const { port, tokens: portTokens } of ports) {
+        const stockClass = String(port.defaultEntityClass || '').toLowerCase()
+        if (stockClass === key || stockClassKey(stockClass) === stockClassKey(key) || shopItemFitsPort(item, port)) {
+          for (const token of portTokens) tokens.add(token)
+        }
+      }
+      for (const mount of item.mounts) {
+        ports.push({ port: mountAsPort(mount, item), tokens })
+        rememberStock(mount.defaultEntityClass)
+        grew = true
+      }
+    }
+  }
+  const stockFlightFamilies = new Set()
+  for (const item of catalog) {
+    const key = String(item.entityClass || '').toLowerCase()
+    if (item.kind === 'flight' && (stocked.has(key) || stocked.has(stockClassKey(key)))) {
+      stockFlightFamilies.add(flightBladeFamily(item))
+    }
+  }
+  for (const { port } of ports) {
+    if (port.kind !== 'flight') continue
+    stockFlightFamilies.add(flightBladeFamily({ entityClass: '', tags: `${port.requiredTags || ''} ${port.portTags || ''}`, requiredTags: '' }))
+  }
+  for (let index = catalog.length - 1; index >= 0; index -= 1) {
+    const item = catalog[index]
+    const key = String(item.entityClass || '').toLowerCase()
+    if (stocked.has(key) || stocked.has(stockClassKey(key))) continue
+    if (item.kind === 'flight') {
+      if (stockFlightFamilies.has(flightBladeFamily(item))) continue
+      catalog.splice(index, 1)
+      catalogByKey.delete(key)
+      continue
+    }
+    if (item.kind === 'armor') {
+      catalog.splice(index, 1)
+      catalogByKey.delete(key)
+      continue
+    }
+    if (item.kind === 'weapon' && String(item.attachSubType || '').toLowerCase() === 'rocket') {
+      const rocketPort = ports.some(({ port }) => !port.locked && (port.accepts || []).some((rule) => (rule.subtypes || []).some((sub) => String(sub).toLowerCase() === 'rocket')) && String(port.defaultEntityClass || '').toLowerCase() === key)
+      if (!rocketPort) {
+        catalog.splice(index, 1)
+        catalogByKey.delete(key)
+        continue
+      }
+    }
+    const skipName = /placeholder|display|template|derelict|_pu_ai_|mine_test/i.test(key)
+    if (groundVehiclePart(item)) {
+      catalog.splice(index, 1)
+      catalogByKey.delete(key)
+      continue
+    }
+    if (!skipName && itemFitsPorts(item, ports)) continue
+    catalog.splice(index, 1)
+    catalogByKey.delete(key)
+  }
+}
+
 export function parseShipShop({ extractedRoot, localization }) {
   const records = join(extractedRoot, 'libs/foundry/records')
   const byKey = new Map()
@@ -1452,6 +1636,8 @@ export function parseShipShop({ extractedRoot, localization }) {
   }
 
   finishRackKinds(catalog, catalogByKey)
+  applyShipPartRules(ships, catalog)
+  pruneUnlistedShopItems(ships, catalog, catalogByKey)
   ships.sort((a, b) => a.displayName.localeCompare(b.displayName))
   catalog.sort((a, b) => a.displayName.localeCompare(b.displayName))
   applyShipPartRules(ships, catalog)

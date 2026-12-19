@@ -4314,8 +4314,8 @@ const lootLookup = await import(pathToFileURL(path.join(outDir, 'lootBlueprintLo
       starMap.starMapJumpDestination(magnus) === 'nyx' &&
       starMap.starMapMarkerLabel(byName(stanton, 'Stanton-Pyro Jump Point')) === 'Pyro Jump Point' &&
       starMap.starMapMarkerLabel(byName(smSystems.pyro, 'Pyro-Stanton Jump Point')) === 'Stanton Jump Point' &&
-      starMap.starMapMarkerLabel(byName(smSystems.nyx, 'Nyx - Castra Jump Point')) === 'Stanton Jump Point' &&
-      starMap.starMapJumpDestination(byName(smSystems.nyx, 'Nyx - Castra Jump Point')) === 'stanton',
+      starMap.starMapMarkerLabel(byName(smSystems.nyx, 'Nyx - Stanton Jump Point')) === 'Stanton Jump Point' &&
+      starMap.starMapJumpDestination(byName(smSystems.nyx, 'Nyx - Stanton Jump Point')) === 'stanton',
     'star map: jump labels name the destination, and Magnus reads as Nyx',
   )
   const pyroStantonJump = byName(smSystems.pyro, 'Pyro-Stanton Jump Point')
@@ -4339,7 +4339,7 @@ const lootLookup = await import(pathToFileURL(path.join(outDir, 'lootBlueprintLo
   )
   const service = nyx.markers.filter((m) => m.kind === 'pa_station').map((m) => m.name).sort()
   check(
-    service.join() === "People's Service Station Alpha,People's Service Station Delta,People's Service Station Lambda,People's Service Station Theta",
+    service.join() === "People's Service Station Alpha,People's Service Station Lambda,People's Service Station Theta",
     'star map: Nyx shows the People\'s Service Stations',
   )
   const namedBreaker = nyxQv.find((m) => m.name.startsWith('QV Breaker Station BRK-'))

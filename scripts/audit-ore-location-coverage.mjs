@@ -14,7 +14,7 @@ import { readFileSync } from 'fs'
 import { join, dirname } from 'path'
 import { fileURLToPath } from 'url'
 import { collectHppMineableSiteLinks } from './lib/mergeHppMineableLocations.mjs'
-import { buildLocationAliases } from './lib/miningLocationAliases.mjs'
+import { buildLocationAliases, memberChipsForSpawn } from './lib/miningLocationAliases.mjs'
 import { normalizeMineableLabel } from './lib/miningOreNames.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
@@ -88,7 +88,13 @@ const spawnByOre = new Map()
 for (const [ore, profile] of Object.entries(spawns.ores ?? {})) {
   const sites = new Set()
   for (const loc of Object.values(profile.locations ?? {})) {
-    if (loc.guideName) sites.add(loc.guideName)
+    const alias = locationAliases?.[loc.spawnKey]
+    const chips = memberChipsForSpawn(loc.spawnKey, alias)
+    if (chips.length) {
+      for (const chip of chips) sites.add(chip)
+    } else if (loc.guideName) {
+      sites.add(loc.guideName)
+    }
   }
   if (sites.size) spawnByOre.set(ore, sites)
 }
