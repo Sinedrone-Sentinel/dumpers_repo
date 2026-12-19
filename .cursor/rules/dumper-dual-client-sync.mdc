@@ -14,7 +14,7 @@ and as the behavioral source of truth when changing parse/webhook rules).
 
 | Client | Status | FS discovery |
 |---|---|---|
-| Microsoft Store | Not listed on Dumper Apps. Package source is not in this repo | User picks the LIVE folder |
+| Microsoft Store | **Discontinued.** No builds, no version bumps | — |
 | Native Go Windows exe | **Recommended member Windows install** (unsigned) | Drive auto-scan / path prompt OK |
 | Standalone Python | Scripts / non-Windows; keep in sync with Go for protocol | Drive auto-scan / path prompt OK |
 | Store WinUI (`apps/bp-dumper-store/`) | **Parked** — not the live Store package | Do not invest in that tree |
@@ -24,9 +24,8 @@ Shared wire notes (for webhook / Edge): `scripts/bp-dumper-shared/PROTOCOL.md`.
 ## When changing BP Dumper
 
 - Member-facing Windows behavior must work in **`scripts/bp-dumper-go/`**.
-- Prefer updating **Go, Python, and the private GUI** when changing log regexes, webhook event
-  shapes, wizard keys, update prompts, or path discovery. Version all three together
-  (`bp-dumper-version-sync.mdc`).
+- Changes go in **Go**. Update Python only when the user asks. There is no Store app or
+  private GUI to update (`bp-dumper-version-sync.mdc`).
 - Do **not** put those changes in the parked `apps/bp-dumper-store/` WinUI tree.
 - Keep `feat(dumper)` / `fix(dumper)` Conventional Commits for semantic-release.
 - Release path triggers on dumper paths (see `release-dumper.yml`); include

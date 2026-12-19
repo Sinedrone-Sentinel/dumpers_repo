@@ -22,7 +22,7 @@ the exe.
   - `scripts/bp-dumper/CHANGELOG.md`
 - Do **not** create git tags or trigger the build workflow manually.
 
-The private GUI / MSIX is **not** in that list. A real dumper code change still has to move the GUI to the same next version and ship an MSIX. See `bp-dumper-version-sync.mdc`.
+The Store app is discontinued. A dumper release is the Go exe only. See `bp-dumper-version-sync.mdc`.
 
 ## How to ship a dumper change
 
