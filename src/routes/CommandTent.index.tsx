@@ -81,84 +81,86 @@ export default function CommandTentRoute() {
   )
 
   return (
-    <main className="relative z-10 flex min-h-[calc(100dvh-var(--site-header-height,3.5rem)-var(--site-ticker-height,0px))] w-full min-w-0 flex-col">
+    <main className="relative z-10 flex h-[calc(100dvh-var(--site-header-height,3.5rem)-var(--site-ticker-height,0px))] w-full min-w-0 flex-col overflow-hidden">
       {!verified ? (
         <div className="site-shell py-6">
           <div className="site-empty">Command Tent needs a verified RSI handle. Verify yours in Settings.</div>
         </div>
       ) : (
         <>
-          {(banner !== 'none' || pageError || (!team && invitesToMe.length > 0)) && (
-            <div className="space-y-2 px-4 pt-4">
-              {banner !== 'none' && (
-                <div className={banner === 'external_actions' ? 'site-banner-error' : 'site-banner-warn'} role="alert">
-                  <p>{EXPOSURE_TEXT.external}</p>
-                  {banner === 'external_actions' && <p className="mt-1">{EXPOSURE_TEXT.actions}</p>}
-                </div>
-              )}
-              {pageError && <div className="site-banner-error">{pageError}</div>}
-              {!team &&
-                invitesToMe.map((invite) => (
-                  <div key={invite.id} className="site-banner-info flex flex-wrap items-center gap-2">
-                    <span className="flex-1">{invite.fromHandle} invited you to their Command Tent.</span>
-                    <button
-                      type="button"
-                      className="site-btn-success px-2.5 py-1 text-xs"
-                      disabled={busy}
-                      onClick={() => void run(() => teamActions.respondInvite(invite.id, true))}
-                    >
-                      Accept
-                    </button>
-                    <button
-                      type="button"
-                      className="site-btn-danger px-2.5 py-1 text-xs"
-                      disabled={busy}
-                      onClick={() => void run(() => teamActions.respondInvite(invite.id, false))}
-                    >
-                      Decline
-                    </button>
+          <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain">
+            {(banner !== 'none' || pageError || (!team && invitesToMe.length > 0)) && (
+              <div className="space-y-2 px-4 pt-4">
+                {banner !== 'none' && (
+                  <div className={banner === 'external_actions' ? 'site-banner-error' : 'site-banner-warn'} role="alert">
+                    <p>{EXPOSURE_TEXT.external}</p>
+                    {banner === 'external_actions' && <p className="mt-1">{EXPOSURE_TEXT.actions}</p>}
                   </div>
-                ))}
-            </div>
-          )}
+                )}
+                {pageError && <div className="site-banner-error">{pageError}</div>}
+                {!team &&
+                  invitesToMe.map((invite) => (
+                    <div key={invite.id} className="site-banner-info flex flex-wrap items-center gap-2">
+                      <span className="flex-1">{invite.fromHandle} invited you to their Command Tent.</span>
+                      <button
+                        type="button"
+                        className="site-btn-success px-2.5 py-1 text-xs"
+                        disabled={busy}
+                        onClick={() => void run(() => teamActions.respondInvite(invite.id, true))}
+                      >
+                        Accept
+                      </button>
+                      <button
+                        type="button"
+                        className="site-btn-danger px-2.5 py-1 text-xs"
+                        disabled={busy}
+                        onClick={() => void run(() => teamActions.respondInvite(invite.id, false))}
+                      >
+                        Decline
+                      </button>
+                    </div>
+                  ))}
+              </div>
+            )}
 
-          {team && user?.id ? (
-            <TeamView
-              team={team}
-              maxMembers={maxMembers}
-              viewerId={user.id}
-              panelFor={panelFor}
-              friends={friends.map((f) => ({ userId: f.userId, handle: f.handle }))}
-              selfFooter={shareButton}
-              onChanged={() => {
-                notifyNotificationsChanged()
-                void refresh()
-              }}
-            />
-          ) : (
-            <div className="grid flex-1 grid-cols-[repeat(auto-fill,minmax(17rem,1fr))] content-start gap-3 p-4">
-              <CommandTentPanel
-                handle={me?.handle ?? handle}
-                frame={me ? me.frame : frame}
-                signal={me ? me.signal : signal}
-                footer={selfFooter}
-                offlineHint={
-                  loading ? null : (
-                    <>
-                      Turn on Game Telemetry in Star Citizen under Options, Comms, FOIP, VR &amp; Head Tracking, then play
-                      with {DUMPER_APPS_DISPLAY_NAME} running and your panel lights up.{' '}
-                      <Link to="/dumper-apps" search={{ app: 'bp-dumper' }} className="text-orange-300 underline">
-                        Get {DUMPER_APPS_DISPLAY_NAME}
-                      </Link>
-                    </>
-                  )
-                }
+            {team && user?.id ? (
+              <TeamView
+                team={team}
+                maxMembers={maxMembers}
+                viewerId={user.id}
+                panelFor={panelFor}
+                friends={friends.map((f) => ({ userId: f.userId, handle: f.handle }))}
+                selfFooter={shareButton}
+                onChanged={() => {
+                  notifyNotificationsChanged()
+                  void refresh()
+                }}
               />
-              {friends.map((m) => (
-                <CommandTentPanel key={m.userId} handle={m.handle} frame={m.frame} signal={m.signal} />
-              ))}
-            </div>
-          )}
+            ) : (
+              <div className="grid flex-1 grid-cols-[repeat(auto-fill,minmax(17rem,1fr))] content-start gap-3 p-4">
+                <CommandTentPanel
+                  handle={me?.handle ?? handle}
+                  frame={me ? me.frame : frame}
+                  signal={me ? me.signal : signal}
+                  footer={selfFooter}
+                  offlineHint={
+                    loading ? null : (
+                      <>
+                        Turn on Game Telemetry in Star Citizen under Options, Comms, FOIP, VR &amp; Head Tracking, then play
+                        with {DUMPER_APPS_DISPLAY_NAME} running and your panel lights up.{' '}
+                        <Link to="/dumper-apps" search={{ app: 'bp-dumper' }} className="text-orange-300 underline">
+                          Get {DUMPER_APPS_DISPLAY_NAME}
+                        </Link>
+                      </>
+                    )
+                  }
+                />
+                {friends.map((m) => (
+                  <CommandTentPanel key={m.userId} handle={m.handle} frame={m.frame} signal={m.signal} />
+                ))}
+              </div>
+            )}
+          </div>
 
           <CommandTentStatsBar frame={frame} signal={signal} />
         </>

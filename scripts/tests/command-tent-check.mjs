@@ -173,3 +173,36 @@ assert.equal(tm.canEditPlatoon(team, 'sl1', team.platoons[0]), false)
 assert.equal(tm.relinquishCandidates(team, 'cmd').length, 5)
 assert.ok(!tm.relinquishCandidates(team, 'pl1').some((m) => m.userId === 'cmd'))
 assert.equal(tm.relinquishCandidates(team, 'm1').length, 0, 'no post to hand over')
+assert.equal(tm.holdsLowerPost(team, 'pl1'), true, 'a platoon leader can step down')
+assert.equal(tm.holdsLowerPost(team, 'sl1'), true)
+assert.equal(tm.holdsLowerPost(team, 'cmd'), false, 'the Commander hands over or disbands')
+assert.equal(tm.holdsLowerPost(team, 'm1'), false)
+const twoPerson = tm.parseTeamState({
+  team: {
+    id: 't2',
+    commander_id: 'cmd',
+    platoons: [{ id: 'p1', name: 'Alpha', leader_id: 'pl1' }],
+    squads: [],
+    members: [{ user_id: 'cmd' }, { user_id: 'pl1', platoon_id: 'p1' }],
+    invites: [],
+  },
+}).team
+assert.equal(tm.relinquishCandidates(twoPerson, 'pl1').length, 0, 'no one to hand to')
+assert.equal(tm.holdsLowerPost(twoPerson, 'pl1'), true, 'but they can still step down')
+
+// Commander and platoon leaders can lead a squad on top of their post
+const alphaOne = team.squads[0]
+assert.equal(tm.canLeadSquad(team, 'cmd', alphaOne), true)
+assert.equal(tm.canLeadSquad(team, 'pl1', alphaOne), true, 'squad in their own platoon')
+assert.equal(tm.canLeadSquad(team, 'b1', alphaOne), false)
+assert.equal(tm.canLeadSquad(team, 'sl1', alphaOne), false, 'already leads it')
+const bravoTeam = { ...team, platoons: team.platoons.map((p) => (p.id === 'p2' ? { ...p, leaderId: 'b1' } : p)) }
+assert.equal(tm.canLeadSquad(bravoTeam, 'b1', alphaOne), false, 'not their platoon')
+
+const dual = { ...team, squads: [{ ...alphaOne, leaderId: 'cmd' }] }
+assert.equal(tm.postLabel(tm.postOf(dual, 'cmd')), 'Commander / Squad Leader, Alpha One')
+assert.equal(tm.postLabel(tm.postOf(dual, 'sl1')), 'Alpha One', 'replaced leader stays as a member')
+assert.equal(tm.canStepDownFromSquad(dual, 'cmd', dual.squads[0]), true)
+const plDual = { ...team, squads: [{ ...alphaOne, leaderId: 'pl1' }] }
+assert.equal(tm.postLabel(tm.postOf(plDual, 'pl1')), 'Platoon Leader, Alpha / Squad Leader, Alpha One')
+assert.equal(tm.canStepDownFromSquad(team, 'sl1', alphaOne), false, 'a plain squad leader relinquishes instead')
