@@ -92,7 +92,7 @@ Redeploy after a refresh: `npx supabase functions deploy mining-loadout-advisor`
 
 ### Ship shop buy locations
 
-`fetch-ship-shop-shops.mjs` is a separate bake. Do not add ships or ship parts to the mining-gear script. It joins UEX vehicles and the ship-part categories to the parsed ship catalog on the game record id, and writes `src/data/ship-shop-shops.json`. A ship or part with no purchase price is left out, which is what disables Add to Cart.
+`fetch-ship-shop-shops.mjs` is a separate bake. Do not add ships or ship parts to the mining-gear script. It joins UEX vehicles and the ship-part categories to the parsed ship and ground-vehicle catalog on the game record id, and writes `src/data/ship-shop-shops.json`. A ship, ground vehicle, or part with no purchase price is left out, which is what disables Add to Cart.
 
 Run it **every patch, after** `npm run parse-game-data`. The join reads the catalogs that parse just wrote, plus `extracted-data/` record ids. Shot-sequence waits and those record ids are written by the parse itself (`game-ships.json`, `game-ship-item-stats.json`). There is no second script for them on patch day.
 

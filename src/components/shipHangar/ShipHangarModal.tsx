@@ -92,7 +92,7 @@ export default function ShipHangarModal({
               <input
                 className="site-input mt-1 w-full px-3 py-2"
                 value={query}
-                placeholder="Search ships"
+                placeholder="Search ships and ground vehicles"
                 onChange={(event) => setQuery(event.target.value)}
               />
             </label>

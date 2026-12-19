@@ -104,7 +104,7 @@ export default function SmartHaulerPanel({ rsiVerified }: { rsiVerified: boolean
     const needle = shipQuery.trim().toLowerCase().replace(/\bmark\b/g, 'mk').replace(/\bmk\s*v\b/g, 'mk5').replace(/\s+/g, '')
     if (!needle) return []
     return SHIPS.filter((entry) => {
-      if ((entry.cargoScu || 0) <= 0) return false
+      if (entry.isGroundVehicle || (entry.cargoScu || 0) <= 0) return false
       const hay = `${entry.displayName} ${entry.manufacturer} ${entry.id}`.toLowerCase().replace(/\bmark\b/g, 'mk').replace(/\bmk\s*v\b/g, 'mk5').replace(/\s+/g, '')
       return hay.includes(needle)
     }).slice(0, 40)

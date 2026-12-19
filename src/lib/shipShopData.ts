@@ -90,6 +90,7 @@ export interface GameShip {
   /** Largest standard crate, 1 through 32 SCU, that fits in any one freight grid. */
   maxCrateScu?: number
   ports: ShipPort[]
+  isGroundVehicle?: boolean
 }
 
 export interface ShopCartLine {
@@ -442,6 +443,7 @@ function hullTokenMatchesItemMaker(item: ShipItemStats, token: string): boolean 
 }
 
 function itemBespokeHullToken(item: ShipItemStats): string | null {
+  if (item.kind === 'missile') return null
   const token = bespokeHullToken(item.entityClass)
   if (!token) return null
   if (!hullTokenMatchesItemMaker(item, token)) return null
@@ -450,6 +452,7 @@ function itemBespokeHullToken(item: ShipItemStats): string | null {
 
 function namedHullLock(item: ShipItemStats): string | null {
   if (tagList(item.requiredTags).length > 0) return null
+  if (item.kind === 'missile') return null
   if (hasRawTag(item.tags, 'weaponMountUsable')) return null
   const fromClass = nameHullToken(item.entityClass)
   if (fromClass && hullTokenMatchesItemMaker(item, fromClass)) return fromClass

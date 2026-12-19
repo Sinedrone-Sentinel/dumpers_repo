@@ -1,6 +1,6 @@
 /**
- * Flyable ship catalog for Fuzy's Ship Shop.
- * Player ships only: AI, unmanned, and template variants are skipped.
+ * Vehicle catalog for Fuzy's Ship Shop.
+ * Player ships and ground vehicles only: AI, unmanned, and template variants are skipped.
  */
 
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
@@ -10,7 +10,7 @@ import { applyShipPartRules, hullTokensForShip, makerCodesFor } from './shipPart
 
 // Trailing `_gs` alone is the player ship for some hulls (Andromeda, Aquila, Hammerhead).
 // Still skip `_gs_…` AI/PU/template variants via the `gs_` token below.
-const SKIP_SHIP = /(?:^|_)(?:pu(?:_|$)|ai(?:_|$)|unmanned|template|display|showdown|gamemaster|fleetweek|tutorial|hijacked|teach|boarded|nointerior|swarm|defendship|collector|lowpoly|invictus|restoration|ninetails|temp(?:_|$)|test(?:_|$)|gs_|ea(?:_|$)|exec(?:_|$)|plat(?:_|$)|bis\d|eaobjective|derelict)/i
+const SKIP_SHIP = /(?:^|_)(?:pu(?:_|$)|ai(?:_|$)|unmanned|template|display|showdown|gamemaster|fleetweek|tutorial|hijacked|teach|boarded|nointerior|swarm|defendship|collector|lowpoly|invictus|restoration|ninetails|temp(?:_|$)|test(?:_|$)|gs_|ea(?:_|$)|exec(?:_|$)|plat(?:_|$)|bis\d|eaobjective|derelict|indestructible|prison|nocrimesagainst|raceannouncer|survey)/i
 
 const INDEX_DIRS = [
   'entities/scitem/ships/weapons',
@@ -29,7 +29,9 @@ const INDEX_DIRS = [
   'entities/scitem/ships/lifesupport',
   'entities/scitem/ships/quantumenforcementdevice',
   'entities/scitem/ships/module',
+  'entities/scitem/vehicles/module',
   'entities/scitem/ships/cargogrid',
+  'entities/scitem/vehicles/cargogrid',
   'entities/scitem/doors',
   'entities/scitem/ships/utility/salvage/salvagehead',
   'entities/scitem/ships/utility/mining/miningpods',
@@ -105,7 +107,7 @@ function resolveName(key, localization) {
   const lookup = key.slice(1)
   const value = localization[lookup] || localization[lookup.toLowerCase()]
   if (!value || value.startsWith('@')) return null
-  return value
+  return value.replace(/\\n/g, ' ').replace(/\s+/g, ' ').trim() || null
 }
 
 function isPlayerShipFile(fileName) {
@@ -221,7 +223,7 @@ function kindForItem(filePath, entityKey) {
   if (id.includes('/salvagehead/')) return 'weapon'
   if (id.includes('/miningpods/') || /cargo_(?:ship|groundvehicle)mining_pod/.test(entityKey.toLowerCase())) return 'miningBag'
   if (id.includes('/weapons/emp/') || /(?:^|_)emp_device/.test(entityKey.toLowerCase())) return 'emp'
-  if (id.includes('/ships/module/')) return 'module'
+  if (id.includes('/ships/module/') || id.includes('/vehicles/module/')) return 'module'
   if (id.includes('/weapons/') && !id.includes('/missiles/')) return 'weapon'
   if (id.includes('/bombcompartments/') || /(?:^|_)bmbrck_/.test(entityKey.toLowerCase())) return 'missileRack'
   if (/mrck_|missilerack/.test(id)) return 'missileRack'
@@ -1176,10 +1178,6 @@ function mountAsPort(mount, parent) {
   }
 }
 
-function groundVehiclePart(item) {
-  return /groundvehicle/i.test(`${item.attachType || ''} ${item.attachSubType || ''}`)
-}
-
 function itemFitsPorts(item, ports) {
   const hull = item.exclusiveHull || null
   return ports.some(({ port, tokens }) => {
@@ -1213,7 +1211,6 @@ function pruneUnlistedShopItems(ships, catalog, catalogByKey) {
       const key = String(item.entityClass || '').toLowerCase()
       if (expanded.has(key) || !(item.mounts || []).length) continue
       const stockedItem = stocked.has(key) || stocked.has(stockClassKey(key))
-      if (groundVehiclePart(item) && !stockedItem) continue
       if (!stockedItem && !itemFitsPorts(item, ports)) continue
       expanded.add(key)
       const tokens = new Set()
@@ -1265,11 +1262,6 @@ function pruneUnlistedShopItems(ships, catalog, catalogByKey) {
       }
     }
     const skipName = /placeholder|display|template|derelict|_pu_ai_|mine_test/i.test(key)
-    if (groundVehiclePart(item)) {
-      catalog.splice(index, 1)
-      catalogByKey.delete(key)
-      continue
-    }
     if (!skipName && itemFitsPorts(item, ports)) continue
     catalog.splice(index, 1)
     catalogByKey.delete(key)
@@ -1430,16 +1422,21 @@ export function parseShipShop({ extractedRoot, localization }) {
     if (recordName) catalogByKey.set(recordName, item)
   }
 
-  const shipDir = join(records, 'entities/spaceships')
+  const vehicleDirs = [
+    join(records, 'entities/spaceships'),
+    join(records, 'entities/groundvehicles'),
+  ]
   const ships = []
   const seenNames = new Map()
 
-  for (const filePath of walkFiles(shipDir)) {
+  for (const filePath of vehicleDirs.flatMap((dir) => walkFiles(dir))) {
     const fileName = basename(filePath)
     if (!isPlayerShipFile(fileName)) continue
     const json = readJson(filePath)
     const vehicle = firstComponent(json, 'VehicleComponentParams')
-    if (!vehicle || vehicle.movementClass !== 'Spaceship') continue
+    const movement = String(vehicle?.movementClass || '')
+    if (!vehicle || (movement !== 'Spaceship' && movement !== 'ArcadeWheeled')) continue
+    const isGroundVehicle = movement === 'ArcadeWheeled'
     const displayName = resolveName(vehicle.vehicleName, localization)
     if (!usableName(displayName)) continue
     const rawId = basename(filePath, '.json').toLowerCase()
@@ -1614,6 +1611,7 @@ export function parseShipShop({ extractedRoot, localization }) {
       maxCrateScu: cargo.maxCrateScu,
       ...flight,
       ports,
+      ...(isGroundVehicle ? { isGroundVehicle: true } : {}),
     }
     seenNames.set(displayName.toLowerCase(), id)
     const existing = ships.findIndex((row) => row.displayName.toLowerCase() === displayName.toLowerCase())

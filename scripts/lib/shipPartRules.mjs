@@ -84,6 +84,7 @@ function hullTokenMatchesItemMaker(item, token, ships) {
 /** Hull a part is locked to, or null when it can fit any ship that accepts its type. */
 export function exclusiveHullFor(item, tokens, ships = []) {
   if (requirementTags(item?.requiredTags).length > 0) return null
+  if (item?.kind === 'missile') return null
   const tags = String(item?.tags || '')
   if (tags.split(/\s+/).some((tag) => tag.replace(/^\$/, '').toLowerCase() === 'weaponmountusable')) return null
   const fromClass = tokenInName(item?.entityClass, tokens)

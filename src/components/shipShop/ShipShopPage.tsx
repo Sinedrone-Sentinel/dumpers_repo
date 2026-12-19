@@ -1195,11 +1195,11 @@ export default function ShipShopPage() {
           {hangarNote && <p className="site-hint text-sm">{hangarNote}</p>}
           <div className="relative z-30 flex w-full items-end gap-2 xl:w-1/2">
             <label className="block min-w-0 flex-1">
-              <span className="site-label">Ship</span>
+              <span className="site-label">Vehicle</span>
               <input
                 className="site-input w-full px-3 py-2 mt-1"
                 value={shipQuery}
-                placeholder={ship?.displayName || 'Search ships'}
+                placeholder={ship?.displayName || 'Search ships and ground vehicles'}
                 disabled={viewingFraken}
                 onChange={(event) => setShipQuery(event.target.value)}
               />

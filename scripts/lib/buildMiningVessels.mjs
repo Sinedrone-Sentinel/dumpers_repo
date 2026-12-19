@@ -173,6 +173,7 @@ export function buildMiningVesselCatalog(input) {
   }
 
   for (const ship of input.ships || []) {
+    if (ship.isGroundVehicle) continue
     const ports = miningPortsFromShip(ship)
     if (ports.length === 0) continue
     addHull({
@@ -183,8 +184,14 @@ export function buildMiningVesselCatalog(input) {
     })
   }
 
+  const shipsById = new Map((input.ships || []).map((ship) => [String(ship.id || '').toLowerCase(), ship]))
   for (const vehicle of groundVehicles(input.extractedRoot, input.localization || {})) {
-    addHull(vehicle)
+    const ship = shipsById.get(vehicle.id)
+    const portTags = new Set()
+    for (const port of ship?.ports || []) {
+      for (const tag of tokens(port.portTags)) portTags.add(tag.toLowerCase())
+    }
+    addHull({ ...vehicle, portTags: [...portTags] })
   }
 
   const drafts = []
@@ -203,6 +210,7 @@ export function buildMiningVesselCatalog(input) {
       }
     } else {
       for (const leaf of hull.leaves || []) entities.push(leaf.entity)
+      for (const tag of hull.portTags || []) portTags.add(String(tag).toLowerCase())
     }
 
     const laserSize = entities.reduce((size, entity) => {
