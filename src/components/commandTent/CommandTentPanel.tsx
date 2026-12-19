@@ -25,6 +25,8 @@ interface CommandTentPanelProps {
   differentShard?: boolean
   /** Shown under the status line while there is no signal. */
   offlineHint?: ReactNode
+  /** Their published tasks, above the buttons. */
+  orders?: ReactNode
   /** Buttons along the bottom right, such as Share settings and Take Command. */
   footer?: ReactNode
 }
@@ -73,6 +75,7 @@ export default function CommandTentPanel({
   post,
   differentShard,
   offlineHint,
+  orders,
   footer,
 }: CommandTentPanelProps) {
   const offline = signal === 'offline'
@@ -199,6 +202,8 @@ export default function CommandTentPanel({
             </span>
           </Row>
         )}
+
+        {orders}
 
         {footer && <div className="mt-auto flex flex-wrap justify-end gap-2 pt-2">{footer}</div>}
       </div>

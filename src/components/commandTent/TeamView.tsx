@@ -1,6 +1,12 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import SiteTooltip from '../SiteTooltip'
 import CommandTentPanel from './CommandTentPanel'
+import OrdersStrip from './OrdersStrip'
+import PlanningDrawer from './PlanningDrawer'
+import { useCommandTentPlan } from '../../hooks/useCommandTentPlan'
+import { notifyNotificationsChanged } from '../../hooks/useNotificationInbox'
+import { setAnalyticsSubTool } from '../../lib/analytics'
+import { canPlan, canTickTask, ordersFor, planActions } from '../../lib/commandTentPlan'
 import { ConfirmModal, InviteModal, ManageMemberModal, NameModal, RelinquishModal, type InviteFriend } from './TeamModals'
 import type { FriendGroupSection } from '../../lib/friends'
 import type { CommandTentFrame, SignalState } from '../../lib/commandTent'
@@ -98,7 +104,35 @@ export default function TeamView({ team, maxMembers, viewerId, panelFor, friendS
   const [busy, setBusy] = useState(false)
   const [actionError, setActionError] = useState<string | null>(null)
   const [open, setOpen] = useState<string[]>(readOpenFromUrl)
+  const [planning, setPlanning] = useState(false)
   const close = () => setModal(null)
+
+  // Which plan rows you may see follows your post, so reload when the team changes shape.
+  const planKey = JSON.stringify([
+    team.commanderId,
+    team.platoons.map((p) => [p.id, p.leaderId]),
+    team.squads.map((s) => [s.id, s.leaderId]),
+    team.members.map((m) => [m.userId, m.platoonId, m.squadId]),
+  ])
+  const { plan, templates, error: planError, refresh: refreshPlan } = useCommandTentPlan(team.id, planKey)
+  const mayPlan = canPlan(team, viewerId)
+
+  useEffect(() => {
+    setAnalyticsSubTool(planning ? 'planning' : 'team')
+  }, [planning])
+
+  useEffect(() => {
+    if (!mayPlan) setPlanning(false)
+  }, [mayPlan])
+
+  const tickTask = async (taskId: string, done: boolean) => {
+    setBusy(true)
+    setActionError(null)
+    const result = await planActions.setTaskDone(taskId, done)
+    setBusy(false)
+    if (result.error) setActionError(result.error)
+    void refreshPlan()
+  }
 
   const runAction = async (fn: () => Promise<{ error?: string }>) => {
     setBusy(true)
@@ -225,6 +259,14 @@ export default function TeamView({ team, maxMembers, viewerId, panelFor, friendS
         signal={data.signal}
         differentShard={data.differentShard}
         post={postLabel(postOf(team, member.userId))}
+        orders={
+          <OrdersStrip
+            orders={ordersFor(plan, member.userId)}
+            canTick={(task) => canTickTask(team, plan, viewerId, task)}
+            onTick={(task, done) => void tickTask(task.id, done)}
+            busy={busy}
+          />
+        }
         footer={
           isSelf || canManage || opens ? (
             <>
@@ -379,6 +421,20 @@ export default function TeamView({ team, maxMembers, viewerId, panelFor, friendS
   return (
     <div className="flex flex-1 flex-col gap-4 p-4">
       {actionError && <div className="site-banner-error">{actionError}</div>}
+      {planError && <div className="site-banner-error">{planError}</div>}
+      {planning && (
+        <PlanningDrawer
+          team={team}
+          plan={plan}
+          templates={templates}
+          viewerId={viewerId}
+          onChanged={() => {
+            notifyNotificationsChanged()
+            void refreshPlan()
+          }}
+          onClose={() => setPlanning(false)}
+        />
+      )}
       <div className="site-section">
         <div className="site-section-header flex flex-wrap items-center gap-2">
           <h2 className="text-base font-semibold text-white">{commander?.handle ?? 'Command Tent'}'s Command Tent</h2>
@@ -386,6 +442,13 @@ export default function TeamView({ team, maxMembers, viewerId, panelFor, friendS
             {team.members.length} / {maxMembers}
           </span>
           <div className="ml-auto flex flex-wrap gap-2">
+            {mayPlan && (
+              <SiteTooltip side="top" content="Write the mission plan: directives for platoons, sub-directives for squads, and tasks for people.">
+                <button type="button" className="site-btn-accent px-3 py-1.5 text-xs" onClick={() => setPlanning(true)}>
+                  Planning
+                </button>
+              </SiteTooltip>
+            )}
             {isCommander && (
               <>
                 <button type="button" className="site-btn-primary px-3 py-1.5 text-xs" onClick={() => setModal({ kind: 'invite' })}>

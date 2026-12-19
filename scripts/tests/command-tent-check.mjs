@@ -269,3 +269,78 @@ assert.equal(tm.canStepDownFromSquad(dual, 'cmd', dual.squads[0]), true)
 const plDual = { ...team, squads: [{ ...alphaOne, leaderId: 'pl1' }] }
 assert.equal(tm.postLabel(tm.postOf(plDual, 'pl1')), 'Platoon Leader, Alpha / Squad Leader, Alpha One')
 assert.equal(tm.canStepDownFromSquad(team, 'sl1', alphaOne), false, 'a plain squad leader relinquishes instead')
+// Planning (mirrors the checks in migration 240)
+await esbuild.build({
+  entryPoints: [path.join(root, 'src/lib/commandTentPlan.ts')],
+  bundle: true,
+  platform: 'node',
+  format: 'esm',
+  outdir: outDir,
+  outExtension: { '.js': '.mjs' },
+  plugins: [
+    {
+      name: 'stub-supabase',
+      setup(build) {
+        build.onResolve({ filter: /\/supabase$/ }, () => ({ path: 'supabase-stub', namespace: 'stub' }))
+        build.onLoad({ filter: /.*/, namespace: 'stub' }, () => ({ contents: 'export const supabase = {}', loader: 'js' }))
+      },
+    },
+  ],
+})
+const tp = await import(pathToFileURL(path.join(outDir, 'commandTentPlan.mjs')).href)
+
+const item = (row) => tp.parsePlanItem(row)
+const draftPlan = {
+  items: [
+    item({ id: 'mis', level: 'mission', title: 'Op' }),
+    item({ id: 'd1', parent_id: 'mis', level: 'directive', title: 'Hold the line', assigned_platoon_id: 'p1' }),
+    item({ id: 'sd1', parent_id: 'd1', level: 'sub_directive', title: 'Guns', assigned_squad_id: 's1' }),
+  ],
+  tasks: [],
+}
+const pub = (plan, ids) => ({ ...plan, items: plan.items.map((i) => (ids.includes(i.id) ? { ...i, publishedAt: 'x' } : i)) })
+const sd = (plan) => plan.items.find((i) => i.id === 'sd1')
+const d1 = (plan) => plan.items.find((i) => i.id === 'd1')
+
+assert.equal(tp.canEditItem(team, draftPlan, 'cmd', d1(draftPlan)), true, 'the Commander edits everything')
+assert.equal(tp.canAddSubDirective(team, 'pl1', d1(draftPlan)), false, 'a draft directive is not the platoon leader\'s yet')
+assert.equal(tp.canEditTasks(team, draftPlan, 'sl1', sd(draftPlan)), false)
+const dPublished = pub(draftPlan, ['d1'])
+assert.equal(tp.canAddSubDirective(team, 'pl1', d1(dPublished)), true)
+assert.equal(tp.canEditItem(team, dPublished, 'pl1', sd(dPublished)), true, 'platoon leader owns its sub-directives')
+assert.equal(tp.canEditItem(team, dPublished, 'pl1', d1(dPublished)), false, 'but not the directive')
+assert.equal(tp.canEditTasks(team, dPublished, 'sl1', sd(dPublished)), false, 'squad leader waits for the sub-directive')
+const allPublished = pub(draftPlan, ['d1', 'sd1'])
+assert.equal(tp.canEditTasks(team, allPublished, 'sl1', sd(allPublished)), true)
+assert.equal(tp.canEditTasks(team, allPublished, 'm1', sd(allPublished)), false, 'members do not plan')
+assert.equal(tp.canAddSubDirective(team, 'b1', d1(allPublished)), false, 'another platoon cannot')
+
+assert.deepEqual(tp.assigneeOptions(team, sd(allPublished)).map((m) => m.userId).sort(), ['m1', 'sl1'], 'the squad and its leader')
+assert.equal(tp.canMarkItemDone(team, allPublished, 'sl1', sd(allPublished)), true, 'nothing under it yet')
+assert.equal(tp.canMarkItemDone(team, allPublished, 'cmd', allPublished.items[0]), false, 'the mission completes on its own')
+
+const task = (row) => tp.parsePlanTask(row)
+const withTasks = {
+  ...allPublished,
+  tasks: [
+    task({ id: 't2', plan_item_id: 'sd1', kind: 'manual', text: 'Blow the tanks', assignee_id: 'm1', sort_order: 1, published_at: 'x' }),
+    task({ id: 't1', plan_item_id: 'sd1', kind: 'role', role_key: 'gunner', assignee_id: 'm1', sort_order: 0, published_at: 'x', in_role_now: true }),
+    task({ id: 't3', plan_item_id: 'sd1', kind: 'manual', text: 'Draft', assignee_id: 'm1', sort_order: 2 }),
+  ],
+}
+assert.equal(tp.canMarkItemDone(team, withTasks, 'sl1', sd(withTasks)), false, 'completes from its tasks')
+assert.deepEqual(tp.ordersFor(withTasks, 'm1').map((o) => o.task.id), ['t1', 't2'], 'published only, in plan order')
+assert.equal(tp.ordersFor(withTasks, 'm1')[0].subDirective, 'Guns')
+assert.equal(tp.taskLabel(withTasks.tasks[1]), 'Gunner (manned turret)')
+const manual = withTasks.tasks[0]
+assert.equal(tp.canTickTask(team, withTasks, 'm1', manual), true, 'the assignee ticks it off')
+assert.equal(tp.canTickTask(team, withTasks, 'b1', manual), false)
+const finished = { ...manual, completedAt: 'x' }
+assert.equal(tp.canTickTask(team, withTasks, 'm1', finished), false, 'only a leader undoes it')
+assert.equal(tp.canTickTask(team, withTasks, 'sl1', finished), true)
+assert.equal(tp.canTickTask(team, withTasks, 'm1', withTasks.tasks[1]), false, 'role tasks complete from telemetry')
+
+assert.equal(tp.canPlan(team, 'sl1'), true)
+assert.equal(tp.canPlan(team, 'm1'), false)
+
+console.log('Command Tent checks passed')
