@@ -33,12 +33,6 @@ enabled = true
 verify_jwt = true
 entrypoint = "./functions/discord-services-bot-invite/index.ts"
 
-# Citizen iD returns here without a Supabase JWT (state binds the member).
-[functions.citizenid-oauth-callback]
-enabled = true
-verify_jwt = false
-entrypoint = "./functions/citizenid-oauth-callback/index.ts"
-
 # Member JWT + their Gemini key. Catalog is bundled; no site LLM secret.
 [functions.mining-loadout-advisor]
 enabled = true

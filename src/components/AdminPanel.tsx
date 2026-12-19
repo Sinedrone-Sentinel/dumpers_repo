@@ -12,27 +12,12 @@ import {
 import { useAuth } from '../contexts/AuthContext'
 import AppModal from './layout/AppModal'
 import RsiVerifiedBadge from './RsiVerifiedBadge'
-import CitizenIdStatsModal from './admin/CitizenIdStatsModal'
 type TabType = 'pending' | 'members' | 'officers' | 'banned'
-type MemberFilter = 'citizenid' | 'verified' | 'unverified'
+type MemberFilter = 'verified' | 'unverified'
 
 const PAGE_SIZE = 10
 
-async function citizenIdLinkedIds(ids: string[], assumeAllOnError: boolean): Promise<Set<string>> {
-  if (ids.length === 0) return new Set()
-  const { data, error } = await supabase.rpc('admin_citizenid_linked_user_ids', {
-    p_user_ids: ids,
-  })
-  if (error) {
-    console.error('Error fetching Citizen iD flags:', error)
-    return assumeAllOnError ? new Set(ids) : new Set()
-  }
-  const rows = Array.isArray(data) ? data : []
-  return new Set(rows.map((id) => String(id)))
-}
-
 const MEMBER_BUCKET: Record<MemberFilter, string> = {
-  citizenid: 'citizenid',
   verified: 'rsi_verified',
   unverified: 'unverified',
 }
@@ -40,12 +25,10 @@ const MEMBER_BUCKET: Record<MemberFilter, string> = {
 export default function AdminPanel({ onClose }: { onClose: () => void }) {
   const { profile: currentUser, isOfficerOrAbove, isSuperAdmin } = useAuth()
   const [activeTab, setActiveTab] = useState<TabType>('members')
-  const [memberFilter, setMemberFilter] = useState<MemberFilter>('citizenid')
+  const [memberFilter, setMemberFilter] = useState<MemberFilter>('verified')
   const [users, setUsers] = useState<Profile[]>([])
   const [bannedUsers, setBannedUsers] = useState<BannedUser[]>([])
-  const [memberCounts, setMemberCounts] = useState({ citizenid: 0, verified: 0, unverified: 0 })
-  const [statsUser, setStatsUser] = useState<Profile | null>(null)
-  const [citizenIdUserIds, setCitizenIdUserIds] = useState<Set<string>>(new Set())
+  const [memberCounts, setMemberCounts] = useState({ verified: 0, unverified: 0 })
   const [page, setPage] = useState(0)
   const [totalCount, setTotalCount] = useState(0)
   const [loading, setLoading] = useState(true)
@@ -58,7 +41,6 @@ export default function AdminPanel({ onClose }: { onClose: () => void }) {
 
   const fetchData = useCallback(async () => {
     setLoading(true)
-    setCitizenIdUserIds(new Set())
     const from = page * PAGE_SIZE
     const to = from + PAGE_SIZE - 1
 
@@ -85,20 +67,15 @@ export default function AdminPanel({ onClose }: { onClose: () => void }) {
       const payload = (data ?? {}) as {
         users?: Profile[]
         total?: number
-        counts?: { citizenid?: number; rsi_verified?: number; unverified?: number }
+        counts?: { rsi_verified?: number; unverified?: number }
       }
       const nextUsers = error ? [] : payload.users ?? []
       setUsers(nextUsers)
       setTotalCount(error ? 0 : payload.total ?? 0)
       setMemberCounts({
-        citizenid: payload.counts?.citizenid ?? 0,
         verified: payload.counts?.rsi_verified ?? 0,
         unverified: payload.counts?.unverified ?? 0,
       })
-      setCitizenIdUserIds(await citizenIdLinkedIds(
-        nextUsers.map((user) => user.id),
-        memberFilter === 'citizenid',
-      ))
       setLoading(false)
       return
     }
@@ -117,7 +94,6 @@ export default function AdminPanel({ onClose }: { onClose: () => void }) {
     const nextUsers = error ? [] : data || []
     setUsers(nextUsers)
     setTotalCount(error ? 0 : count ?? 0)
-    setCitizenIdUserIds(await citizenIdLinkedIds(nextUsers.map((user) => user.id), false))
 
     setLoading(false)
   }, [activeTab, memberFilter, page])
@@ -256,15 +232,13 @@ export default function AdminPanel({ onClose }: { onClose: () => void }) {
             </div>
             {activeTab === 'members' && (
               <div className="flex flex-wrap items-center gap-2 px-3 py-2 site-surface site-divider">
-                {(['citizenid', 'verified', 'unverified'] as MemberFilter[]).map(filter => {
+                {(['verified', 'unverified'] as MemberFilter[]).map(filter => {
                   const active = memberFilter === filter
                   const count = memberCounts[filter]
                   const selectedClass =
-                    filter === 'citizenid'
-                      ? 'bg-amber-950/50 text-amber-200 border-amber-400/50'
-                      : filter === 'verified'
-                        ? 'bg-emerald-900/40 text-emerald-300 border-emerald-500/50'
-                        : 'site-filter-selected-slate'
+                    filter === 'verified'
+                      ? 'bg-emerald-900/40 text-emerald-300 border-emerald-500/50'
+                      : 'site-filter-selected-slate'
                   return (
                     <button
                       key={filter}
@@ -273,12 +247,7 @@ export default function AdminPanel({ onClose }: { onClose: () => void }) {
                         active ? selectedClass : 'site-filter-idle border-transparent'
                       }`}
                     >
-                      {filter === 'citizenid' ? (
-                        <>
-                          <RsiVerifiedBadge size="sm" tone="citizenid" />
-                          Citizen iD
-                        </>
-                      ) : filter === 'verified' ? (
+                      {filter === 'verified' ? (
                         <>
                           <RsiVerifiedBadge size="sm" />
                           RSI Verified
@@ -379,18 +348,14 @@ export default function AdminPanel({ onClose }: { onClose: () => void }) {
           ) : users.length === 0 ? (
             <div className="text-center py-8 text-slate-400">
               {activeTab === 'members'
-                ? memberFilter === 'citizenid'
-                  ? 'No Citizen iD members'
-                  : memberFilter === 'verified'
-                    ? 'No RSI verified members'
-                    : 'No unverified members'
+                ? memberFilter === 'verified'
+                  ? 'No RSI verified members'
+                  : 'No unverified members'
                 : 'No users in this category'}
             </div>
           ) : (
             <div className="space-y-3">
-              {users.map(user => {
-                const citizenLinked = citizenIdUserIds.has(user.id)
-                return (
+              {users.map(user => (
                 <div
                   key={user.id}
                   className="site-card p-4"
@@ -408,23 +373,10 @@ export default function AdminPanel({ onClose }: { onClose: () => void }) {
                       </div>
                     )}
 
-                    <button
-                      type="button"
-                      className={`flex-1 min-w-0 text-left ${
-                        citizenLinked ? 'cursor-pointer' : 'cursor-default'
-                      }`}
-                      onClick={() => {
-                        if (citizenLinked) setStatsUser(user)
-                      }}
-                    >
+                    <div className="flex-1 min-w-0">
                       <p className="text-white font-medium truncate flex items-center gap-1.5">
                         <span>{getDisplayName(user)}</span>
-                        {(user.rsi_handle_verified || citizenLinked) && (
-                          <RsiVerifiedBadge
-                            size="sm"
-                            tone={citizenLinked ? 'citizenid' : 'legacy'}
-                          />
-                        )}
+                        {user.rsi_handle_verified && <RsiVerifiedBadge size="sm" />}
                         {user.id === currentUser?.id && (
                           <span className="text-xs text-slate-500">(you)</span>
                         )}
@@ -433,9 +385,6 @@ export default function AdminPanel({ onClose }: { onClose: () => void }) {
                         <p className="text-slate-500 text-xs truncate">Google: {user.display_name}</p>
                       )}
                       <p className="text-slate-400 text-sm truncate">{user.email}</p>
-                      {citizenLinked && (
-                        <p className="text-amber-300/80 text-xs">View Citizen iD stats</p>
-                      )}
                       <p className="text-slate-500 text-xs">
                         Joined {new Date(user.created_at).toLocaleDateString()}
                         {user.role === 'super-admin' && (
@@ -449,7 +398,7 @@ export default function AdminPanel({ onClose }: { onClose: () => void }) {
                           </span>
                         )}
                       </p>
-                    </button>
+                    </div>
 
                     <div className="flex flex-wrap gap-2 justify-end">
                       {activeTab === 'pending' && (
@@ -494,19 +443,10 @@ export default function AdminPanel({ onClose }: { onClose: () => void }) {
                     </div>
                   </div>
                 </div>
-                )
-              })}
+              ))}
             </div>
           )}
       </AppModal>
-
-      {statsUser && (
-        <CitizenIdStatsModal
-          userId={statsUser.id}
-          title={getDisplayName(statsUser)}
-          onClose={() => setStatsUser(null)}
-        />
-      )}
 
       {banTarget && (
         <AppModal

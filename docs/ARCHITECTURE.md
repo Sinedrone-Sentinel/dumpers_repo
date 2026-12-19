@@ -49,7 +49,7 @@ This document describes the major **actions and actors** in the software produce
 ## Major flows
 
 - **Craft / track / market:** SPA calls PostgREST selects + RPCs; mutations for orders/listings go through DEFINER RPCs (not client `.insert`/`.update` on those tables).
-- **RSI verify:** member **Link Citizen iD** OAuth (`link-citizenid` / `citizenid-oauth-callback`); Spectrum snapshot + tokens stored server-side; bio-code scrape is gone.
+- **RSI verify:** member bio-code challenge (`issue_rsi_verify_challenge` / Edge `validate-rsi-handle` scrapes the public citizen Bio); `mark_rsi_handle_verified` is service_role only.
 - **Advisor / Help:** member JWT + the member's own Gemini key; Edge Functions `mining-loadout-advisor` and `site-help-bot` call Google Gemini. Saved keys are browser-encrypted ciphertext on the profile.
 - **BP Dumper sync:** local log parse → HTTPS post → Edge validates key → DB update for that user.
 - **Release:** tag `v*` → `build-releases.yml` builds the Go exe → checksums + cosign-signed manifest → VirusTotal gate → GitHub Release assets (Authenticode-unsigned).

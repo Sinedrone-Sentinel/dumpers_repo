@@ -645,7 +645,7 @@ export default function BazaarRoute() {
                 can be identified by their in-game identity.
               </p>
               <p className="text-amber-200/70 text-sm mt-2">
-                Go to <strong className="text-amber-300">Settings → Profile</strong> and <strong className="text-cyan-400">Link Citizen iD</strong>.
+                Go to <strong className="text-amber-300">Settings → Profile</strong> and verify your RSI Handle.
               </p>
             </div>
           </div>

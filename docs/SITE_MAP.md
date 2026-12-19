@@ -144,7 +144,7 @@ Writes on sensitive tables go through SECURITY DEFINER RPCs (see `.cursor/rules/
 | Area | Tables |
 |---|---|
 | Accounts | `profiles`, `banned_users`, `user_api_keys`, `user_notifications`, `user_notepads`, `app_config`, `site_settings` |
-| RSI / Citizen ID | `spectrum_citizens`, `spectrum_citizen_orgs`, `spectrum_oauth_pending`, `spectrum_oauth_tokens` |
+| RSI verification | `rsi_verify_challenges` |
 | Friends | `friendships`, `friend_groups`, `friend_group_members`, `friend_invite_stashes` |
 | Blueprints | `acquired_blueprints`, `blueprint_resources`, `blueprint_order_overrides`, `target_list_blueprints`, `target_list_mission_prefs`, `dumper_active_missions` |
 | Resources | `personal_resource_inventory` (quality per card, see section 1) |
@@ -181,7 +181,7 @@ Writes on sensitive tables go through SECURITY DEFINER RPCs (see `.cursor/rules/
 | Contributors | `submit_contributor_application`, `list_my_contributor_application`, `request_contributor_upgrade`, `cancel_my_upgrade_request`, `leave_contributor_team`, `get_contributor_program_config`, `admin_*contributor*` |
 | Questionnaires | `get_questionnaire_for_fill`, `submit_questionnaire_response`, `decline_questionnaire`, `list_pending_questionnaires`, `sync_questionnaire_notifications_for_me`, `admin_*questionnaire*` |
 | Ticker | `list_active_whats_new`, `list_ticker_categories`, `admin_*whats_new*`, `admin_*ticker_category*` |
-| Account / site | `get_or_create_api_key`, `regenerate_api_key`, `save_my_notepad`, `get_welcome_modal_status`, `mark_welcome_seen`, `update_show_welcome_modal_always`, `get_my_spectrum`, `lookup_rsi_verified_member_by_handle`, `start_citizenid_legacy_grace`, `admin_set_user_role`, `admin_list_members_by_verification`, `admin_get_citizenid_stats`, `admin_citizenid_linked_user_ids`, `admin_save_staff_webhook`, `update_site_*`, `get_auto_approve_enabled` |
+| Account / site | `get_or_create_api_key`, `regenerate_api_key`, `save_my_notepad`, `get_welcome_modal_status`, `mark_welcome_seen`, `update_show_welcome_modal_always`, `issue_rsi_verify_challenge`, `get_my_rsi_verify_challenge`, `clear_my_rsi_handle`, `lookup_rsi_verified_member_by_handle`, `admin_set_user_role`, `admin_list_members_by_verification`, `admin_save_staff_webhook`, `update_site_*`, `get_auto_approve_enabled` |
 | Analytics / AI usage | `record_analytics_ping`, `get_site_analytics_summary`, `ai_chat_usage`, `get_ai_chat_usage_summary`, `get_dumper_usage_summary` |
 
 Server-only helpers (EXECUTE revoked from members): `queue_discord_message`, `mark_rsi_handle_verified`, `profiles_begin_privileged_update`, `assert_personal_stock_covers_plan`, `apply_personal_stock_deduct_plan`, `deduct_personal_resource_stock_at_quality`, `resource_line_deduct_plan`.
@@ -191,7 +191,7 @@ Server-only helpers (EXECUTE revoked from members): `queue_discord_message`, `ma
 | Function | Purpose |
 |---|---|
 | `ban-user`, `unban-user`, `delete-account` | Account moderation and deletion |
-| `link-citizenid`, `citizenid-oauth-callback`, `unlink-citizenid`, `check-rsi-handle-exists` | RSI / Citizen ID verification |
+| `validate-rsi-handle`, `check-rsi-handle-exists` | RSI bio-code verification and handle existence checks |
 | `send-discord` | Discord queue delivery (cron or super-admin) |
 | `discord-services-interactions`, `discord-services-dispatch`, `discord-services-expire`, `discord-services-bot-invite`, `discord-services-post-test` | Request Services Discord bot |
 | `log-watcher-webhook` | BP Dumper uploads (uses `blueprint-name-lookup.json`) |
