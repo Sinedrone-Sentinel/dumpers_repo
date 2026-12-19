@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import SiteTooltip from './SiteTooltip'
 import { navMap, type NavPoint } from '../lib/navSystems'
 import { NAV_STARTS, NAV_SYSTEM_ORDER } from '../lib/navStarts'
@@ -23,6 +23,11 @@ export default function NavStartPicker({
   const [startText, setStartText] = useState(selectedStart?.name ?? '')
   const [startOpen, setStartOpen] = useState(false)
   const [narrowed, setNarrowed] = useState(false)
+
+  useEffect(() => {
+    if (!startOpen) setStartText(selectedStart?.name ?? '')
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- follow outside changes to the start only
+  }, [startId])
 
   const startChoices = useMemo(() => {
     const term = startText.trim().toLowerCase()

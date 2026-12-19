@@ -176,6 +176,7 @@ export const PAGE_GUIDES: ArchivePageGuide[] = [
     details: [
       'Open **Smart Hauler** from the menu, under Resource Tracker. Sign in to use it',
       'Pick a flyable ship that has cargo, or one from **My Hangar**, then choose a starting location and the aUEC you have. A hangar ship uses the modules saved on that build. A cargo module adds its freight grids, and a freight elevator counts when that lift has a cargo grid of its own. On the Galaxy, only the cargo module adds that lift',
+      'With a verified RSI handle and BP Dumper sending your Game Telemetry, the starting location and aUEC on hand fill in from the game when you open the page. You can still change them',
       'Choose **Set a profit goal** or **Set a number of trades**. A trade is one buy and one sell',
       "Profit goals are a list, not a typed number. Each choice is about an hour of hauling for that ship's hold: small ships step by 250,000 up to 1,000,000, and the biggest holds step by 500,000 up to 4,000,000",
       'Ships with less than 4 SCU of cargo can only set a number of trades',
@@ -263,6 +264,7 @@ export const PAGE_GUIDES: ArchivePageGuide[] = [
     details: [
       'Open **Command Tent** from the menu, under Core. It needs a verified RSI handle',
       'Your panel lights up when Game Telemetry is on in Star Citizen (Options, Comms, FOIP, VR & Head Tracking) and the BP Dumper Windows app is running on the same PC',
+      'While your telemetry is live, every starting location on the site (Smart Hauler, the Shopping Cart and Ship Shop routes, mission drop-off and supply runs, and Caves) starts where you are in game, and Smart Hauler fills your aUEC on hand',
       'Panels start collapsed to a health bar. Click a name to see the full status: location, vitals, ship, quantum, contract, weapons and CrimeStat',
       'Your accepted friends show below your panel, grouped by your friend groups',
       '**Share settings** picks which parts of your status friends and team see. Wallet is off until you turn it on. Your own panel and the stats bar always show everything',

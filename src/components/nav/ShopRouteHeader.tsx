@@ -16,6 +16,7 @@ import {
   type NavMap,
 } from '../../lib/navSystems'
 import type { ShopRouteMode } from '../../lib/shopRoute'
+import { useTelemetryAutofill } from '../../hooks/useTelemetryAutofill'
 
 export interface RouteHeaderSettings {
   startId: string | null
@@ -99,7 +100,8 @@ export default function ShopRouteHeader({
     return () => document.removeEventListener('mousedown', onDoc)
   }, [])
 
-  const chooseStart = (id: string) => {
+  const startPicked = useRef(false)
+  const applyStart = (id: string) => {
     const point = pointById(nav, id)
     if (!point) return
     setStartId(point.id)
@@ -114,7 +116,19 @@ export default function ShopRouteHeader({
     setEditing(false)
   }
 
+  const chooseStart = (id: string) => {
+    startPicked.current = true
+    applyStart(id)
+  }
+
+  useTelemetryAutofill({
+    onStart: (id) => {
+      if (!startPicked.current) applyStart(id)
+    },
+  })
+
   const clearStart = () => {
+    startPicked.current = true
     setStartId(null)
     writeRouteStart(null)
     setQuery('')

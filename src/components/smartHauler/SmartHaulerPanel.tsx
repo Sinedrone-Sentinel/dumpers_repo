@@ -34,6 +34,7 @@ import {
   type HaulStop,
 } from '../../lib/smartHauler'
 import { fetchHaulAvailability } from '../../lib/smartHaulerAvailability'
+import { useTelemetryAutofill } from '../../hooks/useTelemetryAutofill'
 
 type HaulOffers = { buys: HaulOffer[]; sells: HaulOffer[] }
 type GoalMode = 'goal' | 'trades'
@@ -78,6 +79,10 @@ export default function SmartHaulerPanel({ rsiVerified }: { rsiVerified: boolean
   const [routeNote, setRouteNote] = useState<string | null>(null)
   const [skipped, setSkipped] = useState<HaulAvoid[]>([])
   const [submitted, setSubmitted] = useState(false)
+  useTelemetryAutofill({
+    onStart: (id) => setStartId((current) => current ?? id),
+    onAuec: (auec) => setCash((current) => current || String(auec).slice(0, 12)),
+  })
   const ship = getShip(shipId)
   const hold = ship ? cargoForFit(ship, hangarPorts) : null
   const start = pointById(navMap, startId)
