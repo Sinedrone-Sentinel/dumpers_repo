@@ -372,3 +372,11 @@ assert.equal(af.navStartFromFrame(null, nav.points), null)
 assert.equal(af.auecFromFrame({ wallet: { auec: 1234.9 } }), 1234)
 assert.equal(af.auecFromFrame({ wallet: {} }), null)
 assert.equal(af.auecFromFrame(null), null)
+
+// Heart monitor follows the life state, not the game's resting rate
+assert.deepEqual(ct.heartReading(60, 'downed'), { trace: 'weak', label: 'Weak', level: 'crit', beatSeconds: 2.5 })
+assert.equal(ct.heartReading(60, 'dead').label, '0 bpm')
+assert.equal(ct.heartReading(60, 'dead').trace, 'flat')
+assert.equal(ct.heartReading(60, 'alive').label, '60 bpm')
+assert.equal(ct.heartReading(140, 'alive').level, 'warn')
+assert.equal(ct.heartReading(undefined, 'alive').trace, 'unknown')

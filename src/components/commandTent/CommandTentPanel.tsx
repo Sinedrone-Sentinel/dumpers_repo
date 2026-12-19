@@ -10,6 +10,7 @@ import {
   statusLine,
   temperatureLevel,
   type CommandTentFrame,
+  heartReading,
   type GaugeLevel,
   type SignalState,
 } from '../../lib/commandTent'
@@ -122,6 +123,7 @@ export default function CommandTentPanel({
   const connection = f?.connection
   const food = fullnessPercent(v?.hunger)
   const water = fullnessPercent(v?.thirst)
+  const heart = heartReading(v?.heart_rate, f?.status?.life)
   const temp = temperatureLevel(v?.body_temp)
 
   return (
@@ -193,7 +195,7 @@ export default function CommandTentPanel({
               <Stat label="Food" value={pct(food)} level={fillLevel(food)} />
               <Stat label="Water" value={pct(water)} level={fillLevel(water)} />
               {v.body_temp != null && <Stat label="Temp" value={`${v.body_temp.toFixed(1)} C`} level={temp.level} />}
-              {v.heart_rate != null && v.heart_rate > 0 && <Stat label="Heart" value={`${Math.round(v.heart_rate)} bpm`} />}
+              {heart.trace !== 'unknown' && <Stat label="Heart" value={heart.label} level={heart.level} />}
             </span>
           </Row>
         )}

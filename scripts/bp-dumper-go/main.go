@@ -309,6 +309,7 @@ func uploadDiscovered(
 }
 
 func main() {
+	keepCrashLog()
 	colors.EnableWindowsANSI()
 	colors.MaybeDisableForNonTTY()
 
