@@ -10,6 +10,21 @@ const corsHeaders = {
 }
 
 const RSI_CITIZEN_URL = 'https://robertsspaceindustries.com/en/citizens/'
+const MAX_HANDLE_LENGTH = 64
+
+const HTML_ENTITIES: Record<string, string> = {
+  '&nbsp;': ' ',
+  '&amp;': '&',
+  '&lt;': '<',
+  '&gt;': '>',
+  '&#39;': "'",
+  '&quot;': '"',
+}
+
+/** Single pass so a decoded `&` can never form a second entity. */
+function decodeHtmlEntities(text: string): string {
+  return text.replace(/&(?:nbsp|amp|lt|gt|#39|quot);/gi, (m) => HTML_ENTITIES[m.toLowerCase()] ?? m)
+}
 
 /** Extract public bio text from RSI citizen HTML (`div.entry.bio > div.value`). */
 function extractRsiBio(pageHtml: string): string {
@@ -17,14 +32,7 @@ function extractRsiBio(pageHtml: string): string {
     /<div class="entry bio">[\s\S]*?<div class="value">\s*([\s\S]*?)\s*<\/div>/i
   )
   if (!match) return ''
-  return match[1]
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;/gi, ' ')
-    .replace(/&amp;/gi, '&')
-    .replace(/&lt;/gi, '<')
-    .replace(/&gt;/gi, '>')
-    .replace(/&#39;/gi, "'")
-    .replace(/&quot;/gi, '"')
+  return decodeHtmlEntities(match[1].replace(/<[^>]+>/g, ' '))
     .replace(/\s+/g, ' ')
     .trim()
 }
@@ -57,6 +65,12 @@ serve(async (req) => {
     }
 
     const cleanHandle = handle.trim()
+    if (/\s/.test(cleanHandle) || cleanHandle.length > MAX_HANDLE_LENGTH) {
+      return new Response(
+        JSON.stringify({ valid: false, error: 'Enter your RSI Handle without spaces' }),
+        { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      )
+    }
 
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!
     const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
@@ -235,7 +249,7 @@ serve(async (req) => {
         JSON.stringify({
           valid: true,
           verified: false,
-          error: `Handle is valid but failed to save: ${updateError.message || updateError.code || 'Unknown RPC error'}`,
+          error: 'Your code was found but verification could not be saved. Try again shortly.',
         }),
         { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       )
@@ -266,7 +280,7 @@ serve(async (req) => {
   } catch (error) {
     console.error('Validation error:', error)
     return new Response(
-      JSON.stringify({ error: (error as Error).message }),
+      JSON.stringify({ error: 'Verification failed. Try again shortly.' }),
       { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
     )
   }

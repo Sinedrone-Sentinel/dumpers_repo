@@ -110,8 +110,10 @@ DECLARE
   v_alphabet text := 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   v_i int;
   v_part text := '';
+  v_rand bytea := uuid_send(gen_random_uuid());
   v_current_handle text;
   v_current_verified boolean;
+  v_live int;
 BEGIN
   IF v_uid IS NULL THEN
     RETURN jsonb_build_object('success', false, 'error', 'Not authenticated');
@@ -141,6 +143,20 @@ BEGIN
     );
   END IF;
 
+  IF v_current_verified THEN
+    SELECT count(*)::int INTO v_live
+    FROM public.custom_orders
+    WHERE status IN ('accepted', 'in_progress', 'ready_for_pickup')
+      AND (requester_id = v_uid OR assignee_id = v_uid);
+
+    IF v_live > 0 THEN
+      RETURN jsonb_build_object(
+        'success', false,
+        'error', 'Finish accepted orders before changing your RSI Handle.'
+      );
+    END IF;
+  END IF;
+
   IF v_current_verified OR v_current_handle IS NOT NULL THEN
     PERFORM public.profiles_begin_privileged_update();
     UPDATE public.profiles
@@ -152,12 +168,9 @@ BEGIN
     WHERE id = v_uid;
   END IF;
 
-  FOR v_i IN 1..6 LOOP
-    v_part := v_part || substr(
-      v_alphabet,
-      1 + floor(random() * length(v_alphabet))::int,
-      1
-    );
+  -- Bytes 0-5 of a v4 UUID are fully random; 256 % 32 = 0 keeps the pick unbiased.
+  FOR v_i IN 0..5 LOOP
+    v_part := v_part || substr(v_alphabet, 1 + (get_byte(v_rand, v_i) % 32), 1);
   END LOOP;
   v_code := 'DR-' || v_part;
 
