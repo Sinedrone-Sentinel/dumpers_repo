@@ -1,6 +1,6 @@
 import { useId, type ReactNode } from 'react'
 import SiteTooltip from '../SiteTooltip'
-import { clampPercent, type GaugeLevel } from '../../lib/commandTent'
+import { clampPercent, heartReading, type GaugeLevel } from '../../lib/commandTent'
 
 const LEVEL_COLOR: Record<GaugeLevel, string> = {
   ok: '#34d399',
@@ -157,25 +157,37 @@ export function WaterGauge({ percent, level }: PercentGaugeProps) {
 }
 
 /** Heart rate: an ECG trace whose pulse runs at the current beats per minute. */
-export function HeartGauge({ bpm }: { bpm?: number }) {
-  const known = bpm != null && Number.isFinite(bpm) && bpm > 0
-  const level: GaugeLevel = !known ? 'ok' : bpm! >= 170 ? 'crit' : bpm! >= 130 ? 'warn' : 'ok'
+export function HeartGauge({ bpm, life }: { bpm?: number; life?: string }) {
+  const reading = heartReading(bpm, life)
+  const known = reading.trace !== 'unknown'
+  const level = reading.level
   const color = colorFor(known, level)
-  const beat = known ? Math.max(0.3, Math.min(2, 60 / bpm!)) : 0
-  const trace = 'M2 26h10l3-6 3 6h4l3-16 4 28 3-12h4l3-4 3 4h4'
+  const beat = reading.beatSeconds
+  const trace =
+    reading.trace === 'flat'
+      ? 'M2 26h44'
+      : reading.trace === 'weak'
+        ? 'M2 26h14l3-2 3 2h4l2-5 2 8 2-3h14'
+        : 'M2 26h10l3-6 3 6h4l3-16 4 28 3-12h4l3-4 3 4h4'
   return (
     <GaugeShell
       label="Heart"
-      tooltip="Your heart rate in beats per minute."
-      value={known ? `${Math.round(bpm!)} bpm` : '-'}
+      tooltip="Your heart rate in beats per minute. Weak while downed, 0 when dead."
+      value={reading.label}
       known={known}
       level={level}
     >
       <svg viewBox="0 0 48 48" className="h-full w-full" aria-hidden>
         <rect x="1" y="6" width="46" height="36" rx="4" fill="#020617" stroke={TRACK} />
         <path d="M1 18h46M1 30h46M13 6v36M25 6v36M37 6v36" stroke="#0f172a" strokeWidth={0.8} />
-        <path d={trace} fill="none" stroke={known ? `${color}55` : EMPTY} strokeWidth={1.4} strokeLinejoin="round" />
-        {known && (
+        <path
+          d={trace}
+          fill="none"
+          stroke={!known ? EMPTY : reading.trace === 'flat' ? color : `${color}55`}
+          strokeWidth={reading.trace === 'flat' ? 2 : 1.4}
+          strokeLinejoin="round"
+        />
+        {known && beat > 0 && (
           <path
             d={trace}
             pathLength={100}

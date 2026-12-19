@@ -184,6 +184,27 @@ export function locationLabel(frame: CommandTentFrame | null): string {
 
 export type GaugeLevel = 'ok' | 'warn' | 'crit'
 
+export interface HeartReading {
+  /** normal: the game's rate; weak: downed; flat: dead; unknown: no reading. */
+  trace: 'normal' | 'weak' | 'flat' | 'unknown'
+  label: string
+  level: GaugeLevel
+  /** Seconds per beat for the trace animation. */
+  beatSeconds: number
+}
+
+/**
+ * The game keeps reporting a resting heart rate while a player is downed or dead,
+ * so the life state decides the reading.
+ */
+export function heartReading(bpm: number | undefined, life: string | undefined): HeartReading {
+  if (life === 'dead') return { trace: 'flat', label: '0 bpm', level: 'crit', beatSeconds: 0 }
+  if (life === 'downed') return { trace: 'weak', label: 'Weak', level: 'crit', beatSeconds: 2.5 }
+  if (bpm == null || !Number.isFinite(bpm) || bpm <= 0) return { trace: 'unknown', label: '-', level: 'ok', beatSeconds: 0 }
+  const level: GaugeLevel = bpm >= 170 ? 'crit' : bpm >= 130 ? 'warn' : 'ok'
+  return { trace: 'normal', label: `${Math.round(bpm)} bpm`, level, beatSeconds: Math.max(0.3, Math.min(2, 60 / bpm)) }
+}
+
 /**
  * Food and water read as percent full, so a low value is a hungry or thirsty player.
  * Confirm the direction in game; flip this one flag if the game reports hunger the other way.

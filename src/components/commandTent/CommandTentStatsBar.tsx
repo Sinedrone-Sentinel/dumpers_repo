@@ -45,7 +45,7 @@ export default function CommandTentStatsBar({ frame, signal }: CommandTentStatsB
           <HealthGauge percent={v?.health} level={fillLevel(v?.health)} />
           <FoodGauge percent={food} level={fillLevel(food)} />
           <WaterGauge percent={water} level={fillLevel(water)} />
-          <HeartGauge bpm={v?.heart_rate} />
+          <HeartGauge bpm={v?.heart_rate} life={noSignal ? undefined : frame?.status?.life} />
           <OxygenGauge percent={v?.oxygen} level={fillLevel(v?.oxygen)} />
           <TemperatureGauge celsius={v?.body_temp} level={temp.level} cold={temp.cold} />
         </div>
