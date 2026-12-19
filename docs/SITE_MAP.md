@@ -93,6 +93,7 @@ Routes are registered in `src/routes/root.tsx`. `tool_id` comes from `pathToTool
 | `/bazaar` | `Bazaar.index.tsx` | `fulfillment` | `fulfillment` (Sell to Buyers), `store` (Buy from Sellers) | The Bazaar |
 | `/archive` | `Archive.index.tsx` | `archive` | `welcome`, `components`, `ordnance`, `factions`, `lore`, `general` | Information Archive |
 | `/star-map`, `/star-map/$systemId` | `StarMap.index.tsx`, `StarMap.system.tsx` | `star_map` | `overview`, `stanton`, `pyro`, `nyx` | |
+| `/command-tent` | `CommandTent.index.tsx` | `command_tent` | `monitors` | Officers and super-admins only while testing (`officerOnly`, `canUseFeature`, and `command_tent_can_use` in the database, which also needs a verified RSI handle). Own HUD monitor, bottom stats bar from the member's full frame, share settings, network exposure banner. Data comes from BP Dumper (Go exe, `COMMAND_TENT_TELEMETRY=true`) reading the game's local telemetry. Pure display helpers and the share list are in `src/lib/commandTent.ts`; the live hook is `useCommandTentSelf` |
 | `/dumper-apps` | `DumperApps.index.tsx` | `dumper_apps` | `bp_dumper`, `starorg_strings`, `rsi_plus`, `sc_deck` | Recommended Windows download is `DumperApps.exe` (`BP_DUMPER_VERSION`). SC Deck links its APK and PC bridge to scdeck.nerdswork.net (`SC_DECK_*` in `src/config/dumperApps.ts`); its screenshots are copied into `public/dumper-apps/sc-deck/` |
 | `/flight-profile` | `FlightProfile.index.tsx` | `flight_profile` | | |
 | `/partnership` | `Partnership.index.tsx` | `partnership` | `apply`, `applications`, `manage`, `officer_pending`, `status` | Request Services partners |
@@ -156,6 +157,7 @@ Writes on sensitive tables go through SECURITY DEFINER RPCs (see `.cursor/rules/
 | Services / partners | `service_types`, `service_requests`, `service_request_deliveries`, `partner_orgs`, `partner_org_applications`, `partner_org_managers`, `partner_org_services` |
 | Fuzy's Ship Shop | `ship_shop_loadouts`, `ship_shop_fraken_fits`, `ship_shop_fraken_listed`, `ship_shop_fraken_owner`, `ship_hangar` |
 | Flight profile | `flight_profiles`, `flight_gear` |
+| Command Tent | `command_tent_telemetry` (own full frame), `command_tent_telemetry_live` (filtered copy, shard removed), `command_tent_share_prefs`, `command_tent_client_status` |
 | Discord | `discord_settings`, `discord_webhooks`, `discord_message_queue`, `dumper_services_bot_test_messages`, `dumper_services_bot_test_requests` |
 | Support | `support_tickets`, `ticket_messages` |
 | Contributors | `contributor_applications`, `contributor_upgrade_requests` |
@@ -177,6 +179,7 @@ Writes on sensitive tables go through SECURITY DEFINER RPCs (see `.cursor/rules/
 | Friends | `send_friend_request`, `respond_friend_request`, `cancel_friend_request`, `remove_friend`, `list_my_friends`, `create_friend_group`, `rename_friend_group`, `delete_friend_group`, `reorder_friend_groups`, `set_friend_group`, invite links (`ensure_my_friend_invite_link`, `rotate_my_friend_invite_link`, `redeem_friend_invite`, `process_my_stashed_friend_invites`, `ensure_pending_friend_notifications`) |
 | Fuzy's Ship Shop / hangar | `get_ship_shop_loadouts`, `save_ship_shop_loadouts`, `get_ship_shop_fraken_fit`, `save_ship_shop_fraken_fit`, `delete_ship_shop_fraken_fit`, `list_ship_shop_fraken_ship_ids`, `ship_shop_fraken_can_save`, `get_ship_hangar`, `save_ship_hangar` |
 | Flight profile | `save_flight_profile`, `save_flight_profile_layout`, `save_flight_button_presses` |
+| Command Tent | `set_command_tent_share_prefs`. BP Dumper exe (public anon key plus the member's dumper API key): `command_tent_upload_telemetry`, `command_tent_clear_telemetry`. `get_command_tent_live` is ready for the team view |
 | Services / partners | `request_service`, `purge_service_request`, `list_service_types`, `list_requestable_service_types`, `submit_partner_org_application`, `review_partner_org_application`, `list_my_partner_applications`, `list_my_partner_orgs`, `list_pending_partner_applications`, `upsert_partner_org_service`, org logo (`mark_org_logo_uploaded`, `clear_org_logo`, `get_org_logo_status`) |
 | Discord | `get_discord_settings`, `update_discord_settings`, `register_discord_webhook`, `update_my_discord_webhook`, `delete_my_discord_webhook`, `get_my_discord_webhooks`, `sync_my_discord_event_webhooks`, `get_discord_public_event_types`, `get_discord_queue_status`, `clear_discord_queue` |
 | Support | `create_support_ticket`, `add_ticket_message`, `get_my_tickets`, `get_ticket_detail`, `member_resolve_ticket`, officer tools (`assign_ticket_to_self`, `get_officer_tickets`, `officer_resolve_ticket`, `update_ticket_status`, `rate_officer_and_close`, `resolve_and_delete_ticket`, `get_escalated_tickets`, `super_admin_resolve_escalation`, `get_officer_performance`) |
@@ -186,7 +189,7 @@ Writes on sensitive tables go through SECURITY DEFINER RPCs (see `.cursor/rules/
 | Account / site | `get_or_create_api_key`, `regenerate_api_key`, `save_my_notepad`, `get_welcome_modal_status`, `mark_welcome_seen`, `update_show_welcome_modal_always`, `issue_rsi_verify_challenge`, `get_my_rsi_verify_challenge`, `clear_my_rsi_handle`, `lookup_rsi_verified_member_by_handle`, `admin_set_user_role`, `admin_list_members_by_verification`, `admin_save_staff_webhook`, `update_site_*`, `get_auto_approve_enabled` |
 | Analytics / AI usage | `record_analytics_ping`, `get_site_analytics_summary`, `ai_chat_usage`, `get_ai_chat_usage_summary`, `get_dumper_usage_summary` |
 
-Server-only helpers (EXECUTE revoked from members): `queue_discord_message`, `mark_rsi_handle_verified`, `profiles_begin_privileged_update`, `assert_personal_stock_covers_plan`, `apply_personal_stock_deduct_plan`, `deduct_personal_resource_stock_at_quality`, `resource_line_deduct_plan`.
+Server-only helpers (EXECUTE revoked from members): `command_tent_can_use`, `queue_discord_message`, `mark_rsi_handle_verified`, `profiles_begin_privileged_update`, `assert_personal_stock_covers_plan`, `apply_personal_stock_deduct_plan`, `deduct_personal_resource_stock_at_quality`, `resource_line_deduct_plan`.
 
 ### Edge Functions (`supabase/functions/`)
 

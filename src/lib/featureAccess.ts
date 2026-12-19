@@ -29,6 +29,7 @@ export type FeatureId =
   | 'flight_profile'
   | 'dumper_apps'
   | 'star_map'
+  | 'command_tent'
 
 export interface VisibilityContext {
   role: UserRole | null
@@ -165,6 +166,10 @@ export function canUseFeature(featureId: FeatureId, ctx: VisibilityContext): boo
 
     case 'star_map':
       return true
+
+    case 'command_tent':
+      // Testing: officers and super-admins only. The database repeats this check.
+      return ctx.isOfficerOrAbove
 
     default:
       return false

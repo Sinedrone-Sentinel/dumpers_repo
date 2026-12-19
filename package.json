@@ -55,7 +55,8 @@
     "pack-bp-dumper-py-zip": "node scripts/pack-bp-dumper-py-zip.mjs",
     "sync-dumper-version": "node scripts/sync-dumper-version.mjs",
     "sync-min-game-version": "node scripts/lib/syncDumperMinGameVersion.mjs",
-    "release:dumper": "semantic-release"
+    "release:dumper": "semantic-release",
+    "telemetry-schema": "node scripts/telemetry/generate-telemetry-go.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.108.2",

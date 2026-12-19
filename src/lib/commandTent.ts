@@ -1,0 +1,257 @@
+/**
+ * Command Tent: the frame BP Dumper uploads (see scripts/bp-dumper-go/internal/telemetry/frame.go)
+ * and the plain-language wording the page shows for it.
+ */
+
+export const COMMAND_TENT_STALE_MS = 30_000
+
+export type ShareGroup =
+  | 'vitals'
+  | 'location'
+  | 'ship'
+  | 'quantum'
+  | 'weapons'
+  | 'contract'
+  | 'crimestat'
+  | 'wallet'
+  | 'connection'
+
+export interface CommandTentStatus {
+  game?: string
+  menu_open?: boolean
+  life?: string
+  locomotion?: string
+  seat?: string
+  crew_role?: string
+  operator_mode?: string
+}
+
+export interface CommandTentFrame {
+  status?: CommandTentStatus
+  vitals?: {
+    health?: number
+    oxygen?: number
+    hunger?: number
+    thirst?: number
+    body_temp?: number
+    heart_rate?: number
+  }
+  location?: {
+    path?: { id?: string; name?: string }[]
+    armistice?: boolean
+    jurisdiction?: string
+  }
+  ship?: {
+    name?: string
+    manufacturer?: string
+    hull?: number
+    shield?: number
+    hydrogen?: number
+    quantum_fuel?: number
+    landed?: boolean
+    warnings?: number
+  }
+  quantum?: { state?: string; destination?: string; eta_s?: number; distance_km?: number }
+  weapons?: { preset?: string; ready?: number; total?: number; flares?: number; chaff?: number }
+  contract?: { title?: string; objective?: string; done?: number; total?: number }
+  crimestat?: { level?: number }
+  wallet?: { auec?: number }
+  connection?: { ping_ms?: number; server_fps?: number }
+}
+
+export interface CommandTentSharePrefs {
+  share_vitals: boolean
+  share_location: boolean
+  share_ship: boolean
+  share_quantum: boolean
+  share_weapons: boolean
+  share_contract: boolean
+  share_crimestat: boolean
+  share_wallet: boolean
+  share_connection: boolean
+}
+
+export const DEFAULT_SHARE_PREFS: CommandTentSharePrefs = {
+  share_vitals: true,
+  share_location: true,
+  share_ship: true,
+  share_quantum: true,
+  share_weapons: true,
+  share_contract: true,
+  share_crimestat: true,
+  share_wallet: false,
+  share_connection: true,
+}
+
+export interface ShareGroupInfo {
+  key: keyof CommandTentSharePrefs
+  label: string
+  tooltip: string
+}
+
+export const SHARE_GROUPS: ShareGroupInfo[] = [
+  { key: 'share_vitals', label: 'Vitals', tooltip: 'Health, oxygen, food, water, body temperature and heart rate.' },
+  { key: 'share_location', label: 'Location', tooltip: 'System, planet or moon, and place, with armistice and jurisdiction.' },
+  { key: 'share_ship', label: 'Ship', tooltip: 'Ship name, hull, shields, fuel, landing gear and warning lights.' },
+  { key: 'share_quantum', label: 'Quantum', tooltip: 'Quantum drive state, destination and time left.' },
+  { key: 'share_weapons', label: 'Weapons', tooltip: 'Weapon preset, weapons ready, flares and chaff left.' },
+  { key: 'share_contract', label: 'Contract', tooltip: 'Your tracked contract, its current objective and progress.' },
+  { key: 'share_crimestat', label: 'CrimeStat', tooltip: 'Your CrimeStat level.' },
+  { key: 'share_wallet', label: 'Wallet', tooltip: 'Your aUEC balance. Off unless you turn it on.' },
+  { key: 'share_connection', label: 'Connection', tooltip: 'Ping and server frame rate.' },
+]
+
+export function parseFrame(raw: unknown): CommandTentFrame | null {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null
+  return raw as CommandTentFrame
+}
+
+export type SignalState = 'live' | 'downed' | 'offline'
+
+/** Live while frames arrive, red when downed or dead, "No signal" after 30 seconds without one. */
+export function signalState(
+  frame: CommandTentFrame | null,
+  receivedAt: string | number | null | undefined,
+  now: number
+): SignalState {
+  if (!frame || receivedAt == null) return 'offline'
+  const at = typeof receivedAt === 'number' ? receivedAt : Date.parse(receivedAt)
+  if (!Number.isFinite(at) || now - at > COMMAND_TENT_STALE_MS) return 'offline'
+  const life = frame.status?.life
+  if (life === 'downed' || life === 'dead') return 'downed'
+  return 'live'
+}
+
+function words(token: string | undefined): string {
+  if (!token) return ''
+  return token
+    .split('_')
+    .filter(Boolean)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(' ')
+}
+
+const OPERATOR_LABEL: Record<string, string> = {
+  flight: 'Flight',
+  combat: 'Combat',
+  turret: 'Turret',
+  missile: 'Missile Operator',
+  scanning: 'Scanning',
+  mining: 'Mining',
+  quantum_navigation: 'Quantum Navigation',
+  refuel: 'Refuel',
+  salvage: 'Salvage',
+}
+
+/** The large line on a monitor: what this person is doing right now. */
+export function statusLine(frame: CommandTentFrame | null): string {
+  if (!frame?.status) return 'No signal'
+  const s = frame.status
+  if (s.life === 'dead') return 'Dead'
+  if (s.life === 'downed') return 'Downed'
+  if (s.game === 'loading') return 'Loading'
+  if (s.game !== 'in_game') return 'In menu'
+  if (s.menu_open) return 'Paused'
+  if (s.locomotion === 'eva') return 'EVA'
+  if (s.locomotion === 'on_foot') return 'On foot'
+  const ship = frame.ship?.name
+  if (s.crew_role === 'pilot') return ship ? `Pilot - ${ship}` : 'Pilot'
+  if (s.crew_role === 'gunner') return ship ? `Gunner - ${ship}` : 'Gunner'
+  if (s.crew_role === 'crew') return ship ? `Crew - ${ship}` : 'Crew'
+  if (s.operator_mode && OPERATOR_LABEL[s.operator_mode]) return OPERATOR_LABEL[s.operator_mode]
+  return s.locomotion === 'seated' ? 'Seated' : 'In game'
+}
+
+export function locationPath(frame: CommandTentFrame | null): string[] {
+  return (frame?.location?.path ?? [])
+    .map((p) => (p.name ?? '').trim())
+    .filter(Boolean)
+}
+
+/** System, then planet or moon, then local place. Shown most specific first when space is short. */
+export function locationLabel(frame: CommandTentFrame | null): string {
+  const path = locationPath(frame)
+  return path.length ? path.join(' > ') : ''
+}
+
+export type GaugeLevel = 'ok' | 'warn' | 'crit'
+
+/**
+ * Food and water read as percent full, so a low value is a hungry or thirsty player.
+ * Confirm the direction in game; flip this one flag if the game reports hunger the other way.
+ */
+export const HUNGER_THIRST_HIGH_IS_FULL = true
+
+/** Health, oxygen, food and water are percent full; low is bad. */
+export function fillLevel(percent: number | undefined): GaugeLevel {
+  if (percent == null || !Number.isFinite(percent)) return 'ok'
+  if (percent <= 15) return 'crit'
+  if (percent <= 35) return 'warn'
+  return 'ok'
+}
+
+/** Body temperature in Celsius. The game's comfortable band is roughly 35 to 39. */
+export function temperatureLevel(celsius: number | undefined): { level: GaugeLevel; cold: boolean } {
+  if (celsius == null || !Number.isFinite(celsius)) return { level: 'ok', cold: false }
+  if (celsius < 32) return { level: 'crit', cold: true }
+  if (celsius < 35) return { level: 'warn', cold: true }
+  if (celsius > 41) return { level: 'crit', cold: false }
+  if (celsius > 39) return { level: 'warn', cold: false }
+  return { level: 'ok', cold: false }
+}
+
+export function clampPercent(value: number | undefined): number {
+  if (value == null || !Number.isFinite(value)) return 0
+  return Math.max(0, Math.min(100, value))
+}
+
+/** Percent full for the food and water gauges. */
+export function fullnessPercent(raw: number | undefined): number | undefined {
+  if (raw == null || !Number.isFinite(raw)) return undefined
+  return HUNGER_THIRST_HIGH_IS_FULL ? raw : 100 - raw
+}
+
+export function formatAuec(value: number | undefined): string {
+  if (value == null || !Number.isFinite(value)) return '-'
+  return `${Math.round(value).toLocaleString('en-US')} aUEC`
+}
+
+export function formatEta(seconds: number | undefined): string {
+  if (seconds == null || !Number.isFinite(seconds) || seconds < 0) return ''
+  const s = Math.round(seconds)
+  if (s < 60) return `${s}s`
+  const m = Math.floor(s / 60)
+  return `${m}m ${String(s % 60).padStart(2, '0')}s`
+}
+
+export function quantumLabel(state: string | undefined): string {
+  switch (state) {
+    case 'aligning':
+      return 'Aligning'
+    case 'traveling':
+      return 'Traveling'
+    case 'cooldown':
+      return 'Cooldown'
+    case 'idle':
+      return 'Ready'
+    default:
+      return words(state)
+  }
+}
+
+export type ExposureBanner = 'none' | 'external' | 'external_actions'
+
+/** The warning shown above the member's own telemetry when the game's port is open to the network. */
+export function exposureBanner(
+  status: { exposure?: string | null; actions_enabled?: string | null } | null | undefined
+): ExposureBanner {
+  if (!status || status.exposure !== 'external') return 'none'
+  return status.actions_enabled === 'true' ? 'external_actions' : 'external'
+}
+
+export const EXPOSURE_TEXT = {
+  external:
+    'Game telemetry is open to your network. In Star Citizen, open Options, Comms, FOIP, VR & Head Tracking and set Local Services Access to Local Only.',
+  actions:
+    'Devices on your network can also trigger game actions. Turn off Game Telemetry Actions unless you use them.',
+} as const

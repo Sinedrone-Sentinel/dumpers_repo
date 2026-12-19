@@ -9,7 +9,7 @@ Use this guide when standing up or catching up the **official** Dumper's Repo Su
 3. In **SQL Editor**, run only the migration files you are **missing**, **in numeric order** (see full list below).
 4. Each file is idempotent where practical. Errors about existing objects usually mean that step already ran - verify with the sanity checks at the end.
 
-**Latest migration:** `230_restore_rsi_bio_verify.sql` (restore bio-code RSI verification, keep every currently verified member verified, drop Citizen iD / Spectrum tables and the grace clock). Apply missing files in numeric order if catching up. Bot setup: [`docs/DUMPER_SERVICES_BOT.md`](DUMPER_SERVICES_BOT.md).
+**Latest migration:** `231_command_tent_telemetry.sql` (Command Tent live telemetry tables, upload and share-settings RPCs, stale-row cleanup). Apply missing files in numeric order if catching up. Bot setup: [`docs/DUMPER_SERVICES_BOT.md`](DUMPER_SERVICES_BOT.md).
 
 ---
 
@@ -262,6 +262,7 @@ In **SQL Editor**, run these files **in order** from `supabase/migrations/`:
 | 192 | `229_patch_page_ticker_exclusive.sql` | What's New (major LIVE only) and What's Coming Soon (any PTU, 7 days) delete each other on ingest. A non-major LIVE patch can retire What's New without inserting a page. Apply after **228** |
 | 192 | `227_purchased_quality_zero.sql` | Purchased (Q0) stock is saved as quality `0` instead of `500`, so `500` can mean **Dismantled: Q500** (exactly Q500 from dismantling). Only rows saved before 2026-11-28 19:15:54 UTC (when Dismantled shipped) are touched, so applying it late never turns Dismantled stock into Purchased. Moves those `500` stock cards (merging into a `0` card at the same location), commodity order lines, line `deduct_plan`, wishlist `materials`, and mining ledger rows to `0`; column defaults become `0`. Blueprint `min_quality` / `slot_qualities` are untouched. The `create_custom_order` / update RPCs from **201** still fall back to `500` when a commodity line omits `min_quality`; the site always sends it. Apply after **226**, before deploying the site build |
 | 193 | `230_restore_rsi_bio_verify.sql` | Restore bio-code RSI verification. Keep every currently verified member verified. Drop Citizen iD / Spectrum tables, grace clock, and officer-demote cron. Admin Panel members list is RSI verified / unverified. Apply after **229** |
+| 194 | `231_command_tent_telemetry.sql` | Command Tent step 1. Tables `command_tent_telemetry` (own full frame), `command_tent_telemetry_live` (filtered copy), `command_tent_share_prefs` (Wallet off by default) and `command_tent_client_status`, all SELECT-only for `authenticated` and in the Realtime publication. `command_tent_upload_telemetry(p_api_key, p_frame)` takes the BP Dumper API key (granted to `anon`; refuses anyone who is not an officer or super-admin with a verified RSI handle, frames over 8 KB, and uploads closer than 1 second). `command_tent_clear_telemetry`, `set_command_tent_share_prefs`, `get_command_tent_live`, and a `*/5` pg_cron job that drops rows older than 10 minutes. Testing access is officers and super-admins only (`command_tent_can_use`). Apply after **230**. No Edge Function change |
 
 ### pg_cron (migrations 054, 065-068, 144, 147, 178, 179, 196)
 
@@ -433,6 +434,8 @@ npx supabase functions deploy log-watcher-webhook --no-verify-jwt
 ```
 
 **Drop-offs (migration 228):** `dumper_active_missions.dropoff` stores the current turn-in (kind, place, deliver text, body-local coordinates) from BP Dumper. Members can only select their own rows. Apply 228, then redeploy `log-watcher-webhook`.
+
+**Command Tent telemetry (migration 231):** BP Dumper (Windows exe) can stream the game's local telemetry to the site. It is off unless the member sets `COMMAND_TENT_TELEMETRY=true` in the dumper `.env`; the game's own passphrase is read from `attributes.xml` and is never uploaded or logged. The exe posts to PostgREST `/rest/v1/rpc/command_tent_upload_telemetry` with the public anon key and the member's BP Dumper API key, so apply 231 and no Edge Function is involved. While in testing only officers and super-admins with a verified RSI handle are accepted; everyone else gets `not_allowed`.
 
 **Abuse guard (migration 174, Edge):** malformed/`Invalid API key` traffic is counted per client IP; after ~25 fails in ~60s the IP is blocked with **429** (~10 min) and staff get a Discord/Notify alert (30 min cooldown). Accepted traffic with a **valid** key is classified (`ping` / `get_sync` / `blueprint` / `other`); bursts above normal dumper rates alert super-admins with **user id + RSI/email** (alert only — does not 429 bulk blueprint import). Thresholds: ping >10/min, GET sync >30/min, other >120/min, blueprint >900/min.
 

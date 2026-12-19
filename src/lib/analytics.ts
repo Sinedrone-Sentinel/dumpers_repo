@@ -129,6 +129,7 @@ function pathToTool(pathname: string): string | null {
   if (pathname.startsWith('/flight-profile')) return 'flight_profile'
   if (pathname.startsWith('/dumper-apps')) return 'dumper_apps'
   if (pathname.startsWith('/star-map')) return 'star_map'
+  if (pathname.startsWith('/command-tent')) return 'command_tent'
 
   return null
 }
@@ -290,6 +291,7 @@ export const ANALYTICS_TOOL_LABELS: Record<string, string> = {
   flight_profile: 'Flight Profile',
   dumper_apps: 'Dumper Apps',
   star_map: 'Star Map',
+  command_tent: 'Command Tent',
 }
 
 export const ANALYTICS_SUB_TOOL_LABELS: Record<string, string> = {
@@ -297,6 +299,7 @@ export const ANALYTICS_SUB_TOOL_LABELS: Record<string, string> = {
   browse_missions: 'Browse Missions',
   asd_finder: 'ASD Finder',
   live_tracker: 'Live Tracker',
+  monitors: 'Monitors',
   my_resources: 'My Resources',
   friends_resources: 'Friends Resources',
   can_craft: 'Can Craft',
