@@ -124,6 +124,9 @@ export const teamActions = {
     call('command_tent_assign', { p_user_id: userId, p_role: role, p_unit_id: unitId ?? null }),
   /** Commander or platoon leader leading a squad on top of their post; null steps down. */
   leadSquad: (squadId: string | null) => call('command_tent_lead_squad', { p_squad_id: squadId }),
+  /** Commander leading a platoon on top of command; null steps down. */
+  leadPlatoon: (platoonId: string | null) => call('command_tent_lead_platoon', { p_platoon_id: platoonId }),
+  relieve: (kind: 'platoon' | 'squad', id: string) => call('command_tent_relieve', { p_kind: kind, p_id: id }),
   discharge: (userId: string) => call('command_tent_discharge', { p_user_id: userId }),
   remove: (userId: string) => call('command_tent_remove_member', { p_user_id: userId }),
   leave: () => call('command_tent_leave'),
@@ -134,7 +137,7 @@ export const teamActions = {
 }
 
 export type TeamPost =
-  | { kind: 'commander'; alsoLeads: TeamSquad | null }
+  | { kind: 'commander'; platoon: TeamPlatoon | null; alsoLeads: TeamSquad | null }
   | { kind: 'platoon_leader'; platoon: TeamPlatoon; alsoLeads: TeamSquad | null }
   | { kind: 'squad_leader'; squad: TeamSquad; platoon: TeamPlatoon | null }
   | { kind: 'squad_member'; squad: TeamSquad; platoon: TeamPlatoon | null }
@@ -143,8 +146,8 @@ export type TeamPost =
 
 export function postOf(team: CommandTentTeam, userId: string): TeamPost {
   const ledSquad = team.squads.find((s) => s.leaderId === userId) ?? null
-  if (team.commanderId === userId) return { kind: 'commander', alsoLeads: ledSquad }
   const led = team.platoons.find((p) => p.leaderId === userId)
+  if (team.commanderId === userId) return { kind: 'commander', platoon: led ?? null, alsoLeads: ledSquad }
   if (led) return { kind: 'platoon_leader', platoon: led, alsoLeads: ledSquad }
   const member = team.members.find((m) => m.userId === userId)
   const squad = member?.squadId ? team.squads.find((s) => s.id === member.squadId) : undefined
@@ -160,7 +163,13 @@ export function postOf(team: CommandTentTeam, userId: string): TeamPost {
 export function postLabel(post: TeamPost): string {
   switch (post.kind) {
     case 'commander':
-      return post.alsoLeads ? `Commander / Squad Leader, ${post.alsoLeads.name}` : 'Commander'
+      return [
+        'Commander',
+        post.platoon ? `Platoon Leader, ${post.platoon.name}` : '',
+        post.alsoLeads ? `Squad Leader, ${post.alsoLeads.name}` : '',
+      ]
+        .filter(Boolean)
+        .join(' / ')
     case 'platoon_leader':
       return post.alsoLeads
         ? `Platoon Leader, ${post.platoon.name} / Squad Leader, ${post.alsoLeads.name}`
@@ -241,6 +250,12 @@ export function canRenameSquad(team: CommandTentTeam, viewerId: string, squad: T
   return team.commanderId === viewerId || platoon?.leaderId === viewerId || squad.leaderId === viewerId
 }
 
+/** The Commander or the squad's platoon leader. Its people become unassigned in the platoon. */
+export function canDeleteSquad(team: CommandTentTeam, viewerId: string, squad: TeamSquad): boolean {
+  if (team.commanderId === viewerId) return true
+  return team.platoons.some((p) => p.id === squad.platoonId && p.leaderId === viewerId)
+}
+
 /** The Commander may lead any squad; a platoon leader a squad in their own platoon. */
 export function canLeadSquad(team: CommandTentTeam, viewerId: string, squad: TeamSquad): boolean {
   if (squad.leaderId === viewerId) return false
@@ -248,10 +263,196 @@ export function canLeadSquad(team: CommandTentTeam, viewerId: string, squad: Tea
   return team.platoons.some((p) => p.id === squad.platoonId && p.leaderId === viewerId)
 }
 
+/**
+ * Relieving is a leadership power, down your own chain only: the Commander relieves any platoon
+ * or squad leader; a platoon leader relieves a squad leader in their platoon (the Commander too,
+ * when they lead a squad there). Squad leaders and members cannot relieve anyone.
+ */
+export function canRelieve(team: CommandTentTeam, viewerId: string, kind: 'platoon' | 'squad', id: string): boolean {
+  const isCommander = team.commanderId === viewerId
+  if (kind === 'platoon') {
+    const platoon = team.platoons.find((p) => p.id === id)
+    return !!platoon?.leaderId && platoon.leaderId !== viewerId && isCommander
+  }
+  const squad = team.squads.find((s) => s.id === id)
+  if (!squad?.leaderId || squad.leaderId === viewerId) return false
+  return isCommander || team.platoons.some((p) => p.id === squad.platoonId && p.leaderId === viewerId)
+}
+
 /** A Commander or platoon leader stepping down from a squad they lead on top of their post. */
 export function canStepDownFromSquad(team: CommandTentTeam, viewerId: string, squad: TeamSquad): boolean {
   if (squad.leaderId !== viewerId) return false
   return team.commanderId === viewerId || team.platoons.some((p) => p.leaderId === viewerId)
+}
+
+export type CommandCard =
+  | { kind: 'member'; userId: string; opens?: { level: 'platoon' | 'squad'; id: string; count: number } }
+  | { kind: 'open_platoon'; platoon: TeamPlatoon; count: number }
+  | { kind: 'open_squad'; squad: TeamSquad; count: number }
+
+export interface CommandLevel {
+  cards: CommandCard[]
+  /** People with no spot at this level, shown in a collapsed Unassigned section. */
+  unassigned: string[]
+}
+
+function platoonCount(team: CommandTentTeam, platoon: TeamPlatoon): number {
+  return team.members.filter((m) => m.platoonId === platoon.id && m.userId !== platoon.leaderId).length
+}
+
+function squadCount(team: CommandTentTeam, squad: TeamSquad): number {
+  return team.members.filter((m) => m.squadId === squad.id && m.userId !== squad.leaderId).length
+}
+
+/** The Commander opens platoons; the Commander or that platoon's leader opens its squads. */
+export function canOpenUnit(team: CommandTentTeam, viewerId: string, level: 'platoon' | 'squad', id: string): boolean {
+  if (team.commanderId === viewerId) return true
+  if (level === 'platoon') return false
+  const squad = team.squads.find((s) => s.id === id)
+  return !!squad && team.platoons.some((p) => p.id === squad.platoonId && p.leaderId === viewerId)
+}
+
+function squadCards(team: CommandTentTeam, platoonId: string): CommandCard[] {
+  return team.squads
+    .filter((s) => s.platoonId === platoonId)
+    .map((s): CommandCard => {
+      const count = squadCount(team, s)
+      return s.leaderId
+        ? { kind: 'member', userId: s.leaderId, opens: { level: 'squad', id: s.id, count } }
+        : { kind: 'open_squad', squad: s, count }
+    })
+}
+
+function memberCards(ids: (string | null | undefined)[]): CommandCard[] {
+  const seen = new Set<string>()
+  const cards: CommandCard[] = []
+  for (const id of ids) {
+    if (!id || seen.has(id)) continue
+    seen.add(id)
+    cards.push({ kind: 'member', userId: id })
+  }
+  return cards
+}
+
+/** One card per person. Someone who also leads a unit on this row keeps that unit's Open button. */
+function dedupeCards(cards: CommandCard[]): CommandCard[] {
+  const byUser = new Map<string, CommandCard & { kind: 'member' }>()
+  const out: CommandCard[] = []
+  for (const c of cards) {
+    if (c.kind !== 'member') {
+      out.push(c)
+      continue
+    }
+    const kept = byUser.get(c.userId)
+    if (!kept) {
+      const copy = { ...c }
+      byUser.set(c.userId, copy)
+      out.push(copy)
+    } else if (!kept.opens && c.opens) {
+      kept.opens = c.opens
+    }
+  }
+  return out
+}
+
+/** Who takes command if the Commander leaves: first platoon's leader, first squad leader, longest member. */
+export function nextCommander(team: CommandTentTeam): TeamMember | null {
+  const me = team.commanderId
+  const byId = (id: string | null | undefined) => (id && id !== me ? team.members.find((m) => m.userId === id) ?? null : null)
+  for (const p of team.platoons) {
+    const found = byId(p.leaderId)
+    if (found) return found
+  }
+  for (const p of team.platoons) {
+    for (const s of team.squads.filter((sq) => sq.platoonId === p.id)) {
+      const found = byId(s.leaderId)
+      if (found) return found
+    }
+  }
+  return team.members.find((m) => m.userId !== me) ?? null
+}
+
+/** Your own monitor, your superior and peers, and your direct reports, by post. */
+export function topRow(team: CommandTentTeam, viewerId: string): CommandLevel {
+  const me = team.members.find((m) => m.userId === viewerId)
+  const ledPlatoon = team.platoons.find((p) => p.leaderId === viewerId)
+
+  if (team.commanderId === viewerId) {
+    // The Commander's card opens a platoon they also lead (merged in dedupeCards).
+    const cards: CommandCard[] = [{ kind: 'member', userId: viewerId }]
+    for (const p of team.platoons) {
+      const count = platoonCount(team, p)
+      cards.push(
+        p.leaderId
+          ? { kind: 'member', userId: p.leaderId, opens: { level: 'platoon', id: p.id, count } }
+          : { kind: 'open_platoon', platoon: p, count }
+      )
+    }
+    return {
+      cards: dedupeCards(cards),
+      unassigned: team.members.filter((m) => m.userId !== viewerId && !m.platoonId).map((m) => m.userId),
+    }
+  }
+
+  if (ledPlatoon) {
+    const cards = [
+      ...memberCards([viewerId, team.commanderId, ...team.platoons.filter((p) => p.id !== ledPlatoon.id).map((p) => p.leaderId)]),
+      ...squadCards(team, ledPlatoon.id),
+    ]
+    return {
+      cards: dedupeCards(cards),
+      unassigned: team.members
+        .filter((m) => m.platoonId === ledPlatoon.id && !m.squadId && m.userId !== viewerId)
+        .map((m) => m.userId),
+    }
+  }
+
+  const ledSquad = team.squads.find((s) => s.leaderId === viewerId)
+  if (ledSquad) {
+    const platoon = team.platoons.find((p) => p.id === ledSquad.platoonId)
+    return {
+      cards: memberCards([
+        viewerId,
+        platoon?.leaderId,
+        ...team.squads.filter((s) => s.platoonId === ledSquad.platoonId && s.id !== ledSquad.id).map((s) => s.leaderId),
+        ...team.members.filter((m) => m.squadId === ledSquad.id).map((m) => m.userId),
+      ]),
+      unassigned: [],
+    }
+  }
+
+  if (me?.squadId) {
+    const squad = team.squads.find((s) => s.id === me.squadId)
+    return {
+      cards: memberCards([viewerId, squad?.leaderId, ...team.members.filter((m) => m.squadId === me.squadId).map((m) => m.userId)]),
+      unassigned: [],
+    }
+  }
+  if (me?.platoonId) {
+    const platoon = team.platoons.find((p) => p.id === me.platoonId)
+    return { cards: memberCards([viewerId, platoon?.leaderId]), unassigned: [] }
+  }
+  return { cards: memberCards([viewerId, team.commanderId]), unassigned: [] }
+}
+
+/** An opened platoon: its squad leaders (or open posts) and its unassigned people. */
+export function platoonLevel(team: CommandTentTeam, platoonId: string): CommandLevel {
+  const platoon = team.platoons.find((p) => p.id === platoonId)
+  return {
+    cards: squadCards(team, platoonId),
+    unassigned: team.members
+      .filter((m) => m.platoonId === platoonId && !m.squadId && m.userId !== platoon?.leaderId)
+      .map((m) => m.userId),
+  }
+}
+
+/** An opened squad: everyone in it except the leader, whose monitor opened it. */
+export function squadLevel(team: CommandTentTeam, squadId: string): CommandLevel {
+  const squad = team.squads.find((s) => s.id === squadId)
+  return {
+    cards: memberCards(team.members.filter((m) => m.squadId === squadId && m.userId !== squad?.leaderId).map((m) => m.userId)),
+    unassigned: [],
+  }
 }
 
 /** A platoon or squad leader (not the Commander), who can step down or hand the post over. */
@@ -262,9 +463,11 @@ export function holdsLowerPost(team: CommandTentTeam, viewerId: string): boolean
 
 /** Commander, platoon leader or squad leader: the people the viewer can hand their post to. */
 export function relinquishCandidates(team: CommandTentTeam, viewerId: string): TeamMember[] {
+  const others = team.members.filter((m) => m.userId !== viewerId && m.userId !== team.commanderId)
   if (team.commanderId === viewerId) return team.members.filter((m) => m.userId !== viewerId)
-  const holdsPost =
-    team.platoons.some((p) => p.leaderId === viewerId) || team.squads.some((s) => s.leaderId === viewerId)
-  if (!holdsPost) return []
-  return team.members.filter((m) => m.userId !== viewerId && m.userId !== team.commanderId)
+  const platoon = team.platoons.find((p) => p.leaderId === viewerId)
+  if (platoon) return others.filter((m) => m.platoonId === platoon.id)
+  const squad = team.squads.find((s) => s.leaderId === viewerId)
+  if (squad) return others.filter((m) => m.squadId === squad.id)
+  return []
 }

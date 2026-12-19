@@ -7,6 +7,11 @@ export interface RosterMember {
   userId: string
   handle: string
   isSelf: boolean
+  isFriend: boolean
+  /** In the viewer's team and visible to them by post. */
+  isTeammate: boolean
+  /** On another copy of the universe than the viewer. */
+  differentShard: boolean
   frame: CommandTentFrame | null
   receivedAt: string | null
   signal: SignalState
@@ -16,6 +21,9 @@ interface RosterRow {
   user_id: string
   handle: string | null
   is_self: boolean
+  is_friend?: boolean
+  is_teammate?: boolean
+  different_shard?: boolean
   frame: unknown
   received_at: string | null
 }
@@ -39,7 +47,7 @@ export function sortRoster(members: RosterMember[]): RosterMember[] {
   })
 }
 
-/** The viewer and their accepted friends, with each person's shared live frame. */
+/** The viewer, accepted friends and the teammates they may see, each with their shared live frame. */
 export function useCommandTentRoster() {
   const { user } = useAuth()
   const [members, setMembers] = useState<StoredMember[]>([])
@@ -57,7 +65,7 @@ export function useCommandTentRoster() {
     setLoading(false)
     if (rpcError) {
       console.error('Command Tent roster failed:', rpcError)
-      setError('Could not load your friends.')
+      setError('Could not load your friends and team.')
       return
     }
     const rows = (Array.isArray(data) ? data : []) as RosterRow[]
@@ -66,6 +74,9 @@ export function useCommandTentRoster() {
         userId: r.user_id,
         handle: r.handle?.trim() || 'Member',
         isSelf: Boolean(r.is_self),
+        isFriend: Boolean(r.is_friend),
+        isTeammate: Boolean(r.is_teammate),
+        differentShard: Boolean(r.different_shard),
         frame: parseFrame(r.frame),
         receivedAt: r.received_at ?? null,
       }))

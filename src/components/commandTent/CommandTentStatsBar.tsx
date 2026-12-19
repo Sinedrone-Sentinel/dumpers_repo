@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import SiteTooltip from '../SiteTooltip'
 import { StatIcon } from './StatGauge'
 import {
@@ -24,10 +25,12 @@ interface CommandTentStatsBarProps {
   /** The viewer's own full frame, never a filtered one. */
   frame: CommandTentFrame | null
   signal: SignalState
+  /** Friends / Command switch, bottom left. */
+  viewToggle?: ReactNode
 }
 
 /** Bottom bar of the viewer's own page. Teammates never see it. */
-export default function CommandTentStatsBar({ frame, signal }: CommandTentStatsBarProps) {
+export default function CommandTentStatsBar({ frame, signal, viewToggle }: CommandTentStatsBarProps) {
   const noSignal = signal === 'offline'
   const v = noSignal ? undefined : frame?.vitals
   const food = fullnessPercent(v?.hunger)
@@ -39,7 +42,10 @@ export default function CommandTentStatsBar({ frame, signal }: CommandTentStatsB
   return (
     <section className={siteHud.statsBar} aria-label="Your stats">
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-        <CrimeStatGauge level={noSignal ? undefined : frame?.crimestat?.level} />
+        <div className="flex items-center gap-4">
+          {viewToggle}
+          <CrimeStatGauge level={noSignal ? undefined : frame?.crimestat?.level} />
+        </div>
 
         <div className="flex flex-wrap items-end gap-x-3 gap-y-2">
           <HealthGauge percent={v?.health} level={fillLevel(v?.health)} />
