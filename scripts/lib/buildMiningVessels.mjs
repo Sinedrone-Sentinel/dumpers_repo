@@ -114,7 +114,8 @@ function indexRequiredTags(items) {
   for (const item of items || []) {
     const key = String(item.entityClass || '').toLowerCase()
     if (!key.startsWith('mining_laser_')) continue
-    if (item.requiredTags) byEntity.set(key, item.requiredTags)
+    const required = [item.requiredTags, item.tags].filter(Boolean).join(' ')
+    if (required) byEntity.set(key, required)
   }
   return byEntity
 }
@@ -225,7 +226,7 @@ export function buildMiningVesselCatalog(input) {
   const excludedLasers = []
   for (const laser of input.lasers || []) {
     const entity = laserKey(laser.name)
-    const required = requiredByEntity.get(entity) || ''
+    const required = requiredByEntity.get(entity) || laser.tags || ''
     const hull = hullTokens(required)
     if (hull.length === 0) continue
     const owners = drafts.filter((draft) => (

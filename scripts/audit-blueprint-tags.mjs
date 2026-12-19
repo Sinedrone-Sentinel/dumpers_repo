@@ -28,6 +28,7 @@ const DEFERRED_CATEGORY = new Set([
   'radr_rsi_s04_polaris',
   'radr_wlop_s03_lephari',
   'shld_godi_s04_idris',
+  'shld_rsi_s04_polaris',
 ])
 
 const outFile = path.join(root, 'node_modules', '.cache', 'blueprint-category-tags.mjs')

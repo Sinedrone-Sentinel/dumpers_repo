@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T19:44:11.673Z",
+  "generatedAt": "2026-12-19T02:06:03.636Z",
   "hostile": {
     "\"The Pit\"": {
       "clearance": "contract",
@@ -146,9 +146,19 @@
       "manifest": "snm_col_outpost_outlaw_hh",
       "source": "game"
     },
+    "Balto's Blind": {
+      "clearance": null,
+      "manifest": "snm_fob_abandoned_default",
+      "source": "game"
+    },
     "Blackrock Exchange": {
       "clearance": "reputation",
       "manifest": "snm_col_outpost_indy_cfp",
+      "source": "game"
+    },
+    "Blighter's Run": {
+      "clearance": null,
+      "manifest": "snm_fob_abandoned_default",
       "source": "game"
     },
     "Boondoggle": {
@@ -169,6 +179,11 @@
     "Bullock's Reach": {
       "clearance": "reputation",
       "manifest": "snm_col_outpost_indy_cfp",
+      "source": "game"
+    },
+    "Burnout": {
+      "clearance": null,
+      "manifest": "snm_fob_abandoned_default",
       "source": "game"
     },
     "Canard View": {
@@ -209,6 +224,11 @@
     "Cry-Astro Processing Plant 34-12": {
       "clearance": null,
       "manifest": "snm_dc_cryastro_plant34-12",
+      "source": "game"
+    },
+    "Downlow": {
+      "clearance": null,
+      "manifest": "snm_fob_abandoned_default",
       "source": "game"
     },
     "Drifters": {
@@ -581,6 +601,21 @@
       "manifest": "snm_ugf_ninetails",
       "source": "game"
     },
+    "Half Stack": {
+      "clearance": null,
+      "manifest": "snm_fob_abandoned_default",
+      "source": "game"
+    },
+    "Hard Knocks": {
+      "clearance": null,
+      "manifest": "snm_fob_abandoned_default",
+      "source": "game"
+    },
+    "Hasbin Hall": {
+      "clearance": null,
+      "manifest": "snm_fob_abandoned_default",
+      "source": "game"
+    },
     "Hela's Regret": {
       "clearance": null,
       "manifest": "snm_fob_abandoned_default",
@@ -601,6 +636,11 @@
       "manifest": "snm_col_outpost_indy_cfp",
       "source": "game"
     },
+    "Kant's Peak": {
+      "clearance": null,
+      "manifest": "snm_fob_abandoned_default",
+      "source": "game"
+    },
     "Kelo Bottom": {
       "clearance": null,
       "manifest": "snm_fob_abandoned_default",
@@ -609,6 +649,11 @@
     "Kinder Plots": {
       "clearance": "reputation",
       "manifest": "snm_col_outpost_outlaw_hh",
+      "source": "game"
+    },
+    "Last Day": {
+      "clearance": null,
+      "manifest": "snm_fob_abandoned_default",
       "source": "game"
     },
     "Last Ditch": {
@@ -806,6 +851,11 @@
       "manifest": "snm_ugf_microtech",
       "source": "game"
     },
+    "Mainline": {
+      "clearance": null,
+      "manifest": "snm_fob_abandoned_default",
+      "source": "game"
+    },
     "Minlo Spire": {
       "clearance": null,
       "manifest": "snm_fob_abandoned_default",
@@ -846,7 +896,22 @@
       "manifest": "snm_col_outpost_indy_cfp",
       "source": "game"
     },
+    "Regiment Downs": {
+      "clearance": null,
+      "manifest": "snm_fob_abandoned_default",
+      "source": "game"
+    },
     "Rico's Remains": {
+      "clearance": null,
+      "manifest": "snm_fob_abandoned_default",
+      "source": "game"
+    },
+    "Rock Bottom": {
+      "clearance": null,
+      "manifest": "snm_fob_abandoned_default",
+      "source": "game"
+    },
+    "Rolo's Crater": {
       "clearance": null,
       "manifest": "snm_fob_abandoned_default",
       "source": "game"
@@ -1171,6 +1236,11 @@
       "manifest": "snm_fob_abandoned_default",
       "source": "game"
     },
+    "Tremonte": {
+      "clearance": null,
+      "manifest": "snm_fob_abandoned_default",
+      "source": "game"
+    },
     "Trilo": {
       "clearance": null,
       "manifest": "snm_fob_abandoned_default",
@@ -1194,6 +1264,11 @@
     "Windfall": {
       "clearance": null,
       "manifest": "snm_col_outpost_outlaw_xt",
+      "source": "game"
+    },
+    "World's End": {
+      "clearance": null,
+      "manifest": "snm_fob_abandoned_default",
       "source": "game"
     },
     "Yang's Place": {

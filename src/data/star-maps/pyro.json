@@ -12,7 +12,7 @@
       "x": 0,
       "y": 0,
       "z": 0,
-      "radiusM": 57072000,
+      "radiusM": 570720000,
       "innerRadiusM": null,
       "outerRadiusM": null,
       "toSystem": null,
@@ -24,13 +24,13 @@
     },
     {
       "systemId": "pyro",
-      "name": "RMB-DARI",
+      "name": "RMB-LEST",
       "aliases": [],
       "kind": "rmb",
       "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
-      "x": -13521418483,
-      "y": 12915975830,
-      "z": -14913728,
+      "x": -13714009094,
+      "y": 7624913129,
+      "z": -15720636,
       "radiusM": null,
       "innerRadiusM": null,
       "outerRadiusM": null,
@@ -38,7 +38,99 @@
       "toMarkerName": null,
       "notes": [],
       "parentName": null,
-      "id": "pyro:rmb-dari"
+      "id": "pyro:rmb-lest"
+    },
+    {
+      "systemId": "pyro",
+      "name": "PYAM-EXHANG-0-1",
+      "aliases": [],
+      "kind": "executive_hangar",
+      "description": "ATTENTION: This Pyrotechnic Amalgamated Executive Hangar is no longer in service.",
+      "x": -2125019177,
+      "y": -1195699087,
+      "z": 802187351,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:pyam-exhang-0-1"
+    },
+    {
+      "systemId": "pyro",
+      "name": "Dudley & Daughters",
+      "aliases": [
+        "PYR6 L4"
+      ],
+      "kind": "station",
+      "description": "A Lagrangian gravity well located in the orbit of Pyro VI.",
+      "x": -62036440806,
+      "y": -28625942536,
+      "z": 0,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:dudley-daughters"
+    },
+    {
+      "systemId": "pyro",
+      "name": "PYR6 L2",
+      "aliases": [],
+      "kind": "station",
+      "description": "A Lagrangian gravity well located in the orbit of Pyro VI.",
+      "x": -49918483338,
+      "y": 50320251342,
+      "z": 0,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:pyr6-l2"
+    },
+    {
+      "systemId": "pyro",
+      "name": "RMB-PLEX",
+      "aliases": [],
+      "kind": "rmb",
+      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
+      "x": -58426725098,
+      "y": 27357844614,
+      "z": -15720636,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:rmb-plex"
+    },
+    {
+      "systemId": "pyro",
+      "name": "RAB-IGNITION",
+      "aliases": [],
+      "kind": "rab",
+      "description": "This Pyrotechnic Amalgamated remote asteroid base is no longer in active operation. Caution is advised.",
+      "x": 11941611781,
+      "y": 13213100788,
+      "z": 0,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:rab-ignition"
     },
     {
       "systemId": "pyro",
@@ -79,24 +171,6 @@
     },
     {
       "systemId": "pyro",
-      "name": "RAB-HELIO",
-      "aliases": [],
-      "kind": "rab",
-      "description": "This Pyrotechnic Amalgamated remote asteroid base is no longer in active operation. Caution is advised.",
-      "x": 713586470,
-      "y": -42289692610,
-      "z": 0,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:rab-helio"
-    },
-    {
-      "systemId": "pyro",
       "name": "RAB-DELTA",
       "aliases": [],
       "kind": "rab",
@@ -112,6 +186,24 @@
       "notes": [],
       "parentName": null,
       "id": "pyro:rab-delta"
+    },
+    {
+      "systemId": "pyro",
+      "name": "RAB-HELIO",
+      "aliases": [],
+      "kind": "rab",
+      "description": "This Pyrotechnic Amalgamated remote asteroid base is no longer in active operation. Caution is advised.",
+      "x": 713586470,
+      "y": -42289692610,
+      "z": 0,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:rab-helio"
     },
     {
       "systemId": "pyro",
@@ -277,134 +369,6 @@
     },
     {
       "systemId": "pyro",
-      "name": "Adir",
-      "aliases": [],
-      "kind": "moon",
-      "description": "The crater-ridden surface of Adir is interspersed with rocky hills and jagged mountains.",
-      "x": -3815640767,
-      "y": -42729093410,
-      "z": 0,
-      "radiusM": 431000,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": "Pyro V",
-      "environment": {
-        "gravityG": 1,
-        "dayHours": 2.37,
-        "temperatureC": -71,
-        "pressureBar": 0.05,
-        "humidityPct": 0,
-        "atmosphere": [
-          {
-            "gas": "Carbon Dioxide",
-            "symbol": "CO2",
-            "percent": 97.9
-          },
-          {
-            "gas": "Nitrogen",
-            "symbol": "N",
-            "percent": 1.1
-          },
-          {
-            "gas": "Hydrogen",
-            "symbol": "H",
-            "percent": 1.1
-          }
-        ]
-      },
-      "caveOnly": [
-        "Janalite",
-        "Ranta Dung",
-        "Amioshi Plague",
-        "Bluemoon Fungus"
-      ],
-      "id": "pyro:adir",
-      "services": [
-        {
-          "place": "Prophet's Peak",
-          "amenities": [
-            "Landing Pad (S)"
-          ]
-        }
-      ]
-    },
-    {
-      "systemId": "pyro",
-      "name": "Ignis",
-      "aliases": [],
-      "kind": "moon",
-      "description": "This innermost moon of Pyro V is covered in deep canyons and dried riverbeds. No other signs of water remain on its desiccated surface.",
-      "x": -3965334859,
-      "y": -42774798593,
-      "z": 0,
-      "radiusM": 393170,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": "Pyro V",
-      "environment": {
-        "gravityG": 1,
-        "dayHours": 3.44,
-        "temperatureC": -3,
-        "pressureBar": 0.5,
-        "humidityPct": 0,
-        "atmosphere": [
-          {
-            "gas": "Oxygen",
-            "symbol": "O2",
-            "percent": 51.7
-          },
-          {
-            "gas": "Carbon Dioxide",
-            "symbol": "CO2",
-            "percent": 46.4
-          },
-          {
-            "gas": "Nitrogen",
-            "symbol": "N",
-            "percent": 1.9
-          }
-        ]
-      },
-      "caveOnly": [
-        "Janalite",
-        "Ranta Dung",
-        "Amioshi Plague",
-        "Bluemoon Fungus"
-      ],
-      "id": "pyro:ignis",
-      "services": [
-        {
-          "place": "Ashland",
-          "amenities": [
-            "Landing Pad (L)",
-            "Commodity Trading",
-            "Buy Weapons",
-            "Buy Ship Items/Weapons",
-            "Buy Armor",
-            "Buy Vehicles"
-          ]
-        },
-        {
-          "place": "Kabir's Post",
-          "amenities": [
-            "Landing Pad (M)",
-            "Commodity Trading",
-            "Buy Weapons",
-            "Buy Ship Items/Weapons",
-            "Buy Armor",
-            "Buy Vehicles"
-          ]
-        }
-      ]
-    },
-    {
-      "systemId": "pyro",
       "name": "Cluster KKE-717",
       "aliases": [],
       "kind": "cluster",
@@ -420,101 +384,6 @@
       "notes": [],
       "parentName": null,
       "id": "pyro:cluster-kke-717"
-    },
-    {
-      "systemId": "pyro",
-      "name": "Pyro IV",
-      "aliases": [],
-      "kind": "planet",
-      "description": "Astronomers theorize that in the distant past, Pyro IV collided with a planet-sized mass, warping the landscape and knocking it into the orbit of Pyro V.",
-      "x": -3704136995,
-      "y": -43071659155,
-      "z": 0,
-      "radiusM": 321400,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "environment": {
-        "gravityG": 1,
-        "dayHours": 4.09,
-        "temperatureC": 52,
-        "pressureBar": 0.51,
-        "humidityPct": 0,
-        "atmosphere": [
-          {
-            "gas": "Nitrogen",
-            "symbol": "N",
-            "percent": 68.3
-          },
-          {
-            "gas": "Oxygen",
-            "symbol": "O2",
-            "percent": 29.6
-          },
-          {
-            "gas": "Methane",
-            "symbol": "CH4",
-            "percent": 2.1
-          }
-        ]
-      },
-      "caveOnly": [
-        "Janalite",
-        "Ranta Dung",
-        "Amioshi Plague",
-        "Bluemoon Fungus"
-      ],
-      "id": "pyro:pyro-iv",
-      "services": [
-        {
-          "place": "Chawla's Beach",
-          "amenities": [
-            "Landing Pad (L)",
-            "Vehicle Services",
-            "Commodity Trading",
-            "Buy Weapons",
-            "Buy Ship Items/Weapons",
-            "Buy Armor",
-            "Buy Vehicles"
-          ]
-        },
-        {
-          "place": "Fallow Field",
-          "amenities": [
-            "Landing Pad (L)",
-            "Commodity Trading",
-            "Buy Weapons",
-            "Buy Ship Items/Weapons",
-            "Buy Armor",
-            "Buy Vehicles"
-          ]
-        },
-        {
-          "place": "Goner's Deal",
-          "amenities": [
-            "Landing Pad (M)",
-            "Commodity Trading",
-            "Buy Weapons",
-            "Buy Ship Items/Weapons",
-            "Buy Armor",
-            "Buy Vehicles"
-          ]
-        },
-        {
-          "place": "Sacren's Plot",
-          "amenities": [
-            "Landing Pad (L)",
-            "Commodity Trading",
-            "Buy Weapons",
-            "Buy Ship Items/Weapons",
-            "Buy Armor",
-            "Buy Vehicles"
-          ]
-        }
-      ]
     },
     {
       "systemId": "pyro",
@@ -807,220 +676,235 @@
     },
     {
       "systemId": "pyro",
-      "name": "PYR3 L2",
+      "name": "Adir",
       "aliases": [],
-      "kind": "station",
-      "description": "A Lagrangian gravity well located in the orbit of Pyro III.",
-      "x": -17714300607,
-      "y": 8346987644,
+      "kind": "moon",
+      "description": "The crater-ridden surface of Adir is interspersed with rocky hills and jagged mountains.",
+      "x": -3815640767,
+      "y": -42729093410,
       "z": 0,
-      "radiusM": null,
+      "radiusM": 431000,
       "innerRadiusM": null,
       "outerRadiusM": null,
       "toSystem": null,
       "toMarkerName": null,
       "notes": [],
-      "parentName": null,
-      "id": "pyro:pyr3-l2"
-    },
-    {
-      "systemId": "pyro",
-      "name": "Gaslight",
-      "aliases": [
-        "PYR5 L2"
+      "parentName": "Pyro V",
+      "environment": {
+        "gravityG": 1,
+        "dayHours": 2.37,
+        "temperatureC": -71,
+        "pressureBar": 0.05,
+        "humidityPct": 0,
+        "atmosphere": [
+          {
+            "gas": "Carbon Dioxide",
+            "symbol": "CO2",
+            "percent": 97.9
+          },
+          {
+            "gas": "Nitrogen",
+            "symbol": "N",
+            "percent": 1.1
+          },
+          {
+            "gas": "Hydrogen",
+            "symbol": "H",
+            "percent": 1.1
+          }
+        ]
+      },
+      "caveOnly": [
+        "Janalite",
+        "Ranta Dung",
+        "Amioshi Plague",
+        "Bluemoon Fungus"
       ],
-      "kind": "station",
-      "description": "A Lagrangian gravity well located in the orbit of Pyro V.",
-      "x": -4305013180,
-      "y": -47034474329,
+      "id": "pyro:adir",
+      "services": [
+        {
+          "place": "Prophet's Peak",
+          "amenities": [
+            "Landing Pad (S)"
+          ]
+        }
+      ]
+    },
+    {
+      "systemId": "pyro",
+      "name": "Ignis",
+      "aliases": [],
+      "kind": "moon",
+      "description": "This innermost moon of Pyro V is covered in deep canyons and dried riverbeds. No other signs of water remain on its desiccated surface.",
+      "x": -3965334859,
+      "y": -42774798593,
       "z": 0,
-      "radiusM": null,
+      "radiusM": 393170,
       "innerRadiusM": null,
       "outerRadiusM": null,
       "toSystem": null,
       "toMarkerName": null,
       "notes": [],
-      "parentName": null,
-      "id": "pyro:gaslight"
-    },
-    {
-      "systemId": "pyro",
-      "name": "PYAM-SUPVISR-3-4",
-      "aliases": [
-        "PYR3 L4"
+      "parentName": "Pyro V",
+      "environment": {
+        "gravityG": 1,
+        "dayHours": 3.44,
+        "temperatureC": -3,
+        "pressureBar": 0.5,
+        "humidityPct": 0,
+        "atmosphere": [
+          {
+            "gas": "Oxygen",
+            "symbol": "O2",
+            "percent": 51.7
+          },
+          {
+            "gas": "Carbon Dioxide",
+            "symbol": "CO2",
+            "percent": 46.4
+          },
+          {
+            "gas": "Nitrogen",
+            "symbol": "N",
+            "percent": 1.9
+          }
+        ]
+      },
+      "caveOnly": [
+        "Janalite",
+        "Ranta Dung",
+        "Amioshi Plague",
+        "Bluemoon Fungus"
       ],
-      "kind": "supervisor",
-      "description": "A Lagrangian gravity well located in the orbit of Pyro III.",
-      "x": -14623507669,
-      "y": -10152318683,
-      "z": 0,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:pyam-supvisr-3-4"
+      "id": "pyro:ignis",
+      "services": [
+        {
+          "place": "Ashland",
+          "amenities": [
+            "Landing Pad (L)",
+            "Commodity Trading",
+            "Buy Weapons",
+            "Buy Ship Items/Weapons",
+            "Buy Armor",
+            "Buy Vehicles"
+          ]
+        },
+        {
+          "place": "Kabir's Post",
+          "amenities": [
+            "Landing Pad (M)",
+            "Commodity Trading",
+            "Buy Weapons",
+            "Buy Ship Items/Weapons",
+            "Buy Armor",
+            "Buy Vehicles"
+          ]
+        }
+      ]
     },
     {
       "systemId": "pyro",
-      "name": "RAB-XENO",
+      "name": "Pyro IV",
       "aliases": [],
-      "kind": "rab",
-      "description": "This Pyrotechnic Amalgamated remote asteroid base is no longer in active operation. Caution is advised.",
-      "x": -21309168803,
-      "y": -29573071158,
+      "kind": "planet",
+      "description": "Astronomers theorize that in the distant past, Pyro IV collided with a planet-sized mass, warping the landscape and knocking it into the orbit of Pyro V.",
+      "x": -3704136995,
+      "y": -43071659155,
       "z": 0,
-      "radiusM": null,
+      "radiusM": 321400,
       "innerRadiusM": null,
       "outerRadiusM": null,
       "toSystem": null,
       "toMarkerName": null,
       "notes": [],
       "parentName": null,
-      "id": "pyro:rab-xeno"
-    },
-    {
-      "systemId": "pyro",
-      "name": "RAB-MAT",
-      "aliases": [],
-      "kind": "rab",
-      "description": "This Pyrotechnic Amalgamated remote asteroid base is no longer in active operation. Caution is advised.",
-      "x": -24499721599,
-      "y": 37607851411,
-      "z": 0,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:rab-mat"
-    },
-    {
-      "systemId": "pyro",
-      "name": "RAB-WHISKEY",
-      "aliases": [],
-      "kind": "rab",
-      "description": "This Pyrotechnic Amalgamated remote asteroid base is no longer in active operation. Caution is advised.",
-      "x": -18333258763,
-      "y": 6880572278,
-      "z": 0,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:rab-whiskey"
-    },
-    {
-      "systemId": "pyro",
-      "name": "Starlight Service Station",
-      "aliases": [
-        "PYR3 L1"
+      "environment": {
+        "gravityG": 1,
+        "dayHours": 4.09,
+        "temperatureC": 52,
+        "pressureBar": 0.51,
+        "humidityPct": 0,
+        "atmosphere": [
+          {
+            "gas": "Nitrogen",
+            "symbol": "N",
+            "percent": 68.3
+          },
+          {
+            "gas": "Oxygen",
+            "symbol": "O2",
+            "percent": 29.6
+          },
+          {
+            "gas": "Methane",
+            "symbol": "CH4",
+            "percent": 2.1
+          }
+        ]
+      },
+      "caveOnly": [
+        "Janalite",
+        "Ranta Dung",
+        "Amioshi Plague",
+        "Bluemoon Fungus"
       ],
-      "kind": "station",
-      "description": "A Lagrangian gravity well located in the orbit of Pyro III.",
-      "x": -14610506643,
-      "y": 6575346218,
-      "z": 0,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:starlight-service-station"
+      "id": "pyro:pyro-iv",
+      "services": [
+        {
+          "place": "Chawla's Beach",
+          "amenities": [
+            "Landing Pad (L)",
+            "Vehicle Services",
+            "Commodity Trading",
+            "Buy Weapons",
+            "Buy Ship Items/Weapons",
+            "Buy Armor",
+            "Buy Vehicles"
+          ]
+        },
+        {
+          "place": "Fallow Field",
+          "amenities": [
+            "Landing Pad (L)",
+            "Commodity Trading",
+            "Buy Weapons",
+            "Buy Ship Items/Weapons",
+            "Buy Armor",
+            "Buy Vehicles"
+          ]
+        },
+        {
+          "place": "Goner's Deal",
+          "amenities": [
+            "Landing Pad (M)",
+            "Commodity Trading",
+            "Buy Weapons",
+            "Buy Ship Items/Weapons",
+            "Buy Armor",
+            "Buy Vehicles"
+          ]
+        },
+        {
+          "place": "Sacren's Plot",
+          "amenities": [
+            "Landing Pad (L)",
+            "Commodity Trading",
+            "Buy Weapons",
+            "Buy Ship Items/Weapons",
+            "Buy Armor",
+            "Buy Vehicles"
+          ]
+        }
+      ]
     },
     {
       "systemId": "pyro",
-      "name": "PYR2 L1",
-      "aliases": [],
-      "kind": "station",
-      "description": "A Lagrangian gravity well located in the orbit of Pyro II.",
-      "x": 5587580882,
-      "y": -7754529270,
-      "z": 0,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:pyr2-l1"
-    },
-    {
-      "systemId": "pyro",
-      "name": "PYAM-SUPVISR-3-5",
-      "aliases": [
-        "PYR3 L5"
-      ],
-      "kind": "supervisor",
-      "description": "A Lagrangian gravity well located in the orbit of Pyro III.",
-      "x": 12638431338,
-      "y": 12537403510,
-      "z": 0,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:pyam-supvisr-3-5"
-    },
-    {
-      "systemId": "pyro",
-      "name": "Patch City",
-      "aliases": [
-        "PYR3 L3"
-      ],
-      "kind": "station",
-      "description": "A Lagrangian gravity well located in the orbit of Pyro III.",
-      "x": 14541573612,
-      "y": -10269333168,
-      "z": 0,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:patch-city"
-    },
-    {
-      "systemId": "pyro",
-      "name": "PYR6 L2",
-      "aliases": [],
-      "kind": "station",
-      "description": "A Lagrangian gravity well located in the orbit of Pyro VI.",
-      "x": -49918483338,
-      "y": 50320251342,
-      "z": 0,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:pyr6-l2"
-    },
-    {
-      "systemId": "pyro",
-      "name": "RMB-PLEX",
+      "name": "RMB-OXID",
       "aliases": [],
       "kind": "rmb",
       "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
-      "x": -58426725098,
-      "y": 27357844614,
+      "x": -15351780171,
+      "y": 5765979390,
       "z": -15720636,
       "radiusM": null,
       "innerRadiusM": null,
@@ -1029,16 +913,16 @@
       "toMarkerName": null,
       "notes": [],
       "parentName": null,
-      "id": "pyro:rmb-plex"
+      "id": "pyro:rmb-oxid"
     },
     {
       "systemId": "pyro",
-      "name": "RAB-IGNITION",
+      "name": "RAB-ALPHA",
       "aliases": [],
       "kind": "rab",
       "description": "This Pyrotechnic Amalgamated remote asteroid base is no longer in active operation. Caution is advised.",
-      "x": 11941611781,
-      "y": 13213100788,
+      "x": 7042819042,
+      "y": 2993307503,
       "z": 0,
       "radiusM": null,
       "innerRadiusM": null,
@@ -1047,7 +931,7 @@
       "toMarkerName": null,
       "notes": [],
       "parentName": null,
-      "id": "pyro:rab-ignition"
+      "id": "pyro:rab-alpha"
     },
     {
       "systemId": "pyro",
@@ -1127,12 +1011,12 @@
     },
     {
       "systemId": "pyro",
-      "name": "RMB-OXID",
+      "name": "RMB-SOWL",
       "aliases": [],
       "kind": "rmb",
       "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
-      "x": -15351780171,
-      "y": 5765979390,
+      "x": -49430831435,
+      "y": 45050406775,
       "z": -15720636,
       "radiusM": null,
       "innerRadiusM": null,
@@ -1141,16 +1025,16 @@
       "toMarkerName": null,
       "notes": [],
       "parentName": null,
-      "id": "pyro:rmb-oxid"
+      "id": "pyro:rmb-sowl"
     },
     {
       "systemId": "pyro",
-      "name": "RAB-ALPHA",
+      "name": "RAB-XENO",
       "aliases": [],
       "kind": "rab",
       "description": "This Pyrotechnic Amalgamated remote asteroid base is no longer in active operation. Caution is advised.",
-      "x": 7042819042,
-      "y": 2993307503,
+      "x": -21309168803,
+      "y": -29573071158,
       "z": 0,
       "radiusM": null,
       "innerRadiusM": null,
@@ -1159,17 +1043,17 @@
       "toMarkerName": null,
       "notes": [],
       "parentName": null,
-      "id": "pyro:rab-alpha"
+      "id": "pyro:rab-xeno"
     },
     {
       "systemId": "pyro",
-      "name": "RMB-LEST",
+      "name": "RAB-MAT",
       "aliases": [],
-      "kind": "rmb",
-      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
-      "x": -13714009094,
-      "y": 7624913129,
-      "z": -15720636,
+      "kind": "rab",
+      "description": "This Pyrotechnic Amalgamated remote asteroid base is no longer in active operation. Caution is advised.",
+      "x": -24499721599,
+      "y": 37607851411,
+      "z": 0,
       "radiusM": null,
       "innerRadiusM": null,
       "outerRadiusM": null,
@@ -1177,25 +1061,7 @@
       "toMarkerName": null,
       "notes": [],
       "parentName": null,
-      "id": "pyro:rmb-lest"
-    },
-    {
-      "systemId": "pyro",
-      "name": "PYAM-EXHANG-0-1",
-      "aliases": [],
-      "kind": "executive_hangar",
-      "description": "ATTENTION: This Pyrotechnic Amalgamated Executive Hangar is no longer in service.",
-      "x": -2125019177,
-      "y": -1195699087,
-      "z": 802187351,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:pyam-exhang-0-1"
+      "id": "pyro:rab-mat"
     },
     {
       "systemId": "pyro",
@@ -1253,12 +1119,12 @@
     },
     {
       "systemId": "pyro",
-      "name": "PYR2 L5",
+      "name": "RAB-ULTRA",
       "aliases": [],
-      "kind": "station",
-      "description": "A Lagrangian gravity well located in the orbit of Pyro II.",
-      "x": -6127061368,
-      "y": -8676078957,
+      "kind": "rab",
+      "description": "This Pyrotechnic Amalgamated remote asteroid base is no longer in active operation. Caution is advised.",
+      "x": -35624629593,
+      "y": 25331229336,
       "z": 0,
       "radiusM": null,
       "innerRadiusM": null,
@@ -1267,7 +1133,7 @@
       "toMarkerName": null,
       "notes": [],
       "parentName": null,
-      "id": "pyro:pyr2-l5"
+      "id": "pyro:rab-ultra"
     },
     {
       "systemId": "pyro",
@@ -1289,12 +1155,12 @@
     },
     {
       "systemId": "pyro",
-      "name": "RAB-ULTRA",
+      "name": "PYR2 L5",
       "aliases": [],
-      "kind": "rab",
-      "description": "This Pyrotechnic Amalgamated remote asteroid base is no longer in active operation. Caution is advised.",
-      "x": -35624629593,
-      "y": 25331229336,
+      "kind": "station",
+      "description": "A Lagrangian gravity well located in the orbit of Pyro II.",
+      "x": -6127061368,
+      "y": -8676078957,
       "z": 0,
       "radiusM": null,
       "innerRadiusM": null,
@@ -1303,7 +1169,7 @@
       "toMarkerName": null,
       "notes": [],
       "parentName": null,
-      "id": "pyro:rab-ultra"
+      "id": "pyro:pyr2-l5"
     },
     {
       "systemId": "pyro",
@@ -1358,6 +1224,78 @@
       "notes": [],
       "parentName": null,
       "id": "pyro:rmb-jute"
+    },
+    {
+      "systemId": "pyro",
+      "name": "Cluster BGR-560",
+      "aliases": [],
+      "kind": "cluster",
+      "description": "A small group of asteroids that share orbital characteristics.",
+      "x": -13584661248,
+      "y": 12865630877,
+      "z": -700000002,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:cluster-bgr-560"
+    },
+    {
+      "systemId": "pyro",
+      "name": "RMB-ALME",
+      "aliases": [],
+      "kind": "rmb",
+      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
+      "x": -4059832780,
+      "y": -42824799549,
+      "z": -15720636,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:rmb-alme"
+    },
+    {
+      "systemId": "pyro",
+      "name": "RMB-KAIN",
+      "aliases": [],
+      "kind": "rmb",
+      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
+      "x": -9555020754,
+      "y": -2776892139,
+      "z": -15720636,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:rmb-kain"
+    },
+    {
+      "systemId": "pyro",
+      "name": "RMB-ZARF",
+      "aliases": [],
+      "kind": "rmb",
+      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
+      "x": 5030736235,
+      "y": -6916005078,
+      "z": -15720636,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:rmb-zarf"
     },
     {
       "systemId": "pyro",
@@ -1469,6 +1407,42 @@
     },
     {
       "systemId": "pyro",
+      "name": "RAB-WHISKEY",
+      "aliases": [],
+      "kind": "rab",
+      "description": "This Pyrotechnic Amalgamated remote asteroid base is no longer in active operation. Caution is advised.",
+      "x": -18333258763,
+      "y": 6880572278,
+      "z": 0,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:rab-whiskey"
+    },
+    {
+      "systemId": "pyro",
+      "name": "RMB-VERD",
+      "aliases": [],
+      "kind": "rmb",
+      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
+      "x": -2656688250,
+      "y": -46828174313,
+      "z": -15720636,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:rmb-verd"
+    },
+    {
+      "systemId": "pyro",
       "name": "RAB-YORK",
       "aliases": [],
       "kind": "rab",
@@ -1487,6 +1461,24 @@
     },
     {
       "systemId": "pyro",
+      "name": "RMB-QINS",
+      "aliases": [],
+      "kind": "rmb",
+      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
+      "x": -51347896987,
+      "y": 49211693477,
+      "z": -15720636,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:rmb-qins"
+    },
+    {
+      "systemId": "pyro",
       "name": "RAB-CHARLIE",
       "aliases": [],
       "kind": "rab",
@@ -1502,6 +1494,24 @@
       "notes": [],
       "parentName": null,
       "id": "pyro:rab-charlie"
+    },
+    {
+      "systemId": "pyro",
+      "name": "RMB-FLAG",
+      "aliases": [],
+      "kind": "rmb",
+      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
+      "x": -2061268573,
+      "y": -47165321487,
+      "z": -15720636,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:rmb-flag"
     },
     {
       "systemId": "pyro",
@@ -1559,6 +1569,60 @@
     },
     {
       "systemId": "pyro",
+      "name": "RMB-DORY",
+      "aliases": [],
+      "kind": "rmb",
+      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
+      "x": -2611032864,
+      "y": -41337382800,
+      "z": -15720636,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:rmb-dory"
+    },
+    {
+      "systemId": "pyro",
+      "name": "RMB-HARK",
+      "aliases": [],
+      "kind": "rmb",
+      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
+      "x": -45774967434,
+      "y": 47215566344,
+      "z": -14913728,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:rmb-hark"
+    },
+    {
+      "systemId": "pyro",
+      "name": "RMB-SHEW",
+      "aliases": [],
+      "kind": "rmb",
+      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
+      "x": 6595719674,
+      "y": -6997291411,
+      "z": -15720636,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:rmb-shew"
+    },
+    {
+      "systemId": "pyro",
       "name": "RMB-TACK",
       "aliases": [],
       "kind": "rmb",
@@ -1592,6 +1656,42 @@
       "notes": [],
       "parentName": null,
       "id": "pyro:rmb-nene"
+    },
+    {
+      "systemId": "pyro",
+      "name": "RMB-RIGG",
+      "aliases": [],
+      "kind": "rmb",
+      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
+      "x": -5841023316,
+      "y": 6524704718,
+      "z": -15720636,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:rmb-rigg"
+    },
+    {
+      "systemId": "pyro",
+      "name": "RMB-DARI",
+      "aliases": [],
+      "kind": "rmb",
+      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
+      "x": -13521418483,
+      "y": 12915975830,
+      "z": -14913728,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:rmb-dari"
     },
     {
       "systemId": "pyro",
@@ -1667,215 +1767,6 @@
     },
     {
       "systemId": "pyro",
-      "name": "Pyro I",
-      "aliases": [],
-      "kind": "planet",
-      "description": "Orbiting very close to Pyro's volatile star, Pyro I has high temperatures and atmospheric pressure.",
-      "x": -7920920786,
-      "y": -2386976563,
-      "z": 0,
-      "radiusM": 411700,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "environment": {
-        "gravityG": 1,
-        "dayHours": 2.42,
-        "temperatureC": 226,
-        "pressureBar": 2.62,
-        "humidityPct": 0,
-        "atmosphere": [
-          {
-            "gas": "Carbon Dioxide",
-            "symbol": "CO2",
-            "percent": 95.5
-          },
-          {
-            "gas": "Nitrogen",
-            "symbol": "N",
-            "percent": 4.5
-          }
-        ]
-      },
-      "caveOnly": [
-        "Janalite",
-        "Ranta Dung",
-        "Amioshi Plague",
-        "Bluemoon Fungus"
-      ],
-      "id": "pyro:pyro-i",
-      "services": [
-        {
-          "place": "Rustville",
-          "amenities": [
-            "Landing Pad (S)",
-            "Landing Pad (M)",
-            "Landing Pad (L)",
-            "Vehicle Services",
-            "Commodity Trading",
-            "Buy Weapons",
-            "Buy Armor"
-          ]
-        },
-        {
-          "place": "Stag's Rut",
-          "amenities": [
-            "Landing Pad (L)",
-            "Buy Weapons",
-            "Buy Armor"
-          ]
-        }
-      ]
-    },
-    {
-      "systemId": "pyro",
-      "name": "PYR1 L2",
-      "aliases": [],
-      "kind": "station",
-      "description": "A Lagrangian gravity well located in the orbit of Pyro I.",
-      "x": -8713009576,
-      "y": -2625677640,
-      "z": 0,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:pyr1-l2"
-    },
-    {
-      "systemId": "pyro",
-      "name": "PYR1 L4",
-      "aliases": [],
-      "kind": "station",
-      "description": "A Lagrangian gravity well located in the orbit of Pyro I.",
-      "x": -1893296275,
-      "y": -8053202253,
-      "z": 0,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:pyr1-l4"
-    },
-    {
-      "systemId": "pyro",
-      "name": "PYR1 L5",
-      "aliases": [],
-      "kind": "station",
-      "description": "A Lagrangian gravity well located in the orbit of Pyro I.",
-      "x": -6027626645,
-      "y": 5666241172,
-      "z": 0,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:pyr1-l5"
-    },
-    {
-      "systemId": "pyro",
-      "name": "PYR1 L1",
-      "aliases": [],
-      "kind": "station",
-      "description": "A Lagrangian gravity well located in the orbit of Pyro I.",
-      "x": -7090224648,
-      "y": -2272462154,
-      "z": 0,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:pyr1-l1"
-    },
-    {
-      "systemId": "pyro",
-      "name": "RMB-HARK",
-      "aliases": [],
-      "kind": "rmb",
-      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
-      "x": -45774967434,
-      "y": 47215566344,
-      "z": -14913728,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:rmb-hark"
-    },
-    {
-      "systemId": "pyro",
-      "name": "RMB-SHEW",
-      "aliases": [],
-      "kind": "rmb",
-      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
-      "x": 6595719674,
-      "y": -6997291411,
-      "z": -15720636,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:rmb-shew"
-    },
-    {
-      "systemId": "pyro",
-      "name": "RMB-ZARF",
-      "aliases": [],
-      "kind": "rmb",
-      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
-      "x": 5030736235,
-      "y": -6916005078,
-      "z": -15720636,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:rmb-zarf"
-    },
-    {
-      "systemId": "pyro",
-      "name": "RMB-SOWL",
-      "aliases": [],
-      "kind": "rmb",
-      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
-      "x": -49430831435,
-      "y": 45050406775,
-      "z": -15720636,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:rmb-sowl"
-    },
-    {
-      "systemId": "pyro",
       "name": "RMB-PEKE",
       "aliases": [],
       "kind": "rmb",
@@ -1894,6 +1785,24 @@
     },
     {
       "systemId": "pyro",
+      "name": "RMB-TYRO",
+      "aliases": [],
+      "kind": "rmb",
+      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
+      "x": -3184248416,
+      "y": -38178674625,
+      "z": -15720636,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:rmb-tyro"
+    },
+    {
+      "systemId": "pyro",
       "name": "RMB-GRAY",
       "aliases": [],
       "kind": "rmb",
@@ -1909,96 +1818,6 @@
       "notes": [],
       "parentName": null,
       "id": "pyro:rmb-gray"
-    },
-    {
-      "systemId": "pyro",
-      "name": "RMB-GADE",
-      "aliases": [],
-      "kind": "rmb",
-      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
-      "x": -13633195189,
-      "y": 12937661546,
-      "z": -15720636,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:rmb-gade"
-    },
-    {
-      "systemId": "pyro",
-      "name": "RMB-LUNE",
-      "aliases": [],
-      "kind": "rmb",
-      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
-      "x": -13535061770,
-      "y": 12791442692,
-      "z": -15720636,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:rmb-lune"
-    },
-    {
-      "systemId": "pyro",
-      "name": "RMB-DREG",
-      "aliases": [],
-      "kind": "rmb",
-      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
-      "x": -2458599482,
-      "y": -7273470188,
-      "z": -15720636,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:rmb-dreg"
-    },
-    {
-      "systemId": "pyro",
-      "name": "RMB-DORY",
-      "aliases": [],
-      "kind": "rmb",
-      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
-      "x": -2611032864,
-      "y": -41337382800,
-      "z": -15720636,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:rmb-dory"
-    },
-    {
-      "systemId": "pyro",
-      "name": "RMB-KAIN",
-      "aliases": [],
-      "kind": "rmb",
-      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
-      "x": -9555020754,
-      "y": -2776892139,
-      "z": -15720636,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:rmb-kain"
     },
     {
       "systemId": "pyro",
@@ -2038,6 +1857,24 @@
     },
     {
       "systemId": "pyro",
+      "name": "RMB-GADE",
+      "aliases": [],
+      "kind": "rmb",
+      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
+      "x": -13633195189,
+      "y": 12937661546,
+      "z": -15720636,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:rmb-gade"
+    },
+    {
+      "systemId": "pyro",
       "name": "RMB-HELM",
       "aliases": [],
       "kind": "rmb",
@@ -2053,6 +1890,42 @@
       "notes": [],
       "parentName": null,
       "id": "pyro:rmb-helm"
+    },
+    {
+      "systemId": "pyro",
+      "name": "RMB-LUNE",
+      "aliases": [],
+      "kind": "rmb",
+      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
+      "x": -13535061770,
+      "y": 12791442692,
+      "z": -15720636,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:rmb-lune"
+    },
+    {
+      "systemId": "pyro",
+      "name": "RMB-DREG",
+      "aliases": [],
+      "kind": "rmb",
+      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
+      "x": -2458599482,
+      "y": -7273470188,
+      "z": -15720636,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:rmb-dreg"
     },
     {
       "systemId": "pyro",
@@ -2125,613 +1998,6 @@
       "notes": [],
       "parentName": null,
       "id": "pyro:rmb-olla"
-    },
-    {
-      "systemId": "pyro",
-      "name": "RMB-RIGG",
-      "aliases": [],
-      "kind": "rmb",
-      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
-      "x": -5841023316,
-      "y": 6524704718,
-      "z": -15720636,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:rmb-rigg"
-    },
-    {
-      "systemId": "pyro",
-      "name": "RMB-FLAG",
-      "aliases": [],
-      "kind": "rmb",
-      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
-      "x": -2061268573,
-      "y": -47165321487,
-      "z": -15720636,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:rmb-flag"
-    },
-    {
-      "systemId": "pyro",
-      "name": "Cluster BGR-560",
-      "aliases": [],
-      "kind": "cluster",
-      "description": "A small group of asteroids that share orbital characteristics.",
-      "x": -13584661248,
-      "y": 12865630877,
-      "z": -700000002,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:cluster-bgr-560"
-    },
-    {
-      "systemId": "pyro",
-      "name": "RMB-ALME",
-      "aliases": [],
-      "kind": "rmb",
-      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
-      "x": -4059832780,
-      "y": -42824799549,
-      "z": -15720636,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:rmb-alme"
-    },
-    {
-      "systemId": "pyro",
-      "name": "RMB-QINS",
-      "aliases": [],
-      "kind": "rmb",
-      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
-      "x": -51347896987,
-      "y": 49211693477,
-      "z": -15720636,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:rmb-qins"
-    },
-    {
-      "systemId": "pyro",
-      "name": "RMB-VERD",
-      "aliases": [],
-      "kind": "rmb",
-      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
-      "x": -2656688250,
-      "y": -46828174313,
-      "z": -15720636,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:rmb-verd"
-    },
-    {
-      "systemId": "pyro",
-      "name": "RMB-TYRO",
-      "aliases": [],
-      "kind": "rmb",
-      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
-      "x": -3184248416,
-      "y": -38178674625,
-      "z": -15720636,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:rmb-tyro"
-    },
-    {
-      "systemId": "pyro",
-      "name": "Rod's Fuel 'N Supplies",
-      "aliases": [
-        "PYR5 L4"
-      ],
-      "kind": "station",
-      "description": "A Lagrangian gravity well located in the orbit of Pyro V.",
-      "x": 41429351313,
-      "y": -11279333425,
-      "z": 0,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:rod-s-fuel-n-supplies"
-    },
-    {
-      "systemId": "pyro",
-      "name": "PYR6 L1",
-      "aliases": [],
-      "kind": "station",
-      "description": "A Lagrangian gravity well located in the orbit of Pyro VI.",
-      "x": -47417386146,
-      "y": 46159162944,
-      "z": 0,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:pyr6-l1"
-    },
-    {
-      "systemId": "pyro",
-      "name": "PYR1 L3",
-      "aliases": [],
-      "kind": "station",
-      "description": "A Lagrangian gravity well located in the orbit of Pyro I.",
-      "x": 8274711439,
-      "y": 2229680546,
-      "z": 0,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:pyr1-l3"
-    },
-    {
-      "systemId": "pyro",
-      "name": "Terminus",
-      "aliases": [],
-      "kind": "planet",
-      "description": "Terminus is a frigid, barely-habitable planet with a methane-laced atmosphere.",
-      "x": -48118274316,
-      "y": 48503130951,
-      "z": 0,
-      "radiusM": 285000,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "environment": {
-        "gravityG": 1,
-        "dayHours": 2.87,
-        "temperatureC": -133,
-        "pressureBar": 1.13,
-        "humidityPct": 10,
-        "atmosphere": [
-          {
-            "gas": "Nitrogen",
-            "symbol": "N",
-            "percent": 81
-          },
-          {
-            "gas": "Oxygen",
-            "symbol": "O2",
-            "percent": 13
-          },
-          {
-            "gas": "Methane",
-            "symbol": "CH4",
-            "percent": 4
-          },
-          {
-            "gas": "Carbon Dioxide",
-            "symbol": "CO2",
-            "percent": 1
-          },
-          {
-            "gas": "Argon",
-            "symbol": "Ar",
-            "percent": 1
-          }
-        ]
-      },
-      "caveOnly": [
-        "Ranta Dung",
-        "Amioshi Plague",
-        "Bluemoon Fungus"
-      ],
-      "id": "pyro:terminus",
-      "services": [
-        {
-          "place": "Blackrock Exchange",
-          "amenities": [
-            "Landing Pad (M)",
-            "Commodity Trading",
-            "Buy Weapons",
-            "Buy Ship Items/Weapons",
-            "Buy Armor",
-            "Buy Vehicles"
-          ]
-        },
-        {
-          "place": "Bullock's Reach",
-          "amenities": [
-            "Landing Pad (M)",
-            "Buy Vehicles"
-          ]
-        },
-        {
-          "place": "Canard View",
-          "amenities": [
-            "Landing Pad (L)",
-            "Commodity Trading",
-            "Buy Weapons",
-            "Buy Ship Items/Weapons",
-            "Buy Armor",
-            "Buy Vehicles"
-          ]
-        },
-        {
-          "place": "Kinder Plots",
-          "amenities": [
-            "Landing Pad (M)",
-            "Buy Vehicles"
-          ]
-        },
-        {
-          "place": "Last Landings",
-          "amenities": [
-            "Landing Pad (L)",
-            "Vehicle Services",
-            "Commodity Trading",
-            "Buy Weapons",
-            "Buy Ship Items/Weapons",
-            "Buy Armor",
-            "Buy Vehicles"
-          ]
-        },
-        {
-          "place": "Rough Landing",
-          "amenities": [
-            "Landing Pad (M)",
-            "Commodity Trading",
-            "Buy Weapons",
-            "Buy Ship Items/Weapons",
-            "Buy Armor",
-            "Buy Vehicles"
-          ]
-        }
-      ]
-    },
-    {
-      "systemId": "pyro",
-      "name": "RMB-YEAD",
-      "aliases": [],
-      "kind": "rmb",
-      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
-      "x": -21672311372,
-      "y": 3612240833,
-      "z": -14913728,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:rmb-yead"
-    },
-    {
-      "systemId": "pyro",
-      "name": "Dudley & Daughters",
-      "aliases": [
-        "PYR6 L4"
-      ],
-      "kind": "station",
-      "description": "A Lagrangian gravity well located in the orbit of Pyro VI.",
-      "x": -62036440806,
-      "y": -28625942536,
-      "z": 0,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:dudley-daughters"
-    },
-    {
-      "systemId": "pyro",
-      "name": "PYR2 L3",
-      "aliases": [],
-      "kind": "station",
-      "description": "A Lagrangian gravity well located in the orbit of Pyro II.",
-      "x": -2707846810,
-      "y": 10270479209,
-      "z": 0,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:pyr2-l3"
-    },
-    {
-      "systemId": "pyro",
-      "name": "PYR2 L2",
-      "aliases": [],
-      "kind": "station",
-      "description": "A Lagrangian gravity well located in the orbit of Pyro II.",
-      "x": 6662973751,
-      "y": -9597452987,
-      "z": 0,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:pyr2-l2"
-    },
-    {
-      "systemId": "pyro",
-      "name": "RMB-MARA",
-      "aliases": [],
-      "kind": "rmb",
-      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
-      "x": -47978044862,
-      "y": 51292190328,
-      "z": -15720636,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:rmb-mara"
-    },
-    {
-      "systemId": "pyro",
-      "name": "RMB-HOWE",
-      "aliases": [],
-      "kind": "rmb",
-      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
-      "x": -6852487868,
-      "y": -8396494349,
-      "z": -15720636,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:rmb-howe"
-    },
-    {
-      "systemId": "pyro",
-      "name": "RMB-RINE",
-      "aliases": [],
-      "kind": "rmb",
-      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
-      "x": -4049749502,
-      "y": -42739693540,
-      "z": -15720636,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:rmb-rine"
-    },
-    {
-      "systemId": "pyro",
-      "name": "Monox",
-      "aliases": [],
-      "kind": "planet",
-      "description": "The coreless Monox, nicknamed for the toxic carbon monoxide in its part-oxygen atmosphere, bears the scars of old mining operations.",
-      "x": 6057267247,
-      "y": -8724931001,
-      "z": 0,
-      "radiusM": 529500,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "environment": {
-        "gravityG": 1,
-        "dayHours": 3.11,
-        "temperatureC": 94,
-        "pressureBar": 0.91,
-        "humidityPct": 30,
-        "atmosphere": [
-          {
-            "gas": "Nitrogen",
-            "symbol": "N",
-            "percent": 79.7
-          },
-          {
-            "gas": "Oxygen",
-            "symbol": "O2",
-            "percent": 18.2
-          },
-          {
-            "gas": "Carbon Dioxide",
-            "symbol": "CO2",
-            "percent": 2
-          },
-          {
-            "gas": "Carbon Monoxide",
-            "symbol": "CO",
-            "percent": 0.1
-          }
-        ]
-      },
-      "caveOnly": [
-        "Janalite",
-        "Ranta Dung",
-        "Amioshi Plague",
-        "Bluemoon Fungus"
-      ],
-      "id": "pyro:monox",
-      "services": [
-        {
-          "place": "Arid Reach",
-          "amenities": [
-            "Landing Pad (S)",
-            "Landing Pad (M)",
-            "Commodity Trading",
-            "Buy Weapons",
-            "Buy Armor"
-          ]
-        },
-        {
-          "place": "Jackson's Swap",
-          "amenities": [
-            "Landing Pad (S)",
-            "Landing Pad (M)",
-            "Landing Pad (L)",
-            "Commodity Trading",
-            "Buy Weapons",
-            "Buy Armor"
-          ]
-        },
-        {
-          "place": "Ostler's Claim",
-          "amenities": [
-            "Landing Pad (S)",
-            "Landing Pad (M)",
-            "Buy Weapons",
-            "Buy Armor"
-          ]
-        },
-        {
-          "place": "PYAM-FARSTAT-2-0",
-          "amenities": [
-            "Clinic",
-            "Docking",
-            "Landing Pad (M)",
-            "Hangar (L)",
-            "Vehicle Services",
-            "Refinery",
-            "Commodity Trading",
-            "Loading Dock",
-            "Buy Weapons",
-            "Buy Ship Items/Weapons",
-            "Buy Armor",
-            "Buy Clothing",
-            "Rent Vehicles",
-            "Food Court"
-          ]
-        },
-        {
-          "place": "Sunset Mesa",
-          "amenities": [
-            "Landing Pad (S)",
-            "Landing Pad (M)",
-            "Landing Pad (L)",
-            "Vehicle Services",
-            "Commodity Trading",
-            "Buy Weapons",
-            "Buy Armor"
-          ]
-        },
-        {
-          "place": "Yang's Place",
-          "amenities": [
-            "Landing Pad (S)",
-            "Landing Pad (M)",
-            "Buy Weapons",
-            "Buy Armor"
-          ]
-        }
-      ]
-    },
-    {
-      "systemId": "pyro",
-      "name": "RMB-MEFF",
-      "aliases": [],
-      "kind": "rmb",
-      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
-      "x": -47940811930,
-      "y": 43358377734,
-      "z": -15720636,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:rmb-meff"
-    },
-    {
-      "systemId": "pyro",
-      "name": "RMB-NONG",
-      "aliases": [],
-      "kind": "rmb",
-      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
-      "x": -3870148238,
-      "y": -43005520894,
-      "z": -15720636,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:rmb-nong"
-    },
-    {
-      "systemId": "pyro",
-      "name": "RMB-SAIC",
-      "aliases": [],
-      "kind": "rmb",
-      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
-      "x": -58157524149,
-      "y": 26967945744,
-      "z": -14913728,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:rmb-saic"
     },
     {
       "systemId": "pyro",
@@ -2843,15 +2109,13 @@
     },
     {
       "systemId": "pyro",
-      "name": "Checkmate",
-      "aliases": [
-        "PYR2 L4"
-      ],
-      "kind": "station",
-      "description": "A Lagrangian gravity well located in the orbit of Pyro II.",
-      "x": 10577229335,
-      "y": -968166325,
-      "z": 0,
+      "name": "RMB-MARA",
+      "aliases": [],
+      "kind": "rmb",
+      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
+      "x": -47978044862,
+      "y": 51292190328,
+      "z": -15720636,
       "radiusM": null,
       "innerRadiusM": null,
       "outerRadiusM": null,
@@ -2859,131 +2123,97 @@
       "toMarkerName": null,
       "notes": [],
       "parentName": null,
-      "id": "pyro:checkmate"
+      "id": "pyro:rmb-mara"
     },
     {
       "systemId": "pyro",
-      "name": "Bloom",
+      "name": "RMB-HOWE",
       "aliases": [],
-      "kind": "planet",
-      "description": "This icy terrestrial world has a breathable atmosphere of nitrogen and oxygen and has been overrun by outlaws.",
-      "x": -16103894598,
-      "y": 7587938565,
-      "z": 0,
-      "radiusM": 413900,
+      "kind": "rmb",
+      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
+      "x": -6852487868,
+      "y": -8396494349,
+      "z": -15720636,
+      "radiusM": null,
       "innerRadiusM": null,
       "outerRadiusM": null,
       "toSystem": null,
       "toMarkerName": null,
       "notes": [],
       "parentName": null,
-      "environment": {
-        "gravityG": 1,
-        "dayHours": 5.03,
-        "temperatureC": 12,
-        "pressureBar": 0.99,
-        "humidityPct": 65,
-        "atmosphere": [
-          {
-            "gas": "Carbon Dioxide",
-            "symbol": "CO2",
-            "percent": 68
-          },
-          {
-            "gas": "Nitrogen",
-            "symbol": "N",
-            "percent": 23
-          },
-          {
-            "gas": "Oxygen",
-            "symbol": "O2",
-            "percent": 9
-          }
-        ]
-      },
-      "caveOnly": [
-        "Ranta Dung",
-        "Amioshi Plague",
-        "Bluemoon Fungus"
-      ],
-      "id": "pyro:bloom",
-      "services": [
-        {
-          "place": "Bueno Ravine",
-          "amenities": [
-            "Landing Pad (S)",
-            "Landing Pad (M)",
-            "Landing Pad (L)",
-            "Commodity Trading",
-            "Buy Weapons",
-            "Buy Armor"
-          ]
-        },
-        {
-          "place": "Carver's Ridge",
-          "amenities": [
-            "Buy Weapons",
-            "Buy Ship Items/Weapons",
-            "Buy Armor",
-            "Buy Vehicles"
-          ]
-        },
-        {
-          "place": "Frigid Knot",
-          "amenities": [
-            "Landing Pad (M)",
-            "Commodity Trading",
-            "Buy Weapons",
-            "Buy Ship Items/Weapons",
-            "Buy Armor",
-            "Buy Vehicles"
-          ]
-        },
-        {
-          "place": "Narena's Rest",
-          "amenities": [
-            "Landing Pad (S)",
-            "Buy Weapons",
-            "Buy Armor"
-          ]
-        },
-        {
-          "place": "Shepherd's Rest",
-          "amenities": [
-            "Landing Pad (L)",
-            "Commodity Trading",
-            "Buy Vehicles"
-          ]
-        },
-        {
-          "place": "The Golden Riviera",
-          "amenities": [
-            "Landing Pad (L)",
-            "Commodity Trading",
-            "Buy Weapons",
-            "Buy Ship Items/Weapons",
-            "Buy Armor",
-            "Buy Vehicles"
-          ]
-        },
-        {
-          "place": "The Yard",
-          "amenities": [
-            "Buy Vehicles"
-          ]
-        },
-        {
-          "place": "Windfall",
-          "amenities": [
-            "Landing Pad (M)",
-            "Vehicle Services",
-            "Buy Weapons",
-            "Buy Ship Items/Weapons",
-            "Buy Armor",
-            "Buy Vehicles"
-          ]
-        }
-      ]
+      "id": "pyro:rmb-howe"
+    },
+    {
+      "systemId": "pyro",
+      "name": "RMB-RINE",
+      "aliases": [],
+      "kind": "rmb",
+      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
+      "x": -4049749502,
+      "y": -42739693540,
+      "z": -15720636,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:rmb-rine"
+    },
+    {
+      "systemId": "pyro",
+      "name": "RMB-MEFF",
+      "aliases": [],
+      "kind": "rmb",
+      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
+      "x": -47940811930,
+      "y": 43358377734,
+      "z": -15720636,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:rmb-meff"
+    },
+    {
+      "systemId": "pyro",
+      "name": "RMB-NONG",
+      "aliases": [],
+      "kind": "rmb",
+      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
+      "x": -3870148238,
+      "y": -43005520894,
+      "z": -15720636,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:rmb-nong"
+    },
+    {
+      "systemId": "pyro",
+      "name": "RMB-SAIC",
+      "aliases": [],
+      "kind": "rmb",
+      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
+      "x": -58157524149,
+      "y": 26967945744,
+      "z": -14913728,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:rmb-saic"
     },
     {
       "systemId": "pyro",
@@ -3203,6 +2433,24 @@
     },
     {
       "systemId": "pyro",
+      "name": "RMB-LYES",
+      "aliases": [],
+      "kind": "rmb",
+      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
+      "x": -4107636263,
+      "y": -42774550991,
+      "z": -14913728,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:rmb-lyes"
+    },
+    {
+      "systemId": "pyro",
       "name": "RMB-NAIN",
       "aliases": [],
       "kind": "rmb",
@@ -3218,6 +2466,60 @@
       "notes": [],
       "parentName": null,
       "id": "pyro:rmb-nain"
+    },
+    {
+      "systemId": "pyro",
+      "name": "RMB-WARB",
+      "aliases": [],
+      "kind": "rmb",
+      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
+      "x": -13577913356,
+      "y": 12992256668,
+      "z": -15720636,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:rmb-warb"
+    },
+    {
+      "systemId": "pyro",
+      "name": "RMB-YEAD",
+      "aliases": [],
+      "kind": "rmb",
+      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
+      "x": -21672311372,
+      "y": 3612240833,
+      "z": -14913728,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:rmb-yead"
+    },
+    {
+      "systemId": "pyro",
+      "name": "RMB-SEER",
+      "aliases": [],
+      "kind": "rmb",
+      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
+      "x": -46808680454,
+      "y": 53169752670,
+      "z": -14913728,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:rmb-seer"
     },
     {
       "systemId": "pyro",
@@ -3239,6 +2541,24 @@
     },
     {
       "systemId": "pyro",
+      "name": "RMB-JADE",
+      "aliases": [],
+      "kind": "rmb",
+      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
+      "x": -52374473703,
+      "y": 55510443025,
+      "z": -15720636,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:rmb-jade"
+    },
+    {
+      "systemId": "pyro",
       "name": "RMB-KELT",
       "aliases": [],
       "kind": "rmb",
@@ -3254,6 +2574,24 @@
       "notes": [],
       "parentName": null,
       "id": "pyro:rmb-kelt"
+    },
+    {
+      "systemId": "pyro",
+      "name": "RMB-PALL",
+      "aliases": [],
+      "kind": "rmb",
+      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
+      "x": -17907786252,
+      "y": 7512365410,
+      "z": -15720636,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:rmb-pall"
     },
     {
       "systemId": "pyro",
@@ -3290,6 +2628,24 @@
       "notes": [],
       "parentName": null,
       "id": "pyro:rmb-spaw"
+    },
+    {
+      "systemId": "pyro",
+      "name": "RMB-GREX",
+      "aliases": [],
+      "kind": "rmb",
+      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
+      "x": 4354603154,
+      "y": -8018599839,
+      "z": -15720636,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:rmb-grex"
     },
     {
       "systemId": "pyro",
@@ -3421,150 +2777,6 @@
     },
     {
       "systemId": "pyro",
-      "name": "RMB-WARB",
-      "aliases": [],
-      "kind": "rmb",
-      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
-      "x": -13577913356,
-      "y": 12992256668,
-      "z": -15720636,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:rmb-warb"
-    },
-    {
-      "systemId": "pyro",
-      "name": "RMB-SEER",
-      "aliases": [],
-      "kind": "rmb",
-      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
-      "x": -46808680454,
-      "y": 53169752670,
-      "z": -14913728,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:rmb-seer"
-    },
-    {
-      "systemId": "pyro",
-      "name": "RMB-JADE",
-      "aliases": [],
-      "kind": "rmb",
-      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
-      "x": -52374473703,
-      "y": 55510443025,
-      "z": -15720636,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:rmb-jade"
-    },
-    {
-      "systemId": "pyro",
-      "name": "RMB-PALL",
-      "aliases": [],
-      "kind": "rmb",
-      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
-      "x": -17907786252,
-      "y": 7512365410,
-      "z": -15720636,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:rmb-pall"
-    },
-    {
-      "systemId": "pyro",
-      "name": "RMB-GREX",
-      "aliases": [],
-      "kind": "rmb",
-      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
-      "x": 4354603154,
-      "y": -8018599839,
-      "z": -15720636,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:rmb-grex"
-    },
-    {
-      "systemId": "pyro",
-      "name": "RMB-LYES",
-      "aliases": [],
-      "kind": "rmb",
-      "description": "This Pyrotechnic Amalgamated remote mining base is no longer in active operation. Caution is advised.",
-      "x": -4107636263,
-      "y": -42774550991,
-      "z": -14913728,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:rmb-lyes"
-    },
-    {
-      "systemId": "pyro",
-      "name": "PYR5 L1",
-      "aliases": [],
-      "kind": "station",
-      "description": "A Lagrangian gravity well located in the orbit of Pyro V.",
-      "x": -3522319939,
-      "y": -38482740207,
-      "z": 0,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:pyr5-l1"
-    },
-    {
-      "systemId": "pyro",
-      "name": "Cluster CAJ-445",
-      "aliases": [],
-      "kind": "cluster",
-      "description": "A small group of asteroids that share orbital characteristics.",
-      "x": -21872594567,
-      "y": 3675536934,
-      "z": -397575998,
-      "radiusM": null,
-      "innerRadiusM": null,
-      "outerRadiusM": null,
-      "toSystem": null,
-      "toMarkerName": null,
-      "notes": [],
-      "parentName": null,
-      "id": "pyro:cluster-caj-445"
-    },
-    {
-      "systemId": "pyro",
       "name": "RMB-SURD",
       "aliases": [],
       "kind": "rmb",
@@ -3634,6 +2846,24 @@
       "notes": [],
       "parentName": null,
       "id": "pyro:cluster-jwy-925"
+    },
+    {
+      "systemId": "pyro",
+      "name": "Cluster CAJ-445",
+      "aliases": [],
+      "kind": "cluster",
+      "description": "A small group of asteroids that share orbital characteristics.",
+      "x": -21872594567,
+      "y": 3675536934,
+      "z": -397575998,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:cluster-caj-445"
     },
     {
       "systemId": "pyro",
@@ -3799,6 +3029,142 @@
     },
     {
       "systemId": "pyro",
+      "name": "PYAM-SUPVISR-3-4",
+      "aliases": [
+        "PYR3 L4"
+      ],
+      "kind": "supervisor",
+      "description": "A Lagrangian gravity well located in the orbit of Pyro III.",
+      "x": -14623507669,
+      "y": -10152318683,
+      "z": 0,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:pyam-supvisr-3-4"
+    },
+    {
+      "systemId": "pyro",
+      "name": "Starlight Service Station",
+      "aliases": [
+        "PYR3 L1"
+      ],
+      "kind": "station",
+      "description": "A Lagrangian gravity well located in the orbit of Pyro III.",
+      "x": -14610506643,
+      "y": 6575346218,
+      "z": 0,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:starlight-service-station"
+    },
+    {
+      "systemId": "pyro",
+      "name": "PYR3 L2",
+      "aliases": [],
+      "kind": "station",
+      "description": "A Lagrangian gravity well located in the orbit of Pyro III.",
+      "x": -17714300607,
+      "y": 8346987644,
+      "z": 0,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:pyr3-l2"
+    },
+    {
+      "systemId": "pyro",
+      "name": "PYR2 L1",
+      "aliases": [],
+      "kind": "station",
+      "description": "A Lagrangian gravity well located in the orbit of Pyro II.",
+      "x": 5587580882,
+      "y": -7754529270,
+      "z": 0,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:pyr2-l1"
+    },
+    {
+      "systemId": "pyro",
+      "name": "PYAM-SUPVISR-3-5",
+      "aliases": [
+        "PYR3 L5"
+      ],
+      "kind": "supervisor",
+      "description": "A Lagrangian gravity well located in the orbit of Pyro III.",
+      "x": 12638431338,
+      "y": 12537403510,
+      "z": 0,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:pyam-supvisr-3-5"
+    },
+    {
+      "systemId": "pyro",
+      "name": "Patch City",
+      "aliases": [
+        "PYR3 L3"
+      ],
+      "kind": "station",
+      "description": "A Lagrangian gravity well located in the orbit of Pyro III.",
+      "x": 14541573612,
+      "y": -10269333168,
+      "z": 0,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:patch-city"
+    },
+    {
+      "systemId": "pyro",
+      "name": "Rod's Fuel 'N Supplies",
+      "aliases": [
+        "PYR5 L4"
+      ],
+      "kind": "station",
+      "description": "A Lagrangian gravity well located in the orbit of Pyro V.",
+      "x": 41429351313,
+      "y": -11279333425,
+      "z": 0,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:rod-s-fuel-n-supplies"
+    },
+    {
+      "systemId": "pyro",
       "name": "PYR5 L3",
       "aliases": [],
       "kind": "station",
@@ -3814,6 +3180,640 @@
       "notes": [],
       "parentName": null,
       "id": "pyro:pyr5-l3"
+    },
+    {
+      "systemId": "pyro",
+      "name": "Gaslight",
+      "aliases": [
+        "PYR5 L2"
+      ],
+      "kind": "station",
+      "description": "A Lagrangian gravity well located in the orbit of Pyro V.",
+      "x": -4305013180,
+      "y": -47034474329,
+      "z": 0,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:gaslight"
+    },
+    {
+      "systemId": "pyro",
+      "name": "PYR5 L1",
+      "aliases": [],
+      "kind": "station",
+      "description": "A Lagrangian gravity well located in the orbit of Pyro V.",
+      "x": -3522319939,
+      "y": -38482740207,
+      "z": 0,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:pyr5-l1"
+    },
+    {
+      "systemId": "pyro",
+      "name": "PYR6 L1",
+      "aliases": [],
+      "kind": "station",
+      "description": "A Lagrangian gravity well located in the orbit of Pyro VI.",
+      "x": -47417386146,
+      "y": 46159162944,
+      "z": 0,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:pyr6-l1"
+    },
+    {
+      "systemId": "pyro",
+      "name": "Terminus",
+      "aliases": [],
+      "kind": "planet",
+      "description": "Terminus is a frigid, barely-habitable planet with a methane-laced atmosphere.",
+      "x": -48118274316,
+      "y": 48503130951,
+      "z": 0,
+      "radiusM": 285000,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "environment": {
+        "gravityG": 1,
+        "dayHours": 2.87,
+        "temperatureC": -133,
+        "pressureBar": 1.13,
+        "humidityPct": 10,
+        "atmosphere": [
+          {
+            "gas": "Nitrogen",
+            "symbol": "N",
+            "percent": 81
+          },
+          {
+            "gas": "Oxygen",
+            "symbol": "O2",
+            "percent": 13
+          },
+          {
+            "gas": "Methane",
+            "symbol": "CH4",
+            "percent": 4
+          },
+          {
+            "gas": "Carbon Dioxide",
+            "symbol": "CO2",
+            "percent": 1
+          },
+          {
+            "gas": "Argon",
+            "symbol": "Ar",
+            "percent": 1
+          }
+        ]
+      },
+      "caveOnly": [
+        "Ranta Dung",
+        "Amioshi Plague",
+        "Bluemoon Fungus"
+      ],
+      "id": "pyro:terminus",
+      "services": [
+        {
+          "place": "Blackrock Exchange",
+          "amenities": [
+            "Landing Pad (M)",
+            "Commodity Trading",
+            "Buy Weapons",
+            "Buy Ship Items/Weapons",
+            "Buy Armor",
+            "Buy Vehicles"
+          ]
+        },
+        {
+          "place": "Bullock's Reach",
+          "amenities": [
+            "Landing Pad (M)",
+            "Buy Vehicles"
+          ]
+        },
+        {
+          "place": "Canard View",
+          "amenities": [
+            "Landing Pad (L)",
+            "Commodity Trading",
+            "Buy Weapons",
+            "Buy Ship Items/Weapons",
+            "Buy Armor",
+            "Buy Vehicles"
+          ]
+        },
+        {
+          "place": "Kinder Plots",
+          "amenities": [
+            "Landing Pad (M)",
+            "Buy Vehicles"
+          ]
+        },
+        {
+          "place": "Last Landings",
+          "amenities": [
+            "Landing Pad (L)",
+            "Vehicle Services",
+            "Commodity Trading",
+            "Buy Weapons",
+            "Buy Ship Items/Weapons",
+            "Buy Armor",
+            "Buy Vehicles"
+          ]
+        },
+        {
+          "place": "Rough Landing",
+          "amenities": [
+            "Landing Pad (M)",
+            "Commodity Trading",
+            "Buy Weapons",
+            "Buy Ship Items/Weapons",
+            "Buy Armor",
+            "Buy Vehicles"
+          ]
+        }
+      ]
+    },
+    {
+      "systemId": "pyro",
+      "name": "Pyro I",
+      "aliases": [],
+      "kind": "planet",
+      "description": "Orbiting very close to Pyro's volatile star, Pyro I has high temperatures and atmospheric pressure.",
+      "x": -7920920786,
+      "y": -2386976563,
+      "z": 0,
+      "radiusM": 411700,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "environment": {
+        "gravityG": 1,
+        "dayHours": 2.42,
+        "temperatureC": 226,
+        "pressureBar": 2.62,
+        "humidityPct": 0,
+        "atmosphere": [
+          {
+            "gas": "Carbon Dioxide",
+            "symbol": "CO2",
+            "percent": 95.5
+          },
+          {
+            "gas": "Nitrogen",
+            "symbol": "N",
+            "percent": 4.5
+          }
+        ]
+      },
+      "caveOnly": [
+        "Janalite",
+        "Ranta Dung",
+        "Amioshi Plague",
+        "Bluemoon Fungus"
+      ],
+      "id": "pyro:pyro-i",
+      "services": [
+        {
+          "place": "Rustville",
+          "amenities": [
+            "Landing Pad (S)",
+            "Landing Pad (M)",
+            "Landing Pad (L)",
+            "Vehicle Services",
+            "Commodity Trading",
+            "Buy Weapons",
+            "Buy Armor"
+          ]
+        },
+        {
+          "place": "Stag's Rut",
+          "amenities": [
+            "Landing Pad (L)",
+            "Buy Weapons",
+            "Buy Armor"
+          ]
+        }
+      ]
+    },
+    {
+      "systemId": "pyro",
+      "name": "PYR1 L2",
+      "aliases": [],
+      "kind": "station",
+      "description": "A Lagrangian gravity well located in the orbit of Pyro I.",
+      "x": -8713009576,
+      "y": -2625677640,
+      "z": 0,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:pyr1-l2"
+    },
+    {
+      "systemId": "pyro",
+      "name": "PYR1 L4",
+      "aliases": [],
+      "kind": "station",
+      "description": "A Lagrangian gravity well located in the orbit of Pyro I.",
+      "x": -1893296275,
+      "y": -8053202253,
+      "z": 0,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:pyr1-l4"
+    },
+    {
+      "systemId": "pyro",
+      "name": "PYR1 L5",
+      "aliases": [],
+      "kind": "station",
+      "description": "A Lagrangian gravity well located in the orbit of Pyro I.",
+      "x": -6027626645,
+      "y": 5666241172,
+      "z": 0,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:pyr1-l5"
+    },
+    {
+      "systemId": "pyro",
+      "name": "PYR1 L1",
+      "aliases": [],
+      "kind": "station",
+      "description": "A Lagrangian gravity well located in the orbit of Pyro I.",
+      "x": -7090224648,
+      "y": -2272462154,
+      "z": 0,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:pyr1-l1"
+    },
+    {
+      "systemId": "pyro",
+      "name": "PYR1 L3",
+      "aliases": [],
+      "kind": "station",
+      "description": "A Lagrangian gravity well located in the orbit of Pyro I.",
+      "x": 8274711439,
+      "y": 2229680546,
+      "z": 0,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:pyr1-l3"
+    },
+    {
+      "systemId": "pyro",
+      "name": "PYR2 L3",
+      "aliases": [],
+      "kind": "station",
+      "description": "A Lagrangian gravity well located in the orbit of Pyro II.",
+      "x": -2707846810,
+      "y": 10270479209,
+      "z": 0,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:pyr2-l3"
+    },
+    {
+      "systemId": "pyro",
+      "name": "PYR2 L2",
+      "aliases": [],
+      "kind": "station",
+      "description": "A Lagrangian gravity well located in the orbit of Pyro II.",
+      "x": 6662973751,
+      "y": -9597452987,
+      "z": 0,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:pyr2-l2"
+    },
+    {
+      "systemId": "pyro",
+      "name": "Monox",
+      "aliases": [],
+      "kind": "planet",
+      "description": "The coreless Monox, nicknamed for the toxic carbon monoxide in its part-oxygen atmosphere, bears the scars of old mining operations.",
+      "x": 6057267247,
+      "y": -8724931001,
+      "z": 0,
+      "radiusM": 529500,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "environment": {
+        "gravityG": 1,
+        "dayHours": 3.11,
+        "temperatureC": 94,
+        "pressureBar": 0.91,
+        "humidityPct": 30,
+        "atmosphere": [
+          {
+            "gas": "Nitrogen",
+            "symbol": "N",
+            "percent": 79.7
+          },
+          {
+            "gas": "Oxygen",
+            "symbol": "O2",
+            "percent": 18.2
+          },
+          {
+            "gas": "Carbon Dioxide",
+            "symbol": "CO2",
+            "percent": 2
+          },
+          {
+            "gas": "Carbon Monoxide",
+            "symbol": "CO",
+            "percent": 0.1
+          }
+        ]
+      },
+      "caveOnly": [
+        "Janalite",
+        "Ranta Dung",
+        "Amioshi Plague",
+        "Bluemoon Fungus"
+      ],
+      "id": "pyro:monox",
+      "services": [
+        {
+          "place": "Arid Reach",
+          "amenities": [
+            "Landing Pad (S)",
+            "Landing Pad (M)",
+            "Commodity Trading",
+            "Buy Weapons",
+            "Buy Armor"
+          ]
+        },
+        {
+          "place": "Jackson's Swap",
+          "amenities": [
+            "Landing Pad (S)",
+            "Landing Pad (M)",
+            "Landing Pad (L)",
+            "Commodity Trading",
+            "Buy Weapons",
+            "Buy Armor"
+          ]
+        },
+        {
+          "place": "Ostler's Claim",
+          "amenities": [
+            "Landing Pad (S)",
+            "Landing Pad (M)",
+            "Buy Weapons",
+            "Buy Armor"
+          ]
+        },
+        {
+          "place": "PYAM-FARSTAT-2-0",
+          "amenities": [
+            "Clinic",
+            "Docking",
+            "Landing Pad (M)",
+            "Hangar (L)",
+            "Vehicle Services",
+            "Refinery",
+            "Commodity Trading",
+            "Loading Dock",
+            "Buy Weapons",
+            "Buy Ship Items/Weapons",
+            "Buy Armor",
+            "Buy Clothing",
+            "Rent Vehicles",
+            "Food Court"
+          ]
+        },
+        {
+          "place": "Sunset Mesa",
+          "amenities": [
+            "Landing Pad (S)",
+            "Landing Pad (M)",
+            "Landing Pad (L)",
+            "Vehicle Services",
+            "Commodity Trading",
+            "Buy Weapons",
+            "Buy Armor"
+          ]
+        },
+        {
+          "place": "Yang's Place",
+          "amenities": [
+            "Landing Pad (S)",
+            "Landing Pad (M)",
+            "Buy Weapons",
+            "Buy Armor"
+          ]
+        }
+      ]
+    },
+    {
+      "systemId": "pyro",
+      "name": "Checkmate",
+      "aliases": [
+        "PYR2 L4"
+      ],
+      "kind": "station",
+      "description": "A Lagrangian gravity well located in the orbit of Pyro II.",
+      "x": 10577229335,
+      "y": -968166325,
+      "z": 0,
+      "radiusM": null,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "id": "pyro:checkmate"
+    },
+    {
+      "systemId": "pyro",
+      "name": "Bloom",
+      "aliases": [],
+      "kind": "planet",
+      "description": "This icy terrestrial world has a breathable atmosphere of nitrogen and oxygen and has been overrun by outlaws.",
+      "x": -16103894598,
+      "y": 7587938565,
+      "z": 0,
+      "radiusM": 413900,
+      "innerRadiusM": null,
+      "outerRadiusM": null,
+      "toSystem": null,
+      "toMarkerName": null,
+      "notes": [],
+      "parentName": null,
+      "environment": {
+        "gravityG": 1,
+        "dayHours": 5.03,
+        "temperatureC": 12,
+        "pressureBar": 0.99,
+        "humidityPct": 65,
+        "atmosphere": [
+          {
+            "gas": "Carbon Dioxide",
+            "symbol": "CO2",
+            "percent": 68
+          },
+          {
+            "gas": "Nitrogen",
+            "symbol": "N",
+            "percent": 23
+          },
+          {
+            "gas": "Oxygen",
+            "symbol": "O2",
+            "percent": 9
+          }
+        ]
+      },
+      "caveOnly": [
+        "Ranta Dung",
+        "Amioshi Plague",
+        "Bluemoon Fungus"
+      ],
+      "id": "pyro:bloom",
+      "services": [
+        {
+          "place": "Bueno Ravine",
+          "amenities": [
+            "Landing Pad (S)",
+            "Landing Pad (M)",
+            "Landing Pad (L)",
+            "Commodity Trading",
+            "Buy Weapons",
+            "Buy Armor"
+          ]
+        },
+        {
+          "place": "Carver's Ridge",
+          "amenities": [
+            "Buy Weapons",
+            "Buy Ship Items/Weapons",
+            "Buy Armor",
+            "Buy Vehicles"
+          ]
+        },
+        {
+          "place": "Frigid Knot",
+          "amenities": [
+            "Landing Pad (M)",
+            "Commodity Trading",
+            "Buy Weapons",
+            "Buy Ship Items/Weapons",
+            "Buy Armor",
+            "Buy Vehicles"
+          ]
+        },
+        {
+          "place": "Narena's Rest",
+          "amenities": [
+            "Landing Pad (S)",
+            "Buy Weapons",
+            "Buy Armor"
+          ]
+        },
+        {
+          "place": "Shepherd's Rest",
+          "amenities": [
+            "Landing Pad (L)",
+            "Commodity Trading",
+            "Buy Vehicles"
+          ]
+        },
+        {
+          "place": "The Golden Riviera",
+          "amenities": [
+            "Landing Pad (L)",
+            "Commodity Trading",
+            "Buy Weapons",
+            "Buy Ship Items/Weapons",
+            "Buy Armor",
+            "Buy Vehicles"
+          ]
+        },
+        {
+          "place": "The Yard",
+          "amenities": [
+            "Buy Vehicles"
+          ]
+        },
+        {
+          "place": "Windfall",
+          "amenities": [
+            "Landing Pad (M)",
+            "Vehicle Services",
+            "Buy Weapons",
+            "Buy Ship Items/Weapons",
+            "Buy Armor",
+            "Buy Vehicles"
+          ]
+        }
+      ]
     },
     {
       "systemId": "pyro",

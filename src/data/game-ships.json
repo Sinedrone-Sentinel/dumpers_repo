@@ -6827,8 +6827,8 @@
       "crew": 28,
       "hullHp": 15515000,
       "crossSection": 60000,
-      "noise": 600,
-      "decoy": 1200,
+      "noise": 34,
+      "decoy": 124,
       "damageReduction": 0.2,
       "weaponPowerPool": 10,
       "weaponAmmoMultiplier": 6,
@@ -8583,8 +8583,8 @@
       "crew": 28,
       "hullHp": 15515000,
       "crossSection": 60000,
-      "noise": 600,
-      "decoy": 1200,
+      "noise": 30,
+      "decoy": 120,
       "damageReduction": 0.2,
       "weaponPowerPool": 10,
       "weaponAmmoMultiplier": 6,
@@ -10181,7 +10181,7 @@
       "manufacturerCode": "AEGS",
       "role": "Destroyer",
       "career": "Destroyer",
-      "crew": 1,
+      "crew": 65,
       "hullHp": 7852400,
       "crossSection": 66000,
       "noise": 0,
@@ -19600,11 +19600,11 @@
           "id": "hardpoint_turret/turret_right",
           "label": "Turret Right",
           "section": "weapons",
-          "kind": "weapon",
+          "kind": "weaponMount",
           "size": 3,
           "minSize": 3,
           "maxSize": 3,
-          "defaultEntityClass": "rpod_s3_fski_9x_s3",
+          "defaultEntityClass": "mount_gimbal_s3_vanguard_harbinger",
           "locked": true,
           "accepts": [
             {
@@ -19637,6 +19637,20 @@
           "minSize": 3,
           "maxSize": 3,
           "defaultEntityClass": "rpod_s3_fski_9x_s3",
+          "accepts": [
+            {
+              "type": "WeaponGun",
+              "subtypes": [
+                "Gun"
+              ]
+            },
+            {
+              "type": "WeaponGun",
+              "subtypes": [
+                "Rocket"
+              ]
+            }
+          ],
           "portTags": "AEGS_Vanguard_Base"
         },
         {
@@ -35339,9 +35353,9 @@
       "weaponPowerPool": 6,
       "cargoScu": 0,
       "maxCrateScu": 0,
-      "pitch": 38,
-      "yaw": 35,
-      "roll": 140,
+      "pitch": 42,
+      "yaw": 37,
+      "roll": 150,
       "scmSpeed": 210,
       "boostSpeed": 445,
       "maxSpeed": 1075,
@@ -38170,7 +38184,6 @@
           "minSize": 3,
           "maxSize": 3,
           "defaultEntityClass": "mount_gimbal_s3",
-          "locked": true,
           "accepts": [
             {
               "type": "Turret",
@@ -38268,7 +38281,6 @@
           "minSize": 3,
           "maxSize": 3,
           "defaultEntityClass": "mount_gimbal_s3",
-          "locked": true,
           "accepts": [
             {
               "type": "Turret",
@@ -43223,6 +43235,158 @@
           ]
         },
         {
+          "id": "hardpoint_mining_pod_1",
+          "label": "Mining Pod 1",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole",
+          "accepts": [
+            {
+              "type": "Container",
+              "subtypes": [
+                "Cargo"
+              ]
+            }
+          ],
+          "portTags": "MOLE_Base"
+        },
+        {
+          "id": "hardpoint_mining_pod_2",
+          "label": "Mining Pod 2",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole",
+          "accepts": [
+            {
+              "type": "Container",
+              "subtypes": [
+                "Cargo"
+              ]
+            }
+          ],
+          "portTags": "MOLE_Base"
+        },
+        {
+          "id": "hardpoint_mining_pod_3",
+          "label": "Mining Pod 3",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole",
+          "accepts": [
+            {
+              "type": "Container",
+              "subtypes": [
+                "Cargo"
+              ]
+            }
+          ],
+          "portTags": "MOLE_Base"
+        },
+        {
+          "id": "hardpoint_mining_pod_4",
+          "label": "Mining Pod 4",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole",
+          "accepts": [
+            {
+              "type": "Container",
+              "subtypes": [
+                "Cargo"
+              ]
+            }
+          ],
+          "portTags": "MOLE_Base"
+        },
+        {
+          "id": "hardpoint_mining_pod_5",
+          "label": "Mining Pod 5",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole",
+          "accepts": [
+            {
+              "type": "Container",
+              "subtypes": [
+                "Cargo"
+              ]
+            }
+          ],
+          "portTags": "MOLE_Base"
+        },
+        {
+          "id": "hardpoint_mining_pod_6",
+          "label": "Mining Pod 6",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole",
+          "accepts": [
+            {
+              "type": "Container",
+              "subtypes": [
+                "Cargo"
+              ]
+            }
+          ],
+          "portTags": "MOLE_Base"
+        },
+        {
+          "id": "hardpoint_mining_pod_7",
+          "label": "Mining Pod 7",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole",
+          "accepts": [
+            {
+              "type": "Container",
+              "subtypes": [
+                "Cargo"
+              ]
+            }
+          ],
+          "portTags": "MOLE_Base"
+        },
+        {
+          "id": "hardpoint_mining_pod_8",
+          "label": "Mining Pod 8",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole",
+          "accepts": [
+            {
+              "type": "Container",
+              "subtypes": [
+                "Cargo"
+              ]
+            }
+          ],
+          "portTags": "MOLE_Base"
+        },
+        {
           "id": "hardpoint_lifesupport",
           "label": "Lifesupport",
           "section": "systems",
@@ -43295,6 +43459,182 @@
             }
           ],
           "locked": true,
+          "portTags": "MOLE_Base"
+        },
+        {
+          "id": "hardpoint_stored_pod_1",
+          "label": "Stored Pod 1",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole_collapsed",
+          "portTags": "MOLE_Base"
+        },
+        {
+          "id": "hardpoint_stored_pod_2",
+          "label": "Stored Pod 2",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole_collapsed",
+          "portTags": "MOLE_Base"
+        },
+        {
+          "id": "hardpoint_stored_pod_3",
+          "label": "Stored Pod 3",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole_collapsed",
+          "portTags": "MOLE_Base"
+        },
+        {
+          "id": "hardpoint_stored_pod_4",
+          "label": "Stored Pod 4",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole_collapsed",
+          "portTags": "MOLE_Base"
+        },
+        {
+          "id": "hardpoint_stored_pod_5",
+          "label": "Stored Pod 5",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole_collapsed",
+          "portTags": "MOLE_Base"
+        },
+        {
+          "id": "hardpoint_stored_pod_6",
+          "label": "Stored Pod 6",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole_collapsed",
+          "portTags": "MOLE_Base"
+        },
+        {
+          "id": "hardpoint_stored_pod_7",
+          "label": "Stored Pod 7",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole_collapsed",
+          "portTags": "MOLE_Base"
+        },
+        {
+          "id": "hardpoint_stored_pod_8",
+          "label": "Stored Pod 8",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole_collapsed",
+          "portTags": "MOLE_Base"
+        },
+        {
+          "id": "hardpoint_stored_pod_9",
+          "label": "Stored Pod 9",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole_collapsed",
+          "portTags": "MOLE_Base"
+        },
+        {
+          "id": "hardpoint_stored_pod_10",
+          "label": "Stored Pod 10",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole_collapsed",
+          "portTags": "MOLE_Base"
+        },
+        {
+          "id": "hardpoint_stored_pod_11",
+          "label": "Stored Pod 11",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole_collapsed",
+          "portTags": "MOLE_Base"
+        },
+        {
+          "id": "hardpoint_stored_pod_12",
+          "label": "Stored Pod 12",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole_collapsed",
+          "portTags": "MOLE_Base"
+        },
+        {
+          "id": "hardpoint_stored_pod_13",
+          "label": "Stored Pod 13",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole_collapsed",
+          "portTags": "MOLE_Base"
+        },
+        {
+          "id": "hardpoint_stored_pod_14",
+          "label": "Stored Pod 14",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole_collapsed",
+          "portTags": "MOLE_Base"
+        },
+        {
+          "id": "hardpoint_stored_pod_15",
+          "label": "Stored Pod 15",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole_collapsed",
+          "portTags": "MOLE_Base"
+        },
+        {
+          "id": "hardpoint_stored_pod_16",
+          "label": "Stored Pod 16",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole_collapsed",
           "portTags": "MOLE_Base"
         }
       ]
@@ -43606,6 +43946,158 @@
           ]
         },
         {
+          "id": "hardpoint_mining_pod_1",
+          "label": "Mining Pod 1",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole",
+          "accepts": [
+            {
+              "type": "Container",
+              "subtypes": [
+                "Cargo"
+              ]
+            }
+          ],
+          "portTags": "MOLE_Base"
+        },
+        {
+          "id": "hardpoint_mining_pod_2",
+          "label": "Mining Pod 2",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole",
+          "accepts": [
+            {
+              "type": "Container",
+              "subtypes": [
+                "Cargo"
+              ]
+            }
+          ],
+          "portTags": "MOLE_Base"
+        },
+        {
+          "id": "hardpoint_mining_pod_3",
+          "label": "Mining Pod 3",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole",
+          "accepts": [
+            {
+              "type": "Container",
+              "subtypes": [
+                "Cargo"
+              ]
+            }
+          ],
+          "portTags": "MOLE_Base"
+        },
+        {
+          "id": "hardpoint_mining_pod_4",
+          "label": "Mining Pod 4",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole",
+          "accepts": [
+            {
+              "type": "Container",
+              "subtypes": [
+                "Cargo"
+              ]
+            }
+          ],
+          "portTags": "MOLE_Base"
+        },
+        {
+          "id": "hardpoint_mining_pod_5",
+          "label": "Mining Pod 5",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole",
+          "accepts": [
+            {
+              "type": "Container",
+              "subtypes": [
+                "Cargo"
+              ]
+            }
+          ],
+          "portTags": "MOLE_Base"
+        },
+        {
+          "id": "hardpoint_mining_pod_6",
+          "label": "Mining Pod 6",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole",
+          "accepts": [
+            {
+              "type": "Container",
+              "subtypes": [
+                "Cargo"
+              ]
+            }
+          ],
+          "portTags": "MOLE_Base"
+        },
+        {
+          "id": "hardpoint_mining_pod_7",
+          "label": "Mining Pod 7",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole",
+          "accepts": [
+            {
+              "type": "Container",
+              "subtypes": [
+                "Cargo"
+              ]
+            }
+          ],
+          "portTags": "MOLE_Base"
+        },
+        {
+          "id": "hardpoint_mining_pod_8",
+          "label": "Mining Pod 8",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole",
+          "accepts": [
+            {
+              "type": "Container",
+              "subtypes": [
+                "Cargo"
+              ]
+            }
+          ],
+          "portTags": "MOLE_Base"
+        },
+        {
           "id": "hardpoint_lifesupport",
           "label": "Lifesupport",
           "section": "systems",
@@ -43678,6 +44170,182 @@
             }
           ],
           "locked": true,
+          "portTags": "MOLE_Base"
+        },
+        {
+          "id": "hardpoint_stored_pod_1",
+          "label": "Stored Pod 1",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole_collapsed",
+          "portTags": "MOLE_Base"
+        },
+        {
+          "id": "hardpoint_stored_pod_2",
+          "label": "Stored Pod 2",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole_collapsed",
+          "portTags": "MOLE_Base"
+        },
+        {
+          "id": "hardpoint_stored_pod_3",
+          "label": "Stored Pod 3",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole_collapsed",
+          "portTags": "MOLE_Base"
+        },
+        {
+          "id": "hardpoint_stored_pod_4",
+          "label": "Stored Pod 4",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole_collapsed",
+          "portTags": "MOLE_Base"
+        },
+        {
+          "id": "hardpoint_stored_pod_5",
+          "label": "Stored Pod 5",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole_collapsed",
+          "portTags": "MOLE_Base"
+        },
+        {
+          "id": "hardpoint_stored_pod_6",
+          "label": "Stored Pod 6",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole_collapsed",
+          "portTags": "MOLE_Base"
+        },
+        {
+          "id": "hardpoint_stored_pod_7",
+          "label": "Stored Pod 7",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole_collapsed",
+          "portTags": "MOLE_Base"
+        },
+        {
+          "id": "hardpoint_stored_pod_8",
+          "label": "Stored Pod 8",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole_collapsed",
+          "portTags": "MOLE_Base"
+        },
+        {
+          "id": "hardpoint_stored_pod_9",
+          "label": "Stored Pod 9",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole_collapsed",
+          "portTags": "MOLE_Base"
+        },
+        {
+          "id": "hardpoint_stored_pod_10",
+          "label": "Stored Pod 10",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole_collapsed",
+          "portTags": "MOLE_Base"
+        },
+        {
+          "id": "hardpoint_stored_pod_11",
+          "label": "Stored Pod 11",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole_collapsed",
+          "portTags": "MOLE_Base"
+        },
+        {
+          "id": "hardpoint_stored_pod_12",
+          "label": "Stored Pod 12",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole_collapsed",
+          "portTags": "MOLE_Base"
+        },
+        {
+          "id": "hardpoint_stored_pod_13",
+          "label": "Stored Pod 13",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole_collapsed",
+          "portTags": "MOLE_Base"
+        },
+        {
+          "id": "hardpoint_stored_pod_14",
+          "label": "Stored Pod 14",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole_collapsed",
+          "portTags": "MOLE_Base"
+        },
+        {
+          "id": "hardpoint_stored_pod_15",
+          "label": "Stored Pod 15",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole_collapsed",
+          "portTags": "MOLE_Base"
+        },
+        {
+          "id": "hardpoint_stored_pod_16",
+          "label": "Stored Pod 16",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_mole_collapsed",
           "portTags": "MOLE_Base"
         }
       ]
@@ -44365,6 +45033,225 @@
       ]
     },
     {
+      "id": "argo_mpuv_1t",
+      "uuid": "674e0a52-4469-4b55-ba0d-6aecc44d1728",
+      "displayName": "Argo MPUV",
+      "manufacturer": "Argo Astronautics",
+      "manufacturerCode": "ARGO",
+      "role": "Light Freight",
+      "career": "Transporter",
+      "crew": 1,
+      "hullHp": 7280,
+      "crossSection": 5500,
+      "noise": 5,
+      "decoy": 48,
+      "damageReduction": 0.2,
+      "weaponPowerPool": 2,
+      "cargoScu": 0,
+      "maxCrateScu": 0,
+      "pitch": 35,
+      "yaw": 35,
+      "roll": 85,
+      "scmSpeed": 175,
+      "boostSpeed": 365,
+      "maxSpeed": 895,
+      "boostBack": 145,
+      "ports": [
+        {
+          "id": "hardpoint_controller_flight",
+          "label": "Controller Flight",
+          "section": "systems",
+          "kind": "flight",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "controller_flight_argo_mpuv_1t",
+          "requiredTags": "$ARGO_MPUV_1T_Blade",
+          "portTags": "ARGO_MPUV_1T ARGO_MPUV_1T_Blade",
+          "accepts": [
+            {
+              "type": "FlightController",
+              "subtypes": []
+            }
+          ]
+        },
+        {
+          "id": "hardpoint_scanner",
+          "label": "Scanner",
+          "section": "systems",
+          "kind": "radar",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "radr_wlop_s01_capstan",
+          "accepts": [
+            {
+              "type": "Radar",
+              "subtypes": [
+                "ShortRangeRadar",
+                "MidRangeRadar"
+              ]
+            }
+          ],
+          "locked": true,
+          "portTags": "ARGO_MPUV_1T"
+        },
+        {
+          "id": "hardpoint_cooler_left",
+          "label": "Cooler Left",
+          "section": "systems",
+          "kind": "cooler",
+          "size": 0,
+          "minSize": 0,
+          "maxSize": 0,
+          "defaultEntityClass": "cool_jspn_s00_froststarsl_scitem",
+          "accepts": [
+            {
+              "type": "Cooler",
+              "subtypes": []
+            }
+          ],
+          "portTags": "ARGO_MPUV_1T"
+        },
+        {
+          "id": "hardpoint_powerplant",
+          "label": "Powerplant",
+          "section": "systems",
+          "kind": "power",
+          "size": 0,
+          "minSize": 0,
+          "maxSize": 0,
+          "defaultEntityClass": "powr_lplt_s00_ionwave_scitem",
+          "accepts": [
+            {
+              "type": "PowerPlant",
+              "subtypes": []
+            }
+          ],
+          "portTags": "ARGO_MPUV_1T"
+        },
+        {
+          "id": "hardpoint_shield_generator",
+          "label": "Shield Generator",
+          "section": "defense",
+          "kind": "shield",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "shld_basl_s01_bulwark_scitem",
+          "accepts": [
+            {
+              "type": "Shield",
+              "subtypes": []
+            }
+          ],
+          "portTags": "ARGO_MPUV_1T"
+        },
+        {
+          "id": "hardpoint_armor",
+          "label": "Armor",
+          "section": "defense",
+          "kind": "armor",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "armr_argo_mpuv_1t",
+          "accepts": [
+            {
+              "type": "Armor",
+              "subtypes": []
+            }
+          ],
+          "locked": true,
+          "portTags": "ARGO_MPUV_1T"
+        },
+        {
+          "id": "hardpoint_lifesupport",
+          "label": "Lifesupport",
+          "section": "systems",
+          "kind": "life",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "lfsp_tydt_s01_comfortair",
+          "locked": true,
+          "portTags": "ARGO_MPUV_1T"
+        },
+        {
+          "id": "hardpoint_ulility_mount",
+          "label": "Ulility Mount",
+          "section": "utility",
+          "kind": "tractor",
+          "size": 2,
+          "minSize": 2,
+          "maxSize": 2,
+          "defaultEntityClass": "grin_tractorbeam_s2",
+          "accepts": [
+            {
+              "type": "TractorBeam",
+              "subtypes": []
+            }
+          ],
+          "portTags": "ARGO_MPUV_1T"
+        },
+        {
+          "id": "hardpoint_turret",
+          "label": "Turret",
+          "section": "weapons",
+          "kind": "turret",
+          "size": 4,
+          "minSize": 4,
+          "maxSize": 4,
+          "defaultEntityClass": null,
+          "portTags": "ARGO_MPUV_1T $Argo_Turret",
+          "accepts": [
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
+          "locked": true
+        },
+        {
+          "id": "hardpoint_turret/Turret_weapon",
+          "label": "Turret Weapon",
+          "section": "utility",
+          "kind": "tractor",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "grin_tractorbeam_s1",
+          "accepts": [
+            {
+              "type": "TractorBeam",
+              "subtypes": []
+            }
+          ],
+          "portTags": "ARGO_MPUV_1T"
+        },
+        {
+          "id": "hardpoint_module",
+          "label": "Module",
+          "section": "modules",
+          "kind": "module",
+          "size": 3,
+          "minSize": 3,
+          "maxSize": 3,
+          "defaultEntityClass": null,
+          "requiredTags": "$ARGO_MPUV_Module",
+          "portTags": "ARGO_MPUV_1T ARGO_MPUV_Module",
+          "accepts": [
+            {
+              "type": "Module",
+              "subtypes": []
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "argo_mpuv",
       "uuid": "e19fc6c3-f5fa-4623-9a17-b00a29b71500",
       "displayName": "Argo MPUV Cargo",
@@ -44379,15 +45266,14 @@
       "decoy": 0,
       "damageReduction": 0.2,
       "weaponPowerPool": 4,
-      "cargoScu": 2,
-      "maxCrateScu": 2,
-      "pitch": 30,
-      "yaw": 30,
-      "roll": 85,
-      "scmSpeed": 170,
-      "boostSpeed": 360,
-      "maxSpeed": 890,
-      "boostBack": 140,
+      "cargoScu": 4,
+      "maxCrateScu": 4,
+      "pitch": null,
+      "yaw": null,
+      "roll": null,
+      "scmSpeed": null,
+      "boostSpeed": null,
+      "maxSpeed": null,
       "ports": [
         {
           "id": "hardpoint_controller_flight",
@@ -44397,7 +45283,7 @@
           "size": 1,
           "minSize": 1,
           "maxSize": 1,
-          "defaultEntityClass": "controller_flight_argo_mpuv",
+          "defaultEntityClass": null,
           "requiredTags": "$ARGO_MPUV_Base_Blade",
           "portTags": "ARGO_MPUV_Base ARGO_MPUV_Base_Blade",
           "accepts": [
@@ -44689,207 +45575,6 @@
           "defaultEntityClass": "lfsp_tydt_s01_comfortair",
           "locked": true,
           "portTags": "ARGO_MPUV_Base"
-        }
-      ]
-    },
-    {
-      "id": "argo_mpuv_1t",
-      "uuid": "674e0a52-4469-4b55-ba0d-6aecc44d1728",
-      "displayName": "Argo MPUV Tractor",
-      "manufacturer": "Argo Astronautics",
-      "manufacturerCode": "ARGO",
-      "role": "Light Freight",
-      "career": "Transporter",
-      "crew": 1,
-      "hullHp": 7280,
-      "crossSection": 5500,
-      "noise": 5,
-      "decoy": 48,
-      "damageReduction": 0.2,
-      "weaponPowerPool": 2,
-      "cargoScu": 2,
-      "maxCrateScu": 2,
-      "pitch": 35,
-      "yaw": 35,
-      "roll": 85,
-      "scmSpeed": 175,
-      "boostSpeed": 365,
-      "maxSpeed": 895,
-      "boostBack": 145,
-      "ports": [
-        {
-          "id": "hardpoint_controller_flight",
-          "label": "Controller Flight",
-          "section": "systems",
-          "kind": "flight",
-          "size": 1,
-          "minSize": 1,
-          "maxSize": 1,
-          "defaultEntityClass": "controller_flight_argo_mpuv_1t",
-          "requiredTags": "$ARGO_MPUV_1T_Blade",
-          "portTags": "ARGO_MPUV_1T ARGO_MPUV_1T_Blade",
-          "accepts": [
-            {
-              "type": "FlightController",
-              "subtypes": []
-            }
-          ]
-        },
-        {
-          "id": "hardpoint_scanner",
-          "label": "Scanner",
-          "section": "systems",
-          "kind": "radar",
-          "size": 1,
-          "minSize": 1,
-          "maxSize": 1,
-          "defaultEntityClass": "radr_wlop_s01_capstan",
-          "accepts": [
-            {
-              "type": "Radar",
-              "subtypes": [
-                "ShortRangeRadar",
-                "MidRangeRadar"
-              ]
-            }
-          ],
-          "locked": true,
-          "portTags": "ARGO_MPUV_1T"
-        },
-        {
-          "id": "hardpoint_cooler_left",
-          "label": "Cooler Left",
-          "section": "systems",
-          "kind": "cooler",
-          "size": 0,
-          "minSize": 0,
-          "maxSize": 0,
-          "defaultEntityClass": "cool_jspn_s00_froststarsl_scitem",
-          "accepts": [
-            {
-              "type": "Cooler",
-              "subtypes": []
-            }
-          ],
-          "portTags": "ARGO_MPUV_1T"
-        },
-        {
-          "id": "hardpoint_powerplant",
-          "label": "Powerplant",
-          "section": "systems",
-          "kind": "power",
-          "size": 0,
-          "minSize": 0,
-          "maxSize": 0,
-          "defaultEntityClass": "powr_lplt_s00_ionwave_scitem",
-          "accepts": [
-            {
-              "type": "PowerPlant",
-              "subtypes": []
-            }
-          ],
-          "portTags": "ARGO_MPUV_1T"
-        },
-        {
-          "id": "hardpoint_shield_generator",
-          "label": "Shield Generator",
-          "section": "defense",
-          "kind": "shield",
-          "size": 1,
-          "minSize": 1,
-          "maxSize": 1,
-          "defaultEntityClass": "shld_basl_s01_bulwark_scitem",
-          "accepts": [
-            {
-              "type": "Shield",
-              "subtypes": []
-            }
-          ],
-          "portTags": "ARGO_MPUV_1T"
-        },
-        {
-          "id": "hardpoint_armor",
-          "label": "Armor",
-          "section": "defense",
-          "kind": "armor",
-          "size": 1,
-          "minSize": 1,
-          "maxSize": 1,
-          "defaultEntityClass": "armr_argo_mpuv_1t",
-          "accepts": [
-            {
-              "type": "Armor",
-              "subtypes": []
-            }
-          ],
-          "locked": true,
-          "portTags": "ARGO_MPUV_1T"
-        },
-        {
-          "id": "hardpoint_lifesupport",
-          "label": "Lifesupport",
-          "section": "systems",
-          "kind": "life",
-          "size": 1,
-          "minSize": 1,
-          "maxSize": 1,
-          "defaultEntityClass": "lfsp_tydt_s01_comfortair",
-          "locked": true,
-          "portTags": "ARGO_MPUV_1T"
-        },
-        {
-          "id": "hardpoint_ulility_mount",
-          "label": "Ulility Mount",
-          "section": "utility",
-          "kind": "tractor",
-          "size": 2,
-          "minSize": 1,
-          "maxSize": 2,
-          "defaultEntityClass": "grin_tractorbeam_s2",
-          "accepts": [
-            {
-              "type": "TractorBeam",
-              "subtypes": []
-            }
-          ],
-          "portTags": "ARGO_MPUV_1T"
-        },
-        {
-          "id": "hardpoint_turret",
-          "label": "Turret",
-          "section": "weapons",
-          "kind": "turret",
-          "size": 4,
-          "minSize": 4,
-          "maxSize": 4,
-          "defaultEntityClass": null,
-          "portTags": "ARGO_MPUV_1T $Argo_Turret",
-          "accepts": [
-            {
-              "type": "Turret",
-              "subtypes": [
-                "GunTurret"
-              ]
-            }
-          ],
-          "locked": true
-        },
-        {
-          "id": "hardpoint_turret/Turret_weapon",
-          "label": "Turret Weapon",
-          "section": "utility",
-          "kind": "tractor",
-          "size": 1,
-          "minSize": 1,
-          "maxSize": 1,
-          "defaultEntityClass": "grin_tractorbeam_s1",
-          "accepts": [
-            {
-              "type": "TractorBeam",
-              "subtypes": []
-            }
-          ],
-          "portTags": "ARGO_MPUV_1T"
         }
       ]
     },
@@ -45340,8 +46025,8 @@
       "decoy": 48,
       "damageReduction": 0.2,
       "weaponPowerPool": 6,
-      "cargoScu": 0,
-      "maxCrateScu": 0,
+      "cargoScu": 12,
+      "maxCrateScu": 4,
       "pitch": 30,
       "yaw": 30,
       "roll": 60,
@@ -46179,8 +46864,8 @@
       "decoy": 48,
       "damageReduction": 0.2,
       "weaponPowerPool": 4,
-      "cargoScu": 0,
-      "maxCrateScu": 0,
+      "cargoScu": 4,
+      "maxCrateScu": 2,
       "pitch": 70,
       "yaw": 53,
       "roll": 205,
@@ -46803,8 +47488,8 @@
       "decoy": 48,
       "damageReduction": 0.2,
       "weaponPowerPool": 4,
-      "cargoScu": 0,
-      "maxCrateScu": 0,
+      "cargoScu": 4,
+      "maxCrateScu": 2,
       "pitch": 70,
       "yaw": 53,
       "roll": 205,
@@ -50559,6 +51244,8 @@
           "minSize": 10,
           "maxSize": 10,
           "defaultEntityClass": "bmbrck_crus_starl_left",
+          "requiredTags": "$Starlifter_A2_Bomb_Rack_Left",
+          "portTags": "CRUS_Starlifter_C2 Starlifter_A2_Bomb_Rack_Left",
           "accepts": [
             {
               "type": "BombLauncher",
@@ -50573,8 +51260,7 @@
               ]
             }
           ],
-          "locked": true,
-          "portTags": "CRUS_Starlifter_C2"
+          "locked": true
         },
         {
           "id": "hardpoint_bombrack_left/missile_01_attach",
@@ -50623,6 +51309,8 @@
           "minSize": 10,
           "maxSize": 10,
           "defaultEntityClass": "bmbrck_crus_starl_right",
+          "requiredTags": "$Starlifter_A2_Bomb_Rack_Right",
+          "portTags": "CRUS_Starlifter_C2 Starlifter_A2_Bomb_Rack_Right",
           "accepts": [
             {
               "type": "BombLauncher",
@@ -50637,8 +51325,7 @@
               ]
             }
           ],
-          "locked": true,
-          "portTags": "CRUS_Starlifter_C2"
+          "locked": true
         },
         {
           "id": "hardpoint_bombrack_right/missile_01_attach",
@@ -56363,476 +57050,6 @@
       ]
     },
     {
-      "id": "drak_caterpillar_shipshowdown",
-      "uuid": "ca888820-a627-4f5e-927b-426f654e9968",
-      "displayName": "Drake Caterpillar 2949 Best In Show Edition",
-      "manufacturer": "Drake Interplanetary",
-      "manufacturerCode": "DRAK",
-      "role": "Medium Freight",
-      "career": "Transporter",
-      "crew": 4,
-      "hullHp": 91500,
-      "crossSection": 45786,
-      "noise": 10,
-      "decoy": 25,
-      "damageReduction": 0.2,
-      "weaponPowerPool": 8,
-      "weaponAmmoMultiplier": 3,
-      "cargoScu": 444,
-      "maxCrateScu": 32,
-      "pitch": 16,
-      "yaw": 16,
-      "roll": 25,
-      "scmSpeed": 130,
-      "boostSpeed": 300,
-      "maxSpeed": 900,
-      "boostBack": 120,
-      "ports": [
-        {
-          "id": "hardpoint_power_plant",
-          "label": "Power Plant",
-          "section": "systems",
-          "kind": "power",
-          "size": 3,
-          "minSize": 3,
-          "maxSize": 3,
-          "defaultEntityClass": "powr_just_s03_ginzel_scitem",
-          "accepts": [
-            {
-              "type": "PowerPlant",
-              "subtypes": []
-            }
-          ],
-          "portTags": "DRAK_Caterpillar_Base"
-        },
-        {
-          "id": "hardpoint_cooler_left",
-          "label": "Cooler Left",
-          "section": "systems",
-          "kind": "cooler",
-          "size": 3,
-          "minSize": 3,
-          "maxSize": 3,
-          "defaultEntityClass": "cool_just_s03_thermalcore_scitem",
-          "accepts": [
-            {
-              "type": "Cooler",
-              "subtypes": []
-            }
-          ],
-          "portTags": "DRAK_Caterpillar_Base"
-        },
-        {
-          "id": "hardpoint_cooler_right",
-          "label": "Cooler Right",
-          "section": "systems",
-          "kind": "cooler",
-          "size": 3,
-          "minSize": 3,
-          "maxSize": 3,
-          "defaultEntityClass": "cool_just_s03_thermalcore_scitem",
-          "accepts": [
-            {
-              "type": "Cooler",
-              "subtypes": []
-            }
-          ],
-          "portTags": "DRAK_Caterpillar_Base"
-        },
-        {
-          "id": "hardpoint_shield_generator_left",
-          "label": "Shield Generator Left",
-          "section": "defense",
-          "kind": "shield",
-          "size": 3,
-          "minSize": 3,
-          "maxSize": 3,
-          "defaultEntityClass": "shld_basl_s03_stronghold_scitem",
-          "accepts": [
-            {
-              "type": "Shield",
-              "subtypes": []
-            }
-          ],
-          "portTags": "DRAK_Caterpillar_Base"
-        },
-        {
-          "id": "hardpoint_shield_generator_right",
-          "label": "Shield Generator Right",
-          "section": "defense",
-          "kind": "shield",
-          "size": 3,
-          "minSize": 3,
-          "maxSize": 3,
-          "defaultEntityClass": "shld_basl_s03_stronghold_scitem",
-          "accepts": [
-            {
-              "type": "Shield",
-              "subtypes": []
-            }
-          ],
-          "portTags": "DRAK_Caterpillar_Base"
-        },
-        {
-          "id": "hardpoint_shield_generator",
-          "label": "Shield Generator",
-          "section": "defense",
-          "kind": "shield",
-          "size": 3,
-          "minSize": 3,
-          "maxSize": 3,
-          "defaultEntityClass": "shld_basl_s03_stronghold_scitem",
-          "portTags": "DRAK_Caterpillar_Base"
-        },
-        {
-          "id": "hardpoint_armor",
-          "label": "Armor",
-          "section": "defense",
-          "kind": "armor",
-          "size": 1,
-          "minSize": 1,
-          "maxSize": 1,
-          "defaultEntityClass": "armr_drak_caterpillar",
-          "accepts": [
-            {
-              "type": "Armor",
-              "subtypes": []
-            }
-          ],
-          "locked": true,
-          "portTags": "DRAK_Caterpillar_Base"
-        },
-        {
-          "id": "hardpoint_controller_flight",
-          "label": "Controller Flight",
-          "section": "systems",
-          "kind": "flight",
-          "size": 1,
-          "minSize": 1,
-          "maxSize": 1,
-          "defaultEntityClass": "controller_flight_drak_caterpillar",
-          "requiredTags": "$DRAK_Caterpillar_Blade",
-          "portTags": "DRAK_Caterpillar_Base DRAK_Caterpillar_Blade",
-          "accepts": [
-            {
-              "type": "FlightController",
-              "subtypes": []
-            }
-          ]
-        },
-        {
-          "id": "hardpoint_radar_turret_bottom",
-          "label": "Radar Turret Bottom",
-          "section": "systems",
-          "kind": "radar",
-          "size": 2,
-          "minSize": 2,
-          "maxSize": 2,
-          "defaultEntityClass": "radr_chco_s02_fullspec",
-          "accepts": [
-            {
-              "type": "Radar",
-              "subtypes": [
-                "ShortRangeRadar",
-                "MidRangeRadar"
-              ]
-            }
-          ],
-          "portTags": "DRAK_Caterpillar_Base"
-        },
-        {
-          "id": "hardpoint_quantum_drive",
-          "label": "Quantum Drive",
-          "section": "systems",
-          "kind": "quantum",
-          "size": 3,
-          "minSize": 3,
-          "maxSize": 3,
-          "defaultEntityClass": "qdrv_wetk_s03_pontes_scitem",
-          "accepts": [
-            {
-              "type": "QuantumDrive",
-              "subtypes": [
-                "QDrive"
-              ]
-            }
-          ],
-          "portTags": "DRAK_Caterpillar_Base"
-        },
-        {
-          "id": "hardpoint_turret_top",
-          "label": "Turret Top",
-          "section": "weapons",
-          "kind": "turret",
-          "size": 6,
-          "minSize": 1,
-          "maxSize": 6,
-          "defaultEntityClass": null,
-          "accepts": [
-            {
-              "type": "TurretBase",
-              "subtypes": [
-                "MannedTurret"
-              ]
-            }
-          ],
-          "locked": true,
-          "portTags": "DRAK_Caterpillar_Base"
-        },
-        {
-          "id": "hardpoint_turret_top/hardpoint_weapon_left",
-          "label": "Weapon Left",
-          "section": "weapons",
-          "kind": "weaponMount",
-          "size": 4,
-          "minSize": 4,
-          "maxSize": 4,
-          "defaultEntityClass": "mount_gimbal_s4",
-          "accepts": [
-            {
-              "type": "WeaponGun",
-              "subtypes": [
-                "Gun"
-              ]
-            },
-            {
-              "type": "Turret",
-              "subtypes": [
-                "GunTurret"
-              ]
-            }
-          ],
-          "portTags": "DRAK_Caterpillar_Base"
-        },
-        {
-          "id": "hardpoint_turret_top/hardpoint_weapon_left/hardpoint_class_2",
-          "label": "Class 2",
-          "section": "weapons",
-          "kind": "weapon",
-          "size": 4,
-          "minSize": 4,
-          "maxSize": 4,
-          "defaultEntityClass": "klwe_laserrepeater_s4",
-          "accepts": [
-            {
-              "type": "WeaponGun",
-              "subtypes": [
-                "Gun"
-              ]
-            }
-          ],
-          "portTags": "DRAK_Caterpillar_Base"
-        },
-        {
-          "id": "hardpoint_turret_top/hardpoint_weapon_right",
-          "label": "Weapon Right",
-          "section": "weapons",
-          "kind": "weaponMount",
-          "size": 4,
-          "minSize": 4,
-          "maxSize": 4,
-          "defaultEntityClass": "mount_gimbal_s4",
-          "accepts": [
-            {
-              "type": "WeaponGun",
-              "subtypes": [
-                "Gun"
-              ]
-            },
-            {
-              "type": "Turret",
-              "subtypes": [
-                "GunTurret"
-              ]
-            }
-          ],
-          "portTags": "DRAK_Caterpillar_Base"
-        },
-        {
-          "id": "hardpoint_turret_top/hardpoint_weapon_right/hardpoint_class_2",
-          "label": "Class 2",
-          "section": "weapons",
-          "kind": "weapon",
-          "size": 4,
-          "minSize": 4,
-          "maxSize": 4,
-          "defaultEntityClass": "klwe_laserrepeater_s4",
-          "accepts": [
-            {
-              "type": "WeaponGun",
-              "subtypes": [
-                "Gun"
-              ]
-            }
-          ],
-          "portTags": "DRAK_Caterpillar_Base"
-        },
-        {
-          "id": "hardpoint_turret_bottom",
-          "label": "Turret Bottom",
-          "section": "weapons",
-          "kind": "turret",
-          "size": 6,
-          "minSize": 1,
-          "maxSize": 6,
-          "defaultEntityClass": null,
-          "accepts": [
-            {
-              "type": "TurretBase",
-              "subtypes": [
-                "MannedTurret"
-              ]
-            }
-          ],
-          "locked": true,
-          "portTags": "DRAK_Caterpillar_Base"
-        },
-        {
-          "id": "hardpoint_turret_bottom/hardpoint_weapon_left",
-          "label": "Weapon Left",
-          "section": "weapons",
-          "kind": "weaponMount",
-          "size": 4,
-          "minSize": 4,
-          "maxSize": 4,
-          "defaultEntityClass": "mount_gimbal_s4",
-          "accepts": [
-            {
-              "type": "WeaponGun",
-              "subtypes": [
-                "Gun"
-              ]
-            },
-            {
-              "type": "Turret",
-              "subtypes": [
-                "GunTurret"
-              ]
-            }
-          ],
-          "portTags": "DRAK_Caterpillar_Base"
-        },
-        {
-          "id": "hardpoint_turret_bottom/hardpoint_weapon_left/hardpoint_class_2",
-          "label": "Class 2",
-          "section": "weapons",
-          "kind": "weapon",
-          "size": 4,
-          "minSize": 4,
-          "maxSize": 4,
-          "defaultEntityClass": "klwe_laserrepeater_s4",
-          "accepts": [
-            {
-              "type": "WeaponGun",
-              "subtypes": [
-                "Gun"
-              ]
-            }
-          ],
-          "portTags": "DRAK_Caterpillar_Base"
-        },
-        {
-          "id": "hardpoint_turret_bottom/hardpoint_weapon_right",
-          "label": "Weapon Right",
-          "section": "weapons",
-          "kind": "weaponMount",
-          "size": 4,
-          "minSize": 4,
-          "maxSize": 4,
-          "defaultEntityClass": "mount_gimbal_s4",
-          "accepts": [
-            {
-              "type": "WeaponGun",
-              "subtypes": [
-                "Gun"
-              ]
-            },
-            {
-              "type": "Turret",
-              "subtypes": [
-                "GunTurret"
-              ]
-            }
-          ],
-          "portTags": "DRAK_Caterpillar_Base"
-        },
-        {
-          "id": "hardpoint_turret_bottom/hardpoint_weapon_right/hardpoint_class_2",
-          "label": "Class 2",
-          "section": "weapons",
-          "kind": "weapon",
-          "size": 4,
-          "minSize": 4,
-          "maxSize": 4,
-          "defaultEntityClass": "klwe_laserrepeater_s4",
-          "accepts": [
-            {
-              "type": "WeaponGun",
-              "subtypes": [
-                "Gun"
-              ]
-            }
-          ],
-          "portTags": "DRAK_Caterpillar_Base"
-        },
-        {
-          "id": "hardpoint_tractorbeam_right",
-          "label": "Tractorbeam Right",
-          "section": "utility",
-          "kind": "weaponMount",
-          "size": 4,
-          "minSize": 1,
-          "maxSize": 4,
-          "defaultEntityClass": null,
-          "portTags": "DRAK_Caterpillar_Base $DRAK_Caterpillar_Turret",
-          "accepts": [
-            {
-              "type": "Turret",
-              "subtypes": [
-                "GunTurret"
-              ]
-            }
-          ],
-          "locked": true
-        },
-        {
-          "id": "hardpoint_tractorbeam_right/turret_weapon",
-          "label": "Turret Weapon",
-          "section": "utility",
-          "kind": "tractor",
-          "size": 2,
-          "minSize": 2,
-          "maxSize": 2,
-          "defaultEntityClass": "grin_tractorbeam_s2",
-          "accepts": [
-            {
-              "type": "TractorBeam",
-              "subtypes": []
-            },
-            {
-              "type": "Turret",
-              "subtypes": [
-                "GunTurret"
-              ]
-            }
-          ],
-          "portTags": "DRAK_Caterpillar_Base"
-        },
-        {
-          "id": "hardpoint_lifesupport",
-          "label": "Lifesupport",
-          "section": "systems",
-          "kind": "life",
-          "size": 3,
-          "minSize": 3,
-          "maxSize": 3,
-          "defaultEntityClass": "lfsp_tydt_s03_comfortairmax",
-          "locked": true,
-          "portTags": "DRAK_Caterpillar_Base"
-        }
-      ]
-    },
-    {
       "id": "drak_caterpillar_pirate",
       "uuid": "565d8121-50a9-4920-af50-f176caef0431",
       "displayName": "Drake Caterpillar Pirate",
@@ -59679,973 +59896,6 @@
           "defaultEntityClass": "lfsp_tydt_s02_comfortairplus",
           "locked": true,
           "portTags": "DRAK_Corsair"
-        }
-      ]
-    },
-    {
-      "id": "drak_cutlass_black_shipshowdown",
-      "uuid": "d3ce093d-0ae9-4186-bed4-92c66eeea0cd",
-      "displayName": "Drake Cutlass 2949 Best In Show Edition",
-      "manufacturer": "Drake Interplanetary",
-      "manufacturerCode": "DRAK",
-      "role": "Light Freight / Medium Fighter",
-      "career": "Multi-Role",
-      "crew": 3,
-      "hullHp": 29760,
-      "crossSection": 13713,
-      "noise": 5,
-      "decoy": 48,
-      "damageReduction": 0.2,
-      "weaponPowerPool": 6,
-      "weaponAmmoMultiplier": 2,
-      "cargoScu": 46,
-      "maxCrateScu": 32,
-      "pitch": 39,
-      "yaw": 35,
-      "roll": 110,
-      "scmSpeed": 217,
-      "boostSpeed": 465,
-      "maxSpeed": 1150,
-      "boostBack": 230,
-      "ports": [
-        {
-          "id": "hardpoint_armour",
-          "label": "Armour",
-          "section": "defense",
-          "kind": "armor",
-          "size": 1,
-          "minSize": 1,
-          "maxSize": 1,
-          "defaultEntityClass": "armr_drak_cutlass_black",
-          "accepts": [
-            {
-              "type": "Armor",
-              "subtypes": []
-            }
-          ],
-          "locked": true,
-          "portTags": "DRAK_Cutlass_Base"
-        },
-        {
-          "id": "hardpoint_controller_flight",
-          "label": "Controller Flight",
-          "section": "systems",
-          "kind": "flight",
-          "size": 1,
-          "minSize": 1,
-          "maxSize": 1,
-          "defaultEntityClass": "controller_flight_drak_cutlass_black",
-          "requiredTags": "$DRAK_Cutlass_Black_Blade",
-          "portTags": "DRAK_Cutlass_Base DRAK_Cutlass_Black_Blade",
-          "accepts": [
-            {
-              "type": "FlightController",
-              "subtypes": []
-            }
-          ]
-        },
-        {
-          "id": "hardpoint_power_plant",
-          "label": "Power Plant",
-          "section": "systems",
-          "kind": "power",
-          "size": 2,
-          "minSize": 2,
-          "maxSize": 2,
-          "defaultEntityClass": "powr_sasu_s02_daybreak_scitem",
-          "accepts": [
-            {
-              "type": "PowerPlant",
-              "subtypes": []
-            }
-          ],
-          "portTags": "DRAK_Cutlass_Base"
-        },
-        {
-          "id": "hardpoint_cooler_left",
-          "label": "Cooler Left",
-          "section": "systems",
-          "kind": "cooler",
-          "size": 2,
-          "minSize": 2,
-          "maxSize": 2,
-          "defaultEntityClass": "cool_lplt_s02_coldsnap_scitem",
-          "accepts": [
-            {
-              "type": "Cooler",
-              "subtypes": []
-            }
-          ],
-          "portTags": "DRAK_Cutlass_Base"
-        },
-        {
-          "id": "hardpoint_cooler_right",
-          "label": "Cooler Right",
-          "section": "systems",
-          "kind": "cooler",
-          "size": 2,
-          "minSize": 2,
-          "maxSize": 2,
-          "defaultEntityClass": "cool_lplt_s02_coldsnap_scitem",
-          "accepts": [
-            {
-              "type": "Cooler",
-              "subtypes": []
-            }
-          ],
-          "portTags": "DRAK_Cutlass_Base"
-        },
-        {
-          "id": "hardpoint_shield_generator_right",
-          "label": "Shield Generator Right",
-          "section": "defense",
-          "kind": "shield",
-          "size": 2,
-          "minSize": 2,
-          "maxSize": 2,
-          "defaultEntityClass": "shld_seco_s02_stop_scitem",
-          "accepts": [
-            {
-              "type": "Shield",
-              "subtypes": []
-            }
-          ],
-          "portTags": "DRAK_Cutlass_Base"
-        },
-        {
-          "id": "hardpoint_life_support",
-          "label": "Life Support",
-          "section": "systems",
-          "kind": "life",
-          "size": 2,
-          "minSize": 2,
-          "maxSize": 2,
-          "defaultEntityClass": "lfsp_tydt_s02_comfortairplus",
-          "locked": true,
-          "portTags": "DRAK_Cutlass_Base"
-        },
-        {
-          "id": "hardpoint_quantum_drive",
-          "label": "Quantum Drive",
-          "section": "systems",
-          "kind": "quantum",
-          "size": 2,
-          "minSize": 2,
-          "maxSize": 2,
-          "defaultEntityClass": "qdrv_tars_s02_odyssey_scitem",
-          "accepts": [
-            {
-              "type": "QuantumDrive",
-              "subtypes": [
-                "QDrive"
-              ]
-            }
-          ],
-          "portTags": "DRAK_Cutlass_Base"
-        },
-        {
-          "id": "hardpoint_radar",
-          "label": "Radar",
-          "section": "systems",
-          "kind": "radar",
-          "size": 2,
-          "minSize": 2,
-          "maxSize": 2,
-          "defaultEntityClass": "radr_wlop_s02_chernykh",
-          "accepts": [
-            {
-              "type": "Radar",
-              "subtypes": [
-                "ShortRangeRadar",
-                "MidRangeRadar"
-              ]
-            }
-          ],
-          "portTags": "DRAK_Cutlass_Base"
-        },
-        {
-          "id": "hardpoint_turret",
-          "label": "Turret",
-          "section": "weapons",
-          "kind": "turret",
-          "size": 6,
-          "minSize": 1,
-          "maxSize": 6,
-          "defaultEntityClass": null,
-          "accepts": [
-            {
-              "type": "TurretBase",
-              "subtypes": [
-                "MannedTurret"
-              ]
-            }
-          ],
-          "locked": true,
-          "portTags": "DRAK_Cutlass_Base"
-        },
-        {
-          "id": "hardpoint_turret/hardpoint_weapon_right",
-          "label": "Weapon Right",
-          "section": "weapons",
-          "kind": "weaponMount",
-          "size": 3,
-          "minSize": 3,
-          "maxSize": 3,
-          "defaultEntityClass": "mount_gimbal_s3",
-          "accepts": [
-            {
-              "type": "WeaponGun",
-              "subtypes": [
-                "Gun"
-              ]
-            },
-            {
-              "type": "Turret",
-              "subtypes": [
-                "GunTurret"
-              ]
-            }
-          ],
-          "portTags": "DRAK_Cutlass_Base"
-        },
-        {
-          "id": "hardpoint_turret/hardpoint_weapon_right/hardpoint_class_2",
-          "label": "Class 2",
-          "section": "weapons",
-          "kind": "weapon",
-          "size": 3,
-          "minSize": 3,
-          "maxSize": 3,
-          "defaultEntityClass": "klwe_laserrepeater_s3",
-          "accepts": [
-            {
-              "type": "WeaponGun",
-              "subtypes": [
-                "Gun"
-              ]
-            }
-          ],
-          "portTags": "DRAK_Cutlass_Base"
-        },
-        {
-          "id": "hardpoint_turret/hardpoint_weapon_left",
-          "label": "Weapon Left",
-          "section": "weapons",
-          "kind": "weaponMount",
-          "size": 3,
-          "minSize": 3,
-          "maxSize": 3,
-          "defaultEntityClass": "mount_gimbal_s3",
-          "accepts": [
-            {
-              "type": "WeaponGun",
-              "subtypes": [
-                "Gun"
-              ]
-            },
-            {
-              "type": "Turret",
-              "subtypes": [
-                "GunTurret"
-              ]
-            }
-          ],
-          "portTags": "DRAK_Cutlass_Base"
-        },
-        {
-          "id": "hardpoint_turret/hardpoint_weapon_left/hardpoint_class_2",
-          "label": "Class 2",
-          "section": "weapons",
-          "kind": "weapon",
-          "size": 3,
-          "minSize": 3,
-          "maxSize": 3,
-          "defaultEntityClass": "klwe_laserrepeater_s3",
-          "accepts": [
-            {
-              "type": "WeaponGun",
-              "subtypes": [
-                "Gun"
-              ]
-            }
-          ],
-          "portTags": "DRAK_Cutlass_Base"
-        },
-        {
-          "id": "hardpoint_Right_Body_Weapon",
-          "label": "Right Body Weapon",
-          "section": "weapons",
-          "kind": "weaponMount",
-          "size": 3,
-          "minSize": 3,
-          "maxSize": 3,
-          "defaultEntityClass": "mount_gimbal_s3",
-          "accepts": [
-            {
-              "type": "Turret",
-              "subtypes": [
-                "GunTurret"
-              ]
-            },
-            {
-              "type": "WeaponGun",
-              "subtypes": [
-                "Gun"
-              ]
-            }
-          ],
-          "pilotWeapon": true,
-          "portTags": "DRAK_Cutlass_Base"
-        },
-        {
-          "id": "hardpoint_Right_Body_Weapon/hardpoint_class_2",
-          "label": "Class 2",
-          "section": "weapons",
-          "kind": "weapon",
-          "size": 3,
-          "minSize": 3,
-          "maxSize": 3,
-          "defaultEntityClass": "gats_ballisticgatling_s3",
-          "accepts": [
-            {
-              "type": "WeaponGun",
-              "subtypes": [
-                "Gun"
-              ]
-            }
-          ],
-          "portTags": "DRAK_Cutlass_Base",
-          "pilotWeapon": true
-        },
-        {
-          "id": "hardpoint_Left_Body_Weapon",
-          "label": "Left Body Weapon",
-          "section": "weapons",
-          "kind": "weaponMount",
-          "size": 3,
-          "minSize": 3,
-          "maxSize": 3,
-          "defaultEntityClass": "mount_gimbal_s3",
-          "accepts": [
-            {
-              "type": "Turret",
-              "subtypes": [
-                "GunTurret"
-              ]
-            },
-            {
-              "type": "WeaponGun",
-              "subtypes": [
-                "Gun"
-              ]
-            }
-          ],
-          "pilotWeapon": true,
-          "portTags": "DRAK_Cutlass_Base"
-        },
-        {
-          "id": "hardpoint_Left_Body_Weapon/hardpoint_class_2",
-          "label": "Class 2",
-          "section": "weapons",
-          "kind": "weapon",
-          "size": 3,
-          "minSize": 3,
-          "maxSize": 3,
-          "defaultEntityClass": "gats_ballisticgatling_s3",
-          "accepts": [
-            {
-              "type": "WeaponGun",
-              "subtypes": [
-                "Gun"
-              ]
-            }
-          ],
-          "portTags": "DRAK_Cutlass_Base",
-          "pilotWeapon": true
-        },
-        {
-          "id": "hardpoint_Right_Wing_Weapon",
-          "label": "Right Wing Weapon",
-          "section": "weapons",
-          "kind": "weaponMount",
-          "size": 3,
-          "minSize": 3,
-          "maxSize": 3,
-          "defaultEntityClass": "mount_gimbal_s3",
-          "accepts": [
-            {
-              "type": "Turret",
-              "subtypes": [
-                "GunTurret"
-              ]
-            },
-            {
-              "type": "WeaponGun",
-              "subtypes": [
-                "Gun"
-              ]
-            }
-          ],
-          "pilotWeapon": true,
-          "portTags": "DRAK_Cutlass_Base"
-        },
-        {
-          "id": "hardpoint_Right_Wing_Weapon/hardpoint_class_2",
-          "label": "Class 2",
-          "section": "weapons",
-          "kind": "weapon",
-          "size": 3,
-          "minSize": 3,
-          "maxSize": 3,
-          "defaultEntityClass": "klwe_laserrepeater_s3",
-          "accepts": [
-            {
-              "type": "WeaponGun",
-              "subtypes": [
-                "Gun"
-              ]
-            }
-          ],
-          "portTags": "DRAK_Cutlass_Base",
-          "pilotWeapon": true
-        },
-        {
-          "id": "hardpoint_Left_Wing_Weapon",
-          "label": "Left Wing Weapon",
-          "section": "weapons",
-          "kind": "weaponMount",
-          "size": 3,
-          "minSize": 3,
-          "maxSize": 3,
-          "defaultEntityClass": "mount_gimbal_s3",
-          "accepts": [
-            {
-              "type": "Turret",
-              "subtypes": [
-                "GunTurret"
-              ]
-            },
-            {
-              "type": "WeaponGun",
-              "subtypes": [
-                "Gun"
-              ]
-            }
-          ],
-          "pilotWeapon": true,
-          "portTags": "DRAK_Cutlass_Base"
-        },
-        {
-          "id": "hardpoint_Left_Wing_Weapon/hardpoint_class_2",
-          "label": "Class 2",
-          "section": "weapons",
-          "kind": "weapon",
-          "size": 3,
-          "minSize": 3,
-          "maxSize": 3,
-          "defaultEntityClass": "klwe_laserrepeater_s3",
-          "accepts": [
-            {
-              "type": "WeaponGun",
-              "subtypes": [
-                "Gun"
-              ]
-            }
-          ],
-          "portTags": "DRAK_Cutlass_Base",
-          "pilotWeapon": true
-        },
-        {
-          "id": "hardpoint_Left_Pylon_01",
-          "label": "Left Pylon 01",
-          "section": "missiles",
-          "kind": "missileRack",
-          "size": 4,
-          "minSize": 4,
-          "maxSize": 4,
-          "defaultEntityClass": "mrck_s04_behr_dual_s03",
-          "accepts": [
-            {
-              "type": "MissileLauncher",
-              "subtypes": [
-                "MissileRack"
-              ]
-            }
-          ],
-          "portTags": "DRAK_Cutlass_Base"
-        },
-        {
-          "id": "hardpoint_Left_Pylon_01/missile_01_attach",
-          "label": "Missile 01 Attach",
-          "section": "missiles",
-          "kind": "missile",
-          "size": 3,
-          "minSize": 3,
-          "maxSize": 3,
-          "defaultEntityClass": "misl_s03_cs_fski_arrester",
-          "accepts": [
-            {
-              "type": "Missile",
-              "subtypes": [
-                "Missile"
-              ]
-            }
-          ],
-          "portTags": "DRAK_Cutlass_Base"
-        },
-        {
-          "id": "hardpoint_Left_Pylon_01/missile_02_attach",
-          "label": "Missile 02 Attach",
-          "section": "missiles",
-          "kind": "missile",
-          "size": 3,
-          "minSize": 3,
-          "maxSize": 3,
-          "defaultEntityClass": "misl_s03_cs_fski_arrester",
-          "accepts": [
-            {
-              "type": "Missile",
-              "subtypes": [
-                "Missile"
-              ]
-            }
-          ],
-          "portTags": "DRAK_Cutlass_Base"
-        },
-        {
-          "id": "hardpoint_Left_Pylon_02",
-          "label": "Left Pylon 02",
-          "section": "missiles",
-          "kind": "missileRack",
-          "size": 4,
-          "minSize": 4,
-          "maxSize": 4,
-          "defaultEntityClass": "mrck_s04_behr_dual_s03",
-          "accepts": [
-            {
-              "type": "MissileLauncher",
-              "subtypes": [
-                "MissileRack"
-              ]
-            }
-          ],
-          "portTags": "DRAK_Cutlass_Base"
-        },
-        {
-          "id": "hardpoint_Left_Pylon_02/missile_01_attach",
-          "label": "Missile 01 Attach",
-          "section": "missiles",
-          "kind": "missile",
-          "size": 3,
-          "minSize": 3,
-          "maxSize": 3,
-          "defaultEntityClass": "misl_s03_cs_fski_arrester",
-          "accepts": [
-            {
-              "type": "Missile",
-              "subtypes": [
-                "Missile"
-              ]
-            }
-          ],
-          "portTags": "DRAK_Cutlass_Base"
-        },
-        {
-          "id": "hardpoint_Left_Pylon_02/missile_02_attach",
-          "label": "Missile 02 Attach",
-          "section": "missiles",
-          "kind": "missile",
-          "size": 3,
-          "minSize": 3,
-          "maxSize": 3,
-          "defaultEntityClass": "misl_s03_cs_fski_arrester",
-          "accepts": [
-            {
-              "type": "Missile",
-              "subtypes": [
-                "Missile"
-              ]
-            }
-          ],
-          "portTags": "DRAK_Cutlass_Base"
-        },
-        {
-          "id": "hardpoint_Left_Pylon_03",
-          "label": "Left Pylon 03",
-          "section": "missiles",
-          "kind": "missileRack",
-          "size": 4,
-          "minSize": 4,
-          "maxSize": 4,
-          "defaultEntityClass": "mrck_s04_behr_quad_s02",
-          "accepts": [
-            {
-              "type": "MissileLauncher",
-              "subtypes": [
-                "MissileRack"
-              ]
-            }
-          ],
-          "portTags": "DRAK_Cutlass_Base"
-        },
-        {
-          "id": "hardpoint_Left_Pylon_03/missile_01_attach",
-          "label": "Missile 01 Attach",
-          "section": "missiles",
-          "kind": "missile",
-          "size": 2,
-          "minSize": 2,
-          "maxSize": 2,
-          "defaultEntityClass": "misl_s02_cs_fski_tempest",
-          "accepts": [
-            {
-              "type": "Missile",
-              "subtypes": [
-                "Missile"
-              ]
-            }
-          ],
-          "portTags": "DRAK_Cutlass_Base"
-        },
-        {
-          "id": "hardpoint_Left_Pylon_03/missile_02_attach",
-          "label": "Missile 02 Attach",
-          "section": "missiles",
-          "kind": "missile",
-          "size": 2,
-          "minSize": 2,
-          "maxSize": 2,
-          "defaultEntityClass": "misl_s02_cs_fski_tempest",
-          "accepts": [
-            {
-              "type": "Missile",
-              "subtypes": [
-                "Missile"
-              ]
-            }
-          ],
-          "portTags": "DRAK_Cutlass_Base"
-        },
-        {
-          "id": "hardpoint_Left_Pylon_03/missile_03_attach",
-          "label": "Missile 03 Attach",
-          "section": "missiles",
-          "kind": "missile",
-          "size": 2,
-          "minSize": 2,
-          "maxSize": 2,
-          "defaultEntityClass": "misl_s02_cs_fski_tempest",
-          "accepts": [
-            {
-              "type": "Missile",
-              "subtypes": [
-                "Missile"
-              ]
-            }
-          ],
-          "portTags": "DRAK_Cutlass_Base"
-        },
-        {
-          "id": "hardpoint_Left_Pylon_03/missile_04_attach",
-          "label": "Missile 04 Attach",
-          "section": "missiles",
-          "kind": "missile",
-          "size": 2,
-          "minSize": 2,
-          "maxSize": 2,
-          "defaultEntityClass": "misl_s02_cs_fski_tempest",
-          "accepts": [
-            {
-              "type": "Missile",
-              "subtypes": [
-                "Missile"
-              ]
-            }
-          ],
-          "portTags": "DRAK_Cutlass_Base"
-        },
-        {
-          "id": "hardpoint_Right_Pylon_01",
-          "label": "Right Pylon 01",
-          "section": "missiles",
-          "kind": "missileRack",
-          "size": 4,
-          "minSize": 4,
-          "maxSize": 4,
-          "defaultEntityClass": "mrck_s04_behr_dual_s03",
-          "accepts": [
-            {
-              "type": "MissileLauncher",
-              "subtypes": [
-                "MissileRack"
-              ]
-            }
-          ],
-          "portTags": "DRAK_Cutlass_Base"
-        },
-        {
-          "id": "hardpoint_Right_Pylon_01/missile_01_attach",
-          "label": "Missile 01 Attach",
-          "section": "missiles",
-          "kind": "missile",
-          "size": 3,
-          "minSize": 3,
-          "maxSize": 3,
-          "defaultEntityClass": "misl_s03_cs_fski_arrester",
-          "accepts": [
-            {
-              "type": "Missile",
-              "subtypes": [
-                "Missile"
-              ]
-            }
-          ],
-          "portTags": "DRAK_Cutlass_Base"
-        },
-        {
-          "id": "hardpoint_Right_Pylon_01/missile_02_attach",
-          "label": "Missile 02 Attach",
-          "section": "missiles",
-          "kind": "missile",
-          "size": 3,
-          "minSize": 3,
-          "maxSize": 3,
-          "defaultEntityClass": "misl_s03_cs_fski_arrester",
-          "accepts": [
-            {
-              "type": "Missile",
-              "subtypes": [
-                "Missile"
-              ]
-            }
-          ],
-          "portTags": "DRAK_Cutlass_Base"
-        },
-        {
-          "id": "hardpoint_Right_Pylon_02",
-          "label": "Right Pylon 02",
-          "section": "missiles",
-          "kind": "missileRack",
-          "size": 4,
-          "minSize": 4,
-          "maxSize": 4,
-          "defaultEntityClass": "mrck_s04_behr_dual_s03",
-          "accepts": [
-            {
-              "type": "MissileLauncher",
-              "subtypes": [
-                "MissileRack"
-              ]
-            }
-          ],
-          "portTags": "DRAK_Cutlass_Base"
-        },
-        {
-          "id": "hardpoint_Right_Pylon_02/missile_01_attach",
-          "label": "Missile 01 Attach",
-          "section": "missiles",
-          "kind": "missile",
-          "size": 3,
-          "minSize": 3,
-          "maxSize": 3,
-          "defaultEntityClass": "misl_s03_cs_fski_arrester",
-          "accepts": [
-            {
-              "type": "Missile",
-              "subtypes": [
-                "Missile"
-              ]
-            }
-          ],
-          "portTags": "DRAK_Cutlass_Base"
-        },
-        {
-          "id": "hardpoint_Right_Pylon_02/missile_02_attach",
-          "label": "Missile 02 Attach",
-          "section": "missiles",
-          "kind": "missile",
-          "size": 3,
-          "minSize": 3,
-          "maxSize": 3,
-          "defaultEntityClass": "misl_s03_cs_fski_arrester",
-          "accepts": [
-            {
-              "type": "Missile",
-              "subtypes": [
-                "Missile"
-              ]
-            }
-          ],
-          "portTags": "DRAK_Cutlass_Base"
-        },
-        {
-          "id": "hardpoint_Right_Pylon_03",
-          "label": "Right Pylon 03",
-          "section": "missiles",
-          "kind": "missileRack",
-          "size": 4,
-          "minSize": 4,
-          "maxSize": 4,
-          "defaultEntityClass": "mrck_s04_behr_quad_s02",
-          "accepts": [
-            {
-              "type": "MissileLauncher",
-              "subtypes": [
-                "MissileRack"
-              ]
-            }
-          ],
-          "portTags": "DRAK_Cutlass_Base"
-        },
-        {
-          "id": "hardpoint_Right_Pylon_03/missile_01_attach",
-          "label": "Missile 01 Attach",
-          "section": "missiles",
-          "kind": "missile",
-          "size": 2,
-          "minSize": 2,
-          "maxSize": 2,
-          "defaultEntityClass": "misl_s02_cs_fski_tempest",
-          "accepts": [
-            {
-              "type": "Missile",
-              "subtypes": [
-                "Missile"
-              ]
-            }
-          ],
-          "portTags": "DRAK_Cutlass_Base"
-        },
-        {
-          "id": "hardpoint_Right_Pylon_03/missile_02_attach",
-          "label": "Missile 02 Attach",
-          "section": "missiles",
-          "kind": "missile",
-          "size": 2,
-          "minSize": 2,
-          "maxSize": 2,
-          "defaultEntityClass": "misl_s02_cs_fski_tempest",
-          "accepts": [
-            {
-              "type": "Missile",
-              "subtypes": [
-                "Missile"
-              ]
-            }
-          ],
-          "portTags": "DRAK_Cutlass_Base"
-        },
-        {
-          "id": "hardpoint_Right_Pylon_03/missile_03_attach",
-          "label": "Missile 03 Attach",
-          "section": "missiles",
-          "kind": "missile",
-          "size": 2,
-          "minSize": 2,
-          "maxSize": 2,
-          "defaultEntityClass": "misl_s02_cs_fski_tempest",
-          "accepts": [
-            {
-              "type": "Missile",
-              "subtypes": [
-                "Missile"
-              ]
-            }
-          ],
-          "portTags": "DRAK_Cutlass_Base"
-        },
-        {
-          "id": "hardpoint_Right_Pylon_03/missile_04_attach",
-          "label": "Missile 04 Attach",
-          "section": "missiles",
-          "kind": "missile",
-          "size": 2,
-          "minSize": 2,
-          "maxSize": 2,
-          "defaultEntityClass": "misl_s02_cs_fski_tempest",
-          "accepts": [
-            {
-              "type": "Missile",
-              "subtypes": [
-                "Missile"
-              ]
-            }
-          ],
-          "portTags": "DRAK_Cutlass_Base"
-        },
-        {
-          "id": "hardpoint_tractor_turret",
-          "label": "Tractor Turret",
-          "section": "utility",
-          "kind": "weaponMount",
-          "size": 4,
-          "minSize": 1,
-          "maxSize": 4,
-          "defaultEntityClass": null,
-          "requiredTags": "$DRAK_Cutlass_Remote_Turret",
-          "portTags": "DRAK_Cutlass_Base DRAK_Cutlass_Remote_Turret",
-          "accepts": [
-            {
-              "type": "Turret",
-              "subtypes": [
-                "GunTurret"
-              ]
-            }
-          ],
-          "locked": true
-        },
-        {
-          "id": "hardpoint_tractor_turret/turret_weapon",
-          "label": "Turret Weapon",
-          "section": "utility",
-          "kind": "tractor",
-          "size": 1,
-          "minSize": 1,
-          "maxSize": 1,
-          "defaultEntityClass": "grin_tractorbeam_s1",
-          "accepts": [
-            {
-              "type": "TractorBeam",
-              "subtypes": []
-            }
-          ],
-          "portTags": "DRAK_Cutlass_Base"
-        },
-        {
-          "id": "hardpoint_tractor_carriage",
-          "label": "Tractor Carriage",
-          "section": "utility",
-          "kind": "tractor",
-          "size": 1,
-          "minSize": 1,
-          "maxSize": 1,
-          "defaultEntityClass": null,
-          "accepts": [
-            {
-              "type": "Misc",
-              "subtypes": []
-            }
-          ],
-          "locked": true,
-          "portTags": "DRAK_Cutlass_Base"
-        },
-        {
-          "id": "hardpoint_tractor_mount",
-          "label": "Tractor Mount",
-          "section": "utility",
-          "kind": "tractor",
-          "size": 1,
-          "minSize": 1,
-          "maxSize": 1,
-          "defaultEntityClass": null,
-          "accepts": [
-            {
-              "type": "Misc",
-              "subtypes": []
-            }
-          ],
-          "locked": true,
-          "portTags": "DRAK_Cutlass_Base"
         }
       ]
     },
@@ -66025,7 +65275,7 @@
           "maxSize": 1,
           "defaultEntityClass": "mining_laser_drak_golem_s1",
           "portTags": "DRAK_Golem miningMount DRAK_Golem",
-          "requiredTags": "$miningMount",
+          "requiredTags": "$miningMount $DRAK_Golem",
           "accepts": [
             {
               "type": "WeaponMining",
@@ -66037,6 +65287,46 @@
               "type": "WeaponMining",
               "subtypes": [
                 "Gun"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hardpoint_cargo_front",
+          "label": "Cargo Front",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_golem",
+          "requiredTags": "$DRAK_Golem",
+          "portTags": "DRAK_Golem DRAK_Golem",
+          "accepts": [
+            {
+              "type": "Container",
+              "subtypes": [
+                "Cargo"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hardpoint_cargo_rear",
+          "label": "Cargo Rear",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_golem",
+          "requiredTags": "$DRAK_Golem",
+          "portTags": "DRAK_Golem DRAK_Golem",
+          "accepts": [
+            {
+              "type": "Container",
+              "subtypes": [
+                "Cargo"
               ]
             }
           ]
@@ -66411,7 +65701,7 @@
           "maxSize": 1,
           "defaultEntityClass": "mining_laser_drak_golem_s1",
           "portTags": "DRAK_Golem miningMount DRAK_Golem",
-          "requiredTags": "$miningMount",
+          "requiredTags": "$miningMount $DRAK_Golem",
           "accepts": [
             {
               "type": "WeaponMining",
@@ -66423,6 +65713,46 @@
               "type": "WeaponMining",
               "subtypes": [
                 "Gun"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hardpoint_cargo_front",
+          "label": "Cargo Front",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_golem",
+          "requiredTags": "$DRAK_Golem",
+          "portTags": "DRAK_Golem DRAK_Golem",
+          "accepts": [
+            {
+              "type": "Container",
+              "subtypes": [
+                "Cargo"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hardpoint_cargo_rear",
+          "label": "Cargo Rear",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_golem",
+          "requiredTags": "$DRAK_Golem",
+          "portTags": "DRAK_Golem DRAK_Golem",
+          "accepts": [
+            {
+              "type": "Container",
+              "subtypes": [
+                "Cargo"
               ]
             }
           ]
@@ -76246,14 +75576,15 @@
         },
         {
           "id": "hardpoint_miningpod_01",
-          "label": "Mining Bag 1",
+          "label": "Miningpod 01",
           "section": "utility",
           "kind": "miningBag",
           "size": 1,
           "minSize": 1,
           "maxSize": 1,
           "defaultEntityClass": "cargo_shipmining_pod_hyun",
-          "portTags": "GAMA_Hyun",
+          "requiredTags": "$GAMA_Hyun",
+          "portTags": "GAMA_Hyun GAMA_Hyun",
           "accepts": [
             {
               "type": "Container",
@@ -76265,14 +75596,15 @@
         },
         {
           "id": "hardpoint_miningpod_02",
-          "label": "Mining Bag 2",
+          "label": "Miningpod 02",
           "section": "utility",
           "kind": "miningBag",
           "size": 1,
           "minSize": 1,
           "maxSize": 1,
           "defaultEntityClass": "cargo_shipmining_pod_hyun",
-          "portTags": "GAMA_Hyun",
+          "requiredTags": "$GAMA_Hyun",
+          "portTags": "GAMA_Hyun GAMA_Hyun",
           "accepts": [
             {
               "type": "Container",
@@ -76284,14 +75616,15 @@
         },
         {
           "id": "hardpoint_miningpod_03",
-          "label": "Mining Bag 3",
+          "label": "Miningpod 03",
           "section": "utility",
           "kind": "miningBag",
           "size": 1,
           "minSize": 1,
           "maxSize": 1,
           "defaultEntityClass": "cargo_shipmining_pod_hyun",
-          "portTags": "GAMA_Hyun",
+          "requiredTags": "$GAMA_Hyun",
+          "portTags": "GAMA_Hyun GAMA_Hyun",
           "accepts": [
             {
               "type": "Container",
@@ -76303,14 +75636,15 @@
         },
         {
           "id": "hardpoint_miningpod_04",
-          "label": "Mining Bag 4",
+          "label": "Miningpod 04",
           "section": "utility",
           "kind": "miningBag",
           "size": 1,
           "minSize": 1,
           "maxSize": 1,
           "defaultEntityClass": "cargo_shipmining_pod_hyun",
-          "portTags": "GAMA_Hyun",
+          "requiredTags": "$GAMA_Hyun",
+          "portTags": "GAMA_Hyun GAMA_Hyun",
           "accepts": [
             {
               "type": "Container",
@@ -77926,7 +77260,9 @@
           "accepts": [
             {
               "type": "TractorBeam",
-              "subtypes": []
+              "subtypes": [
+                "GunTurret"
+              ]
             }
           ],
           "portTags": "GAMA_Railen_Base"
@@ -77964,7 +77300,9 @@
           "accepts": [
             {
               "type": "TractorBeam",
-              "subtypes": []
+              "subtypes": [
+                "GunTurret"
+              ]
             }
           ],
           "portTags": "GAMA_Railen_Base"
@@ -77986,8 +77324,8 @@
       "decoy": 48,
       "damageReduction": 0.2,
       "weaponPowerPool": 4,
-      "cargoScu": 0,
-      "maxCrateScu": 0,
+      "cargoScu": 6,
+      "maxCrateScu": 1,
       "pitch": 42,
       "yaw": 42,
       "roll": 135,
@@ -94881,6 +94219,82 @@
           "pilotWeapon": true
         },
         {
+          "id": "hardpoint_mining_pod_1",
+          "label": "Mining Pod 1",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_prospector",
+          "accepts": [
+            {
+              "type": "Container",
+              "subtypes": [
+                "Cargo"
+              ]
+            }
+          ],
+          "portTags": "MISC_Prospector_Base"
+        },
+        {
+          "id": "hardpoint_mining_pod_2",
+          "label": "Mining Pod 2",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_prospector",
+          "accepts": [
+            {
+              "type": "Container",
+              "subtypes": [
+                "Cargo"
+              ]
+            }
+          ],
+          "portTags": "MISC_Prospector_Base"
+        },
+        {
+          "id": "hardpoint_mining_pod_3",
+          "label": "Mining Pod 3",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_prospector",
+          "accepts": [
+            {
+              "type": "Container",
+              "subtypes": [
+                "Cargo"
+              ]
+            }
+          ],
+          "portTags": "MISC_Prospector_Base"
+        },
+        {
+          "id": "hardpoint_mining_pod_4",
+          "label": "Mining Pod 4",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_prospector",
+          "accepts": [
+            {
+              "type": "Container",
+              "subtypes": [
+                "Cargo"
+              ]
+            }
+          ],
+          "portTags": "MISC_Prospector_Base"
+        },
+        {
           "id": "hardpoint_shield_generator_B",
           "label": "Shield Generator B",
           "section": "defense",
@@ -94912,6 +94326,50 @@
           "maxSize": 1,
           "defaultEntityClass": "lfsp_tydt_s01_comfortair",
           "locked": true,
+          "portTags": "MISC_Prospector_Base"
+        },
+        {
+          "id": "hardpoint_stored_pod_1",
+          "label": "Stored Pod 1",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_prospector_collapsed",
+          "portTags": "MISC_Prospector_Base"
+        },
+        {
+          "id": "hardpoint_stored_pod_2",
+          "label": "Stored Pod 2",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_prospector_collapsed",
+          "portTags": "MISC_Prospector_Base"
+        },
+        {
+          "id": "hardpoint_stored_pod_3",
+          "label": "Stored Pod 3",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_prospector_collapsed",
+          "portTags": "MISC_Prospector_Base"
+        },
+        {
+          "id": "hardpoint_stored_pod_4",
+          "label": "Stored Pod 4",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_prospector_collapsed",
           "portTags": "MISC_Prospector_Base"
         }
       ]
@@ -95219,6 +94677,82 @@
           "pilotWeapon": true
         },
         {
+          "id": "hardpoint_mining_pod_1",
+          "label": "Mining Pod 1",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_prospector",
+          "accepts": [
+            {
+              "type": "Container",
+              "subtypes": [
+                "Cargo"
+              ]
+            }
+          ],
+          "portTags": "MISC_Prospector_Base"
+        },
+        {
+          "id": "hardpoint_mining_pod_2",
+          "label": "Mining Pod 2",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_prospector",
+          "accepts": [
+            {
+              "type": "Container",
+              "subtypes": [
+                "Cargo"
+              ]
+            }
+          ],
+          "portTags": "MISC_Prospector_Base"
+        },
+        {
+          "id": "hardpoint_mining_pod_3",
+          "label": "Mining Pod 3",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_prospector",
+          "accepts": [
+            {
+              "type": "Container",
+              "subtypes": [
+                "Cargo"
+              ]
+            }
+          ],
+          "portTags": "MISC_Prospector_Base"
+        },
+        {
+          "id": "hardpoint_mining_pod_4",
+          "label": "Mining Pod 4",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_prospector",
+          "accepts": [
+            {
+              "type": "Container",
+              "subtypes": [
+                "Cargo"
+              ]
+            }
+          ],
+          "portTags": "MISC_Prospector_Base"
+        },
+        {
           "id": "hardpoint_shield_generator_B",
           "label": "Shield Generator B",
           "section": "defense",
@@ -95250,6 +94784,50 @@
           "maxSize": 1,
           "defaultEntityClass": "lfsp_tydt_s01_comfortair",
           "locked": true,
+          "portTags": "MISC_Prospector_Base"
+        },
+        {
+          "id": "hardpoint_stored_pod_1",
+          "label": "Stored Pod 1",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_prospector_collapsed",
+          "portTags": "MISC_Prospector_Base"
+        },
+        {
+          "id": "hardpoint_stored_pod_2",
+          "label": "Stored Pod 2",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_prospector_collapsed",
+          "portTags": "MISC_Prospector_Base"
+        },
+        {
+          "id": "hardpoint_stored_pod_3",
+          "label": "Stored Pod 3",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_prospector_collapsed",
+          "portTags": "MISC_Prospector_Base"
+        },
+        {
+          "id": "hardpoint_stored_pod_4",
+          "label": "Stored Pod 4",
+          "section": "utility",
+          "kind": "miningBag",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cargo_shipmining_pod_prospector_collapsed",
           "portTags": "MISC_Prospector_Base"
         }
       ]
@@ -99224,7 +98802,7 @@
       "damageReduction": 0.2,
       "weaponPowerPool": 8,
       "weaponAmmoMultiplier": 4,
-      "cargoScu": 96,
+      "cargoScu": 224,
       "maxCrateScu": 16,
       "pitch": 31,
       "yaw": 31,
@@ -105001,8 +104579,8 @@
       "damageReduction": 0.2,
       "weaponPowerPool": 6,
       "weaponAmmoMultiplier": 3,
-      "cargoScu": 0,
-      "maxCrateScu": 0,
+      "cargoScu": 42,
+      "maxCrateScu": 16,
       "pitch": 35,
       "yaw": 35,
       "roll": 70,
@@ -111342,6 +110920,496 @@
           "defaultEntityClass": "lfsp_tydt_s01_comfortair",
           "locked": true,
           "portTags": "ORIG_m50_Base"
+        }
+      ]
+    },
+    {
+      "id": "orig_m60",
+      "uuid": "f6a712e7-e579-4b1e-94fb-08309cc904be",
+      "displayName": "Origin M60",
+      "manufacturer": null,
+      "manufacturerCode": null,
+      "role": "Interceptor",
+      "career": "Combat",
+      "crew": 1,
+      "hullHp": 1300,
+      "crossSection": 5390,
+      "noise": 2,
+      "decoy": 24,
+      "damageReduction": 0.2,
+      "weaponPowerPool": 4,
+      "cargoScu": 0,
+      "maxCrateScu": 0,
+      "pitch": 55,
+      "yaw": 55,
+      "roll": 200,
+      "scmSpeed": 290,
+      "boostSpeed": 550,
+      "maxSpeed": 1600,
+      "boostBack": 295,
+      "ports": [
+        {
+          "id": "hardpoint_power_plant",
+          "label": "Power Plant",
+          "section": "systems",
+          "kind": "power",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "powr_acom_s01_starheart_scitem",
+          "accepts": [
+            {
+              "type": "PowerPlant",
+              "subtypes": []
+            }
+          ],
+          "portTags": "ORIG_m60_Base"
+        },
+        {
+          "id": "hardpoint_cooler_left",
+          "label": "Cooler Left",
+          "section": "systems",
+          "kind": "cooler",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cool_acom_s01_zerorush_scitem",
+          "accepts": [
+            {
+              "type": "Cooler",
+              "subtypes": []
+            }
+          ],
+          "portTags": "ORIG_m60_Base"
+        },
+        {
+          "id": "hardpoint_cooler_right",
+          "label": "Cooler Right",
+          "section": "systems",
+          "kind": "cooler",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "cool_acom_s01_zerorush_scitem",
+          "accepts": [
+            {
+              "type": "Cooler",
+              "subtypes": []
+            }
+          ],
+          "portTags": "ORIG_m60_Base"
+        },
+        {
+          "id": "hardpoint_shield_generator",
+          "label": "Shield Generator",
+          "section": "defense",
+          "kind": "shield",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "shld_yorm_s01_jaghte_scitem",
+          "accepts": [
+            {
+              "type": "Shield",
+              "subtypes": []
+            }
+          ],
+          "portTags": "ORIG_m60_Base"
+        },
+        {
+          "id": "hardpoint_armour",
+          "label": "Armour",
+          "section": "defense",
+          "kind": "armor",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "armr_orig_m60",
+          "accepts": [
+            {
+              "type": "Armor",
+              "subtypes": []
+            }
+          ],
+          "locked": true,
+          "portTags": "ORIG_m60_Base"
+        },
+        {
+          "id": "hardpoint_controller_flight",
+          "label": "Controller Flight",
+          "section": "systems",
+          "kind": "flight",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "controller_flight_orig_m60",
+          "requiredTags": "ORIG_m50_Blade",
+          "portTags": "ORIG_m60_Base ORIG_m50_Blade",
+          "accepts": [
+            {
+              "type": "FlightController",
+              "subtypes": []
+            }
+          ]
+        },
+        {
+          "id": "hardpoint_radar",
+          "label": "Radar",
+          "section": "systems",
+          "kind": "radar",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "radr_nave_s01_snsr6",
+          "accepts": [
+            {
+              "type": "Radar",
+              "subtypes": [
+                "ShortRangeRadar",
+                "MidRangeRadar"
+              ]
+            }
+          ],
+          "portTags": "ORIG_m60_Base"
+        },
+        {
+          "id": "hardpoint_quantum_drive",
+          "label": "Quantum Drive",
+          "section": "systems",
+          "kind": "quantum",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "qdrv_acas_s01_foxfire_scitem",
+          "accepts": [
+            {
+              "type": "QuantumDrive",
+              "subtypes": [
+                "QDrive"
+              ]
+            }
+          ],
+          "portTags": "ORIG_m60_Base"
+        },
+        {
+          "id": "hardpoint_weapon_gun_class1_left_wing",
+          "label": "Weapon Gun Class1 Left Wing",
+          "section": "weapons",
+          "kind": "weaponMount",
+          "size": 2,
+          "minSize": 2,
+          "maxSize": 2,
+          "defaultEntityClass": "mount_gimbal_s2",
+          "accepts": [
+            {
+              "type": "WeaponGun",
+              "subtypes": [
+                "Gun"
+              ]
+            },
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
+          "pilotWeapon": true,
+          "locked": true,
+          "portTags": "ORIG_m60_Base"
+        },
+        {
+          "id": "hardpoint_weapon_gun_class1_left_wing/hardpoint_class_2",
+          "label": "Class 2",
+          "section": "weapons",
+          "kind": "weapon",
+          "size": 2,
+          "minSize": 2,
+          "maxSize": 2,
+          "defaultEntityClass": "amrs_lasercannon_s2",
+          "accepts": [
+            {
+              "type": "WeaponGun",
+              "subtypes": [
+                "Gun"
+              ]
+            }
+          ],
+          "portTags": "ORIG_m60_Base",
+          "pilotWeapon": true
+        },
+        {
+          "id": "hardpoint_weapon_gun_class1_right_wing",
+          "label": "Weapon Gun Class1 Right Wing",
+          "section": "weapons",
+          "kind": "weaponMount",
+          "size": 2,
+          "minSize": 2,
+          "maxSize": 2,
+          "defaultEntityClass": "mount_gimbal_s2",
+          "accepts": [
+            {
+              "type": "WeaponGun",
+              "subtypes": [
+                "Gun"
+              ]
+            },
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
+          "pilotWeapon": true,
+          "locked": true,
+          "portTags": "ORIG_m60_Base"
+        },
+        {
+          "id": "hardpoint_weapon_gun_class1_right_wing/hardpoint_class_2",
+          "label": "Class 2",
+          "section": "weapons",
+          "kind": "weapon",
+          "size": 2,
+          "minSize": 2,
+          "maxSize": 2,
+          "defaultEntityClass": "amrs_lasercannon_s2",
+          "accepts": [
+            {
+              "type": "WeaponGun",
+              "subtypes": [
+                "Gun"
+              ]
+            }
+          ],
+          "portTags": "ORIG_m60_Base",
+          "pilotWeapon": true
+        },
+        {
+          "id": "hardpoint_weapon_missilerack_left",
+          "label": "Weapon Missilerack Left",
+          "section": "missiles",
+          "kind": "missileRack",
+          "size": 2,
+          "minSize": 2,
+          "maxSize": 2,
+          "defaultEntityClass": "mrck_s02_behr_dual_s01",
+          "accepts": [
+            {
+              "type": "MissileLauncher",
+              "subtypes": [
+                "MissileRack"
+              ]
+            }
+          ],
+          "portTags": "ORIG_m60_Base"
+        },
+        {
+          "id": "hardpoint_weapon_missilerack_left/missile_01_attach",
+          "label": "Missile 01 Attach",
+          "section": "missiles",
+          "kind": "missile",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "misl_s01_ir_behr_marksman",
+          "accepts": [
+            {
+              "type": "Missile",
+              "subtypes": [
+                "Missile"
+              ]
+            }
+          ],
+          "portTags": "ORIG_m60_Base"
+        },
+        {
+          "id": "hardpoint_weapon_missilerack_left/missile_02_attach",
+          "label": "Missile 02 Attach",
+          "section": "missiles",
+          "kind": "missile",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "misl_s01_ir_behr_marksman",
+          "accepts": [
+            {
+              "type": "Missile",
+              "subtypes": [
+                "Missile"
+              ]
+            }
+          ],
+          "portTags": "ORIG_m60_Base"
+        },
+        {
+          "id": "hardpoint_weapon_missilerack_right",
+          "label": "Weapon Missilerack Right",
+          "section": "missiles",
+          "kind": "missileRack",
+          "size": 2,
+          "minSize": 2,
+          "maxSize": 2,
+          "defaultEntityClass": "mrck_s02_behr_dual_s01",
+          "accepts": [
+            {
+              "type": "MissileLauncher",
+              "subtypes": [
+                "MissileRack"
+              ]
+            }
+          ],
+          "portTags": "ORIG_m60_Base"
+        },
+        {
+          "id": "hardpoint_weapon_missilerack_right/missile_01_attach",
+          "label": "Missile 01 Attach",
+          "section": "missiles",
+          "kind": "missile",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "misl_s01_ir_behr_marksman",
+          "accepts": [
+            {
+              "type": "Missile",
+              "subtypes": [
+                "Missile"
+              ]
+            }
+          ],
+          "portTags": "ORIG_m60_Base"
+        },
+        {
+          "id": "hardpoint_weapon_missilerack_right/missile_02_attach",
+          "label": "Missile 02 Attach",
+          "section": "missiles",
+          "kind": "missile",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "misl_s01_ir_behr_marksman",
+          "accepts": [
+            {
+              "type": "Missile",
+              "subtypes": [
+                "Missile"
+              ]
+            }
+          ],
+          "portTags": "ORIG_m60_Base"
+        },
+        {
+          "id": "hardpoint_lifesupport",
+          "label": "Lifesupport",
+          "section": "systems",
+          "kind": "life",
+          "size": 1,
+          "minSize": 1,
+          "maxSize": 1,
+          "defaultEntityClass": "lfsp_tydt_s01_comfortair",
+          "accepts": [
+            {
+              "type": "LifeSupportGenerator",
+              "subtypes": []
+            }
+          ],
+          "locked": true,
+          "portTags": "ORIG_m60_Base"
+        },
+        {
+          "id": "hardpoint_weapon_left_wing_outer",
+          "label": "Weapon Left Wing Outer",
+          "section": "weapons",
+          "kind": "weaponMount",
+          "size": 2,
+          "minSize": 2,
+          "maxSize": 2,
+          "defaultEntityClass": "mount_gimbal_s2",
+          "accepts": [
+            {
+              "type": "WeaponGun",
+              "subtypes": [
+                "Gun"
+              ]
+            },
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
+          "pilotWeapon": true,
+          "locked": true,
+          "portTags": "ORIG_m60_Base"
+        },
+        {
+          "id": "hardpoint_weapon_left_wing_outer/hardpoint_class_2",
+          "label": "Class 2",
+          "section": "weapons",
+          "kind": "weapon",
+          "size": 2,
+          "minSize": 2,
+          "maxSize": 2,
+          "defaultEntityClass": "amrs_lasercannon_s2",
+          "accepts": [
+            {
+              "type": "WeaponGun",
+              "subtypes": [
+                "Gun"
+              ]
+            }
+          ],
+          "portTags": "ORIG_m60_Base",
+          "pilotWeapon": true
+        },
+        {
+          "id": "hardpoint_weapon_right_wing_outer",
+          "label": "Weapon Right Wing Outer",
+          "section": "weapons",
+          "kind": "weaponMount",
+          "size": 2,
+          "minSize": 2,
+          "maxSize": 2,
+          "defaultEntityClass": "mount_gimbal_s2",
+          "accepts": [
+            {
+              "type": "WeaponGun",
+              "subtypes": [
+                "Gun"
+              ]
+            },
+            {
+              "type": "Turret",
+              "subtypes": [
+                "GunTurret"
+              ]
+            }
+          ],
+          "pilotWeapon": true,
+          "locked": true,
+          "portTags": "ORIG_m60_Base"
+        },
+        {
+          "id": "hardpoint_weapon_right_wing_outer/hardpoint_class_2",
+          "label": "Class 2",
+          "section": "weapons",
+          "kind": "weapon",
+          "size": 2,
+          "minSize": 2,
+          "maxSize": 2,
+          "defaultEntityClass": "amrs_lasercannon_s2",
+          "accepts": [
+            {
+              "type": "WeaponGun",
+              "subtypes": [
+                "Gun"
+              ]
+            }
+          ],
+          "portTags": "ORIG_m60_Base",
+          "pilotWeapon": true
         }
       ]
     },
@@ -127507,6 +127575,7 @@
           "minSize": 3,
           "maxSize": 3,
           "defaultEntityClass": "mount_gimbal_s3",
+          "locked": true,
           "accepts": [
             {
               "type": "Turret",
@@ -127545,6 +127614,7 @@
           "minSize": 3,
           "maxSize": 3,
           "defaultEntityClass": "mount_gimbal_s3",
+          "locked": true,
           "accepts": [
             {
               "type": "Turret",
@@ -127583,6 +127653,7 @@
           "minSize": 3,
           "maxSize": 3,
           "defaultEntityClass": "mount_gimbal_s3",
+          "locked": true,
           "accepts": [
             {
               "type": "Turret",
@@ -127621,6 +127692,7 @@
           "minSize": 3,
           "maxSize": 3,
           "defaultEntityClass": "mount_gimbal_s3",
+          "locked": true,
           "accepts": [
             {
               "type": "Turret",

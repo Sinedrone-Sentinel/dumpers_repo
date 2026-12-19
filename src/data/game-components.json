@@ -1,6 +1,6 @@
 {
   "_source": "Star Citizen Game Files (extracted)",
-  "_extracted": "2026-11-20T00:34:24.494Z",
+  "_extracted": "2026-12-19T02:05:27.172Z",
   "components": [
     {
       "id": "f59a0b33-5bbe-439e-8bd5-111db00b5ff6",
@@ -1911,15 +1911,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 194400,
-        "MaxShieldRegen": 14256,
+        "MaxShieldHealth": 330480,
+        "MaxShieldRegen": 6415.2,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 11.1,
-        "DamagedRegenDelay": 5.55,
+        "DownedRegenDelay": 15.5,
+        "DamagedRegenDelay": 8.3,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -1931,13 +1931,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -1963,7 +1963,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -2007,15 +2007,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 2244,
-        "MaxShieldRegen": 404,
+        "MaxShieldHealth": 2625,
+        "MaxShieldRegen": 525.2,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 7.7,
-        "DamagedRegenDelay": 3.85,
+        "DownedRegenDelay": 10.8,
+        "DamagedRegenDelay": 5.8,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -2027,13 +2027,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -2059,7 +2059,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -2103,15 +2103,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 2244,
-        "MaxShieldRegen": 494,
+        "MaxShieldHealth": 2625,
+        "MaxShieldRegen": 642.2,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 5.83,
-        "DamagedRegenDelay": 2.92,
+        "DownedRegenDelay": 8.2,
+        "DamagedRegenDelay": 4.4,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -2123,13 +2123,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -2155,7 +2155,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -2199,15 +2199,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 2244,
-        "MaxShieldRegen": 426,
+        "MaxShieldHealth": 2625,
+        "MaxShieldRegen": 553.8,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 7,
-        "DamagedRegenDelay": 3.5,
+        "DownedRegenDelay": 9.8,
+        "DamagedRegenDelay": 5.3,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -2219,13 +2219,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -2251,7 +2251,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -2295,15 +2295,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 2244,
-        "MaxShieldRegen": 449,
+        "MaxShieldHealth": 2625,
+        "MaxShieldRegen": 583.7,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 6.36,
-        "DamagedRegenDelay": 3.18,
+        "DownedRegenDelay": 8.9,
+        "DamagedRegenDelay": 4.8,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -2315,13 +2315,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -2347,7 +2347,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -2391,15 +2391,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 7480,
-        "MaxShieldRegen": 1421,
+        "MaxShieldHealth": 7181,
+        "MaxShieldRegen": 1847.3,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 7.7,
-        "DamagedRegenDelay": 3.85,
+        "DownedRegenDelay": 10.8,
+        "DamagedRegenDelay": 5.8,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -2411,13 +2411,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -2443,7 +2443,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -2487,15 +2487,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 7480,
-        "MaxShieldRegen": 1496,
+        "MaxShieldHealth": 7181,
+        "MaxShieldRegen": 1944.8,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 7,
-        "DamagedRegenDelay": 3.5,
+        "DownedRegenDelay": 9.8,
+        "DamagedRegenDelay": 5.3,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -2507,13 +2507,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -2539,7 +2539,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -2583,15 +2583,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 7480,
-        "MaxShieldRegen": 1346,
+        "MaxShieldHealth": 7181,
+        "MaxShieldRegen": 1749.8,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 8.47,
-        "DamagedRegenDelay": 4.24,
+        "DownedRegenDelay": 11.9,
+        "DamagedRegenDelay": 6.4,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -2603,13 +2603,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -2635,7 +2635,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -2679,15 +2679,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 7480,
-        "MaxShieldRegen": 1646,
+        "MaxShieldHealth": 7181,
+        "MaxShieldRegen": 2139.8,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 6.42,
-        "DamagedRegenDelay": 3.21,
+        "DownedRegenDelay": 9,
+        "DamagedRegenDelay": 4.8,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -2699,13 +2699,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -2731,7 +2731,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -2775,15 +2775,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 2304,
-        "MaxShieldRegen": 438,
+        "MaxShieldHealth": 2696,
+        "MaxShieldRegen": 569.4,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 11.5,
-        "DamagedRegenDelay": 5.75,
+        "DownedRegenDelay": 16.1,
+        "DamagedRegenDelay": 8.6,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -2795,13 +2795,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -2827,7 +2827,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -2871,15 +2871,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 7680,
-        "MaxShieldRegen": 1459,
+        "MaxShieldHealth": 7373,
+        "MaxShieldRegen": 1896.7,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 12.7,
-        "DamagedRegenDelay": 6.33,
+        "DownedRegenDelay": 17.8,
+        "DamagedRegenDelay": 9.5,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -2891,13 +2891,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -2923,7 +2923,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -2967,15 +2967,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 720,
-        "MaxShieldRegen": 228,
+        "MaxShieldHealth": 842,
+        "MaxShieldRegen": 296.4,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 9.09,
-        "DamagedRegenDelay": 4.55,
+        "DownedRegenDelay": 12.7,
+        "DamagedRegenDelay": 6.8,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -2987,13 +2987,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -3019,7 +3019,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -3063,15 +3063,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 2160,
-        "MaxShieldRegen": 410,
+        "MaxShieldHealth": 2527,
+        "MaxShieldRegen": 533,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 10,
-        "DamagedRegenDelay": 5,
+        "DownedRegenDelay": 14,
+        "DamagedRegenDelay": 7.5,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -3083,13 +3083,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -3115,7 +3115,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -3159,15 +3159,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 2160,
-        "MaxShieldRegen": 432,
+        "MaxShieldHealth": 2527,
+        "MaxShieldRegen": 561.6,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 9.09,
-        "DamagedRegenDelay": 4.55,
+        "DownedRegenDelay": 12.7,
+        "DamagedRegenDelay": 6.8,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -3179,13 +3179,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -3211,7 +3211,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -3255,15 +3255,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 2160,
-        "MaxShieldRegen": 475,
+        "MaxShieldHealth": 2527,
+        "MaxShieldRegen": 617.5,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 8.33,
-        "DamagedRegenDelay": 4.17,
+        "DownedRegenDelay": 11.7,
+        "DamagedRegenDelay": 6.3,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -3275,13 +3275,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -3307,7 +3307,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -3351,15 +3351,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 2160,
-        "MaxShieldRegen": 389,
+        "MaxShieldHealth": 2527,
+        "MaxShieldRegen": 505.7,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 11,
-        "DamagedRegenDelay": 5.5,
+        "DownedRegenDelay": 15.4,
+        "DamagedRegenDelay": 8.3,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -3371,13 +3371,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -3403,7 +3403,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -3447,15 +3447,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 7200,
-        "MaxShieldRegen": 1296,
+        "MaxShieldHealth": 6912,
+        "MaxShieldRegen": 1684.8,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 12.1,
-        "DamagedRegenDelay": 6.05,
+        "DownedRegenDelay": 16.9,
+        "DamagedRegenDelay": 9.1,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -3467,13 +3467,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -3499,7 +3499,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -3543,15 +3543,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 7200,
-        "MaxShieldRegen": 1368,
+        "MaxShieldHealth": 6912,
+        "MaxShieldRegen": 1778.4,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 11,
-        "DamagedRegenDelay": 5.5,
+        "DownedRegenDelay": 15.4,
+        "DamagedRegenDelay": 8.3,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -3563,13 +3563,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -3595,7 +3595,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -3639,15 +3639,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 7200,
-        "MaxShieldRegen": 1440,
+        "MaxShieldHealth": 6912,
+        "MaxShieldRegen": 1872,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 10,
-        "DamagedRegenDelay": 5,
+        "DownedRegenDelay": 14,
+        "DamagedRegenDelay": 7.5,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -3659,13 +3659,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -3691,7 +3691,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -3735,15 +3735,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 7200,
-        "MaxShieldRegen": 1584,
+        "MaxShieldHealth": 6912,
+        "MaxShieldRegen": 2059.2,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 9.17,
-        "DamagedRegenDelay": 4.58,
+        "DownedRegenDelay": 12.8,
+        "DamagedRegenDelay": 6.9,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -3755,13 +3755,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -3787,7 +3787,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -3831,15 +3831,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 72000,
-        "MaxShieldRegen": 14400,
+        "MaxShieldHealth": 86400,
+        "MaxShieldRegen": 4680,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 11,
-        "DamagedRegenDelay": 5.5,
+        "DownedRegenDelay": 15.4,
+        "DamagedRegenDelay": 8.3,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -3851,13 +3851,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -3883,7 +3883,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -3927,15 +3927,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 72000,
-        "MaxShieldRegen": 15840,
+        "MaxShieldHealth": 86400,
+        "MaxShieldRegen": 5148,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 10.1,
-        "DamagedRegenDelay": 5.04,
+        "DownedRegenDelay": 14.1,
+        "DamagedRegenDelay": 7.6,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -3947,13 +3947,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -3979,7 +3979,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -4023,15 +4023,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 72000,
-        "MaxShieldRegen": 13680,
+        "MaxShieldHealth": 86400,
+        "MaxShieldRegen": 4446,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 12.1,
-        "DamagedRegenDelay": 6.05,
+        "DownedRegenDelay": 16.9,
+        "DamagedRegenDelay": 9.1,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -4043,13 +4043,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -4075,7 +4075,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -4119,15 +4119,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 72000,
-        "MaxShieldRegen": 12960,
+        "MaxShieldHealth": 86400,
+        "MaxShieldRegen": 4212,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 13.3,
-        "DamagedRegenDelay": 6.66,
+        "DownedRegenDelay": 18.6,
+        "DamagedRegenDelay": 10,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -4139,13 +4139,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -4171,7 +4171,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -4215,15 +4215,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 3000,
-        "MaxShieldRegen": 570,
+        "MaxShieldHealth": 3510,
+        "MaxShieldRegen": 741,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 10,
-        "DamagedRegenDelay": 5,
+        "DownedRegenDelay": 14,
+        "DamagedRegenDelay": 7.5,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -4235,13 +4235,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -4267,7 +4267,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -4311,15 +4311,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 3000,
-        "MaxShieldRegen": 600,
+        "MaxShieldHealth": 3510,
+        "MaxShieldRegen": 780,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 9.09,
-        "DamagedRegenDelay": 4.55,
+        "DownedRegenDelay": 12.7,
+        "DamagedRegenDelay": 6.8,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -4331,13 +4331,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -4363,7 +4363,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -4407,15 +4407,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 3000,
-        "MaxShieldRegen": 660,
+        "MaxShieldHealth": 3510,
+        "MaxShieldRegen": 858,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 8.33,
-        "DamagedRegenDelay": 4.17,
+        "DownedRegenDelay": 11.7,
+        "DamagedRegenDelay": 6.3,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -4427,13 +4427,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -4459,7 +4459,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -4503,15 +4503,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 10000,
-        "MaxShieldRegen": 1900,
+        "MaxShieldHealth": 9600,
+        "MaxShieldRegen": 2470,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 11,
-        "DamagedRegenDelay": 5.5,
+        "DownedRegenDelay": 15.4,
+        "DamagedRegenDelay": 8.3,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -4523,13 +4523,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -4555,7 +4555,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -4599,15 +4599,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 10000,
-        "MaxShieldRegen": 2000,
+        "MaxShieldHealth": 9600,
+        "MaxShieldRegen": 2600,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 10,
-        "DamagedRegenDelay": 5,
+        "DownedRegenDelay": 14,
+        "DamagedRegenDelay": 7.5,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -4619,13 +4619,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -4651,7 +4651,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -4695,15 +4695,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 10000,
-        "MaxShieldRegen": 2200,
+        "MaxShieldHealth": 9600,
+        "MaxShieldRegen": 2860,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 9.17,
-        "DamagedRegenDelay": 4.58,
+        "DownedRegenDelay": 12.8,
+        "DamagedRegenDelay": 6.9,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -4715,13 +4715,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -4747,7 +4747,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -4791,15 +4791,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 100000,
-        "MaxShieldRegen": 19000,
+        "MaxShieldHealth": 120000,
+        "MaxShieldRegen": 6175,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 12.1,
-        "DamagedRegenDelay": 6.05,
+        "DownedRegenDelay": 16.9,
+        "DamagedRegenDelay": 9.1,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -4811,13 +4811,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -4843,7 +4843,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -4887,15 +4887,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 100000,
-        "MaxShieldRegen": 20000,
+        "MaxShieldHealth": 120000,
+        "MaxShieldRegen": 6500,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 11,
-        "DamagedRegenDelay": 5.5,
+        "DownedRegenDelay": 15.4,
+        "DamagedRegenDelay": 8.3,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -4907,13 +4907,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -4939,7 +4939,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -4983,15 +4983,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 100000,
-        "MaxShieldRegen": 22000,
+        "MaxShieldHealth": 120000,
+        "MaxShieldRegen": 7150,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 10.1,
-        "DamagedRegenDelay": 5.04,
+        "DownedRegenDelay": 14.1,
+        "DamagedRegenDelay": 7.6,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -5003,13 +5003,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -5035,7 +5035,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -5079,15 +5079,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 3168,
-        "MaxShieldRegen": 602,
+        "MaxShieldHealth": 3707,
+        "MaxShieldRegen": 782.6,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 11.5,
-        "DamagedRegenDelay": 5.75,
+        "DownedRegenDelay": 16.1,
+        "DamagedRegenDelay": 8.6,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -5099,13 +5099,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -5131,7 +5131,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -5175,15 +5175,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 3168,
-        "MaxShieldRegen": 602,
+        "MaxShieldHealth": 3707,
+        "MaxShieldRegen": 782.6,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 11.5,
-        "DamagedRegenDelay": 5.75,
+        "DownedRegenDelay": 16.1,
+        "DamagedRegenDelay": 8.6,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -5195,13 +5195,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -5227,7 +5227,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -5271,15 +5271,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 3168,
-        "MaxShieldRegen": 634,
+        "MaxShieldHealth": 3707,
+        "MaxShieldRegen": 824.2,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 10.5,
-        "DamagedRegenDelay": 5.23,
+        "DownedRegenDelay": 14.7,
+        "DamagedRegenDelay": 7.8,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -5291,13 +5291,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -5323,7 +5323,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -5367,15 +5367,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 3168,
-        "MaxShieldRegen": 697,
+        "MaxShieldHealth": 3707,
+        "MaxShieldRegen": 906.1,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 9.58,
-        "DamagedRegenDelay": 4.79,
+        "DownedRegenDelay": 13.4,
+        "DamagedRegenDelay": 7.2,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -5387,13 +5387,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -5419,7 +5419,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -5463,15 +5463,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 3168,
-        "MaxShieldRegen": 570,
+        "MaxShieldHealth": 3707,
+        "MaxShieldRegen": 741,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 12.7,
-        "DamagedRegenDelay": 6.33,
+        "DownedRegenDelay": 17.8,
+        "DamagedRegenDelay": 9.5,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -5483,13 +5483,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -5515,7 +5515,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -5559,15 +5559,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 10560,
-        "MaxShieldRegen": 2112,
+        "MaxShieldHealth": 10138,
+        "MaxShieldRegen": 2745.6,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 11.5,
-        "DamagedRegenDelay": 5.75,
+        "DownedRegenDelay": 16.1,
+        "DamagedRegenDelay": 8.6,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -5579,13 +5579,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -5611,7 +5611,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -5655,15 +5655,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 10560,
-        "MaxShieldRegen": 2323,
+        "MaxShieldHealth": 10138,
+        "MaxShieldRegen": 3019.9,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 10.5,
-        "DamagedRegenDelay": 5.27,
+        "DownedRegenDelay": 14.7,
+        "DamagedRegenDelay": 7.9,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -5675,13 +5675,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -5707,7 +5707,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -5751,15 +5751,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 10560,
-        "MaxShieldRegen": 2006,
+        "MaxShieldHealth": 10138,
+        "MaxShieldRegen": 2607.8,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 12.7,
-        "DamagedRegenDelay": 6.33,
+        "DownedRegenDelay": 17.8,
+        "DamagedRegenDelay": 9.5,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -5771,13 +5771,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -5803,7 +5803,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -5847,15 +5847,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 10560,
-        "MaxShieldRegen": 1901,
+        "MaxShieldHealth": 10138,
+        "MaxShieldRegen": 2471.3,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 13.9,
-        "DamagedRegenDelay": 6.96,
+        "DownedRegenDelay": 19.5,
+        "DamagedRegenDelay": 10.4,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -5867,13 +5867,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -5899,7 +5899,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -5943,15 +5943,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 105600,
-        "MaxShieldRegen": 23232,
+        "MaxShieldHealth": 126720,
+        "MaxShieldRegen": 7550.4,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 11.6,
-        "DamagedRegenDelay": 5.8,
+        "DownedRegenDelay": 16.2,
+        "DamagedRegenDelay": 8.7,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -5963,13 +5963,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -5995,7 +5995,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -6039,15 +6039,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 105600,
-        "MaxShieldRegen": 21120,
+        "MaxShieldHealth": 126720,
+        "MaxShieldRegen": 6864,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 12.7,
-        "DamagedRegenDelay": 6.33,
+        "DownedRegenDelay": 17.8,
+        "DamagedRegenDelay": 9.5,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -6059,13 +6059,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -6091,7 +6091,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -6135,15 +6135,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 105600,
-        "MaxShieldRegen": 19008,
+        "MaxShieldHealth": 126720,
+        "MaxShieldRegen": 6177.6,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 15.3,
-        "DamagedRegenDelay": 7.65,
+        "DownedRegenDelay": 21.4,
+        "DamagedRegenDelay": 11.5,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -6155,13 +6155,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -6187,7 +6187,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -6231,15 +6231,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 105600,
-        "MaxShieldRegen": 20064,
+        "MaxShieldHealth": 126720,
+        "MaxShieldRegen": 6520.8,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 13.9,
-        "DamagedRegenDelay": 6.96,
+        "DownedRegenDelay": 19.5,
+        "DamagedRegenDelay": 10.4,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -6251,13 +6251,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -6283,7 +6283,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -6327,15 +6327,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 360000,
-        "MaxShieldRegen": 26400,
+        "MaxShieldHealth": 1080000,
+        "MaxShieldRegen": 19800,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 12.2,
-        "DamagedRegenDelay": 6.1,
+        "DownedRegenDelay": 17.1,
+        "DamagedRegenDelay": 9.2,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -6347,13 +6347,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -6379,7 +6379,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -6423,15 +6423,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 648000,
-        "MaxShieldRegen": 47520,
+        "MaxShieldHealth": 1944000,
+        "MaxShieldRegen": 35640,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 12.2,
-        "DamagedRegenDelay": 6.1,
+        "DownedRegenDelay": 17.1,
+        "DamagedRegenDelay": 9.2,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -6443,13 +6443,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -6475,7 +6475,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -6519,15 +6519,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 720,
-        "MaxShieldRegen": 228,
+        "MaxShieldHealth": 842,
+        "MaxShieldRegen": 296.4,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 9.09,
-        "DamagedRegenDelay": 4.55,
+        "DownedRegenDelay": 12.7,
+        "DamagedRegenDelay": 6.8,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -6539,13 +6539,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -6571,7 +6571,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -6615,15 +6615,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 2160,
-        "MaxShieldRegen": 432,
+        "MaxShieldHealth": 2527,
+        "MaxShieldRegen": 561.6,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 9.09,
-        "DamagedRegenDelay": 4.55,
+        "DownedRegenDelay": 12.7,
+        "DamagedRegenDelay": 6.8,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -6635,13 +6635,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -6667,7 +6667,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -6711,15 +6711,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 2160,
-        "MaxShieldRegen": 389,
+        "MaxShieldHealth": 2527,
+        "MaxShieldRegen": 505.7,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 11,
-        "DamagedRegenDelay": 5.5,
+        "DownedRegenDelay": 15.4,
+        "DamagedRegenDelay": 8.3,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -6731,13 +6731,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -6763,7 +6763,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -6807,15 +6807,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 2160,
-        "MaxShieldRegen": 410,
+        "MaxShieldHealth": 2527,
+        "MaxShieldRegen": 533,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 10,
-        "DamagedRegenDelay": 5,
+        "DownedRegenDelay": 14,
+        "DamagedRegenDelay": 7.5,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -6827,13 +6827,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -6859,7 +6859,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -6903,15 +6903,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 7200,
-        "MaxShieldRegen": 1440,
+        "MaxShieldHealth": 6912,
+        "MaxShieldRegen": 1872,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 10,
-        "DamagedRegenDelay": 5,
+        "DownedRegenDelay": 14,
+        "DamagedRegenDelay": 7.5,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -6923,13 +6923,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -6955,7 +6955,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -6999,15 +6999,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 7200,
-        "MaxShieldRegen": 1296,
+        "MaxShieldHealth": 6912,
+        "MaxShieldRegen": 1684.8,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 12.1,
-        "DamagedRegenDelay": 6.05,
+        "DownedRegenDelay": 16.9,
+        "DamagedRegenDelay": 9.1,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -7019,13 +7019,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -7051,7 +7051,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -7095,15 +7095,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 7200,
-        "MaxShieldRegen": 1368,
+        "MaxShieldHealth": 6912,
+        "MaxShieldRegen": 1778.4,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 11,
-        "DamagedRegenDelay": 5.5,
+        "DownedRegenDelay": 15.4,
+        "DamagedRegenDelay": 8.3,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -7115,13 +7115,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -7147,7 +7147,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -7191,15 +7191,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 72000,
-        "MaxShieldRegen": 14400,
+        "MaxShieldHealth": 86400,
+        "MaxShieldRegen": 4680,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 11,
-        "DamagedRegenDelay": 5.5,
+        "DownedRegenDelay": 15.4,
+        "DamagedRegenDelay": 8.3,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -7211,13 +7211,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -7243,7 +7243,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -7287,15 +7287,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 72000,
-        "MaxShieldRegen": 13680,
+        "MaxShieldHealth": 86400,
+        "MaxShieldRegen": 4446,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 12.1,
-        "DamagedRegenDelay": 6.05,
+        "DownedRegenDelay": 16.9,
+        "DamagedRegenDelay": 9.1,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -7307,13 +7307,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -7339,7 +7339,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -7383,15 +7383,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 72000,
-        "MaxShieldRegen": 12960,
+        "MaxShieldHealth": 86400,
+        "MaxShieldRegen": 4212,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 13.3,
-        "DamagedRegenDelay": 6.66,
+        "DownedRegenDelay": 18.6,
+        "DamagedRegenDelay": 10,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -7403,13 +7403,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -7435,7 +7435,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -7479,15 +7479,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 1056000,
+        "MaxShieldHealth": 4224000,
         "MaxShieldRegen": 77440,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 9.39,
-        "DamagedRegenDelay": 4.7,
+        "DownedRegenDelay": 13.1,
+        "DamagedRegenDelay": 7.1,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -7499,13 +7499,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -7531,7 +7531,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -7575,15 +7575,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 1920,
-        "MaxShieldRegen": 346,
+        "MaxShieldHealth": 2246,
+        "MaxShieldRegen": 449.8,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 9.35,
-        "DamagedRegenDelay": 4.68,
+        "DownedRegenDelay": 13.1,
+        "DamagedRegenDelay": 7,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -7595,13 +7595,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -7627,7 +7627,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -7671,15 +7671,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 1920,
-        "MaxShieldRegen": 384,
+        "MaxShieldHealth": 2246,
+        "MaxShieldRegen": 499.2,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 7.73,
-        "DamagedRegenDelay": 3.86,
+        "DownedRegenDelay": 10.8,
+        "DamagedRegenDelay": 5.8,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -7691,13 +7691,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -7723,7 +7723,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -7767,15 +7767,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 1920,
-        "MaxShieldRegen": 365,
+        "MaxShieldHealth": 2246,
+        "MaxShieldRegen": 474.5,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 8.5,
-        "DamagedRegenDelay": 4.25,
+        "DownedRegenDelay": 11.9,
+        "DamagedRegenDelay": 6.4,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -7787,13 +7787,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -7819,7 +7819,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -7863,15 +7863,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 6400,
-        "MaxShieldRegen": 1152,
+        "MaxShieldHealth": 6144,
+        "MaxShieldRegen": 1497.6,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 10.3,
-        "DamagedRegenDelay": 5.14,
+        "DownedRegenDelay": 14.4,
+        "DamagedRegenDelay": 7.7,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -7883,13 +7883,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -7915,7 +7915,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -7959,15 +7959,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 6400,
-        "MaxShieldRegen": 1280,
+        "MaxShieldHealth": 6144,
+        "MaxShieldRegen": 1664,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 8.5,
-        "DamagedRegenDelay": 4.25,
+        "DownedRegenDelay": 11.9,
+        "DamagedRegenDelay": 6.4,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -7979,13 +7979,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -8011,7 +8011,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {
@@ -8055,15 +8055,15 @@
       "typeParams": {
         "type": "ShieldGenerator",
         "_Type_": "SCItemShieldGeneratorParams",
-        "MaxShieldHealth": 6400,
-        "MaxShieldRegen": 1216,
+        "MaxShieldHealth": 6144,
+        "MaxShieldRegen": 1580.8,
         "DecayRatio": 0.25,
         "ReservePoolInitialHealthRatio": 1,
         "ReservePoolMaxHealthRatio": 1,
         "ReservePoolRegenRateRatio": 1,
         "ReservePoolDrainRateRatio": 2.5,
-        "DownedRegenDelay": 9.35,
-        "DamagedRegenDelay": 4.68,
+        "DownedRegenDelay": 13.1,
+        "DamagedRegenDelay": 7,
         "ElectricalChargeDamageResistance": 0,
         "stunParams": {
           "_Type_": "SShieldStunParams",
@@ -8075,13 +8075,13 @@
         "ShieldResistance": [
           {
             "_Type_": "SShieldResistance",
-            "Max": 0.25,
-            "Min": 0
+            "Max": 0.5,
+            "Min": 0.4
           },
           {
             "_Type_": "SShieldResistance",
-            "Max": 0,
-            "Min": 0
+            "Max": 0.45,
+            "Min": 0.35
           },
           {
             "_Type_": "SShieldResistance",
@@ -8107,7 +8107,7 @@
         "ShieldAbsorption": [
           {
             "_Type_": "SShieldAbsorption",
-            "Max": 0.45,
+            "Max": 0.8,
             "Min": 0
           },
           {

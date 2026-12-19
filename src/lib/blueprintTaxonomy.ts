@@ -1,4 +1,4 @@
-export const FPS_WEAPON_TYPE_OPTIONS = [
+export const FPS_GUN_TYPE_OPTIONS = [
   'crossbow',
   'hmg',
   'lmg',
@@ -7,6 +7,17 @@ export const FPS_WEAPON_TYPE_OPTIONS = [
   'shotgun',
   'smg',
   'sniper',
+] as const
+
+export const FPS_WEAPON_TYPE_OPTIONS = [
+  ...FPS_GUN_TYPE_OPTIONS,
+  'optics',
+  'attachment',
+  'underbarrel',
+  'launcher',
+  'melee',
+  'medical',
+  'salvage',
 ] as const
 
 export interface BlueprintTaxonomyInput {
@@ -95,9 +106,16 @@ function getArmorPathParts(bp: BlueprintTaxonomyInput): string[] {
 
 function getFpsWeaponTypeFromFilename(filename: string): string | null {
   const fn = filename.toLowerCase()
-  for (const type of FPS_WEAPON_TYPE_OPTIONS) {
+  for (const type of FPS_GUN_TYPE_OPTIONS) {
     if (fn.includes(`_${type}_`) || fn.includes(`_${type}.`)) return type
   }
+  if (fn.includes('_optics_') || fn.includes('optics_')) return 'optics'
+  if (fn.includes('_barrel_')) return 'attachment'
+  if (fn.includes('_ubarrel_')) return 'underbarrel'
+  if (fn.includes('glauncher')) return 'launcher'
+  if (fn.includes('melee')) return 'melee'
+  if (fn.includes('medgun') || fn.includes('healing')) return 'medical'
+  if (fn.includes('salvage')) return 'salvage'
   return null
 }
 
@@ -221,7 +239,7 @@ export function getBlueprintSubType(bp: BlueprintTaxonomyInput): string | null {
         const fromFilename = getFpsWeaponTypeFromFilename(filename)
         if (fromFilename) return fromFilename
         const folderType = parts[i + 1]?.replace('$', '')
-        if (folderType && FPS_WEAPON_TYPE_OPTIONS.includes(folderType as (typeof FPS_WEAPON_TYPE_OPTIONS)[number])) {
+        if (folderType && FPS_GUN_TYPE_OPTIONS.includes(folderType as (typeof FPS_GUN_TYPE_OPTIONS)[number])) {
           return folderType
         }
       }
@@ -263,7 +281,7 @@ export function getAmmoDamageType(bp: BlueprintTaxonomyInput): string | null {
   const ammoIdx = parts.indexOf('ammo')
   if (ammoIdx < 0) return null
   const segment = parts[ammoIdx + 1]?.replace('$', '')?.toLowerCase()
-  if (!segment || FPS_WEAPON_TYPE_OPTIONS.includes(segment as (typeof FPS_WEAPON_TYPE_OPTIONS)[number])) {
+  if (!segment || FPS_GUN_TYPE_OPTIONS.includes(segment as (typeof FPS_GUN_TYPE_OPTIONS)[number])) {
     return null
   }
   return segment

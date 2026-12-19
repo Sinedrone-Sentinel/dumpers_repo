@@ -1,7 +1,7 @@
 {
   "_source": "Star Citizen Game Files (contract generators)",
-  "_extracted": "2026-11-20T00:34:24.535Z",
-  "gameBuild": "4.10.3-live.13220821",
+  "_extracted": "2026-12-19T02:05:27.878Z",
+  "gameBuild": "5.0.0-live.13468618",
   "byId": {
     "e870c6b4-9632-4ff9-ab2e-bb8ba72a25aa": {
       "rep": [
@@ -120,6 +120,78 @@
         {
           "faction": "Citizens For Prosperity",
           "amount": 250
+        }
+      ]
+    },
+    "f128a86a-5667-4c7b-aab0-c6d982037eb1": {
+      "rep": [
+        {
+          "faction": "Rayari Incorporated",
+          "amount": 50
+        },
+        {
+          "faction": "Academy of Science",
+          "amount": 50
+        }
+      ]
+    },
+    "b0f112d4-dae1-4a42-be7f-165175cf400f": {
+      "rep": [
+        {
+          "faction": "Rayari Incorporated",
+          "amount": 50
+        },
+        {
+          "faction": "Academy of Science",
+          "amount": 50
+        }
+      ]
+    },
+    "b685ea2f-14b8-4bec-9467-d41375b08d04": {
+      "rep": [
+        {
+          "faction": "Rayari Incorporated",
+          "amount": 50
+        },
+        {
+          "faction": "Academy of Science",
+          "amount": 50
+        }
+      ]
+    },
+    "9c91db72-1435-4f69-9c04-cb24284030ed": {
+      "rep": [
+        {
+          "faction": "Rayari Incorporated",
+          "amount": 50
+        },
+        {
+          "faction": "Academy of Science",
+          "amount": 50
+        }
+      ]
+    },
+    "850a464f-68f8-4ebd-a9d8-62657bd456ac": {
+      "rep": [
+        {
+          "faction": "Rayari Incorporated",
+          "amount": 50
+        },
+        {
+          "faction": "Academy of Science",
+          "amount": 50
+        }
+      ]
+    },
+    "430ece9f-8541-4ff0-9ea0-f1fc743674ce": {
+      "rep": [
+        {
+          "faction": "Rayari Incorporated",
+          "amount": 50
+        },
+        {
+          "faction": "Academy of Science",
+          "amount": 50
         }
       ]
     },
@@ -288,6 +360,150 @@
         {
           "faction": "Rayari Incorporated",
           "amount": 200
+        }
+      ]
+    },
+    "e0775111-9721-4f3b-b28d-7098b177a739": {
+      "rep": [
+        {
+          "faction": "Covalex",
+          "amount": 100
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 100
+        }
+      ]
+    },
+    "f5254e02-a260-4c13-826e-07198917787d": {
+      "rep": [
+        {
+          "faction": "Covalex",
+          "amount": 175
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "18ada50b-fc77-4eec-a901-b4cc0fb11544": {
+      "rep": [
+        {
+          "faction": "Covalex",
+          "amount": 400
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 200
+        }
+      ]
+    },
+    "b7018920-58b4-4c90-9186-7e9f4782e8c9": {
+      "rep": [
+        {
+          "faction": "Covalex",
+          "amount": 100
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 100
+        }
+      ]
+    },
+    "b18b38a0-d579-4431-a8f2-b78e1295700b": {
+      "rep": [
+        {
+          "faction": "Covalex",
+          "amount": 175
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "e1bef9a9-15ab-453f-a88c-18f0f458cdc6": {
+      "rep": [
+        {
+          "faction": "Covalex",
+          "amount": 400
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 200
+        }
+      ]
+    },
+    "a6b03a1a-c275-4875-9f7d-b908a5df5128": {
+      "rep": [
+        {
+          "faction": "Covalex",
+          "amount": 175
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "be00ec0d-c03c-496c-b538-14312e12d900": {
+      "rep": [
+        {
+          "faction": "Covalex",
+          "amount": 400
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 200
+        }
+      ]
+    },
+    "017a47e2-00ba-446f-bacc-db1c1a899958": {
+      "rep": [
+        {
+          "faction": "Covalex",
+          "amount": 425
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 250
+        }
+      ]
+    },
+    "754a4f87-969f-4ce4-92bc-06913937c327": {
+      "rep": [
+        {
+          "faction": "Covalex",
+          "amount": 175
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "86d55820-22b8-423c-8b76-fe69f1781c0e": {
+      "rep": [
+        {
+          "faction": "Covalex",
+          "amount": 400
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 200
+        }
+      ]
+    },
+    "9e8df899-ec84-4077-b331-e2d94cd781a7": {
+      "rep": [
+        {
+          "faction": "Covalex",
+          "amount": 425
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 250
         }
       ]
     },
@@ -667,11 +883,87 @@
         }
       ]
     },
-    "d483b415-717e-4643-bcd5-e68f3eacd8bc": {
+    "12c1b1ee-cf4e-4b01-a08a-1d140ae0f0df": {
+      "rep": [
+        {
+          "faction": "Covalex",
+          "amount": 50
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 50
+        }
+      ]
+    },
+    "0f0e6536-e00f-431a-bcad-d8b44686612d": {
       "rep": [
         {
           "faction": "Covalex",
           "amount": 100
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 100
+        }
+      ]
+    },
+    "19587168-c936-4e1d-a136-ec8e18961c16": {
+      "rep": [
+        {
+          "faction": "Covalex",
+          "amount": 175
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "26e05ad6-0633-4cec-a9fb-3badf846f5f4": {
+      "rep": [
+        {
+          "faction": "Covalex",
+          "amount": 400
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 200
+        }
+      ]
+    },
+    "5abdd3b7-1d16-4d4b-afc5-077b82db169e": {
+      "rep": [
+        {
+          "faction": "Covalex",
+          "amount": 100
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 100
+        }
+      ]
+    },
+    "4c52762e-dae7-4865-a090-efb893e16fd3": {
+      "rep": [
+        {
+          "faction": "Covalex",
+          "amount": 175
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "bc72d1da-c1a6-4d89-8b41-d93d447236a1": {
+      "rep": [
+        {
+          "faction": "Covalex",
+          "amount": 400
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 200
         }
       ]
     },
@@ -824,6 +1116,198 @@
         {
           "faction": "Covalex",
           "amount": 300
+        }
+      ]
+    },
+    "6345da41-7843-42d1-91b0-85bdc342c8e2": {
+      "rep": [
+        {
+          "faction": "FTL Courier",
+          "amount": 425
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 250
+        }
+      ]
+    },
+    "bdb4c78e-eff4-44be-a5cc-77f04df7b1c9": {
+      "rep": [
+        {
+          "faction": "FTL Courier",
+          "amount": 100
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 100
+        }
+      ]
+    },
+    "93066bef-1a4c-4b34-9480-fac5f52a2035": {
+      "rep": [
+        {
+          "faction": "FTL Courier",
+          "amount": 175
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "8f340378-8f07-4cfd-b1d3-b408aed5a211": {
+      "rep": [
+        {
+          "faction": "FTL Courier",
+          "amount": 400
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 200
+        }
+      ]
+    },
+    "af2cd896-2671-48bf-8050-d93fcfcf207d": {
+      "rep": [
+        {
+          "faction": "FTL Courier",
+          "amount": 50
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 50
+        }
+      ]
+    },
+    "d98eb3cc-d009-4f18-91b2-e7bd5459c03a": {
+      "rep": [
+        {
+          "faction": "FTL Courier",
+          "amount": 100
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 100
+        }
+      ]
+    },
+    "fe6a5fe6-cf5a-4644-95c7-aa6208a86b9f": {
+      "rep": [
+        {
+          "faction": "FTL Courier",
+          "amount": 175
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "59073fd4-c511-409f-b24b-6d60a786b6e4": {
+      "rep": [
+        {
+          "faction": "FTL Courier",
+          "amount": 50
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 50
+        }
+      ]
+    },
+    "ff381aed-fe71-40f8-8608-5f9146687652": {
+      "rep": [
+        {
+          "faction": "FTL Courier",
+          "amount": 100
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 100
+        }
+      ]
+    },
+    "8e053aff-b4ef-4f9f-a245-010127267d72": {
+      "rep": [
+        {
+          "faction": "FTL Courier",
+          "amount": 175
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "de2a1c58-8d98-4848-bb9b-b26cd9fb5cea": {
+      "rep": [
+        {
+          "faction": "FTL Courier",
+          "amount": 100
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 100
+        }
+      ]
+    },
+    "3cdb2b8b-0093-4a07-bccd-3d11a1f68d84": {
+      "rep": [
+        {
+          "faction": "FTL Courier",
+          "amount": 175
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "7c93cefd-b0dc-4027-9dc1-041c10da6326": {
+      "rep": [
+        {
+          "faction": "FTL Courier",
+          "amount": 400
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 200
+        }
+      ]
+    },
+    "57c3a043-a9f7-4a46-a994-ebc81874f367": {
+      "rep": [
+        {
+          "faction": "FTL Courier",
+          "amount": 100
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 100
+        }
+      ]
+    },
+    "a4bf6e4e-1174-4294-bdb6-44f75ee6205b": {
+      "rep": [
+        {
+          "faction": "FTL Courier",
+          "amount": 175
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "7cdda820-2762-4a9b-8894-e0f72512460c": {
+      "rep": [
+        {
+          "faction": "FTL Courier",
+          "amount": 400
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 200
         }
       ]
     },
@@ -1035,6 +1519,78 @@
         }
       ]
     },
+    "61173591-555c-45c6-9103-8a15013b53a5": {
+      "rep": [
+        {
+          "faction": "FTL Courier",
+          "amount": 50
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 50
+        }
+      ]
+    },
+    "8bb17896-c58f-4b71-a42d-42a6351cfead": {
+      "rep": [
+        {
+          "faction": "FTL Courier",
+          "amount": 100
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 100
+        }
+      ]
+    },
+    "922c98c9-3321-47a6-8b2d-aa4bf1915408": {
+      "rep": [
+        {
+          "faction": "FTL Courier",
+          "amount": 175
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "5292578c-45e7-4d93-ad3e-482c730a901d": {
+      "rep": [
+        {
+          "faction": "FTL Courier",
+          "amount": 100
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 100
+        }
+      ]
+    },
+    "9228d363-5aa2-48a6-8989-0789db209ade": {
+      "rep": [
+        {
+          "faction": "FTL Courier",
+          "amount": 175
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "c1f80b87-5a9f-41cf-9f36-3e48ccd92f49": {
+      "rep": [
+        {
+          "faction": "FTL Courier",
+          "amount": 400
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 200
+        }
+      ]
+    },
     "5c0092ae-d9b1-4425-a40b-a4d70c7b6968": {
       "rep": [
         {
@@ -1144,6 +1700,240 @@
         {
           "faction": "FTL Courier",
           "amount": 300
+        }
+      ]
+    },
+    "582de271-bc00-4eeb-85f3-56f4130ded5b": {
+      "rep": [
+        {
+          "faction": "Ling Family Hauling",
+          "amount": 175
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "b517d2af-f890-4049-b958-4167aa4866e7": {
+      "rep": [
+        {
+          "faction": "Ling Family Hauling",
+          "amount": 400
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 200
+        }
+      ]
+    },
+    "bf528035-c2ec-4c61-8724-345b1a22ac31": {
+      "rep": [
+        {
+          "faction": "Ling Family Hauling",
+          "amount": 400
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 200
+        }
+      ]
+    },
+    "5f42e343-78ad-42e6-a7e3-ee0b87fc30d2": {
+      "rep": [
+        {
+          "faction": "Ling Family Hauling",
+          "amount": 400
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 200
+        }
+      ]
+    },
+    "7eb03406-672a-4f95-8f0b-b3d1ce2b7e5f": {
+      "rep": [
+        {
+          "faction": "Ling Family Hauling",
+          "amount": 400
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 200
+        }
+      ]
+    },
+    "a0d04191-a1aa-4f6c-8b13-40cbfa2b46d0": {
+      "rep": [
+        {
+          "faction": "Ling Family Hauling",
+          "amount": 100
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 100
+        }
+      ]
+    },
+    "e5b75bff-b1a2-47dc-a6e8-ac66deb5b2aa": {
+      "rep": [
+        {
+          "faction": "Ling Family Hauling",
+          "amount": 175
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "69400802-e03b-4023-a5f6-8228635b5dba": {
+      "rep": [
+        {
+          "faction": "Ling Family Hauling",
+          "amount": 175
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "ee741508-d700-4df6-8367-9b1000ffe5ca": {
+      "rep": [
+        {
+          "faction": "Ling Family Hauling",
+          "amount": 175
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "71bbb915-c0c9-410b-88c3-d8a25e424bc6": {
+      "rep": [
+        {
+          "faction": "Ling Family Hauling",
+          "amount": 175
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "8a27323e-97f4-4439-8b30-34379a7124e0": {
+      "rep": [
+        {
+          "faction": "Ling Family Hauling",
+          "amount": 50
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 50
+        }
+      ]
+    },
+    "02fa3a12-7ce6-463b-9870-0ae9eaf5d30d": {
+      "rep": [
+        {
+          "faction": "Ling Family Hauling",
+          "amount": 100
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 100
+        }
+      ]
+    },
+    "417e2828-6178-49b7-b209-8deea0323a35": {
+      "rep": [
+        {
+          "faction": "Ling Family Hauling",
+          "amount": 100
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 100
+        }
+      ]
+    },
+    "fdf832c9-7245-4307-a27e-624186432f2f": {
+      "rep": [
+        {
+          "faction": "Ling Family Hauling",
+          "amount": 100
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 100
+        }
+      ]
+    },
+    "965114ba-8f6f-415d-a781-d68cd2e07f51": {
+      "rep": [
+        {
+          "faction": "Ling Family Hauling",
+          "amount": 100
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 100
+        }
+      ]
+    },
+    "e135dd49-98e2-4513-92c8-17765535239f": {
+      "rep": [
+        {
+          "faction": "Covalex",
+          "amount": 100
+        }
+      ],
+      "nfr": true
+    },
+    "c321f386-6825-4f75-80e0-bf4c4f912cf1": {
+      "rep": [
+        {
+          "faction": "Ling Family Hauling",
+          "amount": 250
+        }
+      ],
+      "nfr": true
+    },
+    "b06a60bf-5109-4e94-8a2c-5d50c69831cd": {
+      "rep": [
+        {
+          "faction": "Ling Family Hauling",
+          "amount": 50
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 50
+        }
+      ]
+    },
+    "e18d7971-17ff-46df-9dc1-4e33ebaccc6c": {
+      "rep": [
+        {
+          "faction": "Ling Family Hauling",
+          "amount": 100
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 100
+        }
+      ]
+    },
+    "059e0e80-3926-45d1-9625-4c55b7fc880b": {
+      "rep": [
+        {
+          "faction": "Ling Family Hauling",
+          "amount": 100
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 100
         }
       ]
     },
@@ -1344,6 +2134,210 @@
         {
           "faction": "Ling Family Hauling",
           "amount": 300
+        }
+      ]
+    },
+    "68aeff08-f93c-4364-a67a-c50d229db7d9": {
+      "rep": [
+        {
+          "faction": "Red Wind Linehaul",
+          "amount": 175
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "2694267c-8eae-4b4f-a529-f0d47c6e111c": {
+      "rep": [
+        {
+          "faction": "Red Wind Linehaul",
+          "amount": 175
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "a20a581b-7ce0-4965-b502-576a3fc6e08d": {
+      "rep": [
+        {
+          "faction": "Red Wind Linehaul",
+          "amount": 175
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "4ea771c6-c8d5-4e4a-8394-a35be57a5b43": {
+      "rep": [
+        {
+          "faction": "Red Wind Linehaul",
+          "amount": 400
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 200
+        }
+      ]
+    },
+    "aeaf29ef-e3c6-4a2a-b666-5a9fcbc3e2ba": {
+      "rep": [
+        {
+          "faction": "Red Wind Linehaul",
+          "amount": 175
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "59f21620-b5f9-467f-81f6-ce57c6e291cd": {
+      "rep": [
+        {
+          "faction": "Red Wind Linehaul",
+          "amount": 400
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 200
+        }
+      ]
+    },
+    "8baf30e0-5fc6-42fe-983f-57f82399c970": {
+      "rep": [
+        {
+          "faction": "Red Wind Linehaul",
+          "amount": 400
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 200
+        }
+      ]
+    },
+    "0829147d-0143-4c6b-bef4-9fb6b82c3f6b": {
+      "rep": [
+        {
+          "faction": "Red Wind Linehaul",
+          "amount": 400
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 200
+        }
+      ]
+    },
+    "6f3cbd27-40c4-423f-925b-e2537d0ccdfb": {
+      "rep": [
+        {
+          "faction": "Red Wind Linehaul",
+          "amount": 175
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "6c40167b-486b-4f41-8979-8c11d73a555c": {
+      "rep": [
+        {
+          "faction": "Red Wind Linehaul",
+          "amount": 100
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 100
+        }
+      ]
+    },
+    "0f46e6cb-3ca1-49b7-aa20-81f1970b0836": {
+      "rep": [
+        {
+          "faction": "Red Wind Linehaul",
+          "amount": 100
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 100
+        }
+      ]
+    },
+    "769e6790-8337-462d-b31b-76f83549bf7e": {
+      "rep": [
+        {
+          "faction": "Red Wind Linehaul",
+          "amount": 100
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 100
+        }
+      ]
+    },
+    "2b1c1e1c-0be4-476e-81f8-3b64594979b0": {
+      "rep": [
+        {
+          "faction": "Red Wind Linehaul",
+          "amount": 100
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 100
+        }
+      ]
+    },
+    "2df42511-8ce3-4ed6-86da-47b8a812772e": {
+      "rep": [
+        {
+          "faction": "Red Wind Linehaul",
+          "amount": 100
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 100
+        }
+      ]
+    },
+    "e9960eed-beaa-4597-8ff2-b9a8c407e067": {
+      "rep": [
+        {
+          "faction": "Red Wind Linehaul",
+          "amount": 100
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 100
+        }
+      ]
+    },
+    "f9d57abf-0620-403f-8ced-c12c8d8c2176": {
+      "rep": [
+        {
+          "faction": "Red Wind Linehaul",
+          "amount": 100
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 100
+        }
+      ]
+    },
+    "b6121a0d-0a3b-49e2-8c44-839c326c665b": {
+      "rep": [
+        {
+          "faction": "Red Wind Linehaul",
+          "amount": 100
+        },
+        {
+          "faction": "Interstellar Transport Guild",
+          "amount": 100
         }
       ]
     },
@@ -3270,6 +4264,222 @@
         }
       ]
     },
+    "adb1605c-bb66-4070-83bd-141bc0d9aec5": {
+      "rep": [
+        {
+          "faction": "Bounty Hunters Guild",
+          "amount": 50
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 50
+        }
+      ]
+    },
+    "833f618e-cbe5-401a-bc7f-2e553953aa81": {
+      "rep": [
+        {
+          "faction": "Bounty Hunters Guild",
+          "amount": 100
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 100
+        }
+      ]
+    },
+    "8ae5cdaf-62dd-48e2-8803-5df33f7f14c7": {
+      "rep": [
+        {
+          "faction": "Bounty Hunters Guild",
+          "amount": 175
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "c855c55f-097b-4a0c-ab55-7b048345b168": {
+      "rep": [
+        {
+          "faction": "Bounty Hunters Guild",
+          "amount": 400
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 200
+        }
+      ]
+    },
+    "ee83d18f-52ea-4ff2-90ac-0d2316015722": {
+      "rep": [
+        {
+          "faction": "Bounty Hunters Guild",
+          "amount": 425
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 250
+        }
+      ]
+    },
+    "ba5d359f-327a-4f8d-9a45-c1269417ca48": {
+      "rep": [
+        {
+          "faction": "Bounty Hunters Guild",
+          "amount": 425
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 300
+        }
+      ]
+    },
+    "c2793e5a-c318-4aeb-905a-c972a8e7d913": {
+      "rep": [
+        {
+          "faction": "Bounty Hunters Guild",
+          "amount": 50
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 50
+        }
+      ]
+    },
+    "fb3c3276-6086-4a7d-8999-b1c2aba7a325": {
+      "rep": [
+        {
+          "faction": "Bounty Hunters Guild",
+          "amount": 100
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 100
+        }
+      ]
+    },
+    "3cdde375-42b8-49e2-8da5-a7733b5425fb": {
+      "rep": [
+        {
+          "faction": "Bounty Hunters Guild",
+          "amount": 175
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "e1f99602-9a28-4d0e-b1a8-109ea8d9cd9b": {
+      "rep": [
+        {
+          "faction": "Bounty Hunters Guild",
+          "amount": 400
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 200
+        }
+      ]
+    },
+    "fc1d77fc-94a9-49f3-b937-995958991bf4": {
+      "rep": [
+        {
+          "faction": "Bounty Hunters Guild",
+          "amount": 425
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 250
+        }
+      ]
+    },
+    "07b710ad-6c6d-4c72-a771-a03b1b3b8cb6": {
+      "rep": [
+        {
+          "faction": "Bounty Hunters Guild",
+          "amount": 425
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 300
+        }
+      ]
+    },
+    "63007bd0-4cd6-4b37-bb72-aefb2f0df0b4": {
+      "rep": [
+        {
+          "faction": "Bounty Hunters Guild",
+          "amount": 50
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 50
+        }
+      ]
+    },
+    "bafaff24-2429-4461-9667-a569441c9fa6": {
+      "rep": [
+        {
+          "faction": "Bounty Hunters Guild",
+          "amount": 100
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 100
+        }
+      ]
+    },
+    "f61ca65d-af73-4c2b-bceb-db82452eca2f": {
+      "rep": [
+        {
+          "faction": "Bounty Hunters Guild",
+          "amount": 175
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "f9192e74-4deb-4b58-a630-ebee072ada2d": {
+      "rep": [
+        {
+          "faction": "Bounty Hunters Guild",
+          "amount": 400
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 200
+        }
+      ]
+    },
+    "98cd64c9-b27f-4dd5-b0a6-d66bcd77ed97": {
+      "rep": [
+        {
+          "faction": "Bounty Hunters Guild",
+          "amount": 425
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 250
+        }
+      ]
+    },
+    "7bf619d6-0743-4b1e-a029-4347698d6f79": {
+      "rep": [
+        {
+          "faction": "Bounty Hunters Guild",
+          "amount": 425
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 300
+        }
+      ]
+    },
     "0b81a651-29e3-4ca2-a3dd-2f2af5d14b40": {
       "rep": [
         {
@@ -3540,6 +4750,228 @@
         {
           "faction": "Bounty Hunters Guild",
           "amount": 16000
+        }
+      ]
+    },
+    "f8c26ce1-70a0-4dff-8daf-7a0e6ccd150a": {
+      "rep": [
+        {
+          "faction": "Bounty Hunters Guild",
+          "amount": 50
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 50
+        }
+      ]
+    },
+    "e263e414-5c3c-4118-bca6-7ec7bb303177": {
+      "rep": [
+        {
+          "faction": "Bounty Hunters Guild",
+          "amount": 100
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 100
+        }
+      ]
+    },
+    "8713e2ff-7d35-4831-80bf-96472f4efb7a": {
+      "rep": [
+        {
+          "faction": "Bounty Hunters Guild",
+          "amount": 175
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "c31c63d8-7b1a-4fbc-9866-aeb1655846b4": {
+      "rep": [
+        {
+          "faction": "Bounty Hunters Guild",
+          "amount": 400
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 200
+        }
+      ]
+    },
+    "7f7eac8f-6107-4f37-bdd3-c36fdb3871fd": {
+      "rep": [
+        {
+          "faction": "Bounty Hunters Guild",
+          "amount": 425
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 250
+        }
+      ]
+    },
+    "ad0607fd-d690-4f2e-bfb7-fda4219c2016": {
+      "rep": [
+        {
+          "faction": "Bounty Hunters Guild",
+          "amount": 425
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 300
+        }
+      ]
+    },
+    "614030d1-a28e-49dd-987f-88e42c79f531": {
+      "rep": [
+        {
+          "faction": "Bounty Hunters Guild",
+          "amount": 50
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 50
+        }
+      ],
+      "nfr": true
+    },
+    "61730812-c991-4b3f-ac36-e3c52ec02df1": {
+      "rep": [
+        {
+          "faction": "Bounty Hunters Guild",
+          "amount": 100
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 100
+        }
+      ],
+      "nfr": true
+    },
+    "918a12fc-c923-40b4-868d-a1f150f2c913": {
+      "rep": [
+        {
+          "faction": "Bounty Hunters Guild",
+          "amount": 175
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 150
+        }
+      ],
+      "nfr": true
+    },
+    "53fdc831-0647-4dfd-9f49-ff3b17a2fcae": {
+      "rep": [
+        {
+          "faction": "Bounty Hunters Guild",
+          "amount": 400
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 200
+        }
+      ],
+      "nfr": true
+    },
+    "c6c3384f-960b-407a-b62c-a8efaf4386f2": {
+      "rep": [
+        {
+          "faction": "Bounty Hunters Guild",
+          "amount": 425
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 250
+        }
+      ],
+      "nfr": true
+    },
+    "36583170-2b1d-482e-9624-2940f8a959d1": {
+      "rep": [
+        {
+          "faction": "Bounty Hunters Guild",
+          "amount": 425
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 300
+        }
+      ],
+      "nfr": true
+    },
+    "875c0590-ada7-4841-a36c-80dfb495a893": {
+      "rep": [
+        {
+          "faction": "Bounty Hunters Guild",
+          "amount": 50
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 50
+        }
+      ]
+    },
+    "c6ee2abb-440d-4d99-b06d-fee3e605739e": {
+      "rep": [
+        {
+          "faction": "Bounty Hunters Guild",
+          "amount": 100
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 100
+        }
+      ]
+    },
+    "a18683ee-145c-4b3d-802a-ce103505e9c3": {
+      "rep": [
+        {
+          "faction": "Bounty Hunters Guild",
+          "amount": 175
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "9e2730df-6f50-487e-aa4c-c30ab9bdf512": {
+      "rep": [
+        {
+          "faction": "Bounty Hunters Guild",
+          "amount": 400
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 200
+        }
+      ]
+    },
+    "a13a4d05-22b1-4bef-a8b1-8aa126868e76": {
+      "rep": [
+        {
+          "faction": "Bounty Hunters Guild",
+          "amount": 425
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 250
+        }
+      ]
+    },
+    "8f751098-fb7a-480a-a361-5bcaac2b433a": {
+      "rep": [
+        {
+          "faction": "Bounty Hunters Guild",
+          "amount": 425
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 300
         }
       ]
     },
@@ -5114,7 +6546,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 75
         }
-      ]
+      ],
+      "nfr": true
     },
     "6dd3942c-b1c7-4466-8bd4-709261178add": {
       "rep": [
@@ -5122,7 +6555,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 75
         }
-      ]
+      ],
+      "nfr": true
     },
     "bc92e499-e5ae-4a91-8c14-66b8a96ba0a0": {
       "rep": [
@@ -5147,7 +6581,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 75
         }
-      ]
+      ],
+      "nfr": true
     },
     "8bcab8a3-6237-4ad6-bd25-004a34b540ed": {
       "rep": [
@@ -5155,7 +6590,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 75
         }
-      ]
+      ],
+      "nfr": true
     },
     "179813aa-4e7b-47a4-b499-a2817846eeb9": {
       "rep": [
@@ -5180,7 +6616,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 75
         }
-      ]
+      ],
+      "nfr": true
     },
     "5bff9fb5-f386-4e93-924c-9a99b4eb20a7": {
       "rep": [
@@ -5188,7 +6625,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 75
         }
-      ]
+      ],
+      "nfr": true
     },
     "d90427cd-7890-4bc4-9c6d-08eab3eb7576": {
       "rep": [
@@ -5213,7 +6651,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 75
         }
-      ]
+      ],
+      "nfr": true
     },
     "fb339a08-14cb-4de5-b8c0-3a9a731105a1": {
       "rep": [
@@ -5221,7 +6660,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 75
         }
-      ]
+      ],
+      "nfr": true
     },
     "7b620294-a78e-4f79-929d-73ad05a693c2": {
       "rep": [
@@ -5279,7 +6719,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 350
         }
-      ]
+      ],
+      "nfr": true
     },
     "e31eeef7-375a-4187-97b2-278765e67b77": {
       "rep": [
@@ -5287,7 +6728,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 350
         }
-      ]
+      ],
+      "nfr": true
     },
     "e57dd61a-caf5-4b37-a48a-2e9bbae20dae": {
       "rep": [
@@ -5295,7 +6737,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 350
         }
-      ]
+      ],
+      "nfr": true
     },
     "211e7866-0fc4-455f-9c88-6af7c4bf1157": {
       "rep": [
@@ -5303,7 +6746,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 350
         }
-      ]
+      ],
+      "nfr": true
     },
     "04eabfdd-ab02-43d9-864d-1d5163e870e5": {
       "rep": [
@@ -5894,15 +7338,6 @@
           "amount": 200
         }
       ]
-    },
-    "b993b59a-fc1e-406e-8bda-d1166afb8805": {
-      "rep": [
-        {
-          "faction": "Citizens For Prosperity",
-          "amount": 25
-        }
-      ],
-      "nfr": true
     },
     "ddacdcfc-4ea5-4fcf-8ccd-645b4a6b29b6": {
       "rep": [
@@ -7031,6 +8466,234 @@
         }
       ]
     },
+    "4e01dbe6-2440-465c-a5af-3adabde9ce62": {
+      "rep": [
+        {
+          "faction": "Eckhart Security",
+          "amount": 400
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 200
+        }
+      ]
+    },
+    "2ddc83d3-1346-4aff-9d05-818863d9b932": {
+      "rep": [
+        {
+          "faction": "Eckhart Security",
+          "amount": 400
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 200
+        }
+      ]
+    },
+    "9cc6bd14-3f44-4aaa-9864-d26f5d6549b6": {
+      "rep": [
+        {
+          "faction": "Eckhart Security",
+          "amount": 400
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 200
+        }
+      ]
+    },
+    "09886653-acfa-49bc-bc9e-fa6208c4f493": {
+      "rep": [
+        {
+          "faction": "Eckhart Security",
+          "amount": 400
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 200
+        }
+      ]
+    },
+    "e7aee279-fcbe-4cfc-b29d-591d7f84f500": {
+      "rep": [
+        {
+          "faction": "Eckhart Security",
+          "amount": 400
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 200
+        }
+      ]
+    },
+    "0145d1aa-2a65-49d3-b6a8-ba94fd561774": {
+      "rep": [
+        {
+          "faction": "Eckhart Security",
+          "amount": 400
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 200
+        }
+      ]
+    },
+    "1b84720a-cfbe-4f79-910f-55c208566936": {
+      "rep": [
+        {
+          "faction": "Eckhart Security",
+          "amount": 400
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 200
+        }
+      ]
+    },
+    "6b897f93-aa6f-4460-b969-35863c62fc35": {
+      "rep": [
+        {
+          "faction": "Eckhart Security",
+          "amount": 175
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "d8dde900-bf52-40db-91f5-9fc57ef3b984": {
+      "rep": [
+        {
+          "faction": "Eckhart Security",
+          "amount": 175
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "ff98e0da-ac78-4e81-9e1a-031d90fabad3": {
+      "rep": [
+        {
+          "faction": "Eckhart Security",
+          "amount": 175
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "03b2ed54-9af5-42fc-8734-4bf8e4aa1c14": {
+      "rep": [
+        {
+          "faction": "Eckhart Security",
+          "amount": 175
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "7018220e-0806-41f7-8a66-87cfd76d62f3": {
+      "rep": [
+        {
+          "faction": "Eckhart Security",
+          "amount": 175
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "9fb393dd-ff74-43e8-a0f2-ab64b921028d": {
+      "rep": [
+        {
+          "faction": "Eckhart Security",
+          "amount": 175
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "cfd941ab-a563-452f-8923-08e72693abaa": {
+      "rep": [
+        {
+          "faction": "Eckhart Security",
+          "amount": 175
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "fafe84ae-198f-4561-8205-d7aab1cd9527": {
+      "rep": [
+        {
+          "faction": "Eckhart Security",
+          "amount": 50
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 100
+        }
+      ]
+    },
+    "7f35c10a-1e6b-4c15-ac4c-e2bb768102d3": {
+      "rep": [
+        {
+          "faction": "Eckhart Security",
+          "amount": 50
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 100
+        }
+      ]
+    },
+    "1e42110c-3252-427c-b470-1a2e32144b18": {
+      "rep": [
+        {
+          "faction": "Eckhart Security",
+          "amount": 50
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 100
+        }
+      ]
+    },
+    "730c5451-a91f-4a7c-89e1-a8bd13c0fa8e": {
+      "rep": [
+        {
+          "faction": "Eckhart Security",
+          "amount": 100
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 100
+        }
+      ]
+    },
+    "28b42ffb-eb44-4296-8bf1-2c507ec59141": {
+      "rep": [
+        {
+          "faction": "Eckhart Security",
+          "amount": 50
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 50
+        }
+      ]
+    },
     "34a577e6-134c-4d1d-8a6c-db3e6f20e10c": {
       "rep": [
         {
@@ -7181,7 +8844,8 @@
           "faction": "Eckhart Security",
           "amount": 500
         }
-      ]
+      ],
+      "nfr": true
     },
     "1bc6de31-5c31-4e8b-ab76-7c0f5917eee9": {
       "rep": [
@@ -7205,7 +8869,8 @@
           "faction": "Eckhart Security",
           "amount": 500
         }
-      ]
+      ],
+      "nfr": true
     },
     "00913455-4019-4b7e-a5eb-347ad3d49740": {
       "rep": [
@@ -7213,7 +8878,8 @@
           "faction": "Eckhart Security",
           "amount": 500
         }
-      ]
+      ],
+      "nfr": true
     },
     "3e525df0-ea80-4e44-b9f3-2eb476119f8b": {
       "rep": [
@@ -7221,7 +8887,8 @@
           "faction": "Eckhart Security",
           "amount": 500
         }
-      ]
+      ],
+      "nfr": true
     },
     "c61aa912-1e27-4a32-bf5c-c0d479aa6264": {
       "rep": [
@@ -7229,7 +8896,8 @@
           "faction": "Eckhart Security",
           "amount": 500
         }
-      ]
+      ],
+      "nfr": true
     },
     "d9ae59ed-6d6a-444c-89b2-1ca527f8e7d4": {
       "rep": [
@@ -7261,7 +8929,8 @@
           "faction": "Eckhart Security",
           "amount": 500
         }
-      ]
+      ],
+      "nfr": true
     },
     "ca4f3b9d-d1ab-42d7-9790-2a05d7f22640": {
       "rep": [
@@ -7470,6 +9139,15 @@
           "amount": 300
         }
       ]
+    },
+    "d72219a7-c03b-4c92-95bc-eba04c4a7422": {
+      "rep": [
+        {
+          "faction": "Eckhart Security",
+          "amount": 100
+        }
+      ],
+      "nfr": true
     },
     "e25f601a-6734-4703-944c-69991778367d": {
       "rep": [
@@ -7693,7 +9371,8 @@
           "faction": "Foxwell Enforcement",
           "amount": 100
         }
-      ]
+      ],
+      "nfr": true
     },
     "54dcd780-5050-45be-85ec-fa983185abfc": {
       "rep": [
@@ -7701,7 +9380,8 @@
           "faction": "Foxwell Enforcement",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "5365d562-a6c2-4bb4-af8e-346cf3430b62": {
       "rep": [
@@ -7709,7 +9389,8 @@
           "faction": "Foxwell Enforcement",
           "amount": 200
         }
-      ]
+      ],
+      "nfr": true
     },
     "f09d79bc-250a-4001-88ff-203b191ddbd2": {
       "rep": [
@@ -7717,7 +9398,8 @@
           "faction": "Foxwell Enforcement",
           "amount": 250
         }
-      ]
+      ],
+      "nfr": true
     },
     "2e13f91f-c78d-4160-bdb8-7d69cd43d652": {
       "rep": [
@@ -8467,6 +10149,354 @@
         }
       ]
     },
+    "dd3f9ef0-9e1c-4b71-9d1e-cc15f0da4d1a": {
+      "rep": [
+        {
+          "faction": "Hockrow Agency",
+          "amount": 400
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 200
+        }
+      ]
+    },
+    "c0dc1761-c299-4f6c-ab7b-13e3fd04e36b": {
+      "rep": [
+        {
+          "faction": "Hockrow Agency",
+          "amount": 400
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 200
+        }
+      ]
+    },
+    "07822c10-00ab-4134-afb5-6a944ad4e569": {
+      "rep": [
+        {
+          "faction": "Hockrow Agency",
+          "amount": 400
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 200
+        }
+      ]
+    },
+    "2fd7c652-d323-433e-8c1e-45e60933b6db": {
+      "rep": [
+        {
+          "faction": "Hockrow Agency",
+          "amount": 175
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "a1dc2e88-2c1c-4c5d-bad9-97c998ddd6f2": {
+      "rep": [
+        {
+          "faction": "Hockrow Agency",
+          "amount": 400
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 200
+        }
+      ]
+    },
+    "98d693b5-f5e0-463f-81a2-30d431d9d334": {
+      "rep": [
+        {
+          "faction": "Hockrow Agency",
+          "amount": 400
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 400
+        }
+      ]
+    },
+    "39ce1d41-af04-49c9-b58f-c954e8e07e06": {
+      "rep": [
+        {
+          "faction": "Hockrow Agency",
+          "amount": 400
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 200
+        }
+      ]
+    },
+    "1a82d8a2-b02a-4e60-9962-a340ee5759b7": {
+      "rep": [
+        {
+          "faction": "Hockrow Agency",
+          "amount": 400
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 200
+        }
+      ]
+    },
+    "aea98a6e-097e-4679-aade-ca8d7c4da08b": {
+      "rep": [
+        {
+          "faction": "Hockrow Agency",
+          "amount": 400
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 200
+        }
+      ]
+    },
+    "e48638a4-96ea-443b-821a-d2faabd7b6cb": {
+      "rep": [
+        {
+          "faction": "Hockrow Agency",
+          "amount": 175
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "5ecbf4d3-e0b6-43a3-8b83-7565be22904d": {
+      "rep": [
+        {
+          "faction": "Hockrow Agency",
+          "amount": 400
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 200
+        }
+      ]
+    },
+    "da4572d3-16b7-4734-b146-b8e63169de1a": {
+      "rep": [
+        {
+          "faction": "Hockrow Agency",
+          "amount": 400
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 200
+        }
+      ]
+    },
+    "a1f86b64-5c52-4aa6-87ad-875ae063416c": {
+      "rep": [
+        {
+          "faction": "Hockrow Agency",
+          "amount": 400
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 400
+        }
+      ]
+    },
+    "13dd374e-953c-4bcb-a9c6-243fd940596e": {
+      "rep": [
+        {
+          "faction": "Hockrow Agency",
+          "amount": 175
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "d13c01d2-def1-4860-a476-7554983994f4": {
+      "rep": [
+        {
+          "faction": "Hockrow Agency",
+          "amount": 175
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "9cdadb4b-49a8-44a3-8f38-e9710c3cf316": {
+      "rep": [
+        {
+          "faction": "Hockrow Agency",
+          "amount": 175
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "32ca064a-1944-484d-aac7-437b4e6ea34b": {
+      "rep": [
+        {
+          "faction": "Hockrow Agency",
+          "amount": 175
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "8fba71bc-a262-4240-8c4e-09a21c3090fc": {
+      "rep": [
+        {
+          "faction": "Hockrow Agency",
+          "amount": 175
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "6e572c8b-5d3d-42ac-bd07-bbfc55d0717e": {
+      "rep": [
+        {
+          "faction": "Hockrow Agency",
+          "amount": 175
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "e619760d-cda1-44fb-bf41-2995d6b35251": {
+      "rep": [
+        {
+          "faction": "Hockrow Agency",
+          "amount": 175
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "4c97a93c-79b8-45d2-b09d-82617ddd227d": {
+      "rep": [
+        {
+          "faction": "Hockrow Agency",
+          "amount": 50
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 100
+        }
+      ]
+    },
+    "cf262d8a-45a3-4c4e-8c35-894a6e525f95": {
+      "rep": [
+        {
+          "faction": "Hockrow Agency",
+          "amount": 50
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 100
+        }
+      ]
+    },
+    "c8ef16de-ee6c-4ce9-a1f3-9f93d04ea1db": {
+      "rep": [
+        {
+          "faction": "Hockrow Agency",
+          "amount": 50
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 100
+        }
+      ]
+    },
+    "58d6e17d-816f-40a1-b8a1-34a7c164f061": {
+      "rep": [
+        {
+          "faction": "Hockrow Agency",
+          "amount": 50
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 100
+        }
+      ]
+    },
+    "ec687d0c-f110-4b8f-b53e-b2c79b072221": {
+      "rep": [
+        {
+          "faction": "Hockrow Agency",
+          "amount": 50
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 100
+        }
+      ]
+    },
+    "72666743-e033-419e-9337-dd953eac502a": {
+      "rep": [
+        {
+          "faction": "Hockrow Agency",
+          "amount": 50
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 100
+        }
+      ]
+    },
+    "c5f92d24-4861-4198-97cc-7c6b9bbcb896": {
+      "rep": [
+        {
+          "faction": "Hockrow Agency",
+          "amount": 50
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 100
+        }
+      ]
+    },
+    "3a4b1d0e-1679-429a-ad2c-cd9463167018": {
+      "rep": [
+        {
+          "faction": "Hockrow Agency",
+          "amount": 50
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 100
+        }
+      ]
+    },
+    "2a8b4ad4-b5e6-430c-929b-769eaeabb27b": {
+      "rep": [
+        {
+          "faction": "Hockrow Agency",
+          "amount": 100
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 100
+        }
+      ]
+    },
     "da4d1711-14cf-42bd-8c93-c08149209394": {
       "rep": [
         {
@@ -8977,13 +11007,170 @@
           "faction": "InterSec Defense Solutions",
           "amount": 200
         }
-      ]
+      ],
+      "nfr": true
     },
     "5cc2e2ad-cd00-47b4-bfeb-7d9588ffc501": {
       "rep": [
         {
           "faction": "InterSec Defense Solutions",
           "amount": 200
+        }
+      ]
+    },
+    "bb034707-4131-4de0-a432-167cb7656f42": {
+      "rep": [
+        {
+          "faction": "Northrock Service Group",
+          "amount": 175
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "e7945098-39dc-4fbe-80c1-6a4d12be2dd3": {
+      "rep": [
+        {
+          "faction": "Northrock Service Group",
+          "amount": 175
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "069b4754-cae6-4c16-921b-2e3daa173c2e": {
+      "rep": [
+        {
+          "faction": "Northrock Service Group",
+          "amount": 400
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 200
+        }
+      ]
+    },
+    "7ea65625-fcca-4f89-93e6-371798e43ebd": {
+      "rep": [
+        {
+          "faction": "Northrock Service Group",
+          "amount": 400
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 200
+        }
+      ]
+    },
+    "2d7d60ae-9287-4e25-aec9-e0d5e0125676": {
+      "rep": [
+        {
+          "faction": "Northrock Service Group",
+          "amount": 175
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "ee13990f-4865-40ba-9abc-e326f1b470e6": {
+      "rep": [
+        {
+          "faction": "Northrock Service Group",
+          "amount": 175
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "4048a43b-0c2a-48eb-8210-1994ac4e98c8": {
+      "rep": [
+        {
+          "faction": "Northrock Service Group",
+          "amount": 175
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "09102059-1f8d-48b2-90a2-8954f7ef5c0c": {
+      "rep": [
+        {
+          "faction": "Northrock Service Group",
+          "amount": 175
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "b747716b-85d1-4ce0-b2fa-d586e5c3b84f": {
+      "rep": [
+        {
+          "faction": "Northrock Service Group",
+          "amount": 175
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 150
+        }
+      ]
+    },
+    "d0c56508-78a3-4a03-a0a8-aaad0eb0612f": {
+      "rep": [
+        {
+          "faction": "Northrock Service Group",
+          "amount": 100
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 100
+        }
+      ]
+    },
+    "3b3fa1fd-b780-44be-8dd2-6bec3e80f7d5": {
+      "rep": [
+        {
+          "faction": "Northrock Service Group",
+          "amount": 100
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 100
+        }
+      ]
+    },
+    "1b73532f-c922-46fd-9635-c8b2e7c8a3cd": {
+      "rep": [
+        {
+          "faction": "Northrock Service Group",
+          "amount": 100
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 100
+        }
+      ]
+    },
+    "f5049372-a0c7-43c3-bdd3-0540f97843d6": {
+      "rep": [
+        {
+          "faction": "Northrock Service Group",
+          "amount": 100
+        },
+        {
+          "faction": "Mercenary Guild",
+          "amount": 100
         }
       ]
     },
@@ -10093,6 +12280,54 @@
       ]
     },
     "758e6b6a-f89e-4721-ae9e-1ec27d7b2f97": {
+      "rep": [
+        {
+          "faction": "Wikelo Emporium",
+          "amount": 30
+        }
+      ]
+    },
+    "41231c57-f186-4c5e-ae51-524fc1e1d9a3": {
+      "rep": [
+        {
+          "faction": "Wikelo Emporium",
+          "amount": 100
+        }
+      ]
+    },
+    "f6f90f0d-7916-4901-821d-8d0ff4129901": {
+      "rep": [
+        {
+          "faction": "Wikelo Emporium",
+          "amount": 20
+        }
+      ]
+    },
+    "49e002d4-3699-4a28-b82e-5d8d1ef9ac38": {
+      "rep": [
+        {
+          "faction": "Wikelo Emporium",
+          "amount": 500
+        }
+      ]
+    },
+    "c62bb3cd-b71a-419f-b660-df7efa850aa4": {
+      "rep": [
+        {
+          "faction": "Wikelo Emporium",
+          "amount": 500
+        }
+      ]
+    },
+    "1dcfe63d-c3bd-4d07-8f3f-8f37e5e13934": {
+      "rep": [
+        {
+          "faction": "Wikelo Emporium",
+          "amount": 500
+        }
+      ]
+    },
+    "5b1c4812-4fda-4e6c-9540-905d99c72dc8": {
       "rep": [
         {
           "faction": "Wikelo Emporium",
@@ -11350,7 +13585,8 @@
           "faction": "Headhunters",
           "amount": 25
         }
-      ]
+      ],
+      "nfr": true
     },
     "e7f9a7ba-d11d-4b4c-9bc7-754804040678": {
       "rep": [
@@ -11358,7 +13594,8 @@
           "faction": "Headhunters",
           "amount": 25
         }
-      ]
+      ],
+      "nfr": true
     },
     "da208bf2-0be6-4bc7-b562-ecc9328337ab": {
       "rep": [
@@ -11366,7 +13603,8 @@
           "faction": "Headhunters",
           "amount": 25
         }
-      ]
+      ],
+      "nfr": true
     },
     "73967c78-6379-4ff5-803f-efdc584d0620": {
       "rep": [
@@ -11374,7 +13612,8 @@
           "faction": "Headhunters",
           "amount": 25
         }
-      ]
+      ],
+      "nfr": true
     },
     "54ecfe84-3b4c-4099-ab62-0d19286cca78": {
       "rep": [
@@ -11382,7 +13621,8 @@
           "faction": "Headhunters",
           "amount": 25
         }
-      ]
+      ],
+      "nfr": true
     },
     "e0b09afb-e971-44f7-ba65-5fbefe4190e6": {
       "rep": [
@@ -11390,7 +13630,8 @@
           "faction": "Headhunters",
           "amount": 25
         }
-      ]
+      ],
+      "nfr": true
     },
     "cbbbf8da-92fb-43b2-997b-f9ad9918b0fa": {
       "rep": [
@@ -11398,7 +13639,8 @@
           "faction": "Headhunters",
           "amount": 25
         }
-      ]
+      ],
+      "nfr": true
     },
     "8e5f2eae-267e-44f7-b81e-5ebb059fa339": {
       "rep": [
@@ -11406,7 +13648,8 @@
           "faction": "Headhunters",
           "amount": 25
         }
-      ]
+      ],
+      "nfr": true
     },
     "1dd9f39c-119f-4815-94b6-a91946ffea33": {
       "rep": [
@@ -11414,7 +13657,8 @@
           "faction": "Headhunters",
           "amount": 200
         }
-      ]
+      ],
+      "nfr": true
     },
     "a8a29bba-3dd9-4305-b615-0c2289654e3c": {
       "rep": [
@@ -11422,7 +13666,8 @@
           "faction": "Headhunters",
           "amount": 200
         }
-      ]
+      ],
+      "nfr": true
     },
     "444335a1-95f5-470f-b071-7f2f1eff49e4": {
       "rep": [
@@ -11430,7 +13675,8 @@
           "faction": "Headhunters",
           "amount": 200
         }
-      ]
+      ],
+      "nfr": true
     },
     "9c3f771c-4f2d-4b01-a798-e52778355756": {
       "rep": [
@@ -11438,7 +13684,8 @@
           "faction": "Headhunters",
           "amount": 200
         }
-      ]
+      ],
+      "nfr": true
     },
     "7cecb648-085a-4fd6-9feb-d0c981f00227": {
       "rep": [
@@ -11807,6 +14054,24 @@
           "amount": 175
         }
       ]
+    },
+    "2d6c5c31-f9e4-4afd-b766-c6e98013b07c": {
+      "rep": [
+        {
+          "faction": "Hockrow Agency",
+          "amount": 100
+        }
+      ],
+      "nfr": true
+    },
+    "82177f11-9aa5-4d74-9f33-9686e5883389": {
+      "rep": [
+        {
+          "faction": "Headhunters",
+          "amount": 100
+        }
+      ],
+      "nfr": true
     },
     "0044b7aa-70c2-4a53-a617-ea9d88ceb48e": {
       "rep": [
@@ -13613,15 +15878,6 @@
           "amount": 300
         }
       ]
-    },
-    "af8a1475-6203-41c2-b20a-8630ab3aa0ee": {
-      "rep": [
-        {
-          "faction": "Citizens For Prosperity",
-          "amount": 25
-        }
-      ],
-      "nfr": true
     },
     "759d9443-f0df-4544-894b-dac903b149b1": {
       "rep": [
@@ -15583,6 +17839,366 @@
         }
       ]
     },
+    "875380d6-bf21-4a72-99cc-9b9ecaddb8a1": {
+      "rep": [
+        {
+          "faction": "Adagio Holdings",
+          "amount": 175
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 150
+        }
+      ]
+    },
+    "a0f9a35e-c12d-426e-8b7c-e00bcd45e33d": {
+      "rep": [
+        {
+          "faction": "Adagio Holdings",
+          "amount": 175
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 150
+        }
+      ]
+    },
+    "be8fe49e-ed53-4431-b87f-d8dbf93d8d47": {
+      "rep": [
+        {
+          "faction": "Adagio Holdings",
+          "amount": 175
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 150
+        }
+      ]
+    },
+    "10083f1f-4269-4581-ae88-8fc8ecbda5cf": {
+      "rep": [
+        {
+          "faction": "Adagio Holdings",
+          "amount": 175
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 150
+        }
+      ]
+    },
+    "5cd02a00-ce6b-4142-b2ec-2e2219c9f5ff": {
+      "rep": [
+        {
+          "faction": "Adagio Holdings",
+          "amount": 400
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 200
+        }
+      ]
+    },
+    "34d5afa0-085e-473b-b6be-9051906d3477": {
+      "rep": [
+        {
+          "faction": "Adagio Holdings",
+          "amount": 400
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 200
+        }
+      ]
+    },
+    "1ef7084d-c4c6-40e8-bc94-ab388c3a3c64": {
+      "rep": [
+        {
+          "faction": "Adagio Holdings",
+          "amount": 50
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 50
+        }
+      ]
+    },
+    "2b4b517d-da7e-4a36-b71b-1e59806bbf14": {
+      "rep": [
+        {
+          "faction": "Adagio Holdings",
+          "amount": 50
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 50
+        }
+      ]
+    },
+    "cea6b1b7-76ba-4dfc-87f5-dbb39e56dcdf": {
+      "rep": [
+        {
+          "faction": "Adagio Holdings",
+          "amount": 100
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 100
+        }
+      ]
+    },
+    "26470df8-1328-40e5-93a2-36b2b5aba552": {
+      "rep": [
+        {
+          "faction": "Adagio Holdings",
+          "amount": 175
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 150
+        }
+      ]
+    },
+    "2b77c2c2-a768-47d1-a5b3-5a1b4140ee7e": {
+      "rep": [
+        {
+          "faction": "Adagio Holdings",
+          "amount": 400
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 200
+        }
+      ]
+    },
+    "cd6653b3-d96f-492f-8385-cf8284d30527": {
+      "rep": [
+        {
+          "faction": "Adagio Holdings",
+          "amount": 100
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 100
+        }
+      ]
+    },
+    "4447b014-5464-4e6c-87fa-0c2c29af9edc": {
+      "rep": [
+        {
+          "faction": "Adagio Holdings",
+          "amount": 100
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 100
+        }
+      ]
+    },
+    "0776146e-950b-4690-9586-fff02d3c1436": {
+      "rep": [
+        {
+          "faction": "Adagio Holdings",
+          "amount": 100
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 100
+        }
+      ]
+    },
+    "65c83c03-5110-402c-9956-50019eea5650": {
+      "rep": [
+        {
+          "faction": "Adagio Holdings",
+          "amount": 100
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 100
+        }
+      ]
+    },
+    "a63f70df-dc69-4496-a0a3-9f1784f890dd": {
+      "rep": [
+        {
+          "faction": "Adagio Holdings",
+          "amount": 175
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 150
+        }
+      ]
+    },
+    "c0d94acc-5fba-4082-a56f-f38b98a569b4": {
+      "rep": [
+        {
+          "faction": "Adagio Holdings",
+          "amount": 175
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 150
+        }
+      ]
+    },
+    "a19b875b-1e6a-486a-811b-0fee50943f24": {
+      "rep": [
+        {
+          "faction": "Adagio Holdings",
+          "amount": 175
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 150
+        }
+      ]
+    },
+    "eef0d792-a2fb-42b7-80ef-fc6a44f5b1d1": {
+      "rep": [
+        {
+          "faction": "Adagio Holdings",
+          "amount": 175
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 150
+        }
+      ]
+    },
+    "14c75f2b-4307-450d-982f-9a4f6fd5577f": {
+      "rep": [
+        {
+          "faction": "Adagio Holdings",
+          "amount": 50
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 50
+        }
+      ]
+    },
+    "6f31b6de-827f-43d2-94a5-426dc7e50ba0": {
+      "rep": [
+        {
+          "faction": "Adagio Holdings",
+          "amount": 50
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 50
+        }
+      ]
+    },
+    "58d05ce6-16f9-4960-921f-46c02d356064": {
+      "rep": [
+        {
+          "faction": "Adagio Holdings",
+          "amount": 50
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 50
+        }
+      ]
+    },
+    "d4051916-e614-45f6-b76d-14b3460f7464": {
+      "rep": [
+        {
+          "faction": "Adagio Holdings",
+          "amount": 50
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 50
+        }
+      ]
+    },
+    "c1f24c0d-6b4d-4a93-a3aa-5e59d895ceed": {
+      "rep": [
+        {
+          "faction": "Adagio Holdings",
+          "amount": 100
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 100
+        }
+      ]
+    },
+    "e2b24839-41ad-4e47-891e-0a1a0e1aa84c": {
+      "rep": [
+        {
+          "faction": "Adagio Holdings",
+          "amount": 100
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 100
+        }
+      ]
+    },
+    "ccd6feb7-ee6b-4202-867b-72c874120626": {
+      "rep": [
+        {
+          "faction": "Adagio Holdings",
+          "amount": 100
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 100
+        }
+      ]
+    },
+    "1925e989-dbf1-4daa-8333-f9df8ddc8bdc": {
+      "rep": [
+        {
+          "faction": "Adagio Holdings",
+          "amount": 100
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 100
+        }
+      ]
+    },
+    "6e883f2b-a3dd-4fd4-a323-0e70c943882b": {
+      "rep": [
+        {
+          "faction": "Adagio Holdings",
+          "amount": 100
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 100
+        }
+      ]
+    },
+    "66f06ae6-8959-4d9d-9b48-e8f970ec8361": {
+      "rep": [
+        {
+          "faction": "Adagio Holdings",
+          "amount": 100
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 100
+        }
+      ]
+    },
+    "7ef39ae8-4a37-47c8-a548-908b0a16b163": {
+      "rep": [
+        {
+          "faction": "Adagio Holdings",
+          "amount": 100
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 100
+        }
+      ]
+    },
     "46541e90-fa81-f9d4-7206-a88fdda5789f": {
       "rep": [
         {
@@ -16064,6 +18680,1004 @@
         }
       ],
       "nfr": true
+    },
+    "441c7207-5e65-415c-aaf8-e85734c2ed23": {
+      "rep": [
+        {
+          "faction": "Adagio Holdings",
+          "amount": 50
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 50
+        }
+      ]
+    },
+    "af5b9a80-3e91-4170-8902-b445361278c7": {
+      "rep": [
+        {
+          "faction": "Adagio Holdings",
+          "amount": 50
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 50
+        }
+      ]
+    },
+    "75408b8c-26d9-41b9-8642-2e547f5134e2": {
+      "rep": [
+        {
+          "faction": "Adagio Holdings",
+          "amount": 100
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 100
+        }
+      ]
+    },
+    "3abef40a-b913-435c-a2db-71594cad2c67": {
+      "rep": [
+        {
+          "faction": "Adagio Holdings",
+          "amount": 175
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 150
+        }
+      ]
+    },
+    "48601734-dcd5-4930-b9af-467dcd226913": {
+      "rep": [
+        {
+          "faction": "Adagio Holdings",
+          "amount": 400
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 200
+        }
+      ]
+    },
+    "324e2ecd-b553-4f3f-825a-93c390173df2": {
+      "rep": [
+        {
+          "faction": "Cornerstone Developments",
+          "amount": 400
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 200
+        }
+      ]
+    },
+    "280fd63f-806d-4350-a08d-881d132b7929": {
+      "rep": [
+        {
+          "faction": "Cornerstone Developments",
+          "amount": 400
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 200
+        }
+      ]
+    },
+    "c0a7d1f1-1444-40b2-afce-139ba152406b": {
+      "rep": [
+        {
+          "faction": "Cornerstone Developments",
+          "amount": 400
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 200
+        }
+      ],
+      "nfr": true
+    },
+    "549b203a-8043-4fae-8e18-40a80a4f22df": {
+      "rep": [
+        {
+          "faction": "Cornerstone Developments",
+          "amount": 400
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 200
+        }
+      ]
+    },
+    "7d7ae781-6dac-4533-8ee4-d386676aec60": {
+      "rep": [
+        {
+          "faction": "Cornerstone Developments",
+          "amount": 400
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 200
+        }
+      ],
+      "nfr": true
+    },
+    "748a3290-0636-42ff-a9be-0307f73d5bd9": {
+      "rep": [
+        {
+          "faction": "Cornerstone Developments",
+          "amount": 175
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 150
+        }
+      ]
+    },
+    "e270dadb-5c2f-476a-9f0f-d6c47dd79db5": {
+      "rep": [
+        {
+          "faction": "Cornerstone Developments",
+          "amount": 175
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 150
+        }
+      ]
+    },
+    "211ef3bc-a8aa-4bdf-8681-c5d8dd17864c": {
+      "rep": [
+        {
+          "faction": "Cornerstone Developments",
+          "amount": 175
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 150
+        }
+      ]
+    },
+    "7b319e43-96be-40e8-afb1-266b2132f9dd": {
+      "rep": [
+        {
+          "faction": "Cornerstone Developments",
+          "amount": 175
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 150
+        }
+      ]
+    },
+    "76e05604-7cde-41f8-b83b-dd536671c49a": {
+      "rep": [
+        {
+          "faction": "Cornerstone Developments",
+          "amount": 175
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 150
+        }
+      ]
+    },
+    "8b1dbfc9-a549-45ab-9cae-4bd212b01b5d": {
+      "rep": [
+        {
+          "faction": "Cornerstone Developments",
+          "amount": 50
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 100
+        }
+      ]
+    },
+    "03adfdd2-65b7-41e4-9c20-87229dbe49aa": {
+      "rep": [
+        {
+          "faction": "Cornerstone Developments",
+          "amount": 50
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 100
+        }
+      ]
+    },
+    "cef89978-03fa-4f1e-a350-c8ec8c462e02": {
+      "rep": [
+        {
+          "faction": "Cornerstone Developments",
+          "amount": 50
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 100
+        }
+      ]
+    },
+    "3d9e6eda-b0f1-4464-9abc-db61e2b77012": {
+      "rep": [
+        {
+          "faction": "Cornerstone Developments",
+          "amount": 50
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 100
+        }
+      ]
+    },
+    "7c951df4-9d08-44d9-a86a-633fae0afb50": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 100
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 100
+        }
+      ]
+    },
+    "f651a039-04b6-40aa-8eb0-a68a94d6f15e": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 100
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 100
+        }
+      ]
+    },
+    "858ec4e0-0653-4bdc-b3b0-f35ae9ab2b73": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 100
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 100
+        }
+      ]
+    },
+    "43b627b7-a3a3-432a-8339-2ae6555cf50b": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 175
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 150
+        }
+      ]
+    },
+    "3513f9cb-c3df-45f8-9477-56b17a39993a": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 400
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 200
+        }
+      ]
+    },
+    "eeaeaa26-1c8c-4273-851a-53d7c37598a4": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 400
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 200
+        }
+      ]
+    },
+    "aa3d226c-b957-4069-8a96-a9ff3c1623eb": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 175
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 150
+        }
+      ]
+    },
+    "2494ae44-b687-467f-bcf4-b721a0420cdc": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 400
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 200
+        }
+      ]
+    },
+    "765513b8-4ca7-4d7f-96fd-dda34b9752b9": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 400
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 200
+        }
+      ]
+    },
+    "2f96c55c-afa5-4198-82a5-8d981065ed07": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 400
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 200
+        }
+      ]
+    },
+    "ce467efd-18b8-4624-b3a0-df42670539cd": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 400
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 200
+        }
+      ]
+    },
+    "9db726b7-a570-4ad7-a0a4-bb6277aa4e75": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 425
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 250
+        }
+      ]
+    },
+    "69ad5652-91fd-4954-96f7-2a65a9038399": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 425
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 250
+        }
+      ]
+    },
+    "27b7755a-dc90-48df-b9a3-ef8db6fa1e52": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 400
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 200
+        }
+      ]
+    },
+    "f5b645e8-cf35-4723-b64a-091c6bc76992": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 400
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 200
+        }
+      ]
+    },
+    "997c5a86-381a-4aa1-a0d1-3838694a9288": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 400
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 200
+        }
+      ]
+    },
+    "92bc7a04-a585-4a33-af62-6480ec0b7e85": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 400
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 200
+        }
+      ]
+    },
+    "e5d26ef0-cffd-43d2-873c-0dc6538f7a3f": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 50
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 50
+        }
+      ]
+    },
+    "de3127e3-dfef-4bb9-9c5d-edef84a1358b": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 50
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 50
+        }
+      ]
+    },
+    "f1cf0e44-ca39-4e8c-b0c4-6184686789a9": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 100
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 100
+        }
+      ]
+    },
+    "31ad7325-5f89-4b58-bde1-463f2ec3bebf": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 100
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 100
+        }
+      ]
+    },
+    "7053c189-0f60-439a-b9a8-5e6a432153d7": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 175
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 150
+        }
+      ]
+    },
+    "df846020-cedb-417b-a664-21762d1fdd55": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 175
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 150
+        }
+      ]
+    },
+    "969ac363-21e7-427c-9848-5e23f9c07bd7": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 175
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 150
+        }
+      ]
+    },
+    "fb5336fa-aff3-4a38-98ea-7cd4148f58fa": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 400
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 200
+        }
+      ]
+    },
+    "4ba5bc4f-e210-41fc-9e0a-59c7957b86f3": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 50
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 50
+        }
+      ]
+    },
+    "d64ded85-3642-4c1b-a8ed-47bc12d9e6b8": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 50
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 50
+        }
+      ]
+    },
+    "26283ca6-2dbc-4afe-bbee-ebf5b209ed3f": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 100
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 100
+        }
+      ]
+    },
+    "9e4885ba-0022-46d9-b3a2-e4cafd4e2c97": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 175
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 150
+        }
+      ]
+    },
+    "6e4fdfde-7134-4415-a01a-9bff9dac26c1": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 175
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 150
+        }
+      ]
+    },
+    "da3f6a8a-f12c-4653-9a9e-40e664007d36": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 400
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 200
+        }
+      ]
+    },
+    "13a10f32-cf4e-49a1-84c7-d4bcb77f7e44": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 400
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 200
+        }
+      ]
+    },
+    "a23c6263-5942-4b58-9d60-579c179e7bf2": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 400
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 200
+        }
+      ]
+    },
+    "e8809bcc-e4d1-4317-b89f-2d197490b675": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 50
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 50
+        }
+      ]
+    },
+    "92480b35-2bde-46ef-8c0f-00fed82d0b75": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 50
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 50
+        }
+      ]
+    },
+    "87ca5293-7ba4-40d9-9de7-291b7a1df72d": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 50
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 50
+        }
+      ]
+    },
+    "cedc7237-1be8-4330-bde3-a9053f73fa31": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 50
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 50
+        }
+      ]
+    },
+    "86f2e263-ec95-46d9-b983-f72801b8327e": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 50
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 50
+        }
+      ]
+    },
+    "7ca047ee-ac5d-4b1a-ab74-85f4939b6e3d": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 50
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 50
+        }
+      ]
+    },
+    "0118d653-2f8d-4d90-a8fe-c3a2b2abb625": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 100
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 100
+        }
+      ]
+    },
+    "981b2b43-8b0c-4663-ab56-6ff5d72af08b": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 100
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 100
+        }
+      ]
+    },
+    "4b814090-b404-4ffa-9846-dc2fc7d0073c": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 100
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 100
+        }
+      ]
+    },
+    "9bc092fd-27b9-47cb-8217-d8cf4d263388": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 100
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 100
+        }
+      ]
+    },
+    "30c370f7-1919-4249-90cc-16b3d189b120": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 100
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 100
+        }
+      ]
+    },
+    "ffff797e-77d0-4d9b-9ee9-9e5bb89552a4": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 100
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 100
+        }
+      ]
+    },
+    "1972e41e-bf34-4b47-9c50-fd9ad10805a0": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 100
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 100
+        }
+      ]
+    },
+    "b40e26d7-c5c2-424e-8872-018757f4d957": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 100
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 100
+        }
+      ]
+    },
+    "1afa9884-f24d-482b-8c7e-2da81c8a1fcf": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 100
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 100
+        }
+      ]
+    },
+    "b0c99424-425b-491c-891c-6807689bbfbc": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 175
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 150
+        }
+      ]
+    },
+    "86ff02e7-ab84-4e55-91c7-fc36bc2884dc": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 175
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 150
+        }
+      ]
+    },
+    "703b3134-753c-4ec0-a22b-cd56e5fb9831": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 400
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 200
+        }
+      ]
+    },
+    "6afd1647-070e-4b9a-8cb6-11174df2acd7": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 400
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 200
+        }
+      ]
+    },
+    "8ffd17d0-e2f1-4760-b363-a5b635dda1d5": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 400
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 200
+        }
+      ]
+    },
+    "6f9f4703-d103-4e26-8b44-9518de1a00e3": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 425
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 250
+        }
+      ]
+    },
+    "e31b27cf-c72b-473b-b5f1-8d45e2707868": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 425
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 250
+        }
+      ]
+    },
+    "f4a521e5-e098-44c1-af18-5455c88df75b": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 100
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 100
+        }
+      ]
+    },
+    "797edc6f-ad3d-4fc4-a42e-a42dd649457a": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 100
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 100
+        }
+      ]
+    },
+    "e6070d10-3528-432f-a996-a8a9979417c6": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 100
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 100
+        }
+      ]
+    },
+    "4ada9441-4aec-4606-9f3e-f3e0baf15943": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 100
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 100
+        }
+      ]
+    },
+    "adedb10b-a5ee-480a-a152-35ea05ff75cd": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 100
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 100
+        }
+      ]
+    },
+    "b1b2c0f7-2d38-4c35-ba41-900f287d950b": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 175
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 150
+        }
+      ]
+    },
+    "969190ac-7e87-427f-a3aa-ad2c6bfa8ae6": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 175
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 150
+        }
+      ]
+    },
+    "f21aeca0-48cc-490c-b043-77a077d410a5": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 175
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 150
+        }
+      ]
+    },
+    "5ba2af09-c734-4988-8077-02a549dccf9c": {
+      "rep": [
+        {
+          "faction": "Shubin Interstellar",
+          "amount": 175
+        },
+        {
+          "faction": "United Resource Workers",
+          "amount": 150
+        }
+      ]
     },
     "81b50195-3314-42fe-9ba4-551430f88d5d": {
       "rep": [
@@ -17683,7 +21297,8 @@
           "faction": "United Wayfarers Club",
           "amount": 200
         }
-      ]
+      ],
+      "nfr": true
     },
     "6b73fc99-0dc7-478f-89cd-a861ced1e833": {
       "rep": [
@@ -17699,7 +21314,8 @@
           "faction": "United Wayfarers Club",
           "amount": 200
         }
-      ]
+      ],
+      "nfr": true
     },
     "4a7f1bcc-290c-4801-bcee-483cc4c1771c": {
       "rep": [
@@ -17852,7 +21468,8 @@
           "faction": "United Wayfarers Club",
           "amount": 200
         }
-      ]
+      ],
+      "nfr": true
     },
     "934a41e0-4a33-415a-823e-0e7f3d713b8b": {
       "rep": [
@@ -17868,7 +21485,8 @@
           "faction": "United Wayfarers Club",
           "amount": 200
         }
-      ]
+      ],
+      "nfr": true
     },
     "7665885b-55ce-4847-a076-2262ae3f22b4": {
       "rep": [
@@ -18021,7 +21639,8 @@
           "faction": "United Wayfarers Club",
           "amount": 200
         }
-      ]
+      ],
+      "nfr": true
     },
     "328fa205-e376-4e67-abcb-6dbd35c5fa73": {
       "rep": [
@@ -20073,6 +23692,12 @@
     "8ed072ad-e466-4a19-8955-f45c06b156ee": "f30c3a73-ed2b-44f5-be40-5ed3519c7e1b",
     "83bced57-6482-4ba0-b999-893aaa0797cc": "f30c3a73-ed2b-44f5-be40-5ed3519c7e1b",
     "6759d2c6-6cfc-4240-8d39-7aeeff47c2ca": "f30c3a73-ed2b-44f5-be40-5ed3519c7e1b",
+    "c35f8655-06a8-4802-b97d-4ec70a06782a": "63007bd0-4cd6-4b37-bb72-aefb2f0df0b4",
+    "9581dcdd-5047-4868-93aa-e13458d9f0f8": "bafaff24-2429-4461-9667-a569441c9fa6",
+    "f5e7b642-4ca9-4876-bd46-6d0e15f00b10": "f61ca65d-af73-4c2b-bceb-db82452eca2f",
+    "153b22f5-73ff-401f-b42f-a853206673fd": "f9192e74-4deb-4b58-a630-ebee072ada2d",
+    "6004f73b-4014-4c24-833f-80a1bea8de7f": "98cd64c9-b27f-4dd5-b0a6-d66bcd77ed97",
+    "5b4a1679-aed4-4257-afac-92d803bd9836": "7bf619d6-0743-4b1e-a029-4347698d6f79",
     "f1cfc0b6-11cf-402c-bcdd-05c28bcf0e58": "0b81a651-29e3-4ca2-a3dd-2f2af5d14b40",
     "095285dc-79d9-44d7-890c-e09b36ab63ae": "0b81a651-29e3-4ca2-a3dd-2f2af5d14b40",
     "e50585ed-528b-41e6-ab99-f64921a21f73": "0b81a651-29e3-4ca2-a3dd-2f2af5d14b40",
@@ -20202,6 +23827,12 @@
     "07b4cad7-77dd-4ea7-b3e0-7b9e9a7ec3e8": "539de750-ba46-4986-b4f4-9780c45f6f07",
     "93e20af2-796f-4b52-b3e8-020cfad06415": "44616d84-c549-4c9f-b967-573b035c3c3e",
     "9995ee0f-619a-4f29-8b98-a8b5d0159edd": "44d85e9e-b93a-4488-9273-61c3445ab4aa",
+    "7c66678e-1859-4bdc-ac9b-d3825b672b29": "f8c26ce1-70a0-4dff-8daf-7a0e6ccd150a",
+    "5097d8b4-91d3-4d56-a5e5-edb520bf0e91": "e263e414-5c3c-4118-bca6-7ec7bb303177",
+    "19efd076-969b-4141-ba90-538a126c5178": "8713e2ff-7d35-4831-80bf-96472f4efb7a",
+    "7675df22-bd0b-48c2-a853-8c6904eeb9ba": "c31c63d8-7b1a-4fbc-9866-aeb1655846b4",
+    "4746988c-b6ae-4a14-a68a-04d921e61e16": "7f7eac8f-6107-4f37-bdd3-c36fdb3871fd",
+    "ffe6bf5e-6688-4e69-8955-1b90a8b62cf3": "ad0607fd-d690-4f2e-bfb7-fda4219c2016",
     "c865226a-59c3-40b3-8dfa-89e2912ee5f9": "bb23087f-f6ae-4a9a-9426-b2e8997b9238",
     "0dcce93e-00ad-4586-8aff-2a3fa3724364": "bb23087f-f6ae-4a9a-9426-b2e8997b9238",
     "7e651b89-6aa8-4a40-a4ea-799a27d4194d": "bb23087f-f6ae-4a9a-9426-b2e8997b9238",
@@ -20382,21 +24013,15 @@
     "370b6030-8312-40d3-a546-07803884bd68": "59244b0c-d105-430e-900c-9528cecafdca",
     "ea4c6777-4fb2-4ac0-821e-3e5148db4460": "dfd28b43-114a-4e1f-9257-0e6c07f36c53",
     "70fdfbd1-2981-4e1d-9ae2-b16414e9a63d": "00e63746-b222-452f-91aa-48857a7bf066",
-    "a79af473-e2b4-4c15-9fec-295b58cd01fc": "6166482f-352d-497a-aacc-417ce1820f03",
     "4ec84378-3424-487b-b023-8f7a86e9df20": "6166482f-352d-497a-aacc-417ce1820f03",
     "94ad49fb-7f5f-4e09-971c-5b98bfefa69c": "6166482f-352d-497a-aacc-417ce1820f03",
     "c98dc822-fe6d-4a88-b8a4-a8d49a9044b4": "6166482f-352d-497a-aacc-417ce1820f03",
-    "fbe4410c-35f1-4d60-b73a-90fe0c04b7bd": "6166482f-352d-497a-aacc-417ce1820f03",
-    "9c06e31c-f41b-4fc4-9e4b-13b8bbdd6944": "0d2baa66-a46a-4d03-8c8f-c242343565c4",
-    "9a746c07-305f-4155-9070-5950f091b408": "0d2baa66-a46a-4d03-8c8f-c242343565c4",
-    "740fbae2-e5a4-4d72-a497-3b0b09740bf7": "0d2baa66-a46a-4d03-8c8f-c242343565c4",
-    "53381d30-5905-4414-986a-12ac39de45d0": "0d2baa66-a46a-4d03-8c8f-c242343565c4",
-    "93bc9893-26b9-474c-b1a6-a7c50f5a2dca": "0d2baa66-a46a-4d03-8c8f-c242343565c4",
-    "aa4f1ca8-28a4-4b88-af70-97daaeed49e5": "116b5a65-a258-41d9-82a1-7c407eb13699",
-    "a099a8fa-2d5e-43fd-b355-1ac8e2a489c9": "116b5a65-a258-41d9-82a1-7c407eb13699",
-    "0ec814c8-9c89-487e-9784-3887e4ce1c03": "116b5a65-a258-41d9-82a1-7c407eb13699",
-    "841d153b-62de-4b72-8cc7-0ea017758cf8": "116b5a65-a258-41d9-82a1-7c407eb13699",
-    "9a29b2de-8611-4e58-ab4f-10171722f8d9": "116b5a65-a258-41d9-82a1-7c407eb13699",
+    "15aa2f22-6c2c-4e75-990c-7120b8092018": "0d2baa66-a46a-4d03-8c8f-c242343565c4",
+    "e5ce281f-6df2-4b59-87f3-1843b5aee70d": "0d2baa66-a46a-4d03-8c8f-c242343565c4",
+    "d69dd233-7043-4972-863c-71d369ff9c7d": "0d2baa66-a46a-4d03-8c8f-c242343565c4",
+    "1fbd64ec-79ad-4a5a-9519-987c0692fd64": "116b5a65-a258-41d9-82a1-7c407eb13699",
+    "93a8c9a5-8008-4e17-a803-e1fbf72e09d3": "116b5a65-a258-41d9-82a1-7c407eb13699",
+    "01937b98-6fc5-462c-adf1-61f5afdff961": "116b5a65-a258-41d9-82a1-7c407eb13699",
     "a72a775d-beee-46f7-99a0-366256ce77b9": "6d43451e-c36b-4f9a-bc41-9ee6e3b8587f",
     "791bb47d-1ef8-4388-9528-b4099a37386c": "6d43451e-c36b-4f9a-bc41-9ee6e3b8587f",
     "60dcdffb-d05e-485a-a5e0-de41f45b905d": "6d43451e-c36b-4f9a-bc41-9ee6e3b8587f",

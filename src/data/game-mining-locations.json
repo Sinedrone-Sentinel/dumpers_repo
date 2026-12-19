@@ -1,6 +1,6 @@
 {
   "_source": "Star Citizen Game Files (extracted localization)",
-  "_extracted": "2026-11-25T04:05:41.840Z",
+  "_extracted": "2026-12-19T02:05:26.506Z",
   "rarityTiers": {
     "legendary": [
       {
@@ -86,13 +86,15 @@
         "locations": [
           "ARC-L3",
           "Cellin",
+          "CRU-L5",
           "Daymar",
+          "MIC-L4",
           "Terminus",
           "Vuur",
           "Yela",
+          "PYR1 L1",
           "Lagrange G",
           "Lagrange Occupied",
-          "PYR1 L1",
           "PYR1 L2 · PYAM-FARSTAT-1-2",
           "PYR1 L3 · PYAM-FARSTAT-1-3",
           "PYR1 L4",
@@ -101,9 +103,7 @@
           "PYR2 L2",
           "PYR2 L3 · PYAM-FARSTAT-2-3",
           "PYR2 L4 · Checkmate",
-          "PYR2 L5",
-          "CRU-L5",
-          "MIC-L4"
+          "PYR2 L5"
         ]
       },
       {
@@ -111,6 +111,7 @@
         "locations": [
           "Aaron Halo",
           "ARC-L5",
+          "CRU-L4",
           "Fuego",
           "Magda",
           "Vuur",
@@ -120,7 +121,6 @@
           "PYR6 L3 · Endgame",
           "PYR6 L4 · Dudley & Daughters",
           "PYR6 L5 · Megumi Refueling",
-          "CRU-L4",
           "MIC-L3"
         ]
       },
@@ -129,20 +129,22 @@
         "locations": [
           "Aaron Halo",
           "ARC-L3",
+          "CRU-L5",
+          "MIC-L4",
           "Wala",
           "Lagrange G",
-          "Lagrange Occupied",
-          "CRU-L5",
-          "MIC-L4"
+          "Lagrange Occupied"
         ]
       },
       {
         "name": "Bexalite",
         "locations": [
           "CRU-L1",
+          "CRU-L2",
           "Fairo",
           "Fuego",
           "Glaciem Ring",
+          "HUR-L3",
           "Keeger Belt",
           "Vuur",
           "PYR1 L1",
@@ -154,9 +156,7 @@
           "PYR2 L2",
           "PYR2 L3 · PYAM-FARSTAT-2-3",
           "PYR2 L4 · Checkmate",
-          "PYR2 L5",
-          "CRU-L2",
-          "HUR-L3"
+          "PYR2 L5"
         ]
       },
       {
@@ -166,62 +166,62 @@
           "Bloom",
           "Fuego",
           "HUR-L1",
+          "HUR-L4",
           "Pyro IV",
           "PYR5 L1 · PYAM-FARSTAT-5-1",
           "PYR5 L2 · Gaslight",
           "PYR5 L3 · PYAM-FARSTAT-5-3",
           "PYR5 L4 · Rod's Fuel 'N Supplies",
-          "PYR5 L5 · Rat's Nest",
-          "HUR-L4"
+          "PYR5 L5 · Rat's Nest"
         ]
       },
       {
         "name": "Gold",
         "locations": [
           "ARC-L5",
+          "CRU-L4",
           "Fairo",
           "Ignis",
+          "MIC-L3",
           "Terminus",
           "Vatra",
           "PYR3 L1 · Starlight Service Station",
           "PYR3 L2",
           "PYR3 L3 · Patch City",
           "PYR3 L4 · PYAM-SUPVISR-3-4",
-          "PYR3 L5 · PYAM-FARSTAT-3-5, PYAM-SUPVISR-3-5",
-          "CRU-L4",
-          "MIC-L3"
+          "PYR3 L5 · PYAM-FARSTAT-3-5, PYAM-SUPVISR-3-5"
         ]
       },
       {
         "name": "Hephaestanite",
         "locations": [
           "ARC-L1",
+          "ARC-L2",
+          "ARC-L4",
           "Calliope",
           "CRU-L3",
           "Fuego",
           "HUR-L1",
-          "microTech",
-          "Monox",
-          "Vuur",
-          "Ita",
+          "HUR-L2",
           "HUR-L4",
           "HUR-L5",
           "MIC-L1",
+          "microTech",
           "MIC-L2",
           "MIC-L5",
-          "ARC-L2",
-          "ARC-L4",
-          "HUR-L2"
+          "Monox",
+          "Vuur",
+          "Ita"
         ]
       },
       {
         "name": "Laranite",
         "locations": [
           "HUR-L1",
+          "HUR-L4",
           "Lyria",
           "Pyro IV",
-          "Wala",
-          "HUR-L4"
+          "Wala"
         ]
       }
     ],
@@ -231,18 +231,18 @@
         "locations": [
           "Aberdeen",
           "ARC-L1",
+          "ARC-L2",
+          "ARC-L4",
           "CRU-L3",
           "HUR-L1",
-          "Pyro Asteroid Clusters",
-          "Ita",
+          "HUR-L2",
           "HUR-L4",
           "HUR-L5",
           "MIC-L1",
           "MIC-L2",
           "MIC-L5",
-          "ARC-L2",
-          "ARC-L4",
-          "HUR-L2"
+          "Pyro Asteroid Clusters",
+          "Ita"
         ]
       },
       {
@@ -259,18 +259,18 @@
         "name": "Taranite",
         "locations": [
           "ARC-L1",
+          "ARC-L2",
+          "ARC-L4",
           "Cellin",
           "Clio",
           "Euterpe",
+          "HUR-L2",
           "Yela",
           "PYR6 L1",
           "PYR6 L2 · PYAM-FARSTAT-6-2",
           "PYR6 L3 · Endgame",
           "PYR6 L4 · Dudley & Daughters",
-          "PYR6 L5 · Megumi Refueling",
-          "ARC-L2",
-          "ARC-L4",
-          "HUR-L2"
+          "PYR6 L5 · Megumi Refueling"
         ]
       },
       {
@@ -279,6 +279,8 @@
           "Aaron Halo",
           "Aberdeen",
           "CRU-L1",
+          "CRU-L2",
+          "HUR-L3",
           "Terminus",
           "Yela Ring",
           "Arial",
@@ -286,9 +288,7 @@
           "PYR5 L2 · Gaslight",
           "PYR5 L3 · PYAM-FARSTAT-5-3",
           "PYR5 L4 · Rod's Fuel 'N Supplies",
-          "PYR5 L5 · Rat's Nest",
-          "CRU-L2",
-          "HUR-L3"
+          "PYR5 L5 · Rat's Nest"
         ]
       },
       {
@@ -298,11 +298,11 @@
           "CRU-L3",
           "Glaciem Ring",
           "Keeger Belt",
-          "Pyro Asteroid Clusters",
-          "HUR-L5",
           "MIC-L1",
           "MIC-L2",
-          "MIC-L5"
+          "MIC-L5",
+          "Pyro Asteroid Clusters",
+          "HUR-L5"
         ]
       },
       {
@@ -310,15 +310,15 @@
         "locations": [
           "Adir",
           "ARC-L1",
+          "ARC-L2",
+          "ARC-L4",
           "Fairo",
+          "HUR-L2",
           "PYR3 L1 · Starlight Service Station",
           "PYR3 L2",
           "PYR3 L3 · Patch City",
           "PYR3 L4 · PYAM-SUPVISR-3-4",
-          "PYR3 L5 · PYAM-FARSTAT-3-5, PYAM-SUPVISR-3-5",
-          "ARC-L2",
-          "ARC-L4",
-          "HUR-L2"
+          "PYR3 L5 · PYAM-FARSTAT-3-5, PYAM-SUPVISR-3-5"
         ]
       }
     ],
@@ -329,22 +329,22 @@
           "Aaron Halo",
           "Aberdeen",
           "ARC-L1",
+          "ARC-L2",
           "Arial",
           "CRU-L3",
           "HUR-L1",
+          "HUR-L2",
+          "HUR-L4",
+          "HUR-L5",
           "Ita",
           "Keeger Belt",
           "Magda",
-          "Pyro Asteroid Clusters",
-          "Hurston",
-          "HUR-L4",
-          "HUR-L5",
           "MIC-L1",
           "MIC-L2",
           "MIC-L5",
-          "ARC-L2",
-          "ARC-L4",
-          "HUR-L2"
+          "Pyro Asteroid Clusters",
+          "Hurston",
+          "ARC-L4"
         ]
       },
       {
@@ -356,16 +356,22 @@
           "ARC-L5",
           "Clio",
           "CRU-L1",
+          "CRU-L2",
+          "CRU-L4",
+          "CRU-L5",
           "Euterpe",
           "Lyria",
+          "MIC-L3",
+          "MIC-L4",
           "Pyro I",
           "Pyro IV",
           "Terminus",
           "Wala",
           "Yela Ring",
+          "PYR1 L1",
+          "PYR3 L1 · Starlight Service Station",
           "Lagrange G",
           "Lagrange Occupied",
-          "PYR1 L1",
           "PYR1 L2 · PYAM-FARSTAT-1-2",
           "PYR1 L3 · PYAM-FARSTAT-1-3",
           "PYR1 L4",
@@ -375,16 +381,10 @@
           "PYR2 L3 · PYAM-FARSTAT-2-3",
           "PYR2 L4 · Checkmate",
           "PYR2 L5",
-          "PYR3 L1 · Starlight Service Station",
           "PYR3 L2",
           "PYR3 L3 · Patch City",
           "PYR3 L4 · PYAM-SUPVISR-3-4",
           "PYR3 L5 · PYAM-FARSTAT-3-5, PYAM-SUPVISR-3-5",
-          "CRU-L4",
-          "MIC-L3",
-          "CRU-L5",
-          "MIC-L4",
-          "CRU-L2",
           "HUR-L3"
         ]
       },
@@ -399,29 +399,29 @@
           "Clio",
           "Euterpe",
           "Glaciem Ring",
+          "HUR-L3",
           "Keeger Belt",
           "microTech",
+          "MIC-L3",
+          "MIC-L4",
           "Yela Ring",
           "Terminus",
+          "PYR5 L1 · PYAM-FARSTAT-5-1",
+          "PYR6 L1",
           "CRU-L1",
           "Lagrange G",
           "Lagrange Occupied",
-          "PYR5 L1 · PYAM-FARSTAT-5-1",
           "PYR5 L2 · Gaslight",
           "PYR5 L3 · PYAM-FARSTAT-5-3",
           "PYR5 L4 · Rod's Fuel 'N Supplies",
           "PYR5 L5 · Rat's Nest",
-          "PYR6 L1",
           "PYR6 L2 · PYAM-FARSTAT-6-2",
           "PYR6 L3 · Endgame",
           "PYR6 L4 · Dudley & Daughters",
           "PYR6 L5 · Megumi Refueling",
           "CRU-L4",
-          "MIC-L3",
           "CRU-L5",
-          "MIC-L4",
-          "CRU-L2",
-          "HUR-L3"
+          "CRU-L2"
         ]
       },
       {
@@ -435,11 +435,17 @@
           "Bloom",
           "Calliope",
           "CRU-L1",
+          "CRU-L2",
+          "CRU-L4",
+          "CRU-L5",
           "Fairo",
           "Fuego",
           "Glaciem Ring",
+          "HUR-L3",
           "Lyria",
           "microTech",
+          "MIC-L3",
+          "MIC-L4",
           "Monox",
           "Pyro I",
           "Pyro IV",
@@ -447,10 +453,11 @@
           "Vuur",
           "Wala",
           "Yela Ring",
+          "PYR1 L1",
+          "PYR3 L1 · Starlight Service Station",
           "Lagrange G",
           "Lagrange Occupied",
           "Arial",
-          "PYR1 L1",
           "PYR1 L2 · PYAM-FARSTAT-1-2",
           "PYR1 L3 · PYAM-FARSTAT-1-3",
           "PYR1 L4",
@@ -460,17 +467,10 @@
           "PYR2 L3 · PYAM-FARSTAT-2-3",
           "PYR2 L4 · Checkmate",
           "PYR2 L5",
-          "PYR3 L1 · Starlight Service Station",
           "PYR3 L2",
           "PYR3 L3 · Patch City",
           "PYR3 L4 · PYAM-SUPVISR-3-4",
-          "PYR3 L5 · PYAM-FARSTAT-3-5, PYAM-SUPVISR-3-5",
-          "CRU-L4",
-          "MIC-L3",
-          "CRU-L5",
-          "MIC-L4",
-          "CRU-L2",
-          "HUR-L3"
+          "PYR3 L5 · PYAM-FARSTAT-3-5, PYAM-SUPVISR-3-5"
         ]
       },
       {
@@ -485,11 +485,11 @@
           "Vatra",
           "Yela",
           "PYR5 L1 · PYAM-FARSTAT-5-1",
+          "PYR6 L1",
           "PYR5 L2 · Gaslight",
           "PYR5 L3 · PYAM-FARSTAT-5-3",
           "PYR5 L4 · Rod's Fuel 'N Supplies",
           "PYR5 L5 · Rat's Nest",
-          "PYR6 L1",
           "PYR6 L2 · PYAM-FARSTAT-6-2",
           "PYR6 L3 · Endgame",
           "PYR6 L4 · Dudley & Daughters",
@@ -514,6 +514,7 @@
         "name": "Aphorite",
         "locations": [
           "All Moons/Planets/Caves",
+          "Nyx I",
           "Pyro I",
           "Monox",
           "Bloom",
@@ -575,6 +576,7 @@
         "name": "Dolivine",
         "locations": [
           "All Moons/Planets/Caves",
+          "Nyx I",
           "Pyro I",
           "Monox",
           "Bloom",
@@ -606,6 +608,7 @@
         "name": "Feynmaline",
         "locations": [
           "Pyro IV",
+          "Nyx I",
           "Ignis",
           "Fuego",
           "Terminus",
@@ -629,6 +632,7 @@
         "name": "Glacosite",
         "locations": [
           "Monox",
+          "Nyx I",
           "Vatra",
           "Adir",
           "Vuur",
@@ -652,6 +656,7 @@
         "name": "Hadanite",
         "locations": [
           "All Moons/Planets/Caves",
+          "Nyx I",
           "Pyro I",
           "Monox",
           "Pyro IV",
@@ -677,6 +682,7 @@
           "Hurston",
           "Ita",
           "Wala",
+          "Nyx I",
           "Pyro I",
           "Monox",
           "Bloom",
@@ -702,6 +708,7 @@
       {
         "name": "Sadaryx",
         "locations": [
+          "Nyx I",
           "QV Breaker Stations (Nyx)"
         ]
       }
@@ -711,13 +718,15 @@
     "Agricium": [
       "ARC-L3",
       "Cellin",
+      "CRU-L5",
       "Daymar",
+      "MIC-L4",
       "Terminus",
       "Vuur",
       "Yela",
+      "PYR1 L1",
       "Lagrange G",
       "Lagrange Occupied",
-      "PYR1 L1",
       "PYR1 L2 · PYAM-FARSTAT-1-2",
       "PYR1 L3 · PYAM-FARSTAT-1-3",
       "PYR1 L4",
@@ -726,33 +735,32 @@
       "PYR2 L2",
       "PYR2 L3 · PYAM-FARSTAT-2-3",
       "PYR2 L4 · Checkmate",
-      "PYR2 L5",
-      "CRU-L5",
-      "MIC-L4"
+      "PYR2 L5"
     ],
     "Aluminum": [
       "Aaron Halo",
       "Aberdeen",
       "ARC-L1",
+      "ARC-L2",
       "Arial",
       "CRU-L3",
       "HUR-L1",
+      "HUR-L2",
+      "HUR-L4",
+      "HUR-L5",
       "Ita",
       "Keeger Belt",
       "Magda",
-      "Pyro Asteroid Clusters",
-      "Hurston",
-      "HUR-L4",
-      "HUR-L5",
       "MIC-L1",
       "MIC-L2",
       "MIC-L5",
-      "ARC-L2",
-      "ARC-L4",
-      "HUR-L2"
+      "Pyro Asteroid Clusters",
+      "Hurston",
+      "ARC-L4"
     ],
     "Aphorite": [
       "All Moons/Planets/Caves",
+      "Nyx I",
       "Pyro I",
       "Monox",
       "Bloom",
@@ -782,6 +790,7 @@
     "Aslarite": [
       "Aaron Halo",
       "ARC-L5",
+      "CRU-L4",
       "Fuego",
       "Magda",
       "Vuur",
@@ -791,7 +800,6 @@
       "PYR6 L3 · Endgame",
       "PYR6 L4 · Dudley & Daughters",
       "PYR6 L5 · Megumi Refueling",
-      "CRU-L4",
       "MIC-L3"
     ],
     "Beradom": [
@@ -817,17 +825,19 @@
     "Beryl": [
       "Aaron Halo",
       "ARC-L3",
+      "CRU-L5",
+      "MIC-L4",
       "Wala",
       "Lagrange G",
-      "Lagrange Occupied",
-      "CRU-L5",
-      "MIC-L4"
+      "Lagrange Occupied"
     ],
     "Bexalite": [
       "CRU-L1",
+      "CRU-L2",
       "Fairo",
       "Fuego",
       "Glaciem Ring",
+      "HUR-L3",
       "Keeger Belt",
       "Vuur",
       "PYR1 L1",
@@ -839,22 +849,20 @@
       "PYR2 L2",
       "PYR2 L3 · PYAM-FARSTAT-2-3",
       "PYR2 L4 · Checkmate",
-      "PYR2 L5",
-      "CRU-L2",
-      "HUR-L3"
+      "PYR2 L5"
     ],
     "Borase": [
       "Adir",
       "Bloom",
       "Fuego",
       "HUR-L1",
+      "HUR-L4",
       "Pyro IV",
       "PYR5 L1 · PYAM-FARSTAT-5-1",
       "PYR5 L2 · Gaslight",
       "PYR5 L3 · PYAM-FARSTAT-5-3",
       "PYR5 L4 · Rod's Fuel 'N Supplies",
-      "PYR5 L5 · Rat's Nest",
-      "HUR-L4"
+      "PYR5 L5 · Rat's Nest"
     ],
     "Carinite": [
       "Aberdeen",
@@ -867,16 +875,22 @@
       "ARC-L5",
       "Clio",
       "CRU-L1",
+      "CRU-L2",
+      "CRU-L4",
+      "CRU-L5",
       "Euterpe",
       "Lyria",
+      "MIC-L3",
+      "MIC-L4",
       "Pyro I",
       "Pyro IV",
       "Terminus",
       "Wala",
       "Yela Ring",
+      "PYR1 L1",
+      "PYR3 L1 · Starlight Service Station",
       "Lagrange G",
       "Lagrange Occupied",
-      "PYR1 L1",
       "PYR1 L2 · PYAM-FARSTAT-1-2",
       "PYR1 L3 · PYAM-FARSTAT-1-3",
       "PYR1 L4",
@@ -886,36 +900,31 @@
       "PYR2 L3 · PYAM-FARSTAT-2-3",
       "PYR2 L4 · Checkmate",
       "PYR2 L5",
-      "PYR3 L1 · Starlight Service Station",
       "PYR3 L2",
       "PYR3 L3 · Patch City",
       "PYR3 L4 · PYAM-SUPVISR-3-4",
       "PYR3 L5 · PYAM-FARSTAT-3-5, PYAM-SUPVISR-3-5",
-      "CRU-L4",
-      "MIC-L3",
-      "CRU-L5",
-      "MIC-L4",
-      "CRU-L2",
       "HUR-L3"
     ],
     "Corundum": [
       "Aberdeen",
       "ARC-L1",
+      "ARC-L2",
+      "ARC-L4",
       "CRU-L3",
       "HUR-L1",
-      "Pyro Asteroid Clusters",
-      "Ita",
+      "HUR-L2",
       "HUR-L4",
       "HUR-L5",
       "MIC-L1",
       "MIC-L2",
       "MIC-L5",
-      "ARC-L2",
-      "ARC-L4",
-      "HUR-L2"
+      "Pyro Asteroid Clusters",
+      "Ita"
     ],
     "Dolivine": [
       "All Moons/Planets/Caves",
+      "Nyx I",
       "Pyro I",
       "Monox",
       "Bloom",
@@ -944,6 +953,7 @@
     ],
     "Feynmaline": [
       "Pyro IV",
+      "Nyx I",
       "Ignis",
       "Fuego",
       "Terminus",
@@ -964,6 +974,7 @@
     ],
     "Glacosite": [
       "Monox",
+      "Nyx I",
       "Vatra",
       "Adir",
       "Vuur",
@@ -984,20 +995,21 @@
     ],
     "Gold": [
       "ARC-L5",
+      "CRU-L4",
       "Fairo",
       "Ignis",
+      "MIC-L3",
       "Terminus",
       "Vatra",
       "PYR3 L1 · Starlight Service Station",
       "PYR3 L2",
       "PYR3 L3 · Patch City",
       "PYR3 L4 · PYAM-SUPVISR-3-4",
-      "PYR3 L5 · PYAM-FARSTAT-3-5, PYAM-SUPVISR-3-5",
-      "CRU-L4",
-      "MIC-L3"
+      "PYR3 L5 · PYAM-FARSTAT-3-5, PYAM-SUPVISR-3-5"
     ],
     "Hadanite": [
       "All Moons/Planets/Caves",
+      "Nyx I",
       "Pyro I",
       "Monox",
       "Pyro IV",
@@ -1017,22 +1029,22 @@
     ],
     "Hephaestanite": [
       "ARC-L1",
+      "ARC-L2",
+      "ARC-L4",
       "Calliope",
       "CRU-L3",
       "Fuego",
       "HUR-L1",
-      "microTech",
-      "Monox",
-      "Vuur",
-      "Ita",
+      "HUR-L2",
       "HUR-L4",
       "HUR-L5",
       "MIC-L1",
+      "microTech",
       "MIC-L2",
       "MIC-L5",
-      "ARC-L2",
-      "ARC-L4",
-      "HUR-L2"
+      "Monox",
+      "Vuur",
+      "Ita"
     ],
     "Ice": [
       "Aaron Halo",
@@ -1043,29 +1055,29 @@
       "Clio",
       "Euterpe",
       "Glaciem Ring",
+      "HUR-L3",
       "Keeger Belt",
       "microTech",
+      "MIC-L3",
+      "MIC-L4",
       "Yela Ring",
       "Terminus",
+      "PYR5 L1 · PYAM-FARSTAT-5-1",
+      "PYR6 L1",
       "CRU-L1",
       "Lagrange G",
       "Lagrange Occupied",
-      "PYR5 L1 · PYAM-FARSTAT-5-1",
       "PYR5 L2 · Gaslight",
       "PYR5 L3 · PYAM-FARSTAT-5-3",
       "PYR5 L4 · Rod's Fuel 'N Supplies",
       "PYR5 L5 · Rat's Nest",
-      "PYR6 L1",
       "PYR6 L2 · PYAM-FARSTAT-6-2",
       "PYR6 L3 · Endgame",
       "PYR6 L4 · Dudley & Daughters",
       "PYR6 L5 · Megumi Refueling",
       "CRU-L4",
-      "MIC-L3",
       "CRU-L5",
-      "MIC-L4",
-      "CRU-L2",
-      "HUR-L3"
+      "CRU-L2"
     ],
     "Iron": [
       "Aaron Halo",
@@ -1076,11 +1088,17 @@
       "Bloom",
       "Calliope",
       "CRU-L1",
+      "CRU-L2",
+      "CRU-L4",
+      "CRU-L5",
       "Fairo",
       "Fuego",
       "Glaciem Ring",
+      "HUR-L3",
       "Lyria",
       "microTech",
+      "MIC-L3",
+      "MIC-L4",
       "Monox",
       "Pyro I",
       "Pyro IV",
@@ -1088,10 +1106,11 @@
       "Vuur",
       "Wala",
       "Yela Ring",
+      "PYR1 L1",
+      "PYR3 L1 · Starlight Service Station",
       "Lagrange G",
       "Lagrange Occupied",
       "Arial",
-      "PYR1 L1",
       "PYR1 L2 · PYAM-FARSTAT-1-2",
       "PYR1 L3 · PYAM-FARSTAT-1-3",
       "PYR1 L4",
@@ -1101,23 +1120,17 @@
       "PYR2 L3 · PYAM-FARSTAT-2-3",
       "PYR2 L4 · Checkmate",
       "PYR2 L5",
-      "PYR3 L1 · Starlight Service Station",
       "PYR3 L2",
       "PYR3 L3 · Patch City",
       "PYR3 L4 · PYAM-SUPVISR-3-4",
-      "PYR3 L5 · PYAM-FARSTAT-3-5, PYAM-SUPVISR-3-5",
-      "CRU-L4",
-      "MIC-L3",
-      "CRU-L5",
-      "MIC-L4",
-      "CRU-L2",
-      "HUR-L3"
+      "PYR3 L5 · PYAM-FARSTAT-3-5, PYAM-SUPVISR-3-5"
     ],
     "Janalite": [
       "Daymar",
       "Hurston",
       "Ita",
       "Wala",
+      "Nyx I",
       "Pyro I",
       "Monox",
       "Bloom",
@@ -1141,10 +1154,10 @@
     ],
     "Laranite": [
       "HUR-L1",
+      "HUR-L4",
       "Lyria",
       "Pyro IV",
-      "Wala",
-      "HUR-L4"
+      "Wala"
     ],
     "Lindinium": [
       "Glaciem Ring",
@@ -1196,6 +1209,7 @@
       "Vatra"
     ],
     "Sadaryx": [
+      "Nyx I",
       "QV Breaker Stations (Nyx)"
     ],
     "Savrilium": [
@@ -1212,11 +1226,11 @@
       "Vatra",
       "Yela",
       "PYR5 L1 · PYAM-FARSTAT-5-1",
+      "PYR6 L1",
       "PYR5 L2 · Gaslight",
       "PYR5 L3 · PYAM-FARSTAT-5-3",
       "PYR5 L4 · Rod's Fuel 'N Supplies",
       "PYR5 L5 · Rat's Nest",
-      "PYR6 L1",
       "PYR6 L2 · PYAM-FARSTAT-6-2",
       "PYR6 L3 · Endgame",
       "PYR6 L4 · Dudley & Daughters",
@@ -1234,18 +1248,18 @@
     ],
     "Taranite": [
       "ARC-L1",
+      "ARC-L2",
+      "ARC-L4",
       "Cellin",
       "Clio",
       "Euterpe",
+      "HUR-L2",
       "Yela",
       "PYR6 L1",
       "PYR6 L2 · PYAM-FARSTAT-6-2",
       "PYR6 L3 · Endgame",
       "PYR6 L4 · Dudley & Daughters",
-      "PYR6 L5 · Megumi Refueling",
-      "ARC-L2",
-      "ARC-L4",
-      "HUR-L2"
+      "PYR6 L5 · Megumi Refueling"
     ],
     "Tin": [
       "Hurston",
@@ -1260,6 +1274,8 @@
       "Aaron Halo",
       "Aberdeen",
       "CRU-L1",
+      "CRU-L2",
+      "HUR-L3",
       "Terminus",
       "Yela Ring",
       "Arial",
@@ -1267,33 +1283,31 @@
       "PYR5 L2 · Gaslight",
       "PYR5 L3 · PYAM-FARSTAT-5-3",
       "PYR5 L4 · Rod's Fuel 'N Supplies",
-      "PYR5 L5 · Rat's Nest",
-      "CRU-L2",
-      "HUR-L3"
+      "PYR5 L5 · Rat's Nest"
     ],
     "Torite": [
       "Akiro Cluster",
       "CRU-L3",
       "Glaciem Ring",
       "Keeger Belt",
-      "Pyro Asteroid Clusters",
-      "HUR-L5",
       "MIC-L1",
       "MIC-L2",
-      "MIC-L5"
+      "MIC-L5",
+      "Pyro Asteroid Clusters",
+      "HUR-L5"
     ],
     "Tungsten": [
       "Adir",
       "ARC-L1",
+      "ARC-L2",
+      "ARC-L4",
       "Fairo",
+      "HUR-L2",
       "PYR3 L1 · Starlight Service Station",
       "PYR3 L2",
       "PYR3 L3 · Patch City",
       "PYR3 L4 · PYAM-SUPVISR-3-4",
-      "PYR3 L5 · PYAM-FARSTAT-3-5, PYAM-SUPVISR-3-5",
-      "ARC-L2",
-      "ARC-L4",
-      "HUR-L2"
+      "PYR3 L5 · PYAM-FARSTAT-3-5, PYAM-SUPVISR-3-5"
     ]
   },
   "locationOres": {
@@ -1371,11 +1385,15 @@
     ],
     "CRU-L5": [
       {
-        "name": "Copper",
-        "rarity": "common"
+        "name": "Agricium",
+        "rarity": "rare"
       },
       {
-        "name": "Ice",
+        "name": "Beryl",
+        "rarity": "rare"
+      },
+      {
+        "name": "Copper",
         "rarity": "common"
       },
       {
@@ -1383,12 +1401,8 @@
         "rarity": "common"
       },
       {
-        "name": "Beryl",
-        "rarity": "rare"
-      },
-      {
-        "name": "Agricium",
-        "rarity": "rare"
+        "name": "Ice",
+        "rarity": "common"
       }
     ],
     "Daymar": [
@@ -1443,6 +1457,14 @@
     ],
     "MIC-L4": [
       {
+        "name": "Agricium",
+        "rarity": "rare"
+      },
+      {
+        "name": "Beryl",
+        "rarity": "rare"
+      },
+      {
         "name": "Copper",
         "rarity": "common"
       },
@@ -1453,14 +1475,36 @@
       {
         "name": "Iron",
         "rarity": "common"
+      }
+    ],
+    "Nyx I": [
+      {
+        "name": "Feynmaline",
+        "rarity": "handMineable"
       },
       {
-        "name": "Beryl",
-        "rarity": "rare"
+        "name": "Glacosite",
+        "rarity": "handMineable"
       },
       {
-        "name": "Agricium",
-        "rarity": "rare"
+        "name": "Sadaryx",
+        "rarity": "handMineable"
+      },
+      {
+        "name": "Aphorite",
+        "rarity": "handMineable"
+      },
+      {
+        "name": "Dolivine",
+        "rarity": "handMineable"
+      },
+      {
+        "name": "Hadanite",
+        "rarity": "handMineable"
+      },
+      {
+        "name": "Janalite",
+        "rarity": "handMineable"
       }
     ],
     "Pyro Asteroid Clusters": [
@@ -1881,15 +1925,15 @@
         "rarity": "common"
       },
       {
+        "name": "Borase",
+        "rarity": "rare"
+      },
+      {
         "name": "Corundum",
         "rarity": "uncommon"
       },
       {
         "name": "Hephaestanite",
-        "rarity": "rare"
-      },
-      {
-        "name": "Borase",
         "rarity": "rare"
       },
       {
@@ -2133,15 +2177,11 @@
     ],
     "CRU-L4": [
       {
+        "name": "Aslarite",
+        "rarity": "rare"
+      },
+      {
         "name": "Copper",
-        "rarity": "common"
-      },
-      {
-        "name": "Ice",
-        "rarity": "common"
-      },
-      {
-        "name": "Iron",
         "rarity": "common"
       },
       {
@@ -2149,8 +2189,12 @@
         "rarity": "rare"
       },
       {
-        "name": "Aslarite",
-        "rarity": "rare"
+        "name": "Iron",
+        "rarity": "common"
+      },
+      {
+        "name": "Ice",
+        "rarity": "common"
       }
     ],
     "Fuego": [
@@ -2337,11 +2381,11 @@
     ],
     "CRU-L2": [
       {
-        "name": "Copper",
-        "rarity": "common"
+        "name": "Bexalite",
+        "rarity": "rare"
       },
       {
-        "name": "Ice",
+        "name": "Copper",
         "rarity": "common"
       },
       {
@@ -2349,12 +2393,12 @@
         "rarity": "common"
       },
       {
-        "name": "Bexalite",
-        "rarity": "rare"
-      },
-      {
         "name": "Titanium",
         "rarity": "uncommon"
+      },
+      {
+        "name": "Ice",
+        "rarity": "common"
       }
     ],
     "Fairo": [
@@ -2427,8 +2471,8 @@
     ],
     "HUR-L3": [
       {
-        "name": "Copper",
-        "rarity": "common"
+        "name": "Bexalite",
+        "rarity": "rare"
       },
       {
         "name": "Ice",
@@ -2439,12 +2483,12 @@
         "rarity": "common"
       },
       {
-        "name": "Bexalite",
-        "rarity": "rare"
-      },
-      {
         "name": "Titanium",
         "rarity": "uncommon"
+      },
+      {
+        "name": "Copper",
+        "rarity": "common"
       }
     ],
     "Adir": [
@@ -2689,16 +2733,16 @@
         "rarity": "common"
       },
       {
+        "name": "Gold",
+        "rarity": "rare"
+      },
+      {
         "name": "Ice",
         "rarity": "common"
       },
       {
         "name": "Iron",
         "rarity": "common"
-      },
-      {
-        "name": "Gold",
-        "rarity": "rare"
       },
       {
         "name": "Aslarite",
@@ -2729,10 +2773,6 @@
     ],
     "ARC-L4": [
       {
-        "name": "Aluminum",
-        "rarity": "common"
-      },
-      {
         "name": "Corundum",
         "rarity": "uncommon"
       },
@@ -2747,6 +2787,10 @@
       {
         "name": "Tungsten",
         "rarity": "uncommon"
+      },
+      {
+        "name": "Aluminum",
+        "rarity": "common"
       }
     ],
     "Hurston": [
@@ -3015,6 +3059,82 @@
         "rarity": "legendary"
       }
     ],
+    "PYR5 L1 · PYAM-FARSTAT-5-1": [
+      {
+        "name": "Ice",
+        "rarity": "common"
+      },
+      {
+        "name": "Silicon",
+        "rarity": "common"
+      },
+      {
+        "name": "Titanium",
+        "rarity": "uncommon"
+      },
+      {
+        "name": "Borase",
+        "rarity": "rare"
+      }
+    ],
+    "PYR6 L1": [
+      {
+        "name": "Ice",
+        "rarity": "common"
+      },
+      {
+        "name": "Silicon",
+        "rarity": "common"
+      },
+      {
+        "name": "Aslarite",
+        "rarity": "rare"
+      },
+      {
+        "name": "Taranite",
+        "rarity": "uncommon"
+      },
+      {
+        "name": "Ouratite",
+        "rarity": "epic"
+      }
+    ],
+    "PYR1 L1": [
+      {
+        "name": "Iron",
+        "rarity": "common"
+      },
+      {
+        "name": "Copper",
+        "rarity": "common"
+      },
+      {
+        "name": "Agricium",
+        "rarity": "rare"
+      },
+      {
+        "name": "Bexalite",
+        "rarity": "rare"
+      }
+    ],
+    "PYR3 L1 · Starlight Service Station": [
+      {
+        "name": "Iron",
+        "rarity": "common"
+      },
+      {
+        "name": "Copper",
+        "rarity": "common"
+      },
+      {
+        "name": "Tungsten",
+        "rarity": "uncommon"
+      },
+      {
+        "name": "Gold",
+        "rarity": "rare"
+      }
+    ],
     "Lagrange G": [
       {
         "name": "Iron",
@@ -3056,24 +3176,6 @@
       },
       {
         "name": "Beryl",
-        "rarity": "rare"
-      }
-    ],
-    "PYR1 L1": [
-      {
-        "name": "Copper",
-        "rarity": "common"
-      },
-      {
-        "name": "Iron",
-        "rarity": "common"
-      },
-      {
-        "name": "Bexalite",
-        "rarity": "rare"
-      },
-      {
-        "name": "Agricium",
         "rarity": "rare"
       }
     ],
@@ -3239,24 +3341,6 @@
         "rarity": "rare"
       }
     ],
-    "PYR3 L1 · Starlight Service Station": [
-      {
-        "name": "Copper",
-        "rarity": "common"
-      },
-      {
-        "name": "Iron",
-        "rarity": "common"
-      },
-      {
-        "name": "Gold",
-        "rarity": "rare"
-      },
-      {
-        "name": "Tungsten",
-        "rarity": "uncommon"
-      }
-    ],
     "PYR3 L2": [
       {
         "name": "Copper",
@@ -3326,24 +3410,6 @@
       },
       {
         "name": "Tungsten",
-        "rarity": "uncommon"
-      }
-    ],
-    "PYR5 L1 · PYAM-FARSTAT-5-1": [
-      {
-        "name": "Ice",
-        "rarity": "common"
-      },
-      {
-        "name": "Silicon",
-        "rarity": "common"
-      },
-      {
-        "name": "Borase",
-        "rarity": "rare"
-      },
-      {
-        "name": "Titanium",
         "rarity": "uncommon"
       }
     ],
@@ -3417,28 +3483,6 @@
       {
         "name": "Titanium",
         "rarity": "uncommon"
-      }
-    ],
-    "PYR6 L1": [
-      {
-        "name": "Ice",
-        "rarity": "common"
-      },
-      {
-        "name": "Silicon",
-        "rarity": "common"
-      },
-      {
-        "name": "Ouratite",
-        "rarity": "epic"
-      },
-      {
-        "name": "Taranite",
-        "rarity": "uncommon"
-      },
-      {
-        "name": "Aslarite",
-        "rarity": "rare"
       }
     ],
     "PYR6 L2 · PYAM-FARSTAT-6-2": [
@@ -3531,6 +3575,46 @@
     ]
   },
   "locationMineables": {
+    "Nyx I": {
+      "shipMineables": [
+        "Agricium",
+        "Aluminum",
+        "Aslarite",
+        "Beryl",
+        "Bexalite",
+        "Copper",
+        "Gold",
+        "Hephaestanite",
+        "Laranite",
+        "Quartz",
+        "Savrilium",
+        "Tin",
+        "Titanium",
+        "Torite"
+      ],
+      "groundVehicleMineables": [
+        "Feynmaline",
+        "Glacosite"
+      ],
+      "handMineables": [
+        "Aphorite",
+        "Dolivine",
+        "Hadanite",
+        "Janalite",
+        "Sadaryx"
+      ],
+      "harvestables": [
+        "Amioshi Plague",
+        "Gatala Fungus",
+        "Bluemoon Fungus",
+        "Heart of the Woods",
+        "Pingala Seeds",
+        "Pouchweed",
+        "Sunset Berry"
+      ],
+      "creatures": [],
+      "spawnKey": "Nyx1"
+    },
     "Pyro I": {
       "shipMineables": [
         "Iron",
@@ -3795,8 +3879,7 @@
         "Titanium",
         "Gold",
         "Riccite",
-        "Stileron",
-        "Ouratite"
+        "Stileron"
       ],
       "groundVehicleMineables": [
         "Feynmaline"
@@ -4231,25 +4314,66 @@
       "creatures": [],
       "spawnKey": "Akiro Cluster"
     },
-    "Pyro Asteroid Clusters": {
+    "PYR5 L1 · PYAM-FARSTAT-5-1": {
       "shipMineables": [
         "Ice",
         "Silicon",
         "Titanium",
-        "Borase",
+        "Borase"
+      ],
+      "groundVehicleMineables": [],
+      "handMineables": [],
+      "harvestables": [],
+      "creatures": [],
+      "spawnKey": "Pyro Cool01"
+    },
+    "PYR6 L1": {
+      "shipMineables": [
+        "Ice",
+        "Silicon",
         "Aslarite",
         "Taranite",
+        "Ouratite"
+      ],
+      "groundVehicleMineables": [],
+      "handMineables": [],
+      "harvestables": [],
+      "creatures": [],
+      "spawnKey": "Pyro Cool02"
+    },
+    "Pyro Asteroid Clusters": {
+      "shipMineables": [
         "Aluminum",
         "Corundum",
         "Quartz",
         "Tin",
         "Riccite",
         "Stileron",
-        "Torite",
+        "Torite"
+      ],
+      "groundVehicleMineables": [],
+      "handMineables": [],
+      "harvestables": [],
+      "creatures": [],
+      "spawnKey": "Pyro Deepspaceasteroids"
+    },
+    "PYR1 L1": {
+      "shipMineables": [
         "Iron",
         "Copper",
         "Agricium",
-        "Bexalite",
+        "Bexalite"
+      ],
+      "groundVehicleMineables": [],
+      "handMineables": [],
+      "harvestables": [],
+      "creatures": [],
+      "spawnKey": "Pyro Warm01"
+    },
+    "PYR3 L1 · Starlight Service Station": {
+      "shipMineables": [
+        "Iron",
+        "Copper",
         "Tungsten",
         "Gold"
       ],
@@ -4257,7 +4381,7 @@
       "handMineables": [],
       "harvestables": [],
       "creatures": [],
-      "spawnKey": "Pyro Cool01"
+      "spawnKey": "Pyro Warm02"
     },
     "Aaron Halo": {
       "shipMineables": [
@@ -4510,19 +4634,6 @@
       "creatures": [],
       "spawnKey": "Lagrange F"
     },
-    "PYR1 L1": {
-      "shipMineables": [
-        "Copper",
-        "Iron",
-        "Bexalite",
-        "Agricium"
-      ],
-      "groundVehicleMineables": [],
-      "handMineables": [],
-      "harvestables": [],
-      "creatures": [],
-      "spawnKey": "Pyro Warm01"
-    },
     "PYR1 L2 · PYAM-FARSTAT-1-2": {
       "shipMineables": [
         "Copper",
@@ -4639,19 +4750,6 @@
       "harvestables": [],
       "creatures": [],
       "spawnKey": "Pyro Warm01"
-    },
-    "PYR3 L1 · Starlight Service Station": {
-      "shipMineables": [
-        "Copper",
-        "Iron",
-        "Gold",
-        "Tungsten"
-      ],
-      "groundVehicleMineables": [],
-      "handMineables": [],
-      "harvestables": [],
-      "creatures": [],
-      "spawnKey": "Pyro Warm02"
     },
     "PYR3 L2": {
       "shipMineables": [
@@ -4789,19 +4887,6 @@
       "creatures": [],
       "spawnKey": "Lagrange E"
     },
-    "PYR5 L1 · PYAM-FARSTAT-5-1": {
-      "shipMineables": [
-        "Ice",
-        "Silicon",
-        "Borase",
-        "Titanium"
-      ],
-      "groundVehicleMineables": [],
-      "handMineables": [],
-      "harvestables": [],
-      "creatures": [],
-      "spawnKey": "Pyro Cool01"
-    },
     "PYR5 L2 · Gaslight": {
       "shipMineables": [
         "Ice",
@@ -4853,20 +4938,6 @@
       "harvestables": [],
       "creatures": [],
       "spawnKey": "Pyro Cool01"
-    },
-    "PYR6 L1": {
-      "shipMineables": [
-        "Ice",
-        "Silicon",
-        "Ouratite",
-        "Taranite",
-        "Aslarite"
-      ],
-      "groundVehicleMineables": [],
-      "handMineables": [],
-      "harvestables": [],
-      "creatures": [],
-      "spawnKey": "Pyro Cool02"
     },
     "PYR6 L2 · PYAM-FARSTAT-6-2": {
       "shipMineables": [
@@ -4927,6 +4998,7 @@
   },
   "handMineableHabitats": {
     "Aphorite": {
+      "Nyx I": "both",
       "Pyro I": "both",
       "Monox": "both",
       "Bloom": "both",
@@ -4954,6 +5026,7 @@
       "Euterpe": "both"
     },
     "Dolivine": {
+      "Nyx I": "both",
       "Pyro I": "both",
       "Monox": "both",
       "Bloom": "both",
@@ -4981,6 +5054,7 @@
       "Euterpe": "both"
     },
     "Hadanite": {
+      "Nyx I": "both",
       "Pyro I": "both",
       "Monox": "both",
       "Pyro IV": "both",
@@ -4999,6 +5073,7 @@
       "Yela": "both"
     },
     "Janalite": {
+      "Nyx I": "both",
       "Pyro I": "caves",
       "Monox": "caves",
       "Bloom": "both",
@@ -5023,6 +5098,9 @@
       "Calliope": "both",
       "Clio": "both",
       "Euterpe": "both"
+    },
+    "Sadaryx": {
+      "Nyx I": "both"
     }
   },
   "redundantSubsiteGuideLocations": [
@@ -5049,8 +5127,8 @@
       "displayName": "Akiro Cluster (Not in game)",
       "system": "Pyro",
       "source": "spawn_code_table+hpp_path_audit",
-      "navHint": "Removed from the game. There is no QT marker for it.",
-      "notInGame": true
+      "notInGame": true,
+      "navHint": "Removed from the game. There is no QT marker for it."
     },
     "Glaciem Ring": {
       "spawnKey": "Glaciem Ring",
@@ -5219,6 +5297,16 @@
       "system": "Stanton",
       "source": "verified_overlay+hpp_path_audit",
       "navHint": "Aaron Halo band near the occupied halo stations — no direct marker"
+    },
+    "Nyx1": {
+      "spawnKey": "Nyx1",
+      "guideName": "Nyx I",
+      "guideNames": [
+        "Nyx I"
+      ],
+      "displayName": "Nyx I",
+      "system": "Nyx",
+      "source": "localization_desc"
     },
     "Pyro Cool01": {
       "spawnKey": "Pyro Cool01",
@@ -5708,7 +5796,7 @@
       ],
       "displayName": "Yela",
       "system": "Stanton",
-      "source": "spawn_code_table+hpp_path_audit"
+      "source": "localization_desc+hpp_path_audit"
     },
     "Stanton2c Belt": {
       "spawnKey": "Stanton2c Belt",
@@ -5729,7 +5817,7 @@
       ],
       "displayName": "Lyria",
       "system": "Stanton",
-      "source": "spawn_code_table+hpp_path_audit"
+      "source": "localization_desc+hpp_path_audit"
     },
     "Stanton3b": {
       "spawnKey": "Stanton3b",
@@ -5759,7 +5847,7 @@
       ],
       "displayName": "Calliope",
       "system": "Stanton",
-      "source": "spawn_code_table+hpp_path_audit"
+      "source": "localization_desc+hpp_path_audit"
     },
     "Stanton4b": {
       "spawnKey": "Stanton4b",
@@ -5769,7 +5857,7 @@
       ],
       "displayName": "Clio",
       "system": "Stanton",
-      "source": "spawn_code_table+hpp_path_audit"
+      "source": "localization_desc+hpp_path_audit"
     },
     "Stanton4c": {
       "spawnKey": "Stanton4c",
@@ -5925,6 +6013,9 @@
     "Monox": [
       "Pyro2"
     ],
+    "Nyx I": [
+      "Nyx1"
+    ],
     "PYR1 L1": [
       "Pyro Warm01"
     ],
@@ -6039,10 +6130,10 @@
   ],
   "summary": {
     "totalOres": 35,
-    "totalLocations": 82,
-    "locationsWithDetails": 78,
-    "handMineableHabitatEntries": 90,
-    "locationAliasCount": 47,
-    "guideToSpawnKeyCount": 79
+    "totalLocations": 83,
+    "locationsWithDetails": 79,
+    "handMineableHabitatEntries": 95,
+    "locationAliasCount": 48,
+    "guideToSpawnKeyCount": 80
   }
 }

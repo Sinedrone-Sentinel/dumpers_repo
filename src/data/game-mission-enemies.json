@@ -124,6 +124,14 @@
         ]
       }
     ],
+    "6f3cbd27-40c4-423f-925b-e2537d0ccdfb": [
+      {
+        "label": "Targets",
+        "lines": [
+          "1 ship"
+        ]
+      }
+    ],
     "461d27cf-9431-4391-89e9-288b3a424385": [
       {
         "label": "Enemy ships",
@@ -395,6 +403,150 @@
         ]
       }
     ],
+    "adb1605c-bb66-4070-83bd-141bc0d9aec5": [
+      {
+        "label": "Targets",
+        "lines": [
+          "1 ship"
+        ]
+      }
+    ],
+    "833f618e-cbe5-401a-bc7f-2e553953aa81": [
+      {
+        "label": "Targets",
+        "lines": [
+          "2 ships"
+        ]
+      }
+    ],
+    "8ae5cdaf-62dd-48e2-8803-5df33f7f14c7": [
+      {
+        "label": "Targets",
+        "lines": [
+          "3 ships"
+        ]
+      }
+    ],
+    "c855c55f-097b-4a0c-ab55-7b048345b168": [
+      {
+        "label": "Targets",
+        "lines": [
+          "1 ship, 2 ships or 3 ships, 2 ships or 3 ships"
+        ]
+      }
+    ],
+    "ee83d18f-52ea-4ff2-90ac-0d2316015722": [
+      {
+        "label": "Targets",
+        "lines": [
+          "5 ships, 2 ships or 4 ships"
+        ]
+      }
+    ],
+    "ba5d359f-327a-4f8d-9a45-c1269417ca48": [
+      {
+        "label": "Targets",
+        "lines": [
+          "7 ships, 2 ships or 3 ships"
+        ]
+      }
+    ],
+    "c2793e5a-c318-4aeb-905a-c972a8e7d913": [
+      {
+        "label": "Targets",
+        "lines": [
+          "1 ship"
+        ]
+      }
+    ],
+    "fb3c3276-6086-4a7d-8999-b1c2aba7a325": [
+      {
+        "label": "Targets",
+        "lines": [
+          "2 ships"
+        ]
+      }
+    ],
+    "3cdde375-42b8-49e2-8da5-a7733b5425fb": [
+      {
+        "label": "Targets",
+        "lines": [
+          "3 ships"
+        ]
+      }
+    ],
+    "e1f99602-9a28-4d0e-b1a8-109ea8d9cd9b": [
+      {
+        "label": "Targets",
+        "lines": [
+          "1 ship, 2 ships or 3 ships, 2 ships or 3 ships"
+        ]
+      }
+    ],
+    "fc1d77fc-94a9-49f3-b937-995958991bf4": [
+      {
+        "label": "Targets",
+        "lines": [
+          "5 ships, 2 ships or 4 ships"
+        ]
+      }
+    ],
+    "07b710ad-6c6d-4c72-a771-a03b1b3b8cb6": [
+      {
+        "label": "Targets",
+        "lines": [
+          "7 ships, 2 ships or 3 ships"
+        ]
+      }
+    ],
+    "63007bd0-4cd6-4b37-bb72-aefb2f0df0b4": [
+      {
+        "label": "Targets",
+        "lines": [
+          "1 ship"
+        ]
+      }
+    ],
+    "bafaff24-2429-4461-9667-a569441c9fa6": [
+      {
+        "label": "Targets",
+        "lines": [
+          "2 ships"
+        ]
+      }
+    ],
+    "f61ca65d-af73-4c2b-bceb-db82452eca2f": [
+      {
+        "label": "Targets",
+        "lines": [
+          "3 ships"
+        ]
+      }
+    ],
+    "f9192e74-4deb-4b58-a630-ebee072ada2d": [
+      {
+        "label": "Targets",
+        "lines": [
+          "1 ship, 2 ships or 3 ships, 2 ships or 3 ships"
+        ]
+      }
+    ],
+    "98cd64c9-b27f-4dd5-b0a6-d66bcd77ed97": [
+      {
+        "label": "Targets",
+        "lines": [
+          "5 ships, 2 ships or 4 ships"
+        ]
+      }
+    ],
+    "7bf619d6-0743-4b1e-a029-4347698d6f79": [
+      {
+        "label": "Targets",
+        "lines": [
+          "7 ships, 2 ships or 3 ships"
+        ]
+      }
+    ],
     "c0100009-7325-4ba0-873a-f62fd1cb894d": [
       {
         "label": "Targets",
@@ -407,8 +559,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "1 ship"
+          "2 ships"
         ]
       }
     ],
@@ -416,8 +567,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "2 ships"
+          "3 ships"
         ]
       }
     ],
@@ -425,8 +575,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "1 combat ship or 2 combat ships, 2 combat ships or 3 combat ships"
+          "1 ship, 2 ships or 3 ships, 2 ships or 3 ships"
         ]
       }
     ],
@@ -434,8 +583,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "2 combat ships or 3 combat ships, 3 combat ships or 4 combat ships"
+          "5 ships, 2 ships or 4 ships"
         ]
       }
     ],
@@ -443,8 +591,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "1 Hammerhead, 3 combat ships or 4 combat ships, 4 combat ships or 5 combat ships"
+          "7 ships, 2 ships or 3 ships"
         ]
       }
     ],
@@ -452,7 +599,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 combat ship"
+          "1 ship"
         ]
       }
     ],
@@ -460,7 +607,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 combat ship"
+          "1 ship"
         ]
       }
     ],
@@ -468,8 +615,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 combat ship or 1 ship",
-          "1 combat ship"
+          "2 ships"
         ]
       }
     ],
@@ -477,8 +623,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 combat ship or 1 ship",
-          "1 combat ship or 2 combat ships"
+          "3 ships"
         ]
       }
     ],
@@ -486,8 +631,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "1 combat ship or 2 combat ships, 2 combat ships or 3 combat ships"
+          "1 ship, 2 ships or 3 ships, 2 ships or 3 ships"
         ]
       }
     ],
@@ -495,8 +639,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "2 combat ships or 3 combat ships, 3 combat ships or 4 combat ships"
+          "5 ships, 2 ships or 4 ships"
         ]
       }
     ],
@@ -504,8 +647,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "1 Hammerhead, 3 combat ships or 4 combat ships, 4 combat ships or 5 combat ships"
+          "7 ships, 2 ships or 3 ships"
         ]
       }
     ],
@@ -513,7 +655,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 combat ship"
+          "1 ship"
         ]
       }
     ],
@@ -521,7 +663,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 combat ship"
+          "1 ship"
         ]
       }
     ],
@@ -529,8 +671,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 combat ship or 1 ship",
-          "1 combat ship"
+          "2 ships"
         ]
       }
     ],
@@ -538,8 +679,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 combat ship or 1 ship",
-          "1 combat ship or 2 combat ships"
+          "3 ships"
         ]
       }
     ],
@@ -547,8 +687,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "1 combat ship or 2 combat ships, 2 combat ships or 3 combat ships"
+          "1 ship, 2 ships or 3 ships, 2 ships or 3 ships"
         ]
       }
     ],
@@ -556,8 +695,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "2 combat ships or 3 combat ships, 3 combat ships or 4 combat ships"
+          "5 ships, 2 ships or 4 ships"
         ]
       }
     ],
@@ -565,8 +703,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "1 Hammerhead, 3 combat ships or 4 combat ships, 4 combat ships or 5 combat ships"
+          "7 ships, 2 ships or 3 ships"
         ]
       }
     ],
@@ -574,7 +711,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 combat ship"
+          "1 ship"
         ]
       }
     ],
@@ -582,7 +719,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 combat ship"
+          "1 ship"
         ]
       }
     ],
@@ -590,8 +727,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 combat ship or 1 ship",
-          "1 combat ship"
+          "2 ships"
         ]
       }
     ],
@@ -599,8 +735,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 combat ship or 1 ship",
-          "1 Arrow, 1 combat ship or 2 combat ships"
+          "3 ships"
         ]
       }
     ],
@@ -608,8 +743,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "1 Scorpius, 1 combat ship or 2 combat ships, 2 combat ships or 3 combat ships"
+          "1 ship, 2 ships or 3 ships, 2 ships or 3 ships"
         ]
       }
     ],
@@ -617,8 +751,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "1 Scorpius, 2 combat ships or 3 combat ships, 3 combat ships or 4 combat ships"
+          "5 ships, 2 ships or 4 ships"
         ]
       }
     ],
@@ -626,8 +759,151 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "1 Hammerhead, 3 combat ships or 4 combat ships, 4 combat ships or 5 combat ships"
+          "7 ships, 2 ships or 3 ships"
+        ]
+      }
+    ],
+    "f8c26ce1-70a0-4dff-8daf-7a0e6ccd150a": [
+      {
+        "label": "Targets",
+        "lines": [
+          "1 ship"
+        ]
+      }
+    ],
+    "e263e414-5c3c-4118-bca6-7ec7bb303177": [
+      {
+        "label": "Targets",
+        "lines": [
+          "2 ships"
+        ]
+      }
+    ],
+    "8713e2ff-7d35-4831-80bf-96472f4efb7a": [
+      {
+        "label": "Targets",
+        "lines": [
+          "3 ships"
+        ]
+      }
+    ],
+    "c31c63d8-7b1a-4fbc-9866-aeb1655846b4": [
+      {
+        "label": "Targets",
+        "lines": [
+          "1 ship, 2 ships or 3 ships, 2 ships or 3 ships"
+        ]
+      }
+    ],
+    "7f7eac8f-6107-4f37-bdd3-c36fdb3871fd": [
+      {
+        "label": "Targets",
+        "lines": [
+          "5 ships, 2 ships or 4 ships"
+        ]
+      }
+    ],
+    "ad0607fd-d690-4f2e-bfb7-fda4219c2016": [
+      {
+        "label": "Targets",
+        "lines": [
+          "7 ships, 2 ships or 3 ships"
+        ]
+      }
+    ],
+    "614030d1-a28e-49dd-987f-88e42c79f531": [
+      {
+        "label": "Targets",
+        "lines": [
+          "1 ship"
+        ]
+      }
+    ],
+    "61730812-c991-4b3f-ac36-e3c52ec02df1": [
+      {
+        "label": "Targets",
+        "lines": [
+          "2 ships"
+        ]
+      }
+    ],
+    "918a12fc-c923-40b4-868d-a1f150f2c913": [
+      {
+        "label": "Targets",
+        "lines": [
+          "3 ships"
+        ]
+      }
+    ],
+    "53fdc831-0647-4dfd-9f49-ff3b17a2fcae": [
+      {
+        "label": "Targets",
+        "lines": [
+          "1 ship, 2 ships or 3 ships, 2 ships or 3 ships"
+        ]
+      }
+    ],
+    "c6c3384f-960b-407a-b62c-a8efaf4386f2": [
+      {
+        "label": "Targets",
+        "lines": [
+          "5 ships, 2 ships or 4 ships"
+        ]
+      }
+    ],
+    "36583170-2b1d-482e-9624-2940f8a959d1": [
+      {
+        "label": "Targets",
+        "lines": [
+          "7 ships, 2 ships or 3 ships"
+        ]
+      }
+    ],
+    "875c0590-ada7-4841-a36c-80dfb495a893": [
+      {
+        "label": "Targets",
+        "lines": [
+          "1 ship"
+        ]
+      }
+    ],
+    "c6ee2abb-440d-4d99-b06d-fee3e605739e": [
+      {
+        "label": "Targets",
+        "lines": [
+          "2 ships"
+        ]
+      }
+    ],
+    "a18683ee-145c-4b3d-802a-ce103505e9c3": [
+      {
+        "label": "Targets",
+        "lines": [
+          "3 ships"
+        ]
+      }
+    ],
+    "9e2730df-6f50-487e-aa4c-c30ab9bdf512": [
+      {
+        "label": "Targets",
+        "lines": [
+          "1 ship, 2 ships or 3 ships, 2 ships or 3 ships"
+        ]
+      }
+    ],
+    "a13a4d05-22b1-4bef-a8b1-8aa126868e76": [
+      {
+        "label": "Targets",
+        "lines": [
+          "5 ships, 2 ships or 4 ships"
+        ]
+      }
+    ],
+    "8f751098-fb7a-480a-a361-5bcaac2b433a": [
+      {
+        "label": "Targets",
+        "lines": [
+          "7 ships, 2 ships or 3 ships"
         ]
       }
     ],
@@ -1244,8 +1520,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 Freelancer",
-          "2 ships"
+          "1 Freelancer, 2 ships"
         ]
       }
     ],
@@ -1253,8 +1528,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 Freelancer",
-          "2 ships"
+          "1 Freelancer, 2 ships"
         ]
       }
     ],
@@ -1262,8 +1536,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 Freelancer",
-          "2 ships"
+          "1 Freelancer, 2 ships"
         ]
       }
     ],
@@ -1271,16 +1544,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 Freelancer",
-          "2 ships"
-        ]
-      }
-    ],
-    "b993b59a-fc1e-406e-8bda-d1166afb8805": [
-      {
-        "label": "Targets",
-        "lines": [
-          "Wave 1 — 5 ships"
+          "1 Freelancer, 2 ships"
         ]
       }
     ],
@@ -2019,6 +2283,62 @@
         ]
       }
     ],
+    "9cc6bd14-3f44-4aaa-9864-d26f5d6549b6": [
+      {
+        "label": "Targets",
+        "lines": [
+          "1 combat ship"
+        ]
+      }
+    ],
+    "09886653-acfa-49bc-bc9e-fa6208c4f493": [
+      {
+        "label": "Targets",
+        "lines": [
+          "1 combat ship"
+        ]
+      }
+    ],
+    "e7aee279-fcbe-4cfc-b29d-591d7f84f500": [
+      {
+        "label": "Targets",
+        "lines": [
+          "1 combat ship"
+        ]
+      }
+    ],
+    "0145d1aa-2a65-49d3-b6a8-ba94fd561774": [
+      {
+        "label": "Targets",
+        "lines": [
+          "1 combat ship"
+        ]
+      }
+    ],
+    "d8dde900-bf52-40db-91f5-9fc57ef3b984": [
+      {
+        "label": "Targets",
+        "lines": [
+          "1 combat ship"
+        ]
+      }
+    ],
+    "7018220e-0806-41f7-8a66-87cfd76d62f3": [
+      {
+        "label": "Targets",
+        "lines": [
+          "1 combat ship"
+        ]
+      }
+    ],
+    "7f35c10a-1e6b-4c15-ac4c-e2bb768102d3": [
+      {
+        "label": "Targets",
+        "lines": [
+          "1 combat ship"
+        ]
+      }
+    ],
     "34a577e6-134c-4d1d-8a6c-db3e6f20e10c": [
       {
         "label": "Hostile ships",
@@ -2317,8 +2637,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 Hornet_F7A",
-          "2 ships"
+          "1 Hornet_F7A, 2 ships"
         ]
       }
     ],
@@ -2326,8 +2645,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 Hurricane",
-          "2 ships"
+          "1 Hurricane, 2 ships"
         ]
       }
     ],
@@ -2335,8 +2653,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 Vanguard",
-          "2 ships"
+          "1 Vanguard, 2 ships"
         ]
       }
     ],
@@ -2344,8 +2661,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 Retaliator",
-          "2 ships or 1 ship"
+          "1 Retaliator, 2 ships or 1 ship"
         ]
       }
     ],
@@ -2353,8 +2669,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 Lightning_F8",
-          "2 ships"
+          "1 Lightning_F8, 2 ships"
         ]
       }
     ],
@@ -2362,8 +2677,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 Hammerhead",
-          "2 ships"
+          "1 Hammerhead, 2 ships"
         ]
       }
     ],
@@ -5480,8 +5794,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "1 combat ship or 2 combat ships, 2 combat ships or 3 combat ships"
+          "1 ship, 1 ship or 2 ships, 2 ships or 3 ships"
         ]
       }
     ],
@@ -5489,8 +5802,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "1 combat ship or 2 combat ships, 2 combat ships or 3 combat ships"
+          "1 ship, 1 ship or 2 ships, 2 ships or 3 ships"
         ]
       }
     ],
@@ -5498,8 +5810,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "2 ships or 3 combat ships, 3 combat ships or 4 combat ships"
+          "1 ship, 2 ships or 3 ships, 3 ships or 4 ships"
         ]
       }
     ],
@@ -5507,8 +5818,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "1 ship, 3 combat ships or 4 combat ships, 4 combat ships or 5 combat ships"
+          "2 ships, 3 ships or 4 ships, 4 ships or 5 ships"
         ]
       }
     ],
@@ -5516,8 +5826,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "1 ship"
+          "5 ships"
         ]
       }
     ],
@@ -5525,8 +5834,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "3 ships"
+          "6 ships"
         ]
       }
     ],
@@ -5798,6 +6106,22 @@
         "label": "Reinforcements",
         "lines": [
           "3 Gladius or 3 Arrows or 2 Hornet_F7Cs"
+        ]
+      }
+    ],
+    "ee13990f-4865-40ba-9abc-e326f1b470e6": [
+      {
+        "label": "Targets",
+        "lines": [
+          "2 ships"
+        ]
+      }
+    ],
+    "3b3fa1fd-b780-44be-8dd2-6bec3e80f7d5": [
+      {
+        "label": "Targets",
+        "lines": [
+          "2 ships"
         ]
       }
     ],
@@ -7822,8 +8146,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "2 ships"
+          "3 ships"
         ]
       }
     ],
@@ -7831,8 +8154,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "2 ships"
+          "3 ships"
         ]
       }
     ],
@@ -7840,8 +8162,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "2 ships"
+          "3 ships"
         ]
       }
     ],
@@ -7849,8 +8170,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "2 ships"
+          "3 ships"
         ]
       }
     ],
@@ -8584,8 +8904,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "3 ships or 1 ship"
+          "1 ship, 3 ships or 1 ship"
         ]
       }
     ],
@@ -8593,8 +8912,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "3 ships or 1 ship"
+          "1 ship, 3 ships or 1 ship"
         ]
       }
     ],
@@ -8602,8 +8920,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "3 ships or 2 ships"
+          "1 ship, 3 ships or 2 ships"
         ]
       }
     ],
@@ -8611,8 +8928,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "2 ships or 1 ship"
+          "1 ship, 2 ships or 1 ship"
         ]
       }
     ],
@@ -8620,8 +8936,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "3 ships or 2 ships"
+          "1 ship, 3 ships or 2 ships"
         ]
       }
     ],
@@ -8629,8 +8944,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "2 ships or 1 ship"
+          "1 ship, 2 ships or 1 ship"
         ]
       }
     ],
@@ -8638,8 +8952,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "3 ships or 2 ships"
+          "1 ship, 3 ships or 2 ships"
         ]
       }
     ],
@@ -8647,8 +8960,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "3 ships or 2 ships"
+          "1 ship, 3 ships or 2 ships"
         ]
       }
     ],
@@ -8656,8 +8968,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "3 ships"
+          "4 ships"
         ]
       }
     ],
@@ -8665,8 +8976,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "3 ships or 1 ship"
+          "1 ship, 3 ships or 1 ship"
         ]
       }
     ],
@@ -8674,8 +8984,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "3 ships or 1 ship"
+          "1 ship, 3 ships or 1 ship"
         ]
       }
     ],
@@ -8683,8 +8992,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "3 ships or 2 ships"
+          "1 ship, 3 ships or 2 ships"
         ]
       }
     ],
@@ -8692,8 +9000,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "2 ships or 1 ship"
+          "1 ship, 2 ships or 1 ship"
         ]
       }
     ],
@@ -8701,8 +9008,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "3 ships or 2 ships"
+          "1 ship, 3 ships or 2 ships"
         ]
       }
     ],
@@ -8710,8 +9016,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "2 ships or 1 ship"
+          "1 ship, 2 ships or 1 ship"
         ]
       }
     ],
@@ -8719,8 +9024,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "3 ships or 2 ships"
+          "1 ship, 3 ships or 2 ships"
         ]
       }
     ],
@@ -8728,8 +9032,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "3 ships or 2 ships"
+          "1 ship, 3 ships or 2 ships"
         ]
       }
     ],
@@ -8737,8 +9040,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "3 ships"
+          "4 ships"
         ]
       }
     ],
@@ -8746,8 +9048,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "3 ships or 1 ship"
+          "1 ship, 3 ships or 1 ship"
         ]
       }
     ],
@@ -8755,8 +9056,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "3 ships or 1 ship"
+          "1 ship, 3 ships or 1 ship"
         ]
       }
     ],
@@ -8764,8 +9064,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "3 ships or 2 ships"
+          "1 ship, 3 ships or 2 ships"
         ]
       }
     ],
@@ -8773,8 +9072,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "2 ships or 1 ship"
+          "1 ship, 2 ships or 1 ship"
         ]
       }
     ],
@@ -8782,8 +9080,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "3 ships or 2 ships"
+          "1 ship, 3 ships or 2 ships"
         ]
       }
     ],
@@ -8791,8 +9088,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "2 ships or 1 ship"
+          "1 ship, 2 ships or 1 ship"
         ]
       }
     ],
@@ -8800,8 +9096,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "3 ships or 2 ships"
+          "1 ship, 3 ships or 2 ships"
         ]
       }
     ],
@@ -8809,8 +9104,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "3 ships or 2 ships"
+          "1 ship, 3 ships or 2 ships"
         ]
       }
     ],
@@ -8818,8 +9112,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "3 ships"
+          "4 ships"
         ]
       }
     ],
@@ -8827,8 +9120,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "3 ships or 1 ship"
+          "1 ship, 3 ships or 1 ship"
         ]
       }
     ],
@@ -8836,8 +9128,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "3 ships or 1 ship"
+          "1 ship, 3 ships or 1 ship"
         ]
       }
     ],
@@ -8845,8 +9136,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "3 ships or 2 ships"
+          "1 ship, 3 ships or 2 ships"
         ]
       }
     ],
@@ -8854,8 +9144,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "2 ships or 1 ship"
+          "1 ship, 2 ships or 1 ship"
         ]
       }
     ],
@@ -8863,8 +9152,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "3 ships or 2 ships"
+          "1 ship, 3 ships or 2 ships"
         ]
       }
     ],
@@ -8872,8 +9160,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "2 ships or 1 ship"
+          "1 ship, 2 ships or 1 ship"
         ]
       }
     ],
@@ -8881,8 +9168,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "3 ships or 2 ships"
+          "1 ship, 3 ships or 2 ships"
         ]
       }
     ],
@@ -8890,8 +9176,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "3 ships or 2 ships"
+          "1 ship, 3 ships or 2 ships"
         ]
       }
     ],
@@ -8899,8 +9184,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "3 ships"
+          "4 ships"
         ]
       }
     ],
@@ -8908,8 +9192,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "3 ships or 1 ship"
+          "1 ship, 3 ships or 1 ship"
         ]
       }
     ],
@@ -8917,8 +9200,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "3 ships or 1 ship"
+          "1 ship, 3 ships or 1 ship"
         ]
       }
     ],
@@ -8926,8 +9208,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "3 ships or 1 ship"
+          "1 ship, 3 ships or 1 ship"
         ]
       }
     ],
@@ -8935,8 +9216,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "3 ships or 1 ship"
+          "1 ship, 3 ships or 1 ship"
         ]
       }
     ],
@@ -8944,8 +9224,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "3 ships or 1 ship"
+          "1 ship, 3 ships or 1 ship"
         ]
       }
     ],
@@ -8953,8 +9232,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "3 ships or 1 ship"
+          "1 ship, 3 ships or 1 ship"
         ]
       }
     ],
@@ -8962,8 +9240,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "3 ships or 1 ship"
+          "1 ship, 3 ships or 1 ship"
         ]
       }
     ],
@@ -8971,8 +9248,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "3 ships or 1 ship"
+          "1 ship, 3 ships or 1 ship"
         ]
       }
     ],
@@ -8980,10 +9256,8 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "3 ships",
-          "1 ship",
-          "3 ships"
+          "4 ships",
+          "4 ships"
         ]
       }
     ],
@@ -8991,10 +9265,8 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "2 ships",
-          "1 ship",
-          "2 ships"
+          "3 ships",
+          "3 ships"
         ]
       }
     ],
@@ -9002,10 +9274,8 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "2 ships",
-          "1 ship",
-          "2 ships"
+          "3 ships",
+          "3 ships"
         ]
       }
     ],
@@ -9013,18 +9283,8 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "2 ships",
-          "1 ship",
-          "2 ships"
-        ]
-      }
-    ],
-    "af8a1475-6203-41c2-b20a-8630ab3aa0ee": [
-      {
-        "label": "Targets",
-        "lines": [
-          "Wave 1 — 5 ships"
+          "3 ships",
+          "3 ships"
         ]
       }
     ],
@@ -10514,8 +10774,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "1 ship"
+          "2 ships"
         ]
       }
     ],
@@ -10523,8 +10782,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "2 ships or 1 ship"
+          "1 ship, 2 ships or 1 ship"
         ]
       }
     ],
@@ -10532,8 +10790,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "1 Arrow, 2 ships or 1 ship"
+          "1 ship, 1 Arrow, 2 ships or 1 ship"
         ]
       }
     ],
@@ -10541,8 +10798,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "1 Scorpius, 3 ships or 2 ships"
+          "1 ship, 1 Scorpius, 3 ships or 2 ships"
         ]
       }
     ],
@@ -10550,8 +10806,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "1 Vanguard_Sentinel, 3 ships or 2 ships"
+          "1 ship, 1 Vanguard_Sentinel, 3 ships or 2 ships"
         ]
       }
     ],
@@ -10559,8 +10814,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "3 ships, 1 Vanguard_Sentinel"
+          "4 ships, 1 Vanguard_Sentinel"
         ]
       }
     ],
@@ -10584,8 +10838,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "1 ship"
+          "2 ships"
         ]
       }
     ],
@@ -10593,8 +10846,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "2 ships or 1 ship"
+          "1 ship, 2 ships or 1 ship"
         ]
       }
     ],
@@ -10602,8 +10854,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "2 ships or 1 ship"
+          "1 ship, 2 ships or 1 ship"
         ]
       }
     ],
@@ -10611,8 +10862,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "3 ships or 2 ships"
+          "1 ship, 3 ships or 2 ships"
         ]
       }
     ],
@@ -10620,8 +10870,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "3 ships or 2 ships"
+          "1 ship, 3 ships or 2 ships"
         ]
       }
     ],
@@ -10629,8 +10878,7 @@
       {
         "label": "Targets",
         "lines": [
-          "1 ship",
-          "3 ships"
+          "4 ships"
         ]
       }
     ],
@@ -10746,7 +10994,7 @@
         "lines": [
           "Wave 1 — 1 Cutter",
           "Wave 2 — 1 Pisces",
-          "Wave 3 — 1 Relient_Tana"
+          "Wave 3 — 1 Reliant_Tana"
         ]
       }
     ],
@@ -10763,7 +11011,8 @@
         "label": "Enemy ships",
         "lines": [
           "Wave 1 — 1 Hornet_F7C",
-          "Wave 2 — 2 Relient_Tanas, 1 Hornet_F7C"
+          "Wave 2 — 2 Reliant_Tanas",
+          "Wave 3 — 1 Hornet_F7C"
         ]
       }
     ],
