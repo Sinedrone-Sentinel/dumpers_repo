@@ -19,6 +19,7 @@ import (
 	"github.com/Sinedrone-Sentinel/dumpers_repo/scripts/bp-dumper-go/internal/lookup"
 	"github.com/Sinedrone-Sentinel/dumpers_repo/scripts/bp-dumper-go/internal/parse"
 	"github.com/Sinedrone-Sentinel/dumpers_repo/scripts/bp-dumper-go/internal/singleinstance"
+	"github.com/Sinedrone-Sentinel/dumpers_repo/scripts/bp-dumper-go/internal/telemetry"
 	"github.com/Sinedrone-Sentinel/dumpers_repo/scripts/bp-dumper-go/internal/update"
 	"github.com/Sinedrone-Sentinel/dumpers_repo/scripts/bp-dumper-go/internal/watch"
 )
@@ -31,6 +32,23 @@ func dumperVersion() string {
 		return strings.TrimSpace(Version)
 	}
 	return strings.TrimSpace(embeddedVersion)
+}
+
+// telemetryEnabled is the Command Tent opt-in: COMMAND_TENT_TELEMETRY in the environment or .env.
+func telemetryEnabled(envVars map[string]string) bool {
+	raw := os.Getenv("COMMAND_TENT_TELEMETRY")
+	if raw == "" {
+		raw = envVars["COMMAND_TENT_TELEMETRY"]
+	}
+	return config.Truthy(raw, false)
+}
+
+// supabaseBaseURL turns the webhook URL into the project URL. Empty means the default project.
+func supabaseBaseURL(webhookURL string) string {
+	if i := strings.Index(webhookURL, "/functions/v1/"); i > 0 {
+		return webhookURL[:i]
+	}
+	return ""
 }
 
 func minGameVersion() string {
@@ -537,7 +555,6 @@ func main() {
 		}
 	}
 
-
 	lu, err := lookup.Load(embeddedLookup, app)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Failed to load lookup.json: %v\n", err)
@@ -656,12 +673,26 @@ func main() {
 			fmt.Printf("%sLoaded %d custom translations from local global.ini (StarStrings/localization mod active)%s\n", colors.Green, len(loc), colors.Reset)
 		}
 
+		// Command Tent: read the game's local telemetry and upload this member's own frame.
+		// Opt in with COMMAND_TENT_TELEMETRY=true. The passphrase is read from the game's settings.
+		var tel *telemetry.Uploader
+		if !*dryRun && client != nil && telemetryEnabled(envVars) {
+			tel = telemetry.Start(telemetry.Options{
+				ChannelDir:  channelDir,
+				SupabaseURL: supabaseBaseURL(url),
+				APIKey:      apiKey,
+			})
+		}
+
 		// Graceful session_end on Ctrl+C
 		sigCh := make(chan os.Signal, 1)
 		signal.Notify(sigCh, os.Interrupt, syscall.SIGTERM)
 		go func() {
 			<-sigCh
 			fmt.Printf("\n%sStopped watching.%s\n", colors.Cyan, colors.Reset)
+			if tel != nil {
+				tel.Close()
+			}
 			if client != nil && !*dryRun {
 				_ = client.PostEvent("session_end", nil)
 			}

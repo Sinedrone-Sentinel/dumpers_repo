@@ -1,0 +1,310 @@
+package telemetry
+
+import (
+	"encoding/json"
+	"fmt"
+	"io"
+	"net"
+	"net/http"
+	"net/http/httptest"
+	"os"
+	"path/filepath"
+	"strings"
+	"sync"
+	"testing"
+	"time"
+
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/metadata"
+	"google.golang.org/grpc/status"
+
+	pb "github.com/Sinedrone-Sentinel/dumpers_repo/scripts/bp-dumper-go/internal/telemetry/telemetrypb"
+)
+
+func TestExposureAndDialAddress(t *testing.T) {
+	cases := []struct {
+		endpoint, exposure, dial string
+	}{
+		{"127.0.0.1:2942", "local", "127.0.0.1:2942"},
+		{"0.0.0.0:2942", "external", "127.0.0.1:2942"},
+		{"192.168.1.20:2942", "external", "127.0.0.1:2942"},
+		{"[::1]:2942", "local", "127.0.0.1:2942"},
+		{"[::]:2942", "external", "127.0.0.1:2942"},
+	}
+	for _, c := range cases {
+		if got := Exposure(c.endpoint); got != c.exposure {
+			t.Errorf("Exposure(%q) = %q, want %q", c.endpoint, got, c.exposure)
+		}
+		if got := DialAddress(c.endpoint); got != c.dial {
+			t.Errorf("DialAddress(%q) = %q, want %q", c.endpoint, got, c.dial)
+		}
+	}
+}
+
+func writeLog(t *testing.T, dir, endpoint string) string {
+	t.Helper()
+	p := filepath.Join(dir, "Game.log")
+	body := "<2026-12-19T14:26:15.104Z> [Notice] <Register Service> Service 'sc.game.telemetry.v1.GameTelemetryService' registered [Team_OnlineTech][gRPC]\n" +
+		"<2026-12-19T14:26:15.107Z>    [sc.game.telemetry.v1.GameTelemetryService]: " + endpoint + " [Insecure]\n"
+	if err := os.WriteFile(p, []byte(body), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	return p
+}
+
+func TestReadEndpoint(t *testing.T) {
+	dir := t.TempDir()
+	if ep, ok := ReadEndpoint(filepath.Join(dir, "missing.log")); ok || ep != defaultEndpoint {
+		t.Fatalf("missing log: got %q %v", ep, ok)
+	}
+	p := writeLog(t, dir, "0.0.0.0:2942")
+	ep, ok := ReadEndpoint(p)
+	if !ok || ep != "0.0.0.0:2942" {
+		t.Fatalf("got %q %v", ep, ok)
+	}
+}
+
+func writeSettings(t *testing.T, dir, attrs, cfg string) {
+	t.Helper()
+	profile := filepath.Join(dir, "user", "client", "0", "Profiles", "default")
+	if err := os.MkdirAll(profile, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	xml := `<Attributes>` + attrs + `</Attributes>`
+	if err := os.WriteFile(filepath.Join(profile, "attributes.xml"), []byte(xml), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if cfg != "" {
+		if err := os.WriteFile(filepath.Join(dir, "user.cfg"), []byte(cfg), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+}
+
+func TestReadGameSettings(t *testing.T) {
+	dir := t.TempDir()
+	writeSettings(t, dir,
+		`<Attr name="GameTelemetryEnabled" value="1"/><Attr name="GameTelemetryPassphrase" value=" secret-pass "/>`, "")
+	s := ReadGameSettings(dir)
+	if !s.Enabled || s.Passphrase != "secret-pass" || s.ActionsEnabled != "unknown" {
+		t.Fatalf("unexpected settings %+v", s)
+	}
+
+	dir2 := t.TempDir()
+	writeSettings(t, dir2,
+		`<Attr name="GameTelemetryEnabled" value="1"/><Attr name="GameTelemetryPassphrase" value="x"/>`,
+		"; comment\nserver.game.telemetry.trigger.actions.enabled = 1\n")
+	if s := ReadGameSettings(dir2); s.ActionsEnabled != "true" {
+		t.Fatalf("actions from user.cfg: %+v", s)
+	}
+
+	if s := ReadGameSettings(t.TempDir()); s.Enabled || s.Passphrase != "" {
+		t.Fatalf("empty dir should be off: %+v", s)
+	}
+}
+
+func TestBuilderFrame(t *testing.T) {
+	b := NewBuilder()
+	resp := &pb.TelemetryStreamResponse{
+		Game: &pb.GameFrame{State: pb.GameState_GAME_STATE_IN_GAME},
+		Actor: &pb.ActorFrame{
+			Vitals: &pb.ActorVitals{
+				Health:    &pb.Gauge{Current: 45.04, Max: 100},
+				Oxygen:    &pb.Gauge{Current: 100, Max: 100},
+				HeartRate: 71.3,
+			},
+			State: &pb.ActorState{
+				PlayerName: "Sinedrone",
+				UecBalance: 1234,
+				CrimeStat:  2,
+				Location: &pb.ActorLocation{
+					Hierarchy:     []*pb.LocationName{{Id: "stanton", DisplayName: "Stanton"}},
+					ArmisticeZone: true,
+				},
+			},
+		},
+	}
+	frame, player := b.Build(resp)
+	if player != "Sinedrone" {
+		t.Fatalf("player %q", player)
+	}
+	for _, group := range []string{"status", "vitals", "location", "crimestat", "wallet"} {
+		if _, ok := frame[group]; !ok {
+			t.Errorf("missing group %q in %v", group, frame)
+		}
+	}
+	if v := frame["vitals"].(map[string]any)["health"].(float64); v != 45 {
+		t.Errorf("health should round to 45, got %v", v)
+	}
+	if frame["wallet"].(map[string]any)["auec"].(int64) != 1234 {
+		t.Errorf("wallet not carried")
+	}
+	if _, ok := frame["ship"]; ok {
+		t.Errorf("no ship group when on foot")
+	}
+
+	// In the menu only the status group is sent, so nothing else can leak.
+	menu, _ := b.Build(&pb.TelemetryStreamResponse{
+		Game:  &pb.GameFrame{State: pb.GameState_GAME_STATE_FRONT_END},
+		Actor: resp.Actor,
+	})
+	if len(menu) != 1 {
+		t.Errorf("menu frame should only carry status, got %v", menu)
+	}
+
+	// Identical input gives identical bytes, so the uploader can skip unchanged frames.
+	a, _ := json.Marshal(mustBuild(b, resp))
+	c, _ := json.Marshal(mustBuild(b, resp))
+	if string(a) != string(c) {
+		t.Errorf("frames not stable")
+	}
+}
+
+func mustBuild(b *Builder, r *pb.TelemetryStreamResponse) Frame {
+	f, _ := b.Build(r)
+	return f
+}
+
+// fakeGame is a stand-in for the game's local telemetry service.
+type fakeGame struct {
+	pb.UnimplementedGameTelemetryServiceServer
+	passphrase string
+	mu         sync.Mutex
+	frames     int
+}
+
+func (g *fakeGame) TelemetryStream(_ *pb.TelemetryStreamRequest, s grpc.ServerStreamingServer[pb.TelemetryStreamResponse]) error {
+	md, _ := metadata.FromIncomingContext(s.Context())
+	if got := md.Get("authorization"); len(got) == 0 || got[0] != "Bearer "+g.passphrase {
+		return status.Error(codes.Unauthenticated, "bad passphrase")
+	}
+	tick := time.NewTicker(25 * time.Millisecond)
+	defer tick.Stop()
+	for {
+		select {
+		case <-s.Context().Done():
+			return nil
+		case <-tick.C:
+			g.mu.Lock()
+			g.frames++
+			n := g.frames
+			g.mu.Unlock()
+			err := s.Send(&pb.TelemetryStreamResponse{
+				Game: &pb.GameFrame{State: pb.GameState_GAME_STATE_IN_GAME},
+				Actor: &pb.ActorFrame{
+					Vitals: &pb.ActorVitals{Health: &pb.Gauge{Current: 100, Max: 100}},
+					// The balance moves after a while so the uploader has a change to send.
+					State: &pb.ActorState{PlayerName: "Sinedrone", UecBalance: int64(500 + 10*(n/60))},
+				},
+			})
+			if err != nil {
+				return err
+			}
+		}
+	}
+}
+
+type recorded struct {
+	path    string
+	apikey  string
+	bearer  string
+	payload map[string]json.RawMessage
+}
+
+func TestUploaderEndToEnd(t *testing.T) {
+	const passphrase = "game-passphrase-123"
+	const memberKey = "dr_" + "0123456789abcdef0123456789abcdef0123456789abcdef"
+
+	lis, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	srv := grpc.NewServer()
+	pb.RegisterGameTelemetryServiceServer(srv, &fakeGame{passphrase: passphrase})
+	go func() { _ = srv.Serve(lis) }()
+	defer srv.Stop()
+
+	var mu sync.Mutex
+	var calls []recorded
+	site := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		raw, _ := io.ReadAll(r.Body)
+		rec := recorded{path: r.URL.Path, apikey: r.Header.Get("apikey"), bearer: r.Header.Get("Authorization")}
+		_ = json.Unmarshal(raw, &rec.payload)
+		mu.Lock()
+		calls = append(calls, rec)
+		mu.Unlock()
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"ok":true}`))
+	}))
+	defer site.Close()
+
+	dir := t.TempDir()
+	writeLog(t, dir, lis.Addr().String())
+	writeSettings(t, dir,
+		`<Attr name="GameTelemetryEnabled" value="1"/><Attr name="GameTelemetryPassphrase" value="`+passphrase+`"/>`, "")
+
+	u := Start(Options{ChannelDir: dir, SupabaseURL: site.URL, APIKey: memberKey})
+	time.Sleep(3500 * time.Millisecond)
+	u.Close()
+
+	mu.Lock()
+	defer mu.Unlock()
+	var uploads, clears int
+	for _, c := range calls {
+		switch {
+		case strings.HasSuffix(c.path, uploadRPCPath):
+			uploads++
+			if c.apikey != publicAnonKey || c.bearer != "Bearer "+publicAnonKey {
+				t.Errorf("upload used the wrong site key headers")
+			}
+			var key string
+			_ = json.Unmarshal(c.payload["p_api_key"], &key)
+			if key != memberKey {
+				t.Errorf("upload carried the wrong member key")
+			}
+			var frame map[string]json.RawMessage
+			if err := json.Unmarshal(c.payload["p_frame"], &frame); err != nil {
+				t.Fatalf("frame is not an object: %v", err)
+			}
+			var player, exposure string
+			_ = json.Unmarshal(frame["player"], &player)
+			_ = json.Unmarshal(frame["exposure"], &exposure)
+			if player != "Sinedrone" || exposure != "local" {
+				t.Errorf("frame handle/exposure wrong: %q %q", player, exposure)
+			}
+			if strings.Contains(string(c.payload["p_frame"]), passphrase) {
+				t.Errorf("the game passphrase must never be uploaded")
+			}
+		case strings.HasSuffix(c.path, clearRPCPath):
+			clears++
+		}
+	}
+	// 3.5s of 20+ frames a second: at most one upload per 1.1s plus the first.
+	if uploads < 2 || uploads > 4 {
+		t.Errorf("expected 2-4 uploads (rate limited, change-driven), got %d", uploads)
+	}
+	if clears < 1 {
+		t.Errorf("Close should clear the member's row")
+	}
+	fmt.Printf("uploads=%d clears=%d\n", uploads, clears)
+}
+
+func TestUploaderStaysQuietWhenTelemetryIsOff(t *testing.T) {
+	dir := t.TempDir()
+	writeSettings(t, dir, `<Attr name="GameTelemetryEnabled" value="0"/>`, "")
+	hits := 0
+	site := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if strings.HasSuffix(r.URL.Path, uploadRPCPath) {
+			hits++
+		}
+		_, _ = w.Write([]byte(`{"ok":true}`))
+	}))
+	defer site.Close()
+	u := Start(Options{ChannelDir: dir, SupabaseURL: site.URL, APIKey: "dr_abc"})
+	time.Sleep(300 * time.Millisecond)
+	u.Close()
+	if hits != 0 {
+		t.Fatalf("nothing should upload while telemetry is off, got %d", hits)
+	}
+}
