@@ -179,9 +179,9 @@ function collectMissionBrowseTags(mission: MissionDisplay): BrowseTagFilter[] {
 
   if (mission.guildHall) {
     tags.push({
-      id: 'guildHall:flag',
+      id: `guildHall:${(mission.guildHallGuild || 'flag').toLowerCase()}`,
       kind: 'guildHall',
-      label: 'Guild Hall',
+      label: mission.guildHallGuild ? `Guild Hall · ${mission.guildHallGuild}` : 'Guild Hall',
       className: TAG_CHIP_CLASS.guildHall,
     })
   }
@@ -671,6 +671,7 @@ export default function BrowseMissionsView({
         rewardSplit={mission.rewardSplit}
         notForRelease={mission.notForRelease}
         guildHall={mission.guildHall}
+        guildHallGuild={mission.guildHallGuild}
       />
     )
   }
@@ -742,6 +743,7 @@ export default function BrowseMissionsView({
     const headerTone = group.isLawful
       ? 'border-green-500/10 bg-green-950/10'
       : 'border-red-500/10 bg-red-950/10'
+    const guildHallVariant = group.variants.find((mission) => mission.guildHall) ?? null
 
     return (
       <div
@@ -781,14 +783,16 @@ export default function BrowseMissionsView({
                 <h4 className={`font-medium text-sm ${group.isLawful ? 'text-green-300' : 'text-red-400'}`}>
                   {group.title}
                 </h4>
-                {(group.category || splitKinds.length > 0 || group.variants.some((mission) => mission.guildHall)) && (
+                {(group.category || splitKinds.length > 0 || guildHallVariant) && (
                   <div className="mt-1 flex flex-wrap items-center gap-1.5">
                     {group.category && (
                       <span className="text-[10px] px-1.5 py-0.5 bg-amber-950/50 text-amber-300 border border-amber-500/40 rounded">
                         {group.category}
                       </span>
                     )}
-                    {group.variants.some((mission) => mission.guildHall) ? <GuildHallTag /> : null}
+                    {guildHallVariant ? (
+                      <GuildHallTag guild={guildHallVariant.guildHallGuild} faction={guildHallVariant.faction} />
+                    ) : null}
                     <RewardSplitChips kinds={splitKinds} />
                   </div>
                 )}
@@ -851,7 +855,7 @@ export default function BrowseMissionsView({
   )
 
   const renderGuildHallToggle = () => (
-    <SiteTooltip content="Show only factions and contracts offered at a Guild Hall on Nyx I"><label
+    <SiteTooltip content="Show only contracts on the Guild Hall boards on Nyx I: Mercenary Guild, Interstellar Transport Guild, United Resource Workers, and Academy of Science"><label
       className="inline-flex items-center gap-2 cursor-pointer select-none"
     >
       <input
@@ -1058,6 +1062,7 @@ export default function BrowseMissionsView({
                   hasLawful && hasIllegal ? 'mixed' : hasIllegal ? 'illegal' : 'lawful'
                 const typeCounts = countMissionTypesByLawful(displayMissions)
                 const contractCount = displayMissions.length
+                const factionGuildHall = displayMissions.find((mission) => mission.guildHall) ?? null
                 const splitKinds = collectRewardSplitKinds(
                   displayMissions.map((mission) => mission.rewardSplit),
                 )
@@ -1117,6 +1122,9 @@ export default function BrowseMissionsView({
                           {SYSTEM_LABELS[sys]}
                         </span>
                       ))}
+                      {factionGuildHall ? (
+                        <GuildHallTag guild={factionGuildHall.guildHallGuild} faction={faction} />
+                      ) : null}
                       <RewardSplitChips kinds={splitKinds} />
                     </div>
                     <p className="text-xs text-slate-500 mt-1 pl-1">

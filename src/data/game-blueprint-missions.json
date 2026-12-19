@@ -1,6 +1,6 @@
 {
   "_source": "Star Citizen Game Files (contract generators)",
-  "_extracted": "2026-12-19T05:07:19.759Z",
+  "_extracted": "2026-12-19T05:32:33.393Z",
   "missionBlueprints": {
     "adagioresourcegatheringshipsalvage": [
       {
@@ -7535,6 +7535,7 @@
       },
       "notForRelease": false,
       "guildHall": true,
+      "guildHallGuild": "Academy of Science",
       "isLawful": true,
       "prereqMissions": [
         {
@@ -8281,6 +8282,7 @@
       },
       "notForRelease": false,
       "guildHall": true,
+      "guildHallGuild": "Interstellar Transport Guild",
       "isLawful": true,
       "repScopeKey": "ReputationScope_Hauling",
       "repCareerLabel": "Hauling"
@@ -8353,6 +8355,7 @@
       },
       "notForRelease": false,
       "guildHall": true,
+      "guildHallGuild": "Interstellar Transport Guild",
       "isLawful": true,
       "repScopeKey": "ReputationScope_Hauling",
       "repCareerLabel": "Hauling"
@@ -9396,6 +9399,7 @@
       },
       "notForRelease": false,
       "guildHall": true,
+      "guildHallGuild": "Interstellar Transport Guild",
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
@@ -15400,6 +15404,7 @@
       },
       "notForRelease": false,
       "guildHall": true,
+      "guildHallGuild": "Interstellar Transport Guild",
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
@@ -15466,6 +15471,7 @@
       },
       "notForRelease": false,
       "guildHall": true,
+      "guildHallGuild": "Interstellar Transport Guild",
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
@@ -15538,6 +15544,7 @@
       },
       "notForRelease": false,
       "guildHall": true,
+      "guildHallGuild": "Mercenary Guild",
       "isLawful": true,
       "prereqMissions": [
         {
@@ -15816,6 +15823,7 @@
       },
       "notForRelease": false,
       "guildHall": true,
+      "guildHallGuild": "Mercenary Guild",
       "isLawful": true,
       "prereqMissions": [
         {
@@ -16172,6 +16180,7 @@
       },
       "notForRelease": false,
       "guildHall": true,
+      "guildHallGuild": "Mercenary Guild",
       "isLawful": true,
       "prereqMissions": [
         {
@@ -16450,6 +16459,7 @@
       },
       "notForRelease": false,
       "guildHall": true,
+      "guildHallGuild": "Mercenary Guild",
       "isLawful": true,
       "prereqMissions": [
         {
@@ -25936,6 +25946,7 @@
       },
       "notForRelease": false,
       "guildHall": true,
+      "guildHallGuild": "Mercenary Guild",
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
@@ -26002,6 +26013,7 @@
       },
       "notForRelease": false,
       "guildHall": true,
+      "guildHallGuild": "Mercenary Guild",
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
@@ -26068,6 +26080,7 @@
       },
       "notForRelease": false,
       "guildHall": true,
+      "guildHallGuild": "Mercenary Guild",
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
@@ -26134,6 +26147,7 @@
       },
       "notForRelease": false,
       "guildHall": true,
+      "guildHallGuild": "Mercenary Guild",
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
@@ -26200,6 +26214,7 @@
       },
       "notForRelease": false,
       "guildHall": true,
+      "guildHallGuild": "Mercenary Guild",
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
@@ -26266,6 +26281,7 @@
       },
       "notForRelease": false,
       "guildHall": true,
+      "guildHallGuild": "Mercenary Guild",
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
@@ -26332,6 +26348,7 @@
       },
       "notForRelease": false,
       "guildHall": true,
+      "guildHallGuild": "Mercenary Guild",
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
@@ -26398,6 +26415,7 @@
       },
       "notForRelease": false,
       "guildHall": true,
+      "guildHallGuild": "Mercenary Guild",
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
@@ -26464,6 +26482,7 @@
       },
       "notForRelease": false,
       "guildHall": true,
+      "guildHallGuild": "Mercenary Guild",
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
@@ -41017,6 +41036,7 @@
       },
       "notForRelease": false,
       "guildHall": true,
+      "guildHallGuild": "Mercenary Guild",
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
@@ -41083,6 +41103,7 @@
       },
       "notForRelease": false,
       "guildHall": true,
+      "guildHallGuild": "Mercenary Guild",
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
@@ -41149,6 +41170,7 @@
       },
       "notForRelease": false,
       "guildHall": true,
+      "guildHallGuild": "Mercenary Guild",
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
@@ -41215,6 +41237,7 @@
       },
       "notForRelease": false,
       "guildHall": true,
+      "guildHallGuild": "Mercenary Guild",
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
@@ -41281,6 +41304,7 @@
       },
       "notForRelease": false,
       "guildHall": true,
+      "guildHallGuild": "Mercenary Guild",
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
@@ -41347,6 +41371,7 @@
       },
       "notForRelease": false,
       "guildHall": true,
+      "guildHallGuild": "Mercenary Guild",
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
@@ -41413,6 +41438,7 @@
       },
       "notForRelease": false,
       "guildHall": true,
+      "guildHallGuild": "Mercenary Guild",
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
@@ -41479,6 +41505,7 @@
       },
       "notForRelease": false,
       "guildHall": true,
+      "guildHallGuild": "Mercenary Guild",
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
@@ -46130,6 +46157,7 @@
       },
       "notForRelease": false,
       "guildHall": true,
+      "guildHallGuild": "Mercenary Guild",
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
@@ -65564,6 +65592,7 @@
       },
       "notForRelease": false,
       "guildHall": true,
+      "guildHallGuild": "United Resource Workers",
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
@@ -67845,6 +67874,7 @@
       },
       "notForRelease": false,
       "guildHall": true,
+      "guildHallGuild": "United Resource Workers",
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
@@ -67911,6 +67941,7 @@
       },
       "notForRelease": false,
       "guildHall": true,
+      "guildHallGuild": "United Resource Workers",
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
@@ -68087,6 +68118,7 @@
       },
       "notForRelease": false,
       "guildHall": true,
+      "guildHallGuild": "United Resource Workers",
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
@@ -68153,6 +68185,7 @@
       },
       "notForRelease": false,
       "guildHall": true,
+      "guildHallGuild": "United Resource Workers",
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
@@ -68219,6 +68252,7 @@
       },
       "notForRelease": false,
       "guildHall": true,
+      "guildHallGuild": "United Resource Workers",
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
@@ -68285,6 +68319,7 @@
       },
       "notForRelease": false,
       "guildHall": true,
+      "guildHallGuild": "United Resource Workers",
       "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"

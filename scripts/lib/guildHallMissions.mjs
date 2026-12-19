@@ -32,3 +32,23 @@ export function isGuildHallCareerBoard(filePath, generator) {
 export function isGuildHallBoard(filePath, generator) {
   return isGuildHallNoticeBoard(filePath, generator) || isGuildHallCareerBoard(filePath, generator)
 }
+
+/** Generator folder → the guild's in-game board name (localization key). */
+const GUILD_FOLDER_LOC_KEYS = {
+  mercenary_guild: 'MercenaryGuild_RepUI_Name',
+  interstellartransport_guild: 'TransportGuild_RepUI_Name',
+  unitedresourceworkers_guild: 'IndustrialGuild_RepUI_Name',
+  academyofsciences_guild: 'ScienceGuild_RepUI_Name',
+}
+
+/**
+ * Guild whose Guild Hall board lists this contract (Mercenary Guild, Interstellar
+ * Transport Guild, United Resource Workers, Academy of Science). Null off the guild boards.
+ */
+export function guildHallGuildName(filePath, localization) {
+  const path = boardPath(filePath)
+  for (const [folder, locKey] of Object.entries(GUILD_FOLDER_LOC_KEYS)) {
+    if (path.includes(`/${folder}/`)) return localization?.[locKey] || null
+  }
+  return null
+}

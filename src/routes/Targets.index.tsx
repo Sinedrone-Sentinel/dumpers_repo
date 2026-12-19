@@ -52,6 +52,7 @@ function MissionMetaLine({
     | 'rewardSplit'
     | 'notForRelease'
     | 'guildHall'
+    | 'guildHallGuild'
   >
 }) {
   return (
@@ -79,6 +80,7 @@ function MissionMetaLine({
       rewardSplit={mission.rewardSplit}
       notForRelease={mission.notForRelease}
       guildHall={mission.guildHall}
+      guildHallGuild={mission.guildHallGuild}
     />
   )
 }
