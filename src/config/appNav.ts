@@ -161,14 +161,13 @@ export const NAV_GROUPS: { id: string; label: string; itemIds: string[] }[] = [
   {
     id: 'core',
     label: 'Core',
-    itemIds: ['blueprints', 'wikelo', 'targets', 'resource-tracker', 'smart-hauler', 'mining-tracker'],
+    itemIds: ['blueprints', 'wikelo', 'targets', 'resource-tracker', 'smart-hauler', 'mining-tracker', 'command-tent'],
   },
   {
     id: 'tools',
     label: 'Tools',
     itemIds: [
       'star-map',
-      'command-tent',
       'ship-shop',
       'fulfillment',
       'custom-orders',
