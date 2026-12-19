@@ -36,13 +36,40 @@ export default function AdminPanel({ onClose }: { onClose: () => void }) {
   const [banTarget, setBanTarget] = useState<Profile | null>(null)
   const [banReason, setBanReason] = useState('')
   const [unbanTarget, setUnbanTarget] = useState<BannedUser | null>(null)
+  const [searchInput, setSearchInput] = useState('')
+  const [searchQuery, setSearchQuery] = useState('')
 
   const totalPages = Math.max(1, Math.ceil(totalCount / PAGE_SIZE))
+  const searching = searchQuery.length >= 2
+
+  useEffect(() => {
+    const next = searchInput.trim()
+    if (next === searchQuery) return
+    const t = setTimeout(() => {
+      setSearchQuery(next)
+      setPage(0)
+    }, 300)
+    return () => clearTimeout(t)
+  }, [searchInput, searchQuery])
 
   const fetchData = useCallback(async () => {
     setLoading(true)
     const from = page * PAGE_SIZE
     const to = from + PAGE_SIZE - 1
+
+    if (searching) {
+      const { data, error } = await supabase.rpc('admin_search_users', {
+        p_query: searchQuery,
+        p_limit: PAGE_SIZE,
+        p_offset: from,
+      })
+      if (error) console.error('Error searching users:', error)
+      const payload = (data ?? {}) as { users?: Profile[]; total?: number }
+      setUsers(error ? [] : payload.users ?? [])
+      setTotalCount(error ? 0 : payload.total ?? 0)
+      setLoading(false)
+      return
+    }
 
     if (activeTab === 'banned') {
       const { data, error, count } = await supabase
@@ -96,7 +123,7 @@ export default function AdminPanel({ onClose }: { onClose: () => void }) {
     setTotalCount(error ? 0 : count ?? 0)
 
     setLoading(false)
-  }, [activeTab, memberFilter, page])
+  }, [activeTab, memberFilter, page, searching, searchQuery])
 
   useEffect(() => {
     fetchData()
@@ -104,6 +131,8 @@ export default function AdminPanel({ onClose }: { onClose: () => void }) {
 
   const changeTab = (tab: TabType) => {
     setActiveTab(tab)
+    setSearchInput('')
+    setSearchQuery('')
     setPage(0)
   }
 
@@ -114,7 +143,7 @@ export default function AdminPanel({ onClose }: { onClose: () => void }) {
 
   // Refetch after a mutation; step back a page if we just emptied the last one.
   const refreshAfterMutation = () => {
-    const currentLen = activeTab === 'banned' ? bannedUsers.length : users.length
+    const currentLen = activeTab === 'banned' && !searching ? bannedUsers.length : users.length
     if (currentLen <= 1 && page > 0) {
       setPage((p) => p - 1)
     } else {
@@ -191,7 +220,7 @@ export default function AdminPanel({ onClose }: { onClose: () => void }) {
     if (targetUser.role === 'super-admin') return false
     // Officers may ban pending/members; only super-admin may ban officers.
     if (targetUser.role === 'officer' && !isSuperAdmin) return false
-    return activeTab === 'pending' || activeTab === 'members' || activeTab === 'officers'
+    return true
   }
 
   const tabs: { id: TabType; label: string }[] = [
@@ -215,7 +244,17 @@ export default function AdminPanel({ onClose }: { onClose: () => void }) {
         zIndex={70}
         headerExtra={
           <div className="shrink-0">
-            <div className="flex site-divider">
+            <div className="px-3 pt-3 pb-2">
+              <input
+                type="search"
+                value={searchInput}
+                onChange={(e) => setSearchInput(e.target.value)}
+                placeholder="Search all users by RSI handle, Google name or email"
+                aria-label="Search all users"
+                className="site-input w-full px-3 py-2 text-sm"
+              />
+            </div>
+            <div className={`flex site-divider ${searching ? 'opacity-50' : ''}`}>
               {tabs.map(tab => (
                 <button
                   key={tab.id}
@@ -230,7 +269,7 @@ export default function AdminPanel({ onClose }: { onClose: () => void }) {
                 </button>
               ))}
             </div>
-            {activeTab === 'members' && (
+            {activeTab === 'members' && !searching && (
               <div className="flex flex-wrap items-center gap-2 px-3 py-2 site-surface site-divider">
                 {(['verified', 'unverified'] as MemberFilter[]).map(filter => {
                   const active = memberFilter === filter
@@ -294,7 +333,7 @@ export default function AdminPanel({ onClose }: { onClose: () => void }) {
               <div className="w-8 h-8 border-t-2 border-red-500 rounded-full animate-spin mx-auto"></div>
               <p className="text-slate-400 mt-2">Loading...</p>
             </div>
-          ) : activeTab === 'banned' ? (
+          ) : activeTab === 'banned' && !searching ? (
             bannedUsers.length === 0 ? (
               <div className="text-center py-8 text-slate-400">
                 No banned users
@@ -347,7 +386,9 @@ export default function AdminPanel({ onClose }: { onClose: () => void }) {
             )
           ) : users.length === 0 ? (
             <div className="text-center py-8 text-slate-400">
-              {activeTab === 'members'
+              {searching
+                ? `No users match "${searchQuery}"`
+                : activeTab === 'members'
                 ? memberFilter === 'verified'
                   ? 'No RSI verified members'
                   : 'No unverified members'
@@ -397,11 +438,19 @@ export default function AdminPanel({ onClose }: { onClose: () => void }) {
                             Officer
                           </span>
                         )}
+                        {searching && user.role === 'pending' && (
+                          <span className="ml-2 px-1.5 py-0.5 bg-amber-900/50 text-amber-300 rounded text-xs">
+                            Pending
+                          </span>
+                        )}
+                        {searching && user.role === 'member' && !user.rsi_handle_verified && (
+                          <span className="ml-2 site-badge-slate px-1.5 py-0.5 rounded text-xs">Unverified</span>
+                        )}
                       </p>
                     </div>
 
                     <div className="flex flex-wrap gap-2 justify-end">
-                      {activeTab === 'pending' && (
+                      {user.role === 'pending' && (
                         <button
                           onClick={() => updateUserRole(user.id, 'member')}
                           disabled={actionLoading === user.id}
@@ -411,7 +460,7 @@ export default function AdminPanel({ onClose }: { onClose: () => void }) {
                         </button>
                       )}
 
-                      {activeTab === 'members' && canPromoteToOfficer(user) && (
+                      {user.role === 'member' && canPromoteToOfficer(user) && (
                         <button
                           onClick={() => updateUserRole(user.id, 'officer')}
                           disabled={actionLoading === user.id}
@@ -421,7 +470,7 @@ export default function AdminPanel({ onClose }: { onClose: () => void }) {
                         </button>
                       )}
 
-                      {activeTab === 'officers' && canDemote(user) && (
+                      {canDemote(user) && (
                         <button
                           onClick={() => updateUserRole(user.id, 'member')}
                           disabled={actionLoading === user.id}
