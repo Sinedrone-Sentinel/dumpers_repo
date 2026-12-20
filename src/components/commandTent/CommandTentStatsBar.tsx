@@ -35,6 +35,29 @@ interface CommandTentStatsBarProps {
   signal: SignalState
 }
 
+/** Loose push pin, tilted, when the bar is not pinned. */
+function UnpinnedPushPin() {
+  return (
+    <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden>
+      <g transform="rotate(-42 12 12)" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
+        <path d="M8.2 3.2h7.6v4.2l2.2 2.1H6l2.2-2.1V3.2z" />
+        <path d="M12 9.5v8.2" />
+        <path d="M10.4 17.2 12 21.2l1.6-4" />
+      </g>
+    </svg>
+  )
+}
+
+/** Push pin driven straight in when the bar is pinned. */
+function PinnedPushPin() {
+  return (
+    <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+      <path d="M8.2 2.4h7.6v4.4l2.3 2.2H6l2.2-2.2V2.4z" />
+      <path d="M11.15 9.2h1.7v8.1L12 21.4l-.85-4.1V9.2z" />
+    </svg>
+  )
+}
+
 /** Bottom bar of the viewer's own page. Teammates never see it. */
 export default function CommandTentStatsBar({ frame, signal }: CommandTentStatsBarProps) {
   const noSignal = signal === 'offline'
@@ -53,20 +76,22 @@ export default function CommandTentStatsBar({ frame, signal }: CommandTentStatsB
 
   return (
     <section className={`${siteHud.statsBar} relative`} aria-label="Your stats">
-      <SiteTooltip side="top" content={pinned ? 'Unpin this bar. It stays on Command Tent only.' : 'Pin this bar to the bottom of every Core page.'}>
+      <SiteTooltip
+        side="top"
+        className="absolute left-1 top-1 z-10"
+        content={pinned ? 'Unpin this bar. It stays on Command Tent only.' : 'Pin this bar to the bottom of every Core page.'}
+      >
         <button
           type="button"
-          className={`absolute left-2 top-2 site-btn-icon px-1 py-1 ${pinned ? 'text-orange-300' : 'text-slate-400'}`}
+          className={`block p-0.5 leading-none ${pinned ? 'text-orange-300' : 'text-slate-400 hover:text-slate-200'}`}
           aria-pressed={pinned}
           aria-label={pinned ? 'Unpin stats bar' : 'Pin stats bar'}
           onClick={() => setPinned((on) => !on)}
         >
-          <svg className="h-4 w-4" viewBox="0 0 24 24" fill={pinned ? 'currentColor' : 'none'} stroke="currentColor" aria-hidden>
-            <path strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" d="M15 4l5 5-3 1-4 4v4l-2 2-2-2-5 5M9 9L4 4" />
-          </svg>
+          {pinned ? <PinnedPushPin /> : <UnpinnedPushPin />}
         </button>
       </SiteTooltip>
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 pl-6">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 pl-5">
         <CrimeStatGauge level={noSignal ? undefined : frame?.crimestat?.level} />
 
         <div className="flex flex-wrap items-end gap-x-3 gap-y-2">

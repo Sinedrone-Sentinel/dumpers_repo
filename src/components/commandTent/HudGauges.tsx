@@ -120,16 +120,19 @@ export function FoodGauge({ percent, level }: PercentGaugeProps) {
   )
 }
 
-/** Cruz Lux: short cap, narrow neck, rounded shoulders, straight glass body. */
+/**
+ * Cruz Lux, traced from the bottle photo: ribbed cap, short neck, shoulders,
+ * a waist that pinches in, then a wider lower body with a rounded base.
+ */
 const CRUZ_BOTTLE =
-  'M18 2h12v5h-2v4c0 3 6 5 6 10v20a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V21c0-5 6-7 6-10V7h-2z'
+  'M20.9 2h6.2v3.1h-.2v3.5c0 1.3 4.5 2.1 4.7 7.2.1 2.3-.6 4-1.1 5.6-.4 1.2-.3 2.3.2 3.5.5 1.3.9 2.5.9 4.6v5.2c0 3.1-2.1 5-5.2 5h-4.8c-3.1 0-5.2-1.9-5.2-5v-5.2c0-2.1.4-3.3.9-4.6.5-1.2.6-2.3.2-3.5-.5-1.6-1.2-3.3-1.1-5.6.2-5.1 4.7-5.9 4.7-7.2V5.1h-.2z'
 
 /** Water: a Cruz Lux bottle that fills and drains. */
 export function WaterGauge({ percent, level }: PercentGaugeProps) {
   const id = useId()
   const known = percent != null && Number.isFinite(percent)
   const color = known ? (level === 'ok' ? '#38bdf8' : LEVEL_COLOR[level]) : EMPTY
-  const top = 44 - (clampPercent(percent) / 100) * 22
+  const top = 44.5 - (clampPercent(percent) / 100) * 35.5
   return (
     <GaugeShell
       label="Water"
@@ -151,11 +154,7 @@ export function WaterGauge({ percent, level }: PercentGaugeProps) {
           </g>
         )}
         <path d={CRUZ_BOTTLE} fill="none" stroke={color} strokeWidth={1.6} strokeLinejoin="round" />
-        <rect x="17" y="1.5" width="14" height="4" rx="1" fill={color} />
-        <rect x="15" y="26" width="18" height="10" rx="1.5" fill="#f8fafc" opacity={known ? 0.92 : 0.25} />
-        <text x="24" y="33" textAnchor="middle" fontSize="5" fontWeight="800" fill={known ? '#0f172a' : '#64748b'}>
-          CRUZ
-        </text>
+        <path d="M21.8 2.6v1.9M23 2.6v1.9M24.2 2.6v1.9M25.4 2.6v1.9M26.4 2.6v1.9" stroke="#020617" strokeWidth={0.45} opacity={0.45} />
       </svg>
     </GaugeShell>
   )
