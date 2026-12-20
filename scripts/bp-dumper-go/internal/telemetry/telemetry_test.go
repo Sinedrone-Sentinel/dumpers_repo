@@ -411,3 +411,35 @@ func TestUploaderReconnectsAfterStreamDrops(t *testing.T) {
 		}
 	}
 }
+
+// Backspacing to respawn sends an in-game frame with no actor state. That frame crashed 1.32.1.
+func TestBuildSurvivesMissingParts(t *testing.T) {
+	b := NewBuilder()
+	frames := []*pb.TelemetryStreamResponse{
+		{Game: &pb.GameFrame{State: pb.GameState_GAME_STATE_IN_GAME}},
+		{Game: &pb.GameFrame{State: pb.GameState_GAME_STATE_IN_GAME}, Actor: &pb.ActorFrame{}},
+		{
+			Game:   &pb.GameFrame{State: pb.GameState_GAME_STATE_IN_GAME},
+			Events: &pb.EventsFrame{Events: []*pb.GameEvent{{Type: pb.GameEvent_GAME_EVENT_TYPE_ACTOR_DEAD}}},
+		},
+		{},
+	}
+	for i, r := range frames {
+		frame, _, ok := b.SafeBuild(r)
+		if !ok {
+			t.Fatalf("frame %d could not be read", i)
+		}
+		if _, has := frame["status"]; !has {
+			t.Errorf("frame %d has no status", i)
+		}
+	}
+	if b.life != "dead" {
+		t.Errorf("death event not kept, life=%q", b.life)
+	}
+
+	// A ship with flight data but no flight state or instruments.
+	out := ship(&pb.VehicleState{Name: "Cutlass Black", Flight: &pb.VehicleFlight{}})
+	if out["name"] != "Cutlass Black" {
+		t.Errorf("ship not built: %v", out)
+	}
+}

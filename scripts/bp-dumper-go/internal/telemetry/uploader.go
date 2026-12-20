@@ -260,7 +260,10 @@ func (u *Uploader) session(settings GameSettings, endpoint, exposure string) tim
 			blockedUntil.Store(0)
 		}
 
-		frame, player := builder.Build(resp)
+		frame, player, ok := builder.SafeBuild(resp)
+		if !ok {
+			continue
+		}
 		// The game sends no player name in the menu. The same person is at this PC, so reuse
 		// the name seen earlier in this session; until one is seen, nothing is uploaded.
 		if player != "" {
