@@ -91,10 +91,10 @@ export default function CommandTentStatsBar({ frame, signal }: CommandTentStatsB
           {pinned ? <PinnedPushPin /> : <UnpinnedPushPin />}
         </button>
       </SiteTooltip>
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 pl-5">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 pl-5">
         <CrimeStatGauge level={noSignal ? undefined : frame?.crimestat?.level} />
 
-        <div className="flex flex-wrap items-end gap-x-3 gap-y-2">
+        <div className="flex flex-wrap items-end gap-x-1.5 gap-y-1">
           <HealthGauge percent={v?.health} level={fillLevel(v?.health)} />
           <FoodGauge percent={food} level={fillLevel(food)} />
           <WaterGauge percent={water} level={fillLevel(water)} />
