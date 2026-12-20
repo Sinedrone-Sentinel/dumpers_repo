@@ -33,6 +33,8 @@ assert.equal(ct.signalState({ status: { life: 'dead' } }, '2026-12-19T11:59:59Z'
 // The big line on a monitor
 assert.equal(ct.statusLine(null), 'No signal')
 assert.equal(ct.statusLine({ status: { game: 'front_end' } }), 'In menu')
+assert.equal(ct.statusLine({ status: { game: 'front_end', life: 'downed' } }), 'In menu', 'the menu is not Downed')
+assert.equal(ct.heartReading(undefined, ct.shownLife({ status: { game: 'front_end', life: 'downed' } })).trace, 'unknown', 'heart is off in the menu')
 assert.equal(ct.statusLine({ status: { game: 'loading' } }), 'Loading')
 assert.equal(ct.statusLine({ status: { game: 'in_game', life: 'downed' } }), 'Downed')
 assert.equal(ct.statusLine({ status: { game: 'in_game', menu_open: true } }), 'Paused')
@@ -388,3 +390,4 @@ assert.equal(ct.shownLife({ status: { life: 'downed' }, vitals: { health: 0 } })
 assert.equal(ct.statusLine({ status: { game: 'in_game', life: 'downed', locomotion: 'on_foot' }, vitals: { health: 100 } }), 'On foot')
 assert.equal(ct.statusLine({ status: { game: 'in_game', life: 'downed' }, vitals: { health: 0 } }), 'Downed')
 assert.equal(ct.signalState({ status: { life: 'downed' }, vitals: { health: 100 } }, '2026-12-19T11:59:50Z', now), 'live')
+assert.equal(ct.signalState({ status: { game: 'front_end', life: 'downed' } }, '2026-12-19T11:59:50Z', now), 'live')
