@@ -120,13 +120,15 @@ export function FoodGauge({ percent, level }: PercentGaugeProps) {
   )
 }
 
-/** Water: a drop that fills from the bottom with a wave on top. */
+const CRUZ_BOTTLE =
+  'M20 3h8v4l3 3v4l-2 2v24a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3V16l-2-2v-4l3-3z'
+
+/** Water: a Cruz Lux bottle that fills and drains. */
 export function WaterGauge({ percent, level }: PercentGaugeProps) {
   const id = useId()
   const known = percent != null && Number.isFinite(percent)
   const color = known ? (level === 'ok' ? '#38bdf8' : LEVEL_COLOR[level]) : EMPTY
-  const top = 44 - (clampPercent(percent) / 100) * 38
-  const drop = 'M24 4C24 4 10 20 10 30a14 14 0 0 0 28 0C38 20 24 4 24 4z'
+  const top = 43 - (clampPercent(percent) / 100) * 27
   return (
     <GaugeShell
       label="Water"
@@ -137,20 +139,22 @@ export function WaterGauge({ percent, level }: PercentGaugeProps) {
     >
       <svg viewBox="0 0 48 48" className="h-full w-full" aria-hidden>
         <defs>
-          <clipPath id={`${id}-drop`}>
-            <path d={drop} />
+          <clipPath id={`${id}-bottle`}>
+            <path d={CRUZ_BOTTLE} />
           </clipPath>
         </defs>
-        <path d={drop} fill={TRACK} />
+        <path d={CRUZ_BOTTLE} fill={TRACK} />
         {known && (
-          <path
-            d={`M0 ${top} q6 -3 12 0 t12 0 t12 0 t12 0 V48 H0 z`}
-            fill={color}
-            opacity={0.85}
-            clipPath={`url(#${id}-drop)`}
-          />
+          <g clipPath={`url(#${id}-bottle)`}>
+            <rect className="site-gauge-move" x="0" y={top} width="48" height={48 - top} fill={color} opacity={0.9} />
+          </g>
         )}
-        <path d={drop} fill="none" stroke={color} strokeWidth={1.8} />
+        <path d={CRUZ_BOTTLE} fill="none" stroke={color} strokeWidth={1.6} strokeLinejoin="round" />
+        <rect x="19" y="2" width="10" height="3" rx="1" fill={color} />
+        <rect x="17" y="24" width="14" height="8" rx="1" fill="#020617" opacity={0.55} />
+        <text x="24" y="30" textAnchor="middle" fontSize="4.2" fontWeight="700" fill={known ? '#e0f2fe' : '#64748b'}>
+          CRUZ
+        </text>
       </svg>
     </GaugeShell>
   )
@@ -204,11 +208,15 @@ export function HeartGauge({ bpm, life }: { bpm?: number; life?: string }) {
   )
 }
 
-/** Oxygen: a tank with ten cells. */
+const O2_TANK = 'M4 12h14v30a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z'
+const O2_TANK_R = 'M30 12h14v30a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3z'
+
+/** Oxygen: two tanks with a solid fill, like the water bottle. */
 export function OxygenGauge({ percent, level }: PercentGaugeProps) {
+  const id = useId()
   const known = percent != null && Number.isFinite(percent)
   const color = known ? (level === 'ok' ? '#22d3ee' : LEVEL_COLOR[level]) : EMPTY
-  const lit = Math.round((clampPercent(percent) / 100) * 8)
+  const top = 44 - (clampPercent(percent) / 100) * 30
   return (
     <GaugeShell
       label="Oxygen"
@@ -218,27 +226,61 @@ export function OxygenGauge({ percent, level }: PercentGaugeProps) {
       level={level}
     >
       <svg viewBox="0 0 48 48" className="h-full w-full" aria-hidden>
-        <rect x="20" y="2" width="8" height="5" rx="1" fill={color} opacity={0.8} />
-        <rect x="14" y="7" width="20" height="39" rx="6" fill="#020617" stroke={color} strokeWidth={1.6} />
-        {Array.from({ length: 8 }, (_, i) => (
-          <rect key={i} x="17.5" y={40.5 - i * 4.2} width="13" height="3" rx="0.8" fill={known && i < lit ? color : TRACK} />
-        ))}
-        <text x="24" y="15" textAnchor="middle" fontSize="5.5" fontWeight="700" fill={known ? '#e2e8f0' : '#64748b'}>
-          O2
-        </text>
+        <defs>
+          <clipPath id={`${id}-o2`}>
+            <path d={O2_TANK} />
+            <path d={O2_TANK_R} />
+          </clipPath>
+        </defs>
+        <rect x="8" y="6" width="6" height="6" rx="1" fill={color} />
+        <rect x="34" y="6" width="6" height="6" rx="1" fill={color} />
+        <path d={O2_TANK} fill={TRACK} />
+        <path d={O2_TANK_R} fill={TRACK} />
+        {known && (
+          <g clipPath={`url(#${id}-o2)`}>
+            <rect className="site-gauge-move" x="0" y={top} width="48" height={48 - top} fill={color} opacity={0.9} />
+          </g>
+        )}
+        <path d={O2_TANK} fill="none" stroke={color} strokeWidth={1.6} />
+        <path d={O2_TANK_R} fill="none" stroke={color} strokeWidth={1.6} />
+        <path d="M18 22h12" stroke={color} strokeWidth={1.6} />
       </svg>
     </GaugeShell>
   )
 }
 
-/** Body temperature: a thermometer on a cold to hot scale with the comfortable band marked. */
+const BODY =
+  'M20 4a5 5 0 1 1 0 10a5 5 0 0 1 0-10zM12 16h16l2 8-3 1v16h-4V28h-6v13h-4V25l-3-1z'
+
+/** Body shading follows the reading: blue when cold, green when comfortable, red when hot. */
+function bodyShade(celsius: number): string {
+  const stops = [
+    { at: 32, rgb: [96, 165, 250] },
+    { at: 36.5, rgb: [52, 211, 153] },
+    { at: 39, rgb: [251, 191, 36] },
+    { at: 41, rgb: [239, 68, 68] },
+  ]
+  if (celsius <= stops[0].at) return `rgb(${stops[0].rgb.join(',')})`
+  for (let i = 1; i < stops.length; i += 1) {
+    if (celsius > stops[i].at) continue
+    const from = stops[i - 1]
+    const to = stops[i]
+    const t = (celsius - from.at) / (to.at - from.at)
+    const rgb = from.rgb.map((v, n) => Math.round(v + (to.rgb[n] - v) * t))
+    return `rgb(${rgb.join(',')})`
+  }
+  return `rgb(${stops[stops.length - 1].rgb.join(',')})`
+}
+
+/** Body temperature: a body whose shading follows the reading, with a small scale beside it. */
 export function TemperatureGauge({ celsius, level, cold }: { celsius?: number; level: GaugeLevel; cold: boolean }) {
   const id = useId()
   const known = celsius != null && Number.isFinite(celsius)
-  const color = !known ? EMPTY : level === 'ok' ? LEVEL_COLOR.ok : cold ? '#60a5fa' : LEVEL_COLOR[level]
-  // 25 C at the bottom of the tube, 45 C at the top.
-  const toY = (c: number) => 34 - ((Math.max(25, Math.min(45, c)) - 25) / 20) * 28
-  const levelY = known ? toY(celsius!) : 34
+  const shade = known ? bodyShade(celsius!) : EMPTY
+  const fill = known ? Math.max(0, Math.min(1, (celsius! - 25) / 20)) : 0
+  const top = 44 - fill * 36
+  const toY = (c: number) => 40 - ((Math.max(25, Math.min(45, c)) - 25) / 20) * 32
+  const markY = known ? toY(celsius!) : 40
   return (
     <GaugeShell
       label={known && cold && level !== 'ok' ? 'Cold' : 'Temp'}
@@ -249,18 +291,26 @@ export function TemperatureGauge({ celsius, level, cold }: { celsius?: number; l
     >
       <svg viewBox="0 0 48 48" className="h-full w-full" aria-hidden>
         <defs>
+          <clipPath id={`${id}-body`}>
+            <path d={BODY} />
+          </clipPath>
           <linearGradient id={`${id}-scale`} x1="0" y1="1" x2="0" y2="0">
-            <stop offset="0%" stopColor="#3b82f6" />
-            <stop offset="50%" stopColor="#34d399" />
+            <stop offset="0%" stopColor="#60a5fa" />
+            <stop offset="45%" stopColor="#34d399" />
+            <stop offset="75%" stopColor="#fbbf24" />
             <stop offset="100%" stopColor="#ef4444" />
           </linearGradient>
         </defs>
-        <rect x="31" y="6" width="3" height="28" rx="1.5" fill={`url(#${id}-scale)`} opacity={known ? 0.9 : 0.35} />
-        <rect x="35" y={toY(39)} width="2" height={toY(35) - toY(39)} fill="#34d399" opacity={0.8} />
-        <rect x="18" y="4" width="8" height="32" rx="4" fill="#020617" stroke={color} strokeWidth={1.6} />
-        {known && <rect x="20.5" y={levelY} width="3" height={38 - levelY} rx="1.5" fill={color} />}
-        <circle cx="22" cy="39" r="6" fill={color} opacity={known ? 0.95 : 0.4} />
-        {known && <path d={`M27 ${levelY}h3`} stroke="#e2e8f0" strokeWidth={1.2} />}
+        <path d={BODY} fill={TRACK} />
+        {known && (
+          <g clipPath={`url(#${id}-body)`}>
+            <rect className="site-gauge-move" x="0" y={top} width="40" height={48 - top} fill={shade} opacity={0.92} />
+          </g>
+        )}
+        <path d={BODY} fill="none" stroke={shade} strokeWidth={1.5} strokeLinejoin="round" />
+        <rect x="40" y="8" width="4" height="32" rx="2" fill={`url(#${id}-scale)`} opacity={known ? 0.95 : 0.35} />
+        <rect x="40" y={toY(39)} width="4" height={toY(35) - toY(39)} fill="#34d399" opacity={0.35} />
+        {known && <path className="site-gauge-move" d={`M38 ${markY}h8`} stroke="#f8fafc" strokeWidth={1.4} />}
       </svg>
     </GaugeShell>
   )
@@ -304,44 +354,62 @@ export function PressureGauge({ pressure }: { pressure?: number }) {
   )
 }
 
-/** Outside temperature: a thermometer from -50 C to 50 C. */
+/** Outside temperature: the thermometer that used to show body temperature. */
 export function OutsideTempGauge({ celsius }: { celsius?: number }) {
+  const id = useId()
   const known = celsius != null && Number.isFinite(celsius)
   const level: GaugeLevel = !known ? 'ok' : celsius! <= -20 || celsius! >= 45 ? 'crit' : celsius! <= 0 || celsius! >= 35 ? 'warn' : 'ok'
   const cold = known && celsius! < 10
-  const color = !known ? EMPTY : level === 'ok' ? '#38bdf8' : cold ? '#60a5fa' : LEVEL_COLOR[level]
-  const fill = known ? Math.max(0, Math.min(1, (celsius! + 50) / 100)) : 0
-  const top = 36 - fill * 26
+  const color = !known ? EMPTY : level === 'ok' ? LEVEL_COLOR.ok : cold ? '#60a5fa' : LEVEL_COLOR[level]
+  const toY = (c: number) => 34 - ((Math.max(-50, Math.min(50, c)) + 50) / 100) * 28
+  const levelY = known ? toY(celsius!) : 34
   return (
     <GaugeShell label="Outside" tooltip="Temperature outside your suit." value={known ? `${celsius!.toFixed(1)} C` : '-'} known={known} level={level}>
       <svg viewBox="0 0 48 48" className="h-full w-full" aria-hidden>
-        <rect x="20" y="4" width="8" height="30" rx="4" fill="#020617" stroke={color} strokeWidth={1.6} />
-        {known && <rect className="site-gauge-move" x="22.5" y={top} width="3" height={38 - top} rx="1.5" fill={color} />}
-        <circle cx="24" cy="39" r="5.5" fill={color} opacity={known ? 0.95 : 0.4} />
+        <defs>
+          <linearGradient id={`${id}-out`} x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stopColor="#3b82f6" />
+            <stop offset="50%" stopColor="#34d399" />
+            <stop offset="100%" stopColor="#ef4444" />
+          </linearGradient>
+        </defs>
+        <rect x="31" y="6" width="3" height="28" rx="1.5" fill={`url(#${id}-out)`} opacity={known ? 0.9 : 0.35} />
+        <rect x="18" y="4" width="8" height="32" rx="4" fill="#020617" stroke={color} strokeWidth={1.6} />
+        {known && <rect className="site-gauge-move" x="20.5" y={levelY} width="3" height={38 - levelY} rx="1.5" fill={color} />}
+        <circle cx="22" cy="39" r="6" fill={color} opacity={known ? 0.95 : 0.4} />
+        {known && <path d={`M27 ${levelY}h3`} stroke="#e2e8f0" strokeWidth={1.2} />}
       </svg>
     </GaugeShell>
   )
 }
 
-/** Radiation: three arcs that light up as the rate rises. */
+/** Radiation: the trefoil inside a circle, filling from the center outward. */
 export function RadiationGauge({ rate }: { rate?: number }) {
+  const id = useId()
   const known = rate != null && Number.isFinite(rate)
   const level: GaugeLevel = !known || rate! <= 0 ? 'ok' : rate! >= 10 ? 'crit' : 'warn'
   const color = !known ? EMPTY : rate! <= 0 ? LEVEL_COLOR.ok : LEVEL_COLOR[level]
-  const lit = !known ? 0 : rate! <= 0 ? 0 : rate! < 5 ? 1 : rate! < 10 ? 2 : 3
+  const radius = !known || rate! <= 0 ? 0 : Math.min(16, 3 + rate! * 1.2)
   return (
     <GaugeShell label="Radiation" tooltip="Radiation around you. 0 means none." value={known ? `${rate}` : '-'} known={known} level={level}>
-      <svg viewBox="0 0 48 48" className={`h-full w-full ${lit >= 3 ? 'site-gauge-pulse' : ''}`} aria-hidden>
-        <circle cx="24" cy="26" r="3" fill={color} />
-        {[8, 13, 18].map((r, i) => (
+      <svg viewBox="0 0 48 48" className="h-full w-full" aria-hidden>
+        <defs>
+          <clipPath id={`${id}-rad`}>
+            <circle cx="24" cy="24" r="16" />
+          </clipPath>
+        </defs>
+        <circle cx="24" cy="24" r="17" fill="#020617" stroke={color} strokeWidth={1.8} />
+        {known && radius > 0 && (
+          <circle cx="24" cy="24" r={radius} fill={color} opacity={0.85} clipPath={`url(#${id}-rad)`} style={{ transition: 'r 0.45s ease' }} />
+        )}
+        <circle cx="24" cy="24" r="3.2" fill={known ? '#fef08a' : EMPTY} />
+        {[0, 120, 240].map((deg) => (
           <path
-            key={r}
-            className="site-gauge-move"
-            d={`M${24 - r} 26a${r} ${r} 0 0 1 ${r * 2} 0`}
-            fill="none"
-            stroke={i < lit ? color : TRACK}
-            strokeWidth={2.2}
-            strokeLinecap="round"
+            key={deg}
+            d="M24 24 L18.5 12.5 A13 13 0 0 1 29.5 12.5 Z"
+            fill={known ? '#fef08a' : EMPTY}
+            transform={`rotate(${deg} 24 24)`}
+            opacity={0.95}
           />
         ))}
       </svg>
@@ -349,11 +417,12 @@ export function RadiationGauge({ rate }: { rate?: number }) {
   )
 }
 
-/** Breathable air: lungs that breathe while the air is safe, and turn red when it is not. */
+/** Breathable: a face in shades. Not breathable: a helmet. */
 export function AirGauge({ breathable }: { breathable?: boolean }) {
   const known = breathable != null
   const level: GaugeLevel = breathable === false ? 'crit' : 'ok'
-  const color = !known ? EMPTY : breathable ? '#22d3ee' : LEVEL_COLOR.crit
+  const color = !known ? EMPTY : breathable ? '#4ade80' : '#f87171'
+  const shade = !known ? EMPTY : breathable ? '#166534' : '#7f1d1d'
   return (
     <GaugeShell
       label="Air"
@@ -362,14 +431,20 @@ export function AirGauge({ breathable }: { breathable?: boolean }) {
       known={known}
       level={level}
     >
-      <svg viewBox="0 0 48 48" className={`h-full w-full ${breathable ? 'site-gauge-breathe' : ''}`} aria-hidden>
-        <path
-          d="M24 8v12M24 20c-6 0-10 4-10 10v6c0 2 2 3 4 2l6-4 6 4c2 1 4 0 4-2v-6c0-6-4-10-10-10z"
-          fill="none"
-          stroke={color}
-          strokeWidth={1.8}
-          strokeLinejoin="round"
-        />
+      <svg viewBox="0 0 48 48" className="h-full w-full" aria-hidden>
+        {breathable !== false ? (
+          <>
+            <circle cx="24" cy="24" r="14" fill={shade} stroke={color} strokeWidth={1.6} />
+            <rect x="12" y="20" width="24" height="6" rx="2" fill="#020617" stroke={color} strokeWidth={1.2} />
+            <path d="M18 32c2 2 10 2 12 0" fill="none" stroke={color} strokeWidth={1.4} strokeLinecap="round" />
+          </>
+        ) : (
+          <>
+            <path d="M12 28c0-10 5-16 12-16s12 6 12 16v6H12z" fill={shade} stroke={color} strokeWidth={1.6} />
+            <rect x="16" y="22" width="16" height="7" rx="2" fill="#020617" stroke={color} strokeWidth={1.2} />
+            <path d="M14 34h20" stroke={color} strokeWidth={1.6} />
+          </>
+        )}
       </svg>
     </GaugeShell>
   )
