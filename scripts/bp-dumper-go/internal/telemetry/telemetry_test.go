@@ -444,11 +444,12 @@ func TestBuildSurvivesMissingParts(t *testing.T) {
 	}
 }
 
-// Health must not rewrite the last life event. A rescue with no respawn stays downed
-// so the site can warn instead of guessing.
-func TestLifeFollowsEventsOnly(t *testing.T) {
+// An auto-rescue sends no respawn event. Live health coming back clears Downed.
+func TestDownedClearsWhenHealthReturns(t *testing.T) {
+	clock := time.Date(2026, 12, 20, 16, 25, 0, 0, time.UTC)
 	b := NewBuilder()
-	frame := func(health float32, events ...pb.GameEvent_GameEventType) Frame {
+	b.now = func() time.Time { return clock }
+	life := func(health float32, events ...pb.GameEvent_GameEventType) string {
 		r := &pb.TelemetryStreamResponse{
 			Game:  &pb.GameFrame{State: pb.GameState_GAME_STATE_IN_GAME},
 			Actor: &pb.ActorFrame{Vitals: &pb.ActorVitals{Health: &pb.Gauge{Current: health, Max: 100}}},
@@ -460,15 +461,20 @@ func TestLifeFollowsEventsOnly(t *testing.T) {
 			}
 		}
 		f, _ := b.Build(r)
-		return f
+		return f["status"].(map[string]any)["life"].(string)
 	}
-	if got := frame(0, pb.GameEvent_GAME_EVENT_TYPE_ACTOR_DOWNED)["status"].(map[string]any)["life"]; got != "downed" {
-		t.Fatalf("downed event: got %v", got)
+	if got := life(0, pb.GameEvent_GAME_EVENT_TYPE_ACTOR_DOWNED); got != "downed" {
+		t.Fatalf("downed event: got %q", got)
 	}
-	if got := frame(100)["status"].(map[string]any)["life"]; got != "downed" {
-		t.Errorf("full health must not clear a downed event, got %v", got)
+	clock = clock.Add(2 * time.Second)
+	if got := life(100); got != "downed" {
+		t.Errorf("health from just before the fall must not undo it, got %q", got)
 	}
-	if got := frame(100, pb.GameEvent_GAME_EVENT_TYPE_ACTOR_RESPAWN)["status"].(map[string]any)["life"]; got != "alive" {
-		t.Errorf("respawn event should clear it, got %v", got)
+	clock = clock.Add(time.Minute)
+	if got := life(0); got != "downed" {
+		t.Errorf("still at 0 health stays downed, got %q", got)
+	}
+	if got := life(100); got != "alive" {
+		t.Errorf("health back after a rescue should be alive, got %q", got)
 	}
 }
