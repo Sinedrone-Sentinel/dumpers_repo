@@ -444,12 +444,11 @@ func TestBuildSurvivesMissingParts(t *testing.T) {
 	}
 }
 
-// Joining while downed, then an auto-rescue at a clinic, sends no respawn event.
-func TestDownedClearsWhenHealthReturns(t *testing.T) {
-	clock := time.Date(2026, 12, 20, 16, 25, 0, 0, time.UTC)
+// Health must not rewrite the last life event. A rescue with no respawn stays downed
+// so the site can warn instead of guessing.
+func TestLifeFollowsEventsOnly(t *testing.T) {
 	b := NewBuilder()
-	b.now = func() time.Time { return clock }
-	inGame := func(health float32, events ...pb.GameEvent_GameEventType) *pb.TelemetryStreamResponse {
+	frame := func(health float32, events ...pb.GameEvent_GameEventType) Frame {
 		r := &pb.TelemetryStreamResponse{
 			Game:  &pb.GameFrame{State: pb.GameState_GAME_STATE_IN_GAME},
 			Actor: &pb.ActorFrame{Vitals: &pb.ActorVitals{Health: &pb.Gauge{Current: health, Max: 100}}},
@@ -460,37 +459,16 @@ func TestDownedClearsWhenHealthReturns(t *testing.T) {
 				r.Events.Events = append(r.Events.Events, &pb.GameEvent{Type: e})
 			}
 		}
-		return r
-	}
-	life := func(r *pb.TelemetryStreamResponse) string {
 		f, _ := b.Build(r)
-		return f["status"].(map[string]any)["life"].(string)
+		return f
 	}
-
-	if got := life(inGame(100, pb.GameEvent_GAME_EVENT_TYPE_ACTOR_DOWNED)); got != "downed" {
-		t.Fatalf("downed event: got %q", got)
+	if got := frame(0, pb.GameEvent_GAME_EVENT_TYPE_ACTOR_DOWNED)["status"].(map[string]any)["life"]; got != "downed" {
+		t.Fatalf("downed event: got %v", got)
 	}
-	clock = clock.Add(2 * time.Second)
-	if got := life(inGame(100)); got != "downed" {
-		t.Errorf("health from just before the fall must not undo it, got %q", got)
+	if got := frame(100)["status"].(map[string]any)["life"]; got != "downed" {
+		t.Errorf("full health must not clear a downed event, got %v", got)
 	}
-	clock = clock.Add(time.Minute)
-	if got := life(inGame(0)); got != "downed" {
-		t.Errorf("still at 0 health should stay downed, got %q", got)
-	}
-	clock = clock.Add(2 * time.Minute)
-	if got := life(inGame(100)); got != "alive" {
-		t.Errorf("rescued at the clinic with full health should be alive, got %q", got)
-	}
-
-	if got := life(inGame(0, pb.GameEvent_GAME_EVENT_TYPE_ACTOR_DEAD)); got != "dead" {
-		t.Fatalf("dead event: got %q", got)
-	}
-	clock = clock.Add(30 * time.Second)
-	if got := life(&pb.TelemetryStreamResponse{Game: &pb.GameFrame{State: pb.GameState_GAME_STATE_LOADING}}); got != "dead" {
-		t.Errorf("a loading screen has no health and should not change it, got %q", got)
-	}
-	if got := life(inGame(100)); got != "alive" {
-		t.Errorf("regenerated after death should be alive, got %q", got)
+	if got := frame(100, pb.GameEvent_GAME_EVENT_TYPE_ACTOR_RESPAWN)["status"].(map[string]any)["life"]; got != "alive" {
+		t.Errorf("respawn event should clear it, got %v", got)
 	}
 }
