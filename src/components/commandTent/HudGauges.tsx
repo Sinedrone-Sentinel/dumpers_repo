@@ -417,7 +417,7 @@ export function RadiationGauge({ rate }: { rate?: number }) {
   )
 }
 
-/** Breathable: a face in shades. Not breathable: a helmet. */
+/** Breathable: a face in shades. Not breathable: a space helmet. */
 export function AirGauge({ breathable }: { breathable?: boolean }) {
   const known = breathable != null
   const level: GaugeLevel = breathable === false ? 'crit' : 'ok'
@@ -445,14 +445,17 @@ export function AirGauge({ breathable }: { breathable?: boolean }) {
           </>
         ) : (
           <>
+            <circle cx="24" cy="20.5" r="15.2" fill={shade} stroke={color} strokeWidth={1.6} />
+            <circle cx="8.6" cy="21.5" r="2.3" fill={shade} stroke={color} strokeWidth={1.2} />
+            <circle cx="39.4" cy="21.5" r="2.3" fill={shade} stroke={color} strokeWidth={1.2} />
             <path
-              d="M24 5c8 0 13 6 13 14v8c0 3-2 5-5 5H16c-3 0-5-2-5-5v-8c0-8 5-14 13-14z"
-              fill={shade}
+              d="M13.2 19.2c0-4.4 4.8-7.2 10.8-7.2s10.8 2.8 10.8 7.2v5.4c0 3.4-4.4 5.6-10.8 5.6s-10.8-2.2-10.8-5.6z"
+              fill="#020617"
               stroke={color}
-              strokeWidth={1.6}
+              strokeWidth={1.2}
             />
-            <path d="M15 20h18v8c0 1.5-1 2.5-2.5 2.5h-13C16 30.5 15 29.5 15 28z" fill="#020617" stroke={color} strokeWidth={1.2} />
-            <path d="M18 36h12" stroke={color} strokeWidth={1.5} strokeLinecap="round" />
+            <path d="M16.2 17.6c2.4-1.8 5.2-2.6 7.8-2.6" fill="none" stroke={color} strokeWidth={1} strokeLinecap="round" opacity={0.55} />
+            <path d="M16 35.2h16a2.8 2.8 0 0 1 0 5.6H16a2.8 2.8 0 0 1 0-5.6z" fill={shade} stroke={color} strokeWidth={1.4} />
           </>
         )}
       </svg>

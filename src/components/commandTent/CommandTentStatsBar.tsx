@@ -76,7 +76,7 @@ export default function CommandTentStatsBar({ frame, signal }: CommandTentStatsB
 
   return (
     <section className={`${siteHud.statsBar} relative`} aria-label="Your stats">
-      <div className="absolute left-1 top-1/2 z-10 -translate-y-1/2">
+      <div className="absolute left-1 top-1 z-10">
         <SiteTooltip
           side="top"
           content={pinned ? 'Unpin this bar. It stays on Command Tent only.' : 'Pin this bar to the bottom of every Core page.'}
