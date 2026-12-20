@@ -13,7 +13,7 @@ import {
   fillLevel,
   formatAuec,
   fullnessPercent,
-  locationLabel,
+  locationLines,
   shownLife,
   temperatureLevel,
   type CommandTentFrame,
@@ -34,7 +34,8 @@ export default function CommandTentStatsBar({ frame, signal }: CommandTentStatsB
   const food = fullnessPercent(v?.hunger)
   const water = fullnessPercent(v?.thirst)
   const temp = temperatureLevel(v?.body_temp)
-  const place = noSignal ? '' : locationLabel(frame)
+  const place = noSignal ? { above: '', place: '' } : locationLines(frame)
+  const env = noSignal ? undefined : frame?.environment
   const auec = noSignal ? undefined : frame?.wallet?.auec
 
   return (
@@ -51,13 +52,21 @@ export default function CommandTentStatsBar({ frame, signal }: CommandTentStatsB
           <TemperatureGauge celsius={v?.body_temp} level={temp.level} cold={temp.cold} />
         </div>
 
+        <SiteTooltip side="top" content="Gravity, pressure, intoxication, outside temperature, radiation and whether the air is breathable.">
+          <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-slate-300">
+            {v?.gravity != null && <span>G {v.gravity.toFixed(2)}</span>}
+            {v?.pressure != null && <span>Pressure {v.pressure.toFixed(2)}</span>}
+            {v?.intoxication != null && v.intoxication > 0 && <span>Intox {v.intoxication}</span>}
+            {env?.external_temp != null && <span>Outside {env.external_temp.toFixed(1)} C</span>}
+            {env?.radiation != null && <span>Radiation {env.radiation}</span>}
+            {env?.breathable != null && <span>{env.breathable ? 'Breathable' : 'No air'}</span>}
+          </div>
+        </SiteTooltip>
+
         <SiteTooltip side="top" content="Where you are now: system, then planet or moon, then place.">
-          <div className="min-w-[10rem] max-w-md flex-1">
-            <div className="flex items-center gap-1 text-[11px] uppercase tracking-wide text-slate-400">
-              <StatIcon name="pin" className="h-3.5 w-3.5" />
-              Location
-            </div>
-            <div className="truncate text-sm text-slate-100">{place || '-'}</div>
+          <div className="min-w-[8rem] max-w-xs flex-1">
+            <div className="truncate text-[11px] text-slate-400">{place.above || 'Location'}</div>
+            <div className="truncate text-base font-semibold text-white">{place.place || '-'}</div>
           </div>
         </SiteTooltip>
 

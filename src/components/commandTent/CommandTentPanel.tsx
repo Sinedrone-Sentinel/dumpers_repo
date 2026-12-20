@@ -15,6 +15,7 @@ import {
   type GaugeLevel,
   type SignalState,
 } from '../../lib/commandTent'
+import { shipDisplayName as shipNameOf, itemDisplayName as itemNameOf } from '../../lib/commandTentNames'
 import { siteHud } from '../../lib/siteTheme'
 import SiteTooltip from '../SiteTooltip'
 
@@ -206,7 +207,7 @@ export default function CommandTentPanel({
 
         {!collapsed && ship?.name && (
           <Row label="Ship">
-            <span className="block truncate">{ship.name}</span>
+            <span className="block truncate">{shipNameOf(ship.name, ship.class_name)}</span>
             <span className="flex flex-wrap gap-x-3 gap-y-0.5">
               {ship.hull != null && <Stat label="Hull" value={pct(ship.hull)} level={fillLevel(ship.hull)} />}
               {ship.shield != null && <Stat label="Shield" value={pct(ship.shield)} level={fillLevel(ship.shield)} />}
@@ -256,7 +257,7 @@ export default function CommandTentPanel({
               weapons.total ? `${weapons.ready ?? 0}/${weapons.total} ready` : '',
               weapons.flares != null ? `Flares ${weapons.flares}` : '',
               weapons.chaff != null ? `Chaff ${weapons.chaff}` : '',
-              weapons.names?.length ? weapons.names.join(', ') : '',
+              weapons.names?.length ? weapons.names.map((name) => itemNameOf(name)).join(', ') : '',
             ]
               .filter(Boolean)
               .join(' - ')}

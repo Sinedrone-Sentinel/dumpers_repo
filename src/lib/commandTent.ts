@@ -3,6 +3,8 @@
  * and the plain-language wording the page shows for it.
  */
 
+import { shipDisplayName } from './commandTentNames'
+
 export const COMMAND_TENT_STALE_MS = 30_000
 
 export type ShareGroup =
@@ -57,6 +59,7 @@ export interface CommandTentFrame {
     shield?: number
     hydrogen?: number
     quantum_fuel?: number
+    class_name?: string
     landed?: boolean
     warnings?: number
     speed?: number
@@ -177,7 +180,9 @@ export interface ViewGroupInfo {
   tooltip: string
 }
 
-export const VIEW_GROUPS: ViewGroupInfo[] = SHARE_GROUPS.map((group) => ({
+export const VIEW_GROUPS: ViewGroupInfo[] = SHARE_GROUPS.filter(
+  (group) => group.key !== 'share_vitals' && group.key !== 'share_environment',
+).map((group) => ({
   key: group.key.replace('share_', 'view_') as keyof CommandTentViewPrefs,
   label: group.label,
   tooltip: group.tooltip,
@@ -186,8 +191,7 @@ export const VIEW_GROUPS: ViewGroupInfo[] = SHARE_GROUPS.map((group) => ({
 /** Drop the groups this member has hidden on their own page. Status always stays. */
 export function frameForView(frame: CommandTentFrame | null, view: CommandTentViewPrefs): CommandTentFrame | null {
   if (!frame) return null
-  const next: CommandTentFrame = { status: frame.status }
-  if (view.view_vitals) next.vitals = frame.vitals
+  const next: CommandTentFrame = { status: frame.status, vitals: frame.vitals, environment: frame.environment }
   if (view.view_location) next.location = frame.location
   if (view.view_ship) next.ship = frame.ship
   if (view.view_quantum) next.quantum = frame.quantum
@@ -196,7 +200,6 @@ export function frameForView(frame: CommandTentFrame | null, view: CommandTentVi
   if (view.view_crimestat) next.crimestat = frame.crimestat
   if (view.view_wallet) next.wallet = frame.wallet
   if (view.view_connection) next.connection = frame.connection
-  if (view.view_environment) next.environment = frame.environment
   return next
 }
 
@@ -254,7 +257,7 @@ export function statusLine(frame: CommandTentFrame | null): string {
   if (s.menu_open) return 'Paused'
   if (s.locomotion === 'eva') return 'EVA'
   if (s.locomotion === 'on_foot') return 'On foot'
-  const ship = frame.ship?.name
+  const ship = shipDisplayName(frame.ship?.name, frame.ship?.class_name)
   if (s.crew_role === 'pilot') return ship ? `Pilot - ${ship}` : 'Pilot'
   if (s.crew_role === 'gunner') return ship ? `Gunner - ${ship}` : 'Gunner'
   if (s.crew_role === 'crew') return ship ? `Crew - ${ship}` : 'Crew'
@@ -272,6 +275,18 @@ export function locationPath(frame: CommandTentFrame | null): string[] {
 export function locationLabel(frame: CommandTentFrame | null): string {
   const path = locationPath(frame)
   return path.length ? path.join(' > ') : ''
+}
+
+/**
+ * Bottom bar location. The last place is the big line. The places above it sit on a smaller line.
+ * With no finer place, the last known place is repeated on both lines.
+ */
+export function locationLines(frame: CommandTentFrame | null): { above: string; place: string } {
+  const path = locationPath(frame)
+  if (path.length === 0) return { above: '', place: '' }
+  const place = path[path.length - 1]
+  const above = path.length <= 2 ? path.join(' > ') : path.slice(0, -1).join(' > ')
+  return { above, place }
 }
 
 export type GaugeLevel = 'ok' | 'warn' | 'crit'
