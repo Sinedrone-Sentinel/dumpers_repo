@@ -37,7 +37,7 @@ const (
 	httpTimeout     = 10 * time.Second
 	uploadRPCPath   = "/rest/v1/rpc/command_tent_upload_telemetry"
 	clearRPCPath    = "/rest/v1/rpc/command_tent_clear_telemetry"
-	maxFrameBytes   = 8 * 1024
+	maxFrameBytes   = 16 * 1024
 )
 
 // Options configures the Command Tent uploader.
