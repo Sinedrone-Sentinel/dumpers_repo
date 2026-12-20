@@ -205,6 +205,10 @@ export interface HeartReading {
  */
 export function shownLife(frame: CommandTentFrame | null): string | undefined {
   const life = frame?.status?.life
+  const game = frame?.status?.game
+  // Downed and Dead only mean something while you are in the world. In the menu the
+  // last event can still say downed, and there is no health reading to correct it.
+  if (game && game !== 'in_game') return 'alive'
   const health = frame?.vitals?.health
   if ((life === 'downed' || life === 'dead') && health != null && Number.isFinite(health) && health > 50) return 'alive'
   return life
