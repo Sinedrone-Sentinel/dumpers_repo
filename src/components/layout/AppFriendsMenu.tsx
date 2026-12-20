@@ -41,6 +41,7 @@ export default function AppFriendsMenu({ disabled = false }: Props) {
   const [copyBusy, setCopyBusy] = useState(false)
   const [copiedInvite, setCopiedInvite] = useState(false)
   const [rsiHandle, setRsiHandle] = useState('')
+  const [addNotice, setAddNotice] = useState<string | null>(null)
   const rsiVerified = Boolean(profile?.rsi_handle_verified)
   const [newGroupLabel, setNewGroupLabel] = useState('')
   const [openGroupId, setOpenGroupId] = useState<string | null>(null)
@@ -290,7 +291,10 @@ export default function AppFriendsMenu({ disabled = false }: Props) {
               <input
                 type="text"
                 value={rsiHandle}
-                onChange={(e) => setRsiHandle(e.target.value)}
+                onChange={(e) => {
+                  setRsiHandle(e.target.value)
+                  setAddNotice(null)
+                }}
                 placeholder={rsiVerified ? 'RSI Handle' : 'Verify RSI Handle in Settings'}
                 className="site-input flex-1 px-2 py-1.5 text-xs"
                 disabled={busy || !rsiVerified}
@@ -301,16 +305,32 @@ export default function AppFriendsMenu({ disabled = false }: Props) {
                 disabled={busy || !rsiVerified || !rsiHandle.trim()}
                 className="site-btn-primary text-xs px-2 py-1.5 shrink-0"
                 onClick={() =>
-                  void run(async () => {
+                  void (async () => {
+                    setBusy(true)
                     const result = await sendFriendRequest(rsiHandle.trim())
-                    if (!result.error) setRsiHandle('')
-                    return result
-                  })
+                    setBusy(false)
+                    if (result.error) {
+                      setAddNotice(
+                        result.error === 'No verified member with that RSI Handle'
+                          ? 'That RSI Handle is not on this site.'
+                          : result.error,
+                      )
+                      return
+                    }
+                    setAddNotice(null)
+                    setRsiHandle('')
+                    await refresh()
+                  })()
                 }
               >
                 Add
               </button>
             </div>
+            {addNotice && (
+              <p className="site-banner-warn px-2 py-1.5 text-xs" role="status">
+                {addNotice}
+              </p>
+            )}
             {!rsiVerified && (
               <p className="text-[10px] text-slate-500 px-0.5">
                 Friends require a verified RSI Handle — for you and the member you add.
