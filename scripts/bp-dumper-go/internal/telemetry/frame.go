@@ -72,7 +72,7 @@ func (b *Builder) Build(r *pb.TelemetryStreamResponse) (frame Frame, playerName 
 	if loc := location(st.GetLocation(), game.GetDebug()); loc != nil {
 		frame["location"] = loc
 	}
-	if v := r.GetVehicle().GetState(); v != nil && v.GetName() != "" && st.GetLocomotion() == pb.ActorLocomotionState_ACTOR_LOCOMOTION_STATE_SEATED {
+	if v := r.GetVehicle().GetState(); v != nil && (v.GetName() != "" || v.GetClassName() != "") && st.GetLocomotion() == pb.ActorLocomotionState_ACTOR_LOCOMOTION_STATE_SEATED {
 		frame["ship"] = ship(v)
 		if q := quantum(v.GetQuantumTravel()); q != nil {
 			frame["quantum"] = q
