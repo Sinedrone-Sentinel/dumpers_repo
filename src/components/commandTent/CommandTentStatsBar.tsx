@@ -1,4 +1,6 @@
+import { useEffect, useState } from 'react'
 import SiteTooltip from '../SiteTooltip'
+import { setStatsBarPinned, statsBarPinned } from '../../lib/statsBarPin'
 import { StatIcon } from './StatGauge'
 import {
   AirGauge,
@@ -43,10 +45,28 @@ export default function CommandTentStatsBar({ frame, signal }: CommandTentStatsB
   const place = noSignal ? { above: '', place: '' } : locationLines(frame)
   const env = noSignal ? undefined : frame?.environment
   const auec = noSignal ? undefined : frame?.wallet?.auec
+  const [pinned, setPinned] = useState(() => statsBarPinned())
+
+  useEffect(() => {
+    setStatsBarPinned(pinned)
+  }, [pinned])
 
   return (
-    <section className={siteHud.statsBar} aria-label="Your stats">
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+    <section className={`${siteHud.statsBar} relative`} aria-label="Your stats">
+      <SiteTooltip side="top" content={pinned ? 'Unpin this bar. It stays on Command Tent only.' : 'Pin this bar to the bottom of every Core page.'}>
+        <button
+          type="button"
+          className={`absolute left-2 top-2 site-btn-icon px-1 py-1 ${pinned ? 'text-orange-300' : 'text-slate-400'}`}
+          aria-pressed={pinned}
+          aria-label={pinned ? 'Unpin stats bar' : 'Pin stats bar'}
+          onClick={() => setPinned((on) => !on)}
+        >
+          <svg className="h-4 w-4" viewBox="0 0 24 24" fill={pinned ? 'currentColor' : 'none'} stroke="currentColor" aria-hidden>
+            <path strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" d="M15 4l5 5-3 1-4 4v4l-2 2-2-2-5 5M9 9L4 4" />
+          </svg>
+        </button>
+      </SiteTooltip>
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 pl-6">
         <CrimeStatGauge level={noSignal ? undefined : frame?.crimestat?.level} />
 
         <div className="flex flex-wrap items-end gap-x-3 gap-y-2">

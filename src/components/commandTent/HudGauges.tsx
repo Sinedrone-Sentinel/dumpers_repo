@@ -120,15 +120,16 @@ export function FoodGauge({ percent, level }: PercentGaugeProps) {
   )
 }
 
+/** Cruz Lux: short cap, narrow neck, rounded shoulders, straight glass body. */
 const CRUZ_BOTTLE =
-  'M20 3h8v4l3 3v4l-2 2v24a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3V16l-2-2v-4l3-3z'
+  'M18 2h12v5h-2v4c0 3 6 5 6 10v20a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V21c0-5 6-7 6-10V7h-2z'
 
 /** Water: a Cruz Lux bottle that fills and drains. */
 export function WaterGauge({ percent, level }: PercentGaugeProps) {
   const id = useId()
   const known = percent != null && Number.isFinite(percent)
   const color = known ? (level === 'ok' ? '#38bdf8' : LEVEL_COLOR[level]) : EMPTY
-  const top = 43 - (clampPercent(percent) / 100) * 27
+  const top = 44 - (clampPercent(percent) / 100) * 22
   return (
     <GaugeShell
       label="Water"
@@ -150,9 +151,9 @@ export function WaterGauge({ percent, level }: PercentGaugeProps) {
           </g>
         )}
         <path d={CRUZ_BOTTLE} fill="none" stroke={color} strokeWidth={1.6} strokeLinejoin="round" />
-        <rect x="19" y="2" width="10" height="3" rx="1" fill={color} />
-        <rect x="17" y="24" width="14" height="8" rx="1" fill="#020617" opacity={0.55} />
-        <text x="24" y="30" textAnchor="middle" fontSize="4.2" fontWeight="700" fill={known ? '#e0f2fe' : '#64748b'}>
+        <rect x="17" y="1.5" width="14" height="4" rx="1" fill={color} />
+        <rect x="15" y="26" width="18" height="10" rx="1.5" fill="#f8fafc" opacity={known ? 0.92 : 0.25} />
+        <text x="24" y="33" textAnchor="middle" fontSize="5" fontWeight="800" fill={known ? '#0f172a' : '#64748b'}>
           CRUZ
         </text>
       </svg>
@@ -208,8 +209,8 @@ export function HeartGauge({ bpm, life }: { bpm?: number; life?: string }) {
   )
 }
 
-const O2_TANK = 'M4 12h14v30a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z'
-const O2_TANK_R = 'M30 12h14v30a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3z'
+const O2_TANK = 'M9 12h14v30a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3z'
+const O2_TANK_R = 'M25 12h14v30a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3z'
 
 /** Oxygen: two tanks with a solid fill, like the water bottle. */
 export function OxygenGauge({ percent, level }: PercentGaugeProps) {
@@ -232,8 +233,8 @@ export function OxygenGauge({ percent, level }: PercentGaugeProps) {
             <path d={O2_TANK_R} />
           </clipPath>
         </defs>
-        <rect x="8" y="6" width="6" height="6" rx="1" fill={color} />
-        <rect x="34" y="6" width="6" height="6" rx="1" fill={color} />
+        <rect x="13" y="6" width="6" height="6" rx="1" fill={color} />
+        <rect x="29" y="6" width="6" height="6" rx="1" fill={color} />
         <path d={O2_TANK} fill={TRACK} />
         <path d={O2_TANK_R} fill={TRACK} />
         {known && (
@@ -243,7 +244,7 @@ export function OxygenGauge({ percent, level }: PercentGaugeProps) {
         )}
         <path d={O2_TANK} fill="none" stroke={color} strokeWidth={1.6} />
         <path d={O2_TANK_R} fill="none" stroke={color} strokeWidth={1.6} />
-        <path d="M18 22h12" stroke={color} strokeWidth={1.6} />
+        <path d="M23 22h2" stroke={color} strokeWidth={1.6} />
       </svg>
     </GaugeShell>
   )
@@ -434,15 +435,25 @@ export function AirGauge({ breathable }: { breathable?: boolean }) {
       <svg viewBox="0 0 48 48" className="h-full w-full" aria-hidden>
         {breathable !== false ? (
           <>
-            <circle cx="24" cy="24" r="14" fill={shade} stroke={color} strokeWidth={1.6} />
-            <rect x="12" y="20" width="24" height="6" rx="2" fill="#020617" stroke={color} strokeWidth={1.2} />
-            <path d="M18 32c2 2 10 2 12 0" fill="none" stroke={color} strokeWidth={1.4} strokeLinecap="round" />
+            <path
+              d="M24 6c7 0 11 5 11 12 0 6-2 10-5 13-2 2-4 3-6 3s-4-1-6-3c-3-3-5-7-5-13 0-7 4-12 11-12z"
+              fill={shade}
+              stroke={color}
+              strokeWidth={1.6}
+            />
+            <path d="M14 20h8.5l1.5 2h0l1.5-2H34v5.5c0 1.5-1.2 2.5-2.8 2.5h-3.4c-1.4 0-2.3-.8-2.8-2-.5 1.2-1.4 2-2.8 2h-3.4C17.2 28 16 27 16 25.5z" fill="#020617" stroke={color} strokeWidth={1.1} />
+            <path d="M14 21.5h-3M34 21.5h3" stroke={color} strokeWidth={1.2} strokeLinecap="round" />
           </>
         ) : (
           <>
-            <path d="M12 28c0-10 5-16 12-16s12 6 12 16v6H12z" fill={shade} stroke={color} strokeWidth={1.6} />
-            <rect x="16" y="22" width="16" height="7" rx="2" fill="#020617" stroke={color} strokeWidth={1.2} />
-            <path d="M14 34h20" stroke={color} strokeWidth={1.6} />
+            <path
+              d="M24 5c8 0 13 6 13 14v8c0 3-2 5-5 5H16c-3 0-5-2-5-5v-8c0-8 5-14 13-14z"
+              fill={shade}
+              stroke={color}
+              strokeWidth={1.6}
+            />
+            <path d="M15 20h18v8c0 1.5-1 2.5-2.5 2.5h-13C16 30.5 15 29.5 15 28z" fill="#020617" stroke={color} strokeWidth={1.2} />
+            <path d="M18 36h12" stroke={color} strokeWidth={1.5} strokeLinecap="round" />
           </>
         )}
       </svg>
