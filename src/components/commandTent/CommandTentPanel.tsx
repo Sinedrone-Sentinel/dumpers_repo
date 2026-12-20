@@ -180,7 +180,7 @@ export default function CommandTentPanel({
 
         {offline && offlineHint ? <div className="text-sm text-slate-400">{offlineHint}</div> : null}
 
-        {collapsed && v?.health != null && Number.isFinite(v.health) && <HealthBar value={v.health} />}
+        {collapsed && !sharing && v?.health != null && Number.isFinite(v.health) && <HealthBar value={v.health} />}
 
         {!collapsed && !sharing && place && (
           <Row label="Location">

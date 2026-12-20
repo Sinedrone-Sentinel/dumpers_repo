@@ -22,6 +22,7 @@ import SiteTicker from './SiteTicker'
 import ServiceRequestAcceptedListener from '../ServiceRequestAcceptedListener'
 import DealChatListener from '../DealChatListener'
 import TimeoutWarningListener from '../TimeoutWarningListener'
+import PinnedStatsBar from '../commandTent/PinnedStatsBar'
 import {
   buildSiteTickerItems,
   fetchActiveWhatsNewEntries,
@@ -241,6 +242,7 @@ export default function AppChrome({
       </footer>
       )}
 
+      <PinnedStatsBar />
       <NotepadPanel />
       <NotepadLeaveModal />
       <SiteTicker

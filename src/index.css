@@ -519,6 +519,7 @@
   :root {
     --site-header-height: 3.5rem;
     --site-ticker-height: 0px;
+    --site-stats-pin-height: 0px;
   }
 
   .site-header-offset {
@@ -526,7 +527,7 @@
   }
 
   .site-ticker-offset {
-    padding-bottom: var(--site-ticker-height);
+    padding-bottom: calc(var(--site-ticker-height) + var(--site-stats-pin-height));
   }
 
   @keyframes site-ticker-scroll-in {
