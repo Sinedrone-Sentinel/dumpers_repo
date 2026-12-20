@@ -3,6 +3,7 @@ package telemetry
 import (
 	"math"
 	"strings"
+	"time"
 
 	pb "github.com/Sinedrone-Sentinel/dumpers_repo/scripts/bp-dumper-go/internal/telemetry/telemetrypb"
 )
@@ -11,12 +12,18 @@ import (
 // Numbers are rounded so a player standing still produces an identical frame.
 type Frame map[string]any
 
+// lifeSettle is how long after a downed or dead event health is ignored, so a frame sent
+// just before health drops cannot undo it.
+const lifeSettle = 5 * time.Second
+
 // Builder keeps the state that only events report (alive / downed / dead).
 type Builder struct {
-	life string
+	life      string
+	lifeSince time.Time
+	now       func() time.Time
 }
 
-func NewBuilder() *Builder { return &Builder{life: "alive"} }
+func NewBuilder() *Builder { return &Builder{life: "alive", now: time.Now} }
 
 // SafeBuild is Build that skips a frame it cannot read (ok false) instead of stopping the app.
 func (b *Builder) SafeBuild(r *pb.TelemetryStreamResponse) (frame Frame, playerName string, ok bool) {
@@ -34,8 +41,10 @@ func (b *Builder) Build(r *pb.TelemetryStreamResponse) (frame Frame, playerName 
 		switch ev.GetType() {
 		case pb.GameEvent_GAME_EVENT_TYPE_ACTOR_DEAD:
 			b.life = "dead"
+			b.lifeSince = b.now()
 		case pb.GameEvent_GAME_EVENT_TYPE_ACTOR_DOWNED:
 			b.life = "downed"
+			b.lifeSince = b.now()
 		case pb.GameEvent_GAME_EVENT_TYPE_ACTOR_SPAWN, pb.GameEvent_GAME_EVENT_TYPE_ACTOR_RESPAWN:
 			b.life = "alive"
 		}
@@ -43,6 +52,12 @@ func (b *Builder) Build(r *pb.TelemetryStreamResponse) (frame Frame, playerName 
 
 	game := r.GetGame()
 	actor := r.GetActor()
+	// An auto-rescue regenerates the player at a clinic without a respawn event. Health back
+	// above zero after a downed or dead event means they are alive again.
+	if b.life != "alive" && game.GetState() == pb.GameState_GAME_STATE_IN_GAME &&
+		b.now().Sub(b.lifeSince) >= lifeSettle && pct(actor.GetVitals().GetHealth()) > 0 {
+		b.life = "alive"
+	}
 	st := actor.GetState()
 	frame = Frame{"status": b.status(game, st)}
 
