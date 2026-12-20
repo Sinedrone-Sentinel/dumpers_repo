@@ -85,6 +85,10 @@ assert.equal(ct.DEFAULT_SHARE_PREFS.share_wallet, false)
 const others = Object.entries(ct.DEFAULT_SHARE_PREFS).filter(([key]) => key !== 'share_wallet')
 assert.ok(others.every(([, on]) => on === true))
 assert.equal(ct.DEFAULT_SHARE_PREFS.share_enabled, true, 'sharing starts on')
+assert.equal(ct.DEFAULT_SHARE_PREFS.share_environment, true)
+assert.ok(Object.values(ct.DEFAULT_VIEW_PREFS).every((on) => on === true), 'you see every group until you hide one')
+assert.equal(ct.frameForView({ status: { life: 'alive' }, ship: { name: 'Cyclone', heading: 90 }, wallet: { auec: 5 } }, { ...ct.DEFAULT_VIEW_PREFS, view_ship: false }).ship, undefined)
+assert.equal(ct.frameForView({ status: { life: 'alive' }, wallet: { auec: 5 } }, ct.DEFAULT_VIEW_PREFS).wallet.auec, 5)
 assert.deepEqual(
   ct.SHARE_GROUPS.map((g) => g.key).sort(),
   Object.keys(ct.DEFAULT_SHARE_PREFS).filter((k) => k !== 'share_enabled').sort(),

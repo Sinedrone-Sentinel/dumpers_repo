@@ -23,7 +23,7 @@ export function useCommandTentSelf() {
   const [frame, setFrame] = useState<CommandTentFrame | null>(null)
   const [receivedAt, setReceivedAt] = useState<string | null>(null)
   const [clientStatus, setClientStatus] = useState<ClientStatusRow | null>(null)
-  const { prefs, saving, error: prefsError, save: savePrefs } = useCommandTentSharePrefs()
+  const { prefs, view, saving, error: prefsError, save: savePrefs, saveView } = useCommandTentSharePrefs()
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [now, setNow] = useState(() => Date.now())
@@ -125,5 +125,5 @@ export function useCommandTentSelf() {
   const signal = useMemo(() => signalState(frame, receivedAt, now), [frame, receivedAt, now])
   const banner = useMemo(() => exposureBanner(clientStatus), [clientStatus])
 
-  return { loading, error: error ?? prefsError, frame, receivedAt, signal, banner, prefs, saving, savePrefs, refresh: load }
+  return { loading, error: error ?? prefsError, frame, receivedAt, signal, banner, prefs, view, saving, savePrefs, saveView, refresh: load }
 }

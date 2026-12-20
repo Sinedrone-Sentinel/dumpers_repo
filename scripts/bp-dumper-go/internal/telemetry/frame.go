@@ -66,6 +66,9 @@ func (b *Builder) Build(r *pb.TelemetryStreamResponse) (frame Frame, playerName 
 	}
 
 	frame["vitals"] = vitals(actor.GetVitals())
+	if env := environment(actor.GetEnvironment()); env != nil {
+		frame["environment"] = env
+	}
 	if loc := location(st.GetLocation(), game.GetDebug()); loc != nil {
 		frame["location"] = loc
 	}
@@ -78,16 +81,21 @@ func (b *Builder) Build(r *pb.TelemetryStreamResponse) (frame Frame, playerName 
 	if w := weapons(r.GetWeapons()); w != nil {
 		frame["weapons"] = w
 	}
+	if r.GetTurret() != nil {
+		w, _ := frame["weapons"].(map[string]any)
+		if w == nil {
+			w = map[string]any{}
+		}
+		w["turret_night_vision"] = r.GetTurret().GetLightAmplification()
+		frame["weapons"] = w
+	}
 	if c := contract(st.GetTrackedContract()); c != nil {
 		frame["contract"] = c
 	}
 	frame["crimestat"] = map[string]any{"level": st.GetCrimeStat()}
 	frame["wallet"] = map[string]any{"auec": st.GetUecBalance()}
-	if d := game.GetDebug(); d != nil && (d.GetNetwork() != nil || d.GetServer() != nil) {
-		frame["connection"] = map[string]any{
-			"ping_ms":    roundTo(float64(d.GetNetwork().GetPingMs()), 10),
-			"server_fps": roundTo(float64(d.GetServer().GetFps()), 1),
-		}
+	if conn := connection(game.GetDebug()); conn != nil {
+		frame["connection"] = conn
 	}
 	return frame, st.GetPlayerName()
 }
@@ -97,6 +105,9 @@ func (b *Builder) status(g *pb.GameFrame, st *pb.ActorState) map[string]any {
 		"game":      enumWord(g.GetState().String(), "GAME_STATE_"),
 		"menu_open": g.GetMenuOpen(),
 		"life":      b.life,
+	}
+	if mode := strings.TrimSpace(g.GetGameMode()); mode != "" {
+		out["game_mode"] = mode
 	}
 	if g.GetState() != pb.GameState_GAME_STATE_IN_GAME {
 		return out
@@ -116,13 +127,69 @@ func (b *Builder) status(g *pb.GameFrame, st *pb.ActorState) map[string]any {
 
 func vitals(v *pb.ActorVitals) map[string]any {
 	return map[string]any{
-		"health":     pct(v.GetHealth()),
-		"oxygen":     pct(v.GetOxygen()),
-		"hunger":     pct(v.GetHunger()),
-		"thirst":     pct(v.GetThirst()),
-		"body_temp":  roundTo(float64(v.GetBodyTemperature().GetCurrent()), 0.5),
-		"heart_rate": roundTo(float64(v.GetHeartRate()), 2),
+		"health":       pct(v.GetHealth()),
+		"oxygen":       pct(v.GetOxygen()),
+		"hunger":       pct(v.GetHunger()),
+		"thirst":       pct(v.GetThirst()),
+		"body_temp":    roundTo(float64(v.GetBodyTemperature().GetCurrent()), 0.5),
+		"heart_rate":   roundTo(float64(v.GetHeartRate()), 2),
+		"gravity":      roundTo(float64(v.GetGravity()), 0.05),
+		"pressure":     roundTo(float64(v.GetPressure()), 0.05),
+		"intoxication": v.GetIntoxicationLevel(),
 	}
+}
+
+func environment(e *pb.ActorEnvironment) map[string]any {
+	if e == nil {
+		return nil
+	}
+	return map[string]any{
+		"external_temp": roundTo(float64(e.GetExternalTemperature()), 0.5),
+		"radiation":     roundTo(float64(e.GetAmbientRadiationRate()), 0.1),
+		"breathable":    e.GetBreathableAtmosphere(),
+	}
+}
+
+func connection(d *pb.GameDebugInfo) map[string]any {
+	if d == nil {
+		return nil
+	}
+	out := map[string]any{
+		"client_fps":       roundTo(float64(d.GetFps()), 1),
+		"frame_time_ms":    roundTo(float64(d.GetFrameTimeMs()), 0.5),
+		"main_thread_ms":   roundTo(float64(d.GetMainThreadMs()), 0.5),
+		"render_thread_ms": roundTo(float64(d.GetRenderThreadMs()), 0.5),
+	}
+	if d.GpuMs != nil {
+		out["gpu_ms"] = roundTo(float64(d.GetGpuMs()), 0.5)
+	}
+	if v := d.GetVram(); v != nil {
+		out["vram_used_mb"] = v.GetUsedMb()
+		out["vram_budget_mb"] = v.GetBudgetMb()
+	}
+	if n := d.GetNetwork(); n != nil {
+		out["ping_ms"] = roundTo(float64(n.GetPingMs()), 10)
+		out["packet_loss"] = roundTo(float64(n.GetPacketLossPercent()), 0.5)
+		out["bits_in"] = n.GetBitsPerSecondIn()
+		out["bits_out"] = n.GetBitsPerSecondOut()
+	}
+	if s := d.GetServer(); s != nil {
+		out["server_fps"] = roundTo(float64(s.GetFps()), 1)
+		out["server_frame_min_ms"] = roundTo(float64(s.GetMinFrameTimeMs()), 0.5)
+		out["server_frame_max_ms"] = roundTo(float64(s.GetMaxFrameTimeMs()), 0.5)
+		out["server_hitches"] = s.GetHitchCount()
+	}
+	if d.GetUniverseTimeUnixMs() != 0 {
+		out["universe_time_ms"] = d.GetUniverseTimeUnixMs()
+	}
+	return out
+}
+
+func avail(a *pb.Availability) map[string]any {
+	if a == nil {
+		return nil
+	}
+	return map[string]any{"enabled": a.GetEnabled(), "active": a.GetActive()}
 }
 
 func location(l *pb.ActorLocation, d *pb.GameDebugInfo) map[string]any {
@@ -150,25 +217,95 @@ func ship(v *pb.VehicleState) map[string]any {
 		"type":         enumWord(v.GetType().String(), "VEHICLE_TYPE_"),
 		"lights":       v.GetLightsEnabled(),
 	}
+	if className := strings.TrimSpace(v.GetClassName()); className != "" {
+		out["class_name"] = className
+	}
 	if v.Health != nil {
 		out["hull"] = roundTo(float64(v.GetHealth())*100, 1)
 	}
 	if s := v.GetShields(); s != nil {
 		out["shield"] = roundTo(float64(s.GetLevel())*100, 1)
+		if faces := s.GetFaces(); len(faces) > 0 {
+			rounded := make([]float64, 0, len(faces))
+			for _, face := range faces {
+				rounded = append(rounded, roundTo(float64(face)*100, 1))
+			}
+			out["shield_faces"] = rounded
+		}
 	}
 	if m := v.GetMasterMode(); m != nil {
 		out["master_mode"] = enumWord(m.GetMode().String(), "VEHICLE_MASTER_MODE_")
+		out["master_mode_spooled"] = m.GetSpooled()
+	}
+	if d := v.GetDoors(); d != nil {
+		out["doors"] = enumWord(d.GetOpenState().String(), "DOOR_OPEN_STATE_")
+		out["doors_locked"] = enumWord(d.GetLockState().String(), "DOOR_LOCK_STATE_")
+	}
+	if p := v.GetPower(); p != nil {
+		out["power"] = map[string]any{
+			"powerplants": p.GetPowerplants(), "engines": p.GetEngines(), "weapons": p.GetWeapons(),
+			"coolers": p.GetCoolers(), "life_support": p.GetLifeSupport(), "gravity": p.GetGravityGenerators(),
+			"sensors": p.GetSensors(), "shield_generators": p.GetShieldGenerators(), "shield_emitters": p.GetShieldEmitters(),
+		}
 	}
 	if f := v.GetFlight(); f != nil {
-		out["landed"] = f.GetState().GetIsLanded()
-		if fs := f.GetState(); fs != nil && fs.Gear != nil {
-			out["gear"] = enumWord(f.GetState().GetGear().String(), "VEHICLE_COMPONENT_DEPLOYMENT_STATE_")
+		if fs := f.GetState(); fs != nil {
+			out["landed"] = fs.GetIsLanded()
+			if fs.Gear != nil {
+				out["gear"] = enumWord(fs.GetGear().String(), "VEHICLE_COMPONENT_DEPLOYMENT_STATE_")
+			}
+			if fs.Vtol != nil {
+				out["vtol"] = enumWord(fs.GetVtol().String(), "VEHICLE_COMPONENT_DEPLOYMENT_STATE_")
+			}
+			if fs.Transformation != nil {
+				out["transformation"] = enumWord(fs.GetTransformation().String(), "VEHICLE_COMPONENT_DEPLOYMENT_STATE_")
+			}
 		}
-		in := f.GetInstruments()
-		out["speed"] = roundTo(float64(in.GetSpeed()), 5)
-		out["hydrogen"] = roundTo(float64(in.GetHydrogenFuel())*100, 1)
-		if in != nil && in.QuantumFuel != nil {
-			out["quantum_fuel"] = roundTo(float64(in.GetQuantumFuel())*100, 1)
+		if in := f.GetInstruments(); in != nil {
+			out["speed"] = roundTo(float64(in.GetSpeed()), 5)
+			out["hydrogen"] = roundTo(float64(in.GetHydrogenFuel())*100, 1)
+			out["heading"] = roundTo(float64(in.GetHeading()), 1)
+			out["radar_altitude"] = roundTo(float64(in.GetRadarAltitude()), 1)
+			out["vertical_speed"] = roundTo(float64(in.GetVerticalSpeedIndicator()), 0.5)
+			out["atmosphere"] = roundTo(float64(in.GetAtmosphericDensity()), 0.01)
+			if in.QuantumFuel != nil {
+				out["quantum_fuel"] = roundTo(float64(in.GetQuantumFuel())*100, 1)
+			}
+			if in.GMeter != nil {
+				out["g"] = pct(in.GetGMeter())
+			}
+			if in.Altitude != nil {
+				out["altitude"] = roundTo(float64(in.GetAltitude()), 1)
+			}
+			if b := in.GetBoost(); b != nil {
+				out["boost"] = b.GetEngaged()
+				out["boost_output"] = roundTo(float64(b.GetOutput())*100, 1)
+				out["boost_reserves"] = roundTo(float64(b.GetReserves())*100, 1)
+				out["boost_critical"] = b.GetCritical()
+			}
+		}
+		if s := f.GetSettings(); s != nil {
+			settings := map[string]any{
+				"spacebreak_boost":  s.GetIfcsSpacebreakEnablesBoost(),
+				"hud_scm":           s.GetAdvancedHudEnabledScm(),
+				"hud_nav":           s.GetAdvancedHudEnabledNav(),
+				"hud_labels":        s.GetAdvancedHudLabels(),
+				"course_prediction": s.GetCoursePrediction(),
+				"g_safe_boost_off":  s.GetIfcsGSafeDisabledByBoost(),
+				"night_vision":      s.GetFlightLightAmplification(),
+			}
+			for key, a := range map[string]*pb.Availability{
+				"coupled": s.GetIfcsCoupled(), "esp": s.GetIfcsEsp(), "gravity_comp": s.GetIfcsGravityCompensation(),
+				"g_safe": s.GetIfcsGSafe(), "cruise": s.GetIfcsCruiseMode(), "speed_limiter": s.GetIfcsSpeedLimiter(),
+				"proximity": s.GetIfcsProximityAssist(), "proximity_land": s.GetIfcsProximityAssistLanding(),
+				"stability": s.GetIfcsStability(), "ifcs": s.GetIfcsCore(), "wind": s.GetIfcsWindCompensation(),
+				"command": s.GetIfcsCommandBehaviour(),
+			} {
+				if item := avail(a); item != nil {
+					settings[key] = item
+				}
+			}
+			out["flight_settings"] = settings
 		}
 	}
 	if a := v.GetAnnunciators(); a != nil {
@@ -198,7 +335,11 @@ func quantum(q *pb.VehicleQuantumTravel) map[string]any {
 	case pb.QuantumTravelState_QUANTUM_TRAVEL_STATE_UNSPECIFIED, pb.QuantumTravelState_QUANTUM_TRAVEL_STATE_OFF:
 		return nil
 	}
-	out := map[string]any{"state": enumWord(q.GetState().String(), "QUANTUM_TRAVEL_STATE_")}
+	out := map[string]any{
+		"state":       enumWord(q.GetState().String(), "QUANTUM_TRAVEL_STATE_"),
+		"spool":       roundTo(float64(q.GetSpoolRatio())*100, 1),
+		"calibration": roundTo(float64(q.GetCalibrationRatio())*100, 1),
+	}
 	if d := q.GetDestination(); d != nil && d.GetDisplayName() != "" {
 		out["destination"] = d.GetDisplayName()
 	}
@@ -222,6 +363,30 @@ func weapons(w *pb.WeaponsFrame) map[string]any {
 		}
 	}
 	out := map[string]any{"preset": w.GetPresetName(), "ready": ready, "total": len(w.GetWeapons())}
+	names := make([]string, 0, len(w.GetWeapons()))
+	for _, g := range w.GetWeapons() {
+		if len(names) == 16 {
+			break
+		}
+		if name := strings.TrimSpace(g.GetName()); name != "" {
+			names = append(names, name)
+		}
+	}
+	if len(names) > 0 {
+		out["names"] = names
+	}
+	if s := w.GetSettings(); s != nil {
+		out["settings"] = map[string]any{
+			"convergence_fallback": s.GetFallbackConvergenceDistance(),
+			"magnified":            s.GetMagnifiedUi(),
+			"precision":            s.GetPrecisionLines(),
+			"staggered":            s.GetStaggeredFire(),
+			"lag_pips":             s.GetUseLagPips(),
+			"single_pips":          s.GetUseSinglePips(),
+			"fading_pips":          s.GetUseFadingPips(),
+			"gimbals_locked":       s.GetGimbalsLocked(),
+		}
+	}
 	for _, c := range w.GetCountermeasures() {
 		switch c.GetType() {
 		case pb.Countermeasures_COUNTERMEASURE_TYPE_DECOY:

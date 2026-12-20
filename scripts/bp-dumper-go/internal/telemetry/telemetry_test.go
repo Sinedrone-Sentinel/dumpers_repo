@@ -478,3 +478,35 @@ func TestDownedClearsWhenHealthReturns(t *testing.T) {
 		t.Errorf("health back after a rescue should be alive, got %q", got)
 	}
 }
+
+func TestGroundVehicleKeepsHeading(t *testing.T) {
+	b := NewBuilder()
+	heading := float32(247.4)
+	frame, _ := b.Build(&pb.TelemetryStreamResponse{
+		Game: &pb.GameFrame{State: pb.GameState_GAME_STATE_IN_GAME, GameMode: "PU"},
+		Actor: &pb.ActorFrame{
+			Vitals:      &pb.ActorVitals{Health: &pb.Gauge{Current: 100, Max: 100}, Gravity: 1},
+			Environment: &pb.ActorEnvironment{BreathableAtmosphere: true, ExternalTemperature: 12},
+			State:       &pb.ActorState{PlayerName: "Sinedrone", Locomotion: pb.ActorLocomotionState_ACTOR_LOCOMOTION_STATE_SEATED},
+		},
+		Vehicle: &pb.VehicleFrame{State: &pb.VehicleState{
+			Name:   "Cyclone",
+			Type:   pb.VehicleType_VEHICLE_TYPE_GROUND,
+			Flight: &pb.VehicleFlight{Instruments: &pb.VehicleFlightInstruments{Speed: 18, Heading: heading}},
+		}},
+	})
+	ship, _ := frame["ship"].(map[string]any)
+	if ship["type"] != "ground" {
+		t.Fatalf("type %v", ship["type"])
+	}
+	if ship["heading"] != 247.0 {
+		t.Errorf("heading %v", ship["heading"])
+	}
+	if _, ok := frame["environment"]; !ok {
+		t.Errorf("environment missing")
+	}
+	status := frame["status"].(map[string]any)
+	if status["game_mode"] != "PU" {
+		t.Errorf("game mode %v", status["game_mode"])
+	}
+}

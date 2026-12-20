@@ -15,6 +15,7 @@ export type ShareGroup =
   | 'crimestat'
   | 'wallet'
   | 'connection'
+  | 'environment'
 
 export interface CommandTentStatus {
   game?: string
@@ -27,7 +28,7 @@ export interface CommandTentStatus {
 }
 
 export interface CommandTentFrame {
-  status?: CommandTentStatus
+  status?: CommandTentStatus & { game_mode?: string }
   vitals?: {
     health?: number
     oxygen?: number
@@ -35,6 +36,14 @@ export interface CommandTentFrame {
     thirst?: number
     body_temp?: number
     heart_rate?: number
+    gravity?: number
+    pressure?: number
+    intoxication?: number
+  }
+  environment?: {
+    external_temp?: number
+    radiation?: number
+    breathable?: boolean
   }
   location?: {
     path?: { id?: string; name?: string }[]
@@ -50,13 +59,37 @@ export interface CommandTentFrame {
     quantum_fuel?: number
     landed?: boolean
     warnings?: number
+    speed?: number
+    heading?: number
+    altitude?: number
+    radar_altitude?: number
+    vertical_speed?: number
+    atmosphere?: number
+    g?: number
+    boost?: boolean
+    boost_reserves?: number
+    gear?: string
+    vtol?: string
+    doors?: string
+    doors_locked?: string
+    master_mode?: string
+    lights?: boolean
+    shield_faces?: number[]
   }
-  quantum?: { state?: string; destination?: string; eta_s?: number; distance_km?: number }
-  weapons?: { preset?: string; ready?: number; total?: number; flares?: number; chaff?: number }
+  quantum?: { state?: string; destination?: string; eta_s?: number; distance_km?: number; spool?: number; calibration?: number }
+  weapons?: { preset?: string; ready?: number; total?: number; flares?: number; chaff?: number; names?: string[]; turret_night_vision?: boolean }
   contract?: { title?: string; objective?: string; done?: number; total?: number }
   crimestat?: { level?: number }
   wallet?: { auec?: number }
-  connection?: { ping_ms?: number; server_fps?: number }
+  connection?: {
+    ping_ms?: number
+    server_fps?: number
+    client_fps?: number
+    packet_loss?: number
+    gpu_ms?: number
+    vram_used_mb?: number
+    vram_budget_mb?: number
+  }
 }
 
 export interface CommandTentSharePrefs {
@@ -71,6 +104,20 @@ export interface CommandTentSharePrefs {
   share_crimestat: boolean
   share_wallet: boolean
   share_connection: boolean
+  share_environment: boolean
+}
+
+export interface CommandTentViewPrefs {
+  view_vitals: boolean
+  view_location: boolean
+  view_ship: boolean
+  view_quantum: boolean
+  view_weapons: boolean
+  view_contract: boolean
+  view_crimestat: boolean
+  view_wallet: boolean
+  view_connection: boolean
+  view_environment: boolean
 }
 
 export const DEFAULT_SHARE_PREFS: CommandTentSharePrefs = {
@@ -84,6 +131,20 @@ export const DEFAULT_SHARE_PREFS: CommandTentSharePrefs = {
   share_crimestat: true,
   share_wallet: false,
   share_connection: true,
+  share_environment: true,
+}
+
+export const DEFAULT_VIEW_PREFS: CommandTentViewPrefs = {
+  view_vitals: true,
+  view_location: true,
+  view_ship: true,
+  view_quantum: true,
+  view_weapons: true,
+  view_contract: true,
+  view_crimestat: true,
+  view_wallet: true,
+  view_connection: true,
+  view_environment: true,
 }
 
 export const SHARE_ENABLED_TIP = {
@@ -100,14 +161,44 @@ export interface ShareGroupInfo {
 export const SHARE_GROUPS: ShareGroupInfo[] = [
   { key: 'share_vitals', label: 'Vitals', tooltip: 'Health, oxygen, food, water, body temperature and heart rate.' },
   { key: 'share_location', label: 'Location', tooltip: 'System, planet or moon, and place, with armistice and jurisdiction.' },
-  { key: 'share_ship', label: 'Ship', tooltip: 'Ship name, hull, shields, fuel, landing gear and warning lights.' },
-  { key: 'share_quantum', label: 'Quantum', tooltip: 'Quantum drive state, destination and time left.' },
-  { key: 'share_weapons', label: 'Weapons', tooltip: 'Weapon preset, weapons ready, flares and chaff left.' },
+  { key: 'share_ship', label: 'Ship', tooltip: 'Vehicle name, hull, shields, fuel, heading, speed, altitude and the other flight readings.' },
+  { key: 'share_quantum', label: 'Quantum', tooltip: 'Quantum drive state, spool, destination and time left.' },
+  { key: 'share_weapons', label: 'Weapons', tooltip: 'Weapon preset, weapon names, weapons ready, flares and chaff.' },
   { key: 'share_contract', label: 'Contract', tooltip: 'Your tracked contract, its current objective and progress.' },
   { key: 'share_crimestat', label: 'CrimeStat', tooltip: 'Your CrimeStat level.' },
   { key: 'share_wallet', label: 'Wallet', tooltip: 'Your aUEC balance. Off unless you turn it on.' },
-  { key: 'share_connection', label: 'Connection', tooltip: 'Ping and server frame rate.' },
+  { key: 'share_connection', label: 'Connection', tooltip: 'Ping, packet loss, and game and server frame rate.' },
+  { key: 'share_environment', label: 'Environment', tooltip: 'Outside temperature, radiation and whether the air is breathable.' },
 ]
+
+export interface ViewGroupInfo {
+  key: keyof CommandTentViewPrefs
+  label: string
+  tooltip: string
+}
+
+export const VIEW_GROUPS: ViewGroupInfo[] = SHARE_GROUPS.map((group) => ({
+  key: group.key.replace('share_', 'view_') as keyof CommandTentViewPrefs,
+  label: group.label,
+  tooltip: group.tooltip,
+}))
+
+/** Drop the groups this member has hidden on their own page. Status always stays. */
+export function frameForView(frame: CommandTentFrame | null, view: CommandTentViewPrefs): CommandTentFrame | null {
+  if (!frame) return null
+  const next: CommandTentFrame = { status: frame.status }
+  if (view.view_vitals) next.vitals = frame.vitals
+  if (view.view_location) next.location = frame.location
+  if (view.view_ship) next.ship = frame.ship
+  if (view.view_quantum) next.quantum = frame.quantum
+  if (view.view_weapons) next.weapons = frame.weapons
+  if (view.view_contract) next.contract = frame.contract
+  if (view.view_crimestat) next.crimestat = frame.crimestat
+  if (view.view_wallet) next.wallet = frame.wallet
+  if (view.view_connection) next.connection = frame.connection
+  if (view.view_environment) next.environment = frame.environment
+  return next
+}
 
 export function parseFrame(raw: unknown): CommandTentFrame | null {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null
