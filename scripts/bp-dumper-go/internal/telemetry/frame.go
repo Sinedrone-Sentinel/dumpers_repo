@@ -18,6 +18,17 @@ type Builder struct {
 
 func NewBuilder() *Builder { return &Builder{life: "alive"} }
 
+// SafeBuild is Build that skips a frame it cannot read (ok false) instead of stopping the app.
+func (b *Builder) SafeBuild(r *pb.TelemetryStreamResponse) (frame Frame, playerName string, ok bool) {
+	defer func() {
+		if recover() != nil {
+			frame, playerName, ok = nil, "", false
+		}
+	}()
+	frame, playerName = b.Build(r)
+	return frame, playerName, true
+}
+
 func (b *Builder) Build(r *pb.TelemetryStreamResponse) (frame Frame, playerName string) {
 	for _, ev := range r.GetEvents().GetEvents() {
 		switch ev.GetType() {
@@ -82,7 +93,7 @@ func (b *Builder) status(g *pb.GameFrame, st *pb.ActorState) map[string]any {
 	if st.GetCrewRole() != pb.ActorCrewRole_ACTOR_CREW_ROLE_UNSPECIFIED {
 		out["crew_role"] = enumWord(st.GetCrewRole().String(), "ACTOR_CREW_ROLE_")
 	}
-	if st.OperatorMode != nil {
+	if st != nil && st.OperatorMode != nil {
 		out["operator_mode"] = enumWord(st.GetOperatorMode().String(), "ACTOR_OPERATOR_MODE_")
 	}
 	return out
@@ -135,13 +146,13 @@ func ship(v *pb.VehicleState) map[string]any {
 	}
 	if f := v.GetFlight(); f != nil {
 		out["landed"] = f.GetState().GetIsLanded()
-		if f.GetState().Gear != nil {
+		if fs := f.GetState(); fs != nil && fs.Gear != nil {
 			out["gear"] = enumWord(f.GetState().GetGear().String(), "VEHICLE_COMPONENT_DEPLOYMENT_STATE_")
 		}
 		in := f.GetInstruments()
 		out["speed"] = roundTo(float64(in.GetSpeed()), 5)
 		out["hydrogen"] = roundTo(float64(in.GetHydrogenFuel())*100, 1)
-		if in.QuantumFuel != nil {
+		if in != nil && in.QuantumFuel != nil {
 			out["quantum_fuel"] = roundTo(float64(in.GetQuantumFuel())*100, 1)
 		}
 	}
