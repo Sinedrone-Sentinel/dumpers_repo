@@ -250,15 +250,37 @@ export function OxygenGauge({ percent, level }: PercentGaugeProps) {
 }
 
 const BODY =
-  'M24 4a5 5 0 1 1 0 10a5 5 0 0 1 0-10zM16 16h16l2 8-3 1v16h-4V28h-6v13h-4V25l-3-1z'
+  'M20 4a5 5 0 1 1 0 10a5 5 0 0 1 0-10zM12 16h16l2 8-3 1v16h-4V28h-6v13h-4V25l-3-1z'
 
-/** Body temperature: a body that fills as you warm up. */
+/** Body shading follows the reading: blue when cold, green when comfortable, red when hot. */
+function bodyShade(celsius: number): string {
+  const stops = [
+    { at: 32, rgb: [96, 165, 250] },
+    { at: 36.5, rgb: [52, 211, 153] },
+    { at: 39, rgb: [251, 191, 36] },
+    { at: 41, rgb: [239, 68, 68] },
+  ]
+  if (celsius <= stops[0].at) return `rgb(${stops[0].rgb.join(',')})`
+  for (let i = 1; i < stops.length; i += 1) {
+    if (celsius > stops[i].at) continue
+    const from = stops[i - 1]
+    const to = stops[i]
+    const t = (celsius - from.at) / (to.at - from.at)
+    const rgb = from.rgb.map((v, n) => Math.round(v + (to.rgb[n] - v) * t))
+    return `rgb(${rgb.join(',')})`
+  }
+  return `rgb(${stops[stops.length - 1].rgb.join(',')})`
+}
+
+/** Body temperature: a body whose shading follows the reading, with a small scale beside it. */
 export function TemperatureGauge({ celsius, level, cold }: { celsius?: number; level: GaugeLevel; cold: boolean }) {
   const id = useId()
   const known = celsius != null && Number.isFinite(celsius)
-  const color = !known ? EMPTY : level === 'ok' ? LEVEL_COLOR.ok : cold ? '#60a5fa' : LEVEL_COLOR[level]
+  const shade = known ? bodyShade(celsius!) : EMPTY
   const fill = known ? Math.max(0, Math.min(1, (celsius! - 25) / 20)) : 0
   const top = 44 - fill * 36
+  const toY = (c: number) => 40 - ((Math.max(25, Math.min(45, c)) - 25) / 20) * 32
+  const markY = known ? toY(celsius!) : 40
   return (
     <GaugeShell
       label={known && cold && level !== 'ok' ? 'Cold' : 'Temp'}
@@ -272,14 +294,23 @@ export function TemperatureGauge({ celsius, level, cold }: { celsius?: number; l
           <clipPath id={`${id}-body`}>
             <path d={BODY} />
           </clipPath>
+          <linearGradient id={`${id}-scale`} x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stopColor="#60a5fa" />
+            <stop offset="45%" stopColor="#34d399" />
+            <stop offset="75%" stopColor="#fbbf24" />
+            <stop offset="100%" stopColor="#ef4444" />
+          </linearGradient>
         </defs>
         <path d={BODY} fill={TRACK} />
         {known && (
           <g clipPath={`url(#${id}-body)`}>
-            <rect className="site-gauge-move" x="0" y={top} width="48" height={48 - top} fill={color} opacity={0.9} />
+            <rect className="site-gauge-move" x="0" y={top} width="40" height={48 - top} fill={shade} opacity={0.92} />
           </g>
         )}
-        <path d={BODY} fill="none" stroke={color} strokeWidth={1.5} strokeLinejoin="round" />
+        <path d={BODY} fill="none" stroke={shade} strokeWidth={1.5} strokeLinejoin="round" />
+        <rect x="40" y="8" width="4" height="32" rx="2" fill={`url(#${id}-scale)`} opacity={known ? 0.95 : 0.35} />
+        <rect x="40" y={toY(39)} width="4" height={toY(35) - toY(39)} fill="#34d399" opacity={0.35} />
+        {known && <path className="site-gauge-move" d={`M38 ${markY}h8`} stroke="#f8fafc" strokeWidth={1.4} />}
       </svg>
     </GaugeShell>
   )
