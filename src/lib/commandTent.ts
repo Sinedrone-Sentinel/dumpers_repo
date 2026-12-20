@@ -197,6 +197,18 @@ export interface HeartReading {
  * The game keeps reporting a resting heart rate while a player is downed or dead,
  * so the life state decides the reading.
  */
+/**
+ * The last life event says downed or dead, but health is back. The game sometimes
+ * skips the respawn event (an auto-rescue), so the remembered state can stick.
+ * Health is left as the game sent it; this only says the two disagree.
+ */
+export function lifeHealthMismatch(frame: CommandTentFrame | null): 'downed' | 'dead' | null {
+  const life = frame?.status?.life
+  const health = frame?.vitals?.health
+  if ((life !== 'downed' && life !== 'dead') || health == null || !Number.isFinite(health)) return null
+  return health > 50 ? life : null
+}
+
 export function heartReading(bpm: number | undefined, life: string | undefined): HeartReading {
   if (life === 'dead') return { trace: 'flat', label: '0 bpm', level: 'crit', beatSeconds: 0 }
   if (life === 'downed') return { trace: 'weak', label: 'Weak', level: 'crit', beatSeconds: 2.5 }

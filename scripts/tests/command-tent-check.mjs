@@ -380,3 +380,10 @@ assert.equal(ct.heartReading(60, 'dead').trace, 'flat')
 assert.equal(ct.heartReading(60, 'alive').label, '60 bpm')
 assert.equal(ct.heartReading(140, 'alive').level, 'warn')
 assert.equal(ct.heartReading(undefined, 'alive').trace, 'unknown')
+
+// Downed or dead with health back is a mismatch. The life label itself is not rewritten.
+assert.equal(ct.lifeHealthMismatch({ status: { life: 'downed' }, vitals: { health: 100 } }), 'downed')
+assert.equal(ct.lifeHealthMismatch({ status: { life: 'dead' }, vitals: { health: 80 } }), 'dead')
+assert.equal(ct.lifeHealthMismatch({ status: { life: 'downed' }, vitals: { health: 0 } }), null)
+assert.equal(ct.lifeHealthMismatch({ status: { life: 'alive' }, vitals: { health: 100 } }), null)
+assert.equal(ct.statusLine({ status: { game: 'in_game', life: 'downed' } }), 'Downed')

@@ -269,6 +269,7 @@ export const PAGE_GUIDES: ArchivePageGuide[] = [
       'Your accepted friends show below your panel, grouped by your friend groups',
       '**Share settings** picks which parts of your status friends and team see. Wallet is off until you turn it on. Your own panel and the stats bar always show everything',
       'Your avatar menu in the header glows while BP Dumper is sending your telemetry: green when only you can see it, blue when **Share telemetry** is on. No glow means nothing is coming in',
+      'If Command Tent still shows you as Downed or Dead after your health is back, a notice asks you to log off Star Citizen properly and log back in. The status stays as the game last reported it until then',
       'To show as No signal to everyone without changing those choices, click the light on your own panel, turn off **Share telemetry** in Share settings, or turn off **Telemetry** in the Friends menu. All three are the same switch',
       '**Take Command** starts a team with you as Commander. Invite friends one at a time or a whole friend group, add platoons and squads, and name their leaders',
       'Each person sees the people their post allows: the Commander sees everyone, a platoon leader their platoon, and a squad member their squad',
