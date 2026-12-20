@@ -463,6 +463,7 @@ export const PAGE_GUIDES: ArchivePageGuide[] = [
       'Friends icon stays visible in the header for signed-in members; until your RSI Handle is verified it is unclickable (tooltip: verify required)',
       'Friends is RSI-verified only — you and the other member must both have a verified RSI Handle (accept is mutual)',
       'Send a request by RSI Handle; the other member must accept before you are friends',
+      'If that RSI Handle is not on the site, a message under the Add box says so',
       'Until a request is accepted, only RSI Handles are shown (not real names) in requests and notifications',
       'Incoming and outgoing requests are handled in the notification bell (Friends category) — Accept, Deny, or Cancel there',
       'Everyone has a Default group (always at the bottom) — new friends start there; you cannot rename or delete Default',
