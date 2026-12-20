@@ -268,6 +268,7 @@ export const PAGE_GUIDES: ArchivePageGuide[] = [
       'Panels start collapsed to a health bar. Click a name to see the full status: location, vitals, ship, quantum, contract, weapons and CrimeStat',
       'Your accepted friends show below your panel, grouped by your friend groups',
       '**Share settings** picks which parts of your status friends and team see. Wallet is off until you turn it on. Your own panel and the stats bar always show everything',
+      'Your avatar menu in the header glows while BP Dumper is sending your telemetry: green when only you can see it, blue when **Share telemetry** is on. No glow means nothing is coming in',
       'To show as No signal to everyone without changing those choices, click the light on your own panel, turn off **Share telemetry** in Share settings, or turn off **Telemetry** in the Friends menu. All three are the same switch',
       '**Take Command** starts a team with you as Commander. Invite friends one at a time or a whole friend group, add platoons and squads, and name their leaders',
       'Each person sees the people their post allows: the Commander sees everyone, a platoon leader their platoon, and a squad member their squad',

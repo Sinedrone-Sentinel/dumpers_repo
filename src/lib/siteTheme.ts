@@ -71,6 +71,8 @@ export const siteBtn = {
   shimmer: 'site-btn-shimmer',
   burn: 'site-btn-burn',
   chrome: 'site-chrome-control',
+  /** Add to a chrome chip with data-telemetry="live" (green) or "sharing" (blue). */
+  telemetryGlow: 'site-telemetry-glow',
 } as const
 
 /** Filters / tabs / chips */

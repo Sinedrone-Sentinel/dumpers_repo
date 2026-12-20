@@ -206,6 +206,104 @@
     @apply opacity-50 cursor-not-allowed;
   }
 
+  /* Avatar chip while BP Dumper telemetry is live: green, blue when it is also shared. */
+  .site-telemetry-glow {
+    --site-spark: 52, 211, 153;
+    isolation: isolate;
+    border-color: rgba(var(--site-spark), 0.85);
+    animation: site-electric-flicker 2.4s steps(1, end) infinite;
+  }
+
+  .site-telemetry-glow[data-telemetry='sharing'] {
+    --site-spark: 56, 189, 248;
+  }
+
+  .site-telemetry-glow:hover:not(:disabled) {
+    border-color: rgba(var(--site-spark), 1);
+  }
+
+  /* A spark of current running round the edge. */
+  .site-telemetry-glow::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    padding: 1.5px;
+    border-radius: inherit;
+    background: conic-gradient(
+      from var(--site-spark-angle),
+      transparent 0deg,
+      transparent 280deg,
+      rgba(var(--site-spark), 0.4) 320deg,
+      rgb(255, 255, 255) 352deg,
+      transparent 360deg
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    animation: site-electric-spin 1.8s linear infinite;
+    pointer-events: none;
+  }
+
+  @keyframes site-electric-spin {
+    to {
+      --site-spark-angle: 360deg;
+    }
+  }
+
+  @keyframes site-electric-flicker {
+    0%,
+    100% {
+      box-shadow:
+        0 0 6px rgba(var(--site-spark), 0.55),
+        0 0 14px rgba(var(--site-spark), 0.35),
+        inset 0 0 6px rgba(var(--site-spark), 0.25);
+    }
+    8% {
+      box-shadow:
+        0 0 10px rgba(var(--site-spark), 0.9),
+        0 0 22px rgba(var(--site-spark), 0.55),
+        inset 0 0 8px rgba(var(--site-spark), 0.4);
+    }
+    11% {
+      box-shadow:
+        0 0 4px rgba(var(--site-spark), 0.4),
+        0 0 10px rgba(var(--site-spark), 0.2),
+        inset 0 0 4px rgba(var(--site-spark), 0.15);
+    }
+    46% {
+      box-shadow:
+        0 0 12px rgba(var(--site-spark), 0.95),
+        0 0 26px rgba(var(--site-spark), 0.6),
+        inset 0 0 9px rgba(var(--site-spark), 0.45);
+    }
+    49% {
+      box-shadow:
+        0 0 6px rgba(var(--site-spark), 0.55),
+        0 0 14px rgba(var(--site-spark), 0.35),
+        inset 0 0 6px rgba(var(--site-spark), 0.25);
+    }
+    72% {
+      box-shadow:
+        0 0 8px rgba(var(--site-spark), 0.75),
+        0 0 18px rgba(var(--site-spark), 0.45),
+        inset 0 0 7px rgba(var(--site-spark), 0.3);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-telemetry-glow {
+      animation: none;
+      box-shadow:
+        0 0 8px rgba(var(--site-spark), 0.7),
+        0 0 18px rgba(var(--site-spark), 0.4);
+    }
+
+    .site-telemetry-glow::before {
+      display: none;
+    }
+  }
+
   .site-menu-panel {
     @apply rounded-xl border border-orange-500/25 overflow-hidden;
     background: rgba(8, 12, 22, 0.96);
@@ -1379,6 +1477,13 @@
   .advisor-shubin-line-shubin .advisor-shubin-body {
     color: #fdba74;
   }
+}
+
+/* Lets the telemetry spark on the avatar chip rotate smoothly. */
+@property --site-spark-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
 }
 
 @keyframes site-btn-shimmer-sweep {

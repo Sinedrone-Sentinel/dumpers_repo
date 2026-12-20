@@ -7,6 +7,9 @@ import RsiVerifiedBadge from '../RsiVerifiedBadge'
 import OfficerToolsModal from '../OfficerToolsModal'
 import ShipHangarModal from '../shipHangar/ShipHangarModal'
 import CommandTentAdminModal from '../commandTent/CommandTentAdminModal'
+import { useAuth } from '../../contexts/AuthContext'
+import { useOwnTelemetryLive } from '../../hooks/useOwnTelemetryLive'
+import { useCommandTentSharePrefs } from '../../hooks/useCommandTentSharePrefs'
 
 interface AppUserMenuProps {
   displayName: string
@@ -66,6 +69,11 @@ export default function AppUserMenu({
   const [showCommandTentAdmin, setShowCommandTentAdmin] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
   const routerLocation = useRouterState({ select: (s) => s.location })
+  const { canUseFeature } = useAuth()
+  const commandTent = Boolean(profile?.rsi_handle_verified) && canUseFeature('command_tent')
+  const telemetryLive = useOwnTelemetryLive(commandTent)
+  const { prefs: sharePrefs } = useCommandTentSharePrefs(commandTent)
+  const telemetryGlow = telemetryLive ? (sharePrefs.share_enabled ? 'sharing' : 'live') : undefined
 
   const close = useCallback(() => {
     setOpen(false)
@@ -126,7 +134,8 @@ export default function AppUserMenu({
         <button
           type="button"
           onClick={() => setOpen(!open)}
-          className="site-chrome-control gap-1.5 px-2 py-1"
+          className={`site-chrome-control gap-1.5 px-2 py-1${telemetryGlow ? ' site-telemetry-glow' : ''}`}
+          data-telemetry={telemetryGlow}
         >
           {profile?.avatar_url ? (
             <img src={profile.avatar_url} alt={displayName} className="w-6 h-6 rounded-full ring-1 ring-orange-500/30" />
