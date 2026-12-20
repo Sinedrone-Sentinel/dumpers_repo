@@ -125,7 +125,7 @@ export function signalState(
   if (!frame || receivedAt == null) return 'offline'
   const at = typeof receivedAt === 'number' ? receivedAt : Date.parse(receivedAt)
   if (!Number.isFinite(at) || now - at > COMMAND_TENT_STALE_MS) return 'offline'
-  const life = frame.status?.life
+  const life = shownLife(frame)
   if (life === 'downed' || life === 'dead') return 'downed'
   return 'live'
 }
@@ -155,8 +155,9 @@ const OPERATOR_LABEL: Record<string, string> = {
 export function statusLine(frame: CommandTentFrame | null): string {
   if (!frame?.status) return 'No signal'
   const s = frame.status
-  if (s.life === 'dead') return 'Dead'
-  if (s.life === 'downed') return 'Downed'
+  const life = shownLife(frame)
+  if (life === 'dead') return 'Dead'
+  if (life === 'downed') return 'Downed'
   if (s.game === 'loading') return 'Loading'
   if (s.game !== 'in_game') return 'In menu'
   if (s.menu_open) return 'Paused'
@@ -198,15 +199,15 @@ export interface HeartReading {
  * so the life state decides the reading.
  */
 /**
- * The last life event says downed or dead, but health is back. The game sometimes
- * skips the respawn event (an auto-rescue), so the remembered state can stick.
- * Health is left as the game sent it; this only says the two disagree.
+ * Life to show. The game only sends downed and dead as one-off events, and an
+ * auto-rescue can skip the respawn event. Health is live every frame, so health
+ * back above half means the player is up, whatever the last event said.
  */
-export function lifeHealthMismatch(frame: CommandTentFrame | null): 'downed' | 'dead' | null {
+export function shownLife(frame: CommandTentFrame | null): string | undefined {
   const life = frame?.status?.life
   const health = frame?.vitals?.health
-  if ((life !== 'downed' && life !== 'dead') || health == null || !Number.isFinite(health)) return null
-  return health > 50 ? life : null
+  if ((life === 'downed' || life === 'dead') && health != null && Number.isFinite(health) && health > 50) return 'alive'
+  return life
 }
 
 export function heartReading(bpm: number | undefined, life: string | undefined): HeartReading {

@@ -22,7 +22,6 @@ import SiteTicker from './SiteTicker'
 import ServiceRequestAcceptedListener from '../ServiceRequestAcceptedListener'
 import DealChatListener from '../DealChatListener'
 import TimeoutWarningListener from '../TimeoutWarningListener'
-import LifeMismatchAlert from '../commandTent/LifeMismatchAlert'
 import {
   buildSiteTickerItems,
   fetchActiveWhatsNewEntries,
@@ -242,7 +241,6 @@ export default function AppChrome({
       </footer>
       )}
 
-      <LifeMismatchAlert />
       <NotepadPanel />
       <NotepadLeaveModal />
       <SiteTicker
