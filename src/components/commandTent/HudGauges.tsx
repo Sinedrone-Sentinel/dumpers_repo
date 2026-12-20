@@ -266,6 +266,131 @@ export function TemperatureGauge({ celsius, level, cold }: { celsius?: number; l
   )
 }
 
+function Dial({ value, min, max, color }: { value: number; min: number; max: number; color: string }) {
+  const t = Math.max(0, Math.min(1, (value - min) / (max - min)))
+  const angle = -120 + t * 240
+  return (
+    <svg viewBox="0 0 48 48" className="h-full w-full" aria-hidden>
+      <path d="M10 34a16 16 0 1 1 28 0" fill="none" stroke={TRACK} strokeWidth={3} strokeLinecap="round" />
+      <g className="site-gauge-move" style={{ transform: `rotate(${angle}deg)`, transformOrigin: '24px 26px' }}>
+        <path d="M24 26V12" stroke={color} strokeWidth={2} strokeLinecap="round" />
+      </g>
+      <circle cx="24" cy="26" r="2.4" fill={color} />
+    </svg>
+  )
+}
+
+/** Gravity: a needle from 0 to 3 G. */
+export function GravityGauge({ g }: { g?: number }) {
+  const known = g != null && Number.isFinite(g)
+  const level: GaugeLevel = !known ? 'ok' : g! >= 6 ? 'crit' : g! >= 3 ? 'warn' : 'ok'
+  const color = colorFor(known, level)
+  return (
+    <GaugeShell label="Gravity" tooltip="Gravity where you are, in G." value={known ? `${g!.toFixed(2)} G` : '-'} known={known} level={level}>
+      <Dial value={known ? g! : 0} min={0} max={3} color={color} />
+    </GaugeShell>
+  )
+}
+
+/** Pressure: a needle. About 1 is normal air. */
+export function PressureGauge({ pressure }: { pressure?: number }) {
+  const known = pressure != null && Number.isFinite(pressure)
+  const level: GaugeLevel = !known ? 'ok' : pressure! < 0.3 ? 'crit' : pressure! < 0.7 ? 'warn' : 'ok'
+  const color = colorFor(known, level)
+  return (
+    <GaugeShell label="Pressure" tooltip="Air pressure where you are. About 1 is normal." value={known ? pressure!.toFixed(2) : '-'} known={known} level={level}>
+      <Dial value={known ? pressure! : 0} min={0} max={1.5} color={color} />
+    </GaugeShell>
+  )
+}
+
+/** Outside temperature: a thermometer from -50 C to 50 C. */
+export function OutsideTempGauge({ celsius }: { celsius?: number }) {
+  const known = celsius != null && Number.isFinite(celsius)
+  const level: GaugeLevel = !known ? 'ok' : celsius! <= -20 || celsius! >= 45 ? 'crit' : celsius! <= 0 || celsius! >= 35 ? 'warn' : 'ok'
+  const cold = known && celsius! < 10
+  const color = !known ? EMPTY : level === 'ok' ? '#38bdf8' : cold ? '#60a5fa' : LEVEL_COLOR[level]
+  const fill = known ? Math.max(0, Math.min(1, (celsius! + 50) / 100)) : 0
+  const top = 36 - fill * 26
+  return (
+    <GaugeShell label="Outside" tooltip="Temperature outside your suit." value={known ? `${celsius!.toFixed(1)} C` : '-'} known={known} level={level}>
+      <svg viewBox="0 0 48 48" className="h-full w-full" aria-hidden>
+        <rect x="20" y="4" width="8" height="30" rx="4" fill="#020617" stroke={color} strokeWidth={1.6} />
+        {known && <rect className="site-gauge-move" x="22.5" y={top} width="3" height={38 - top} rx="1.5" fill={color} />}
+        <circle cx="24" cy="39" r="5.5" fill={color} opacity={known ? 0.95 : 0.4} />
+      </svg>
+    </GaugeShell>
+  )
+}
+
+/** Radiation: three arcs that light up as the rate rises. */
+export function RadiationGauge({ rate }: { rate?: number }) {
+  const known = rate != null && Number.isFinite(rate)
+  const level: GaugeLevel = !known || rate! <= 0 ? 'ok' : rate! >= 10 ? 'crit' : 'warn'
+  const color = !known ? EMPTY : rate! <= 0 ? LEVEL_COLOR.ok : LEVEL_COLOR[level]
+  const lit = !known ? 0 : rate! <= 0 ? 0 : rate! < 5 ? 1 : rate! < 10 ? 2 : 3
+  return (
+    <GaugeShell label="Radiation" tooltip="Radiation around you. 0 means none." value={known ? `${rate}` : '-'} known={known} level={level}>
+      <svg viewBox="0 0 48 48" className={`h-full w-full ${lit >= 3 ? 'site-gauge-pulse' : ''}`} aria-hidden>
+        <circle cx="24" cy="26" r="3" fill={color} />
+        {[8, 13, 18].map((r, i) => (
+          <path
+            key={r}
+            className="site-gauge-move"
+            d={`M${24 - r} 26a${r} ${r} 0 0 1 ${r * 2} 0`}
+            fill="none"
+            stroke={i < lit ? color : TRACK}
+            strokeWidth={2.2}
+            strokeLinecap="round"
+          />
+        ))}
+      </svg>
+    </GaugeShell>
+  )
+}
+
+/** Breathable air: lungs that breathe while the air is safe, and turn red when it is not. */
+export function AirGauge({ breathable }: { breathable?: boolean }) {
+  const known = breathable != null
+  const level: GaugeLevel = breathable === false ? 'crit' : 'ok'
+  const color = !known ? EMPTY : breathable ? '#22d3ee' : LEVEL_COLOR.crit
+  return (
+    <GaugeShell
+      label="Air"
+      tooltip="Whether the air around you is breathable."
+      value={!known ? '-' : breathable ? 'Air' : 'No air'}
+      known={known}
+      level={level}
+    >
+      <svg viewBox="0 0 48 48" className={`h-full w-full ${breathable ? 'site-gauge-breathe' : ''}`} aria-hidden>
+        <path
+          d="M24 8v12M24 20c-6 0-10 4-10 10v6c0 2 2 3 4 2l6-4 6 4c2 1 4 0 4-2v-6c0-6-4-10-10-10z"
+          fill="none"
+          stroke={color}
+          strokeWidth={1.8}
+          strokeLinejoin="round"
+        />
+      </svg>
+    </GaugeShell>
+  )
+}
+
+/** Intoxication: a small bottle that fills with the level. Shown only while above 0. */
+export function IntoxGauge({ level }: { level: number }) {
+  const tone: GaugeLevel = level >= 3 ? 'crit' : level >= 2 ? 'warn' : 'ok'
+  const color = LEVEL_COLOR[tone]
+  const fill = Math.max(0.15, Math.min(1, level / 4))
+  const top = 34 - fill * 18
+  return (
+    <GaugeShell label="Intox" tooltip="How intoxicated you are." value={`${level}`} known level={tone}>
+      <svg viewBox="0 0 48 48" className="h-full w-full" aria-hidden>
+        <path d="M20 6h8v8l4 6v16a4 4 0 0 1-4 4h-8a4 4 0 0 1-4-4V20l4-6z" fill="#020617" stroke={color} strokeWidth={1.6} />
+        <rect className="site-gauge-move" x="17.5" y={top} width="13" height={38 - top} rx="2" fill={color} opacity={0.85} />
+      </svg>
+    </GaugeShell>
+  )
+}
+
 /** CrimeStat wreath colour, as in game: green 1, yellow 2, orange 3 and 4, red 5. */
 export const CRIMESTAT_COLORS = ['#475569', '#22c55e', '#facc15', '#f97316', '#f97316', '#ef4444'] as const
 

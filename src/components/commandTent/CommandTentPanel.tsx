@@ -182,14 +182,14 @@ export default function CommandTentPanel({
 
         {collapsed && v?.health != null && Number.isFinite(v.health) && <HealthBar value={v.health} />}
 
-        {!collapsed && place && (
+        {!collapsed && !sharing && place && (
           <Row label="Location">
             <span className="break-words">{place}</span>
             {f?.location?.armistice && <span className="ml-1.5 text-xs text-sky-300">Armistice</span>}
           </Row>
         )}
 
-        {!collapsed && v && (
+        {!collapsed && !sharing && v && (
           <Row label="Vitals">
             <span className="flex flex-wrap gap-x-3 gap-y-0.5">
               <Stat label="Health" value={pct(v.health)} level={fillLevel(v.health)} />
@@ -233,7 +233,7 @@ export default function CommandTentPanel({
           </Row>
         )}
 
-        {!collapsed && f?.environment && (
+        {!collapsed && !sharing && f?.environment && (
           <Row label="Around you">
             <span className="flex flex-wrap gap-x-3 gap-y-0.5">
               {f.environment.external_temp != null && <Stat label="Outside" value={`${f.environment.external_temp.toFixed(1)} C`} />}
@@ -264,7 +264,7 @@ export default function CommandTentPanel({
           </Row>
         ) : null}
 
-        {!collapsed && crimestat != null && Number.isFinite(crimestat) && (
+        {!collapsed && !sharing && crimestat != null && Number.isFinite(crimestat) && (
           <Row label="CrimeStat">
             <span className={`font-mono font-semibold ${CRIMESTAT_TEXT[Math.max(0, Math.min(5, Math.round(crimestat)))]}`}>
               {Math.round(crimestat)}
@@ -272,7 +272,7 @@ export default function CommandTentPanel({
           </Row>
         )}
 
-        {f?.wallet?.auec != null && (
+        {!sharing && f?.wallet?.auec != null && (
           <Row label="Wallet">
             <span className="font-mono">{formatAuec(f.wallet.auec)}</span>
           </Row>

@@ -265,7 +265,7 @@ export const PAGE_GUIDES: ArchivePageGuide[] = [
       'Open **Command Tent** from the menu, under Core. It needs a verified RSI handle',
       'Your panel lights up when Game Telemetry is on in Star Citizen (Options, Comms, FOIP, VR & Head Tracking) and the BP Dumper Windows app is running on the same PC',
       'While your telemetry is live, every starting location on the site (Smart Hauler, the Shopping Cart and Ship Shop routes, mission drop-off and supply runs, and Caves) starts where you are in game, and Smart Hauler fills your aUEC on hand',
-      'Panels start collapsed to a health bar. Click a name to see the full status: location, vitals, ship, quantum, contract, weapons and CrimeStat',
+      'Panels start collapsed to a health bar. Click a name to see the full status: location, vitals, ship, quantum, contract, weapons and CrimeStat. Your own panel leaves out what the bar at the bottom already shows: location, vitals, the air around you, CrimeStat and wallet',
       'Your accepted friends show below your panel, grouped by your friend groups',
       '**Share settings** has two columns. **What you see** hides sections on your own panel. Vitals and the air around you always stay on your own stats bar. **What your team sees** picks which parts friends and team receive, including vitals and environment. Wallet is off for them until you turn it on',
       'While seated, the ship row includes heading, speed, altitude and the other flight readings the game sends, including in a ground vehicle when the game reports them',

@@ -1,11 +1,17 @@
 import SiteTooltip from '../SiteTooltip'
 import { StatIcon } from './StatGauge'
 import {
+  AirGauge,
   CrimeStatGauge,
   FoodGauge,
+  GravityGauge,
+  IntoxGauge,
   HealthGauge,
   HeartGauge,
+  OutsideTempGauge,
   OxygenGauge,
+  PressureGauge,
+  RadiationGauge,
   TemperatureGauge,
   WaterGauge,
 } from './HudGauges'
@@ -50,18 +56,13 @@ export default function CommandTentStatsBar({ frame, signal }: CommandTentStatsB
           <HeartGauge bpm={v?.heart_rate} life={noSignal ? undefined : shownLife(frame)} />
           <OxygenGauge percent={v?.oxygen} level={fillLevel(v?.oxygen)} />
           <TemperatureGauge celsius={v?.body_temp} level={temp.level} cold={temp.cold} />
+          <GravityGauge g={v?.gravity} />
+          <PressureGauge pressure={v?.pressure} />
+          <OutsideTempGauge celsius={env?.external_temp} />
+          <RadiationGauge rate={env?.radiation} />
+          <AirGauge breathable={env?.breathable} />
+          {v?.intoxication != null && v.intoxication > 0 && <IntoxGauge level={v.intoxication} />}
         </div>
-
-        <SiteTooltip side="top" content="Gravity, pressure, intoxication, outside temperature, radiation and whether the air is breathable.">
-          <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-slate-300">
-            {v?.gravity != null && <span>G {v.gravity.toFixed(2)}</span>}
-            {v?.pressure != null && <span>Pressure {v.pressure.toFixed(2)}</span>}
-            {v?.intoxication != null && v.intoxication > 0 && <span>Intox {v.intoxication}</span>}
-            {env?.external_temp != null && <span>Outside {env.external_temp.toFixed(1)} C</span>}
-            {env?.radiation != null && <span>Radiation {env.radiation}</span>}
-            {env?.breathable != null && <span>{env.breathable ? 'Breathable' : 'No air'}</span>}
-          </div>
-        </SiteTooltip>
 
         <SiteTooltip side="top" content="Where you are now: system, then planet or moon, then place.">
           <div className="min-w-[8rem] max-w-xs flex-1">
