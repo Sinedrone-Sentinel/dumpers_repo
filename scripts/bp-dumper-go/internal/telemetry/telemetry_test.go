@@ -443,3 +443,38 @@ func TestBuildSurvivesMissingParts(t *testing.T) {
 		t.Errorf("ship not built: %v", out)
 	}
 }
+
+// An auto-rescue sends no respawn event. Live health coming back clears Downed.
+func TestDownedClearsWhenHealthReturns(t *testing.T) {
+	clock := time.Date(2026, 12, 20, 16, 25, 0, 0, time.UTC)
+	b := NewBuilder()
+	b.now = func() time.Time { return clock }
+	life := func(health float32, events ...pb.GameEvent_GameEventType) string {
+		r := &pb.TelemetryStreamResponse{
+			Game:  &pb.GameFrame{State: pb.GameState_GAME_STATE_IN_GAME},
+			Actor: &pb.ActorFrame{Vitals: &pb.ActorVitals{Health: &pb.Gauge{Current: health, Max: 100}}},
+		}
+		if len(events) > 0 {
+			r.Events = &pb.EventsFrame{}
+			for _, e := range events {
+				r.Events.Events = append(r.Events.Events, &pb.GameEvent{Type: e})
+			}
+		}
+		f, _ := b.Build(r)
+		return f["status"].(map[string]any)["life"].(string)
+	}
+	if got := life(0, pb.GameEvent_GAME_EVENT_TYPE_ACTOR_DOWNED); got != "downed" {
+		t.Fatalf("downed event: got %q", got)
+	}
+	clock = clock.Add(2 * time.Second)
+	if got := life(100); got != "downed" {
+		t.Errorf("health from just before the fall must not undo it, got %q", got)
+	}
+	clock = clock.Add(time.Minute)
+	if got := life(0); got != "downed" {
+		t.Errorf("still at 0 health stays downed, got %q", got)
+	}
+	if got := life(100); got != "alive" {
+		t.Errorf("health back after a rescue should be alive, got %q", got)
+	}
+}

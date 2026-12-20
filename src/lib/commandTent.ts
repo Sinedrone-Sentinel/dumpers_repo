@@ -125,7 +125,7 @@ export function signalState(
   if (!frame || receivedAt == null) return 'offline'
   const at = typeof receivedAt === 'number' ? receivedAt : Date.parse(receivedAt)
   if (!Number.isFinite(at) || now - at > COMMAND_TENT_STALE_MS) return 'offline'
-  const life = frame.status?.life
+  const life = shownLife(frame)
   if (life === 'downed' || life === 'dead') return 'downed'
   return 'live'
 }
@@ -155,8 +155,9 @@ const OPERATOR_LABEL: Record<string, string> = {
 export function statusLine(frame: CommandTentFrame | null): string {
   if (!frame?.status) return 'No signal'
   const s = frame.status
-  if (s.life === 'dead') return 'Dead'
-  if (s.life === 'downed') return 'Downed'
+  const life = shownLife(frame)
+  if (life === 'dead') return 'Dead'
+  if (life === 'downed') return 'Downed'
   if (s.game === 'loading') return 'Loading'
   if (s.game !== 'in_game') return 'In menu'
   if (s.menu_open) return 'Paused'
@@ -197,6 +198,18 @@ export interface HeartReading {
  * The game keeps reporting a resting heart rate while a player is downed or dead,
  * so the life state decides the reading.
  */
+/**
+ * Life to show. The game only sends downed and dead as one-off events, and an
+ * auto-rescue can skip the respawn event. Health is live every frame, so health
+ * back above half means the player is up, whatever the last event said.
+ */
+export function shownLife(frame: CommandTentFrame | null): string | undefined {
+  const life = frame?.status?.life
+  const health = frame?.vitals?.health
+  if ((life === 'downed' || life === 'dead') && health != null && Number.isFinite(health) && health > 50) return 'alive'
+  return life
+}
+
 export function heartReading(bpm: number | undefined, life: string | undefined): HeartReading {
   if (life === 'dead') return { trace: 'flat', label: '0 bpm', level: 'crit', beatSeconds: 0 }
   if (life === 'downed') return { trace: 'weak', label: 'Weak', level: 'crit', beatSeconds: 2.5 }

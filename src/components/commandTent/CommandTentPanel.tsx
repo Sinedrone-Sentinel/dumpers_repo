@@ -11,6 +11,7 @@ import {
   temperatureLevel,
   type CommandTentFrame,
   heartReading,
+  shownLife,
   type GaugeLevel,
   type SignalState,
 } from '../../lib/commandTent'
@@ -123,7 +124,7 @@ export default function CommandTentPanel({
   const connection = f?.connection
   const food = fullnessPercent(v?.hunger)
   const water = fullnessPercent(v?.thirst)
-  const heart = heartReading(v?.heart_rate, f?.status?.life)
+  const heart = heartReading(v?.heart_rate, shownLife(f))
   const temp = temperatureLevel(v?.body_temp)
 
   return (
