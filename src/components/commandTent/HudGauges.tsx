@@ -27,8 +27,8 @@ interface ShellProps {
 function GaugeShell({ label, tooltip, value, known, level = 'ok', children }: ShellProps) {
   return (
     <SiteTooltip side="top" content={tooltip}>
-      <figure className="flex w-[3.75rem] flex-col items-center gap-0.5" aria-label={`${label} ${value}`}>
-        <div className="h-10 w-10">{children}</div>
+      <figure className="flex w-[3.75rem] flex-col items-center gap-1" aria-label={`${label} ${value}`}>
+        <div className="h-12 w-12">{children}</div>
         <figcaption className="text-center font-mono text-xs leading-tight" style={{ color: known ? LEVEL_COLOR[level] : '#64748b' }}>
           {value}
         </figcaption>
@@ -509,7 +509,7 @@ export function CrimeStatGauge({ level }: { level?: number }) {
       <figure aria-label={known ? `CrimeStat ${cs}` : 'CrimeStat unknown'}>
         <svg
           viewBox="0 0 48 48"
-          className="h-11 w-11"
+          className="h-14 w-14"
           style={cs > 0 ? { filter: `drop-shadow(0 0 4px ${color}88)` } : undefined}
           aria-hidden
         >
