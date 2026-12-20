@@ -14,14 +14,14 @@ import { useCommandTentTeam } from '../hooks/useCommandTentTeam'
 import { notifyNotificationsChanged } from '../hooks/useNotificationInbox'
 import { setAnalyticsSubTool } from '../lib/analytics'
 import { DUMPER_APPS_DISPLAY_NAME } from '../config/bpDumper'
-import { EXPOSURE_TEXT } from '../lib/commandTent'
+import { EXPOSURE_TEXT, frameForView } from '../lib/commandTent'
 import { teamActions } from '../lib/commandTentTeam'
 
 const PANEL_GRID = 'grid grid-cols-[repeat(auto-fill,minmax(17rem,1fr))] content-start gap-3'
 
 export default function CommandTentRoute() {
   const { user, profile } = useAuth()
-  const { loading, error, frame, signal, banner, prefs, saving, savePrefs } = useCommandTentSelf()
+  const { loading, error, frame, signal, banner, prefs, view: viewPrefs, saving, savePrefs, saveView } = useCommandTentSelf()
   const { roster, error: rosterError, refresh: refreshRoster } = useCommandTentRoster()
   const { team, maxMembers, invitesToMe, error: teamError, refresh } = useCommandTentTeam()
   const { friends: friendList, groups: friendGroups } = useFriends()
@@ -52,6 +52,7 @@ export default function CommandTentRoute() {
   const handle = profile?.rsi_handle?.trim() || 'You'
   const verified = Boolean(profile?.rsi_handle_verified)
   // While sharing, your panel shows what others get. Hidden, it falls back to your own full frame.
+  const ownFrame = frameForView(frame, viewPrefs)
   const me = prefs.share_enabled ? roster.find((m) => m.isSelf) : undefined
   const sharing = {
     on: prefs.share_enabled,
@@ -77,13 +78,13 @@ export default function CommandTentRoute() {
 
   const panelFor = useCallback(
     (userId: string) => {
-      if (userId === user?.id) return { frame: me ? me.frame : frame, signal: me ? me.signal : signal, differentShard: false }
+      if (userId === user?.id) return { frame: ownFrame, signal, differentShard: false }
       const person = roster.find((m) => m.userId === userId)
       return person
         ? { frame: person.frame, signal: person.signal, differentShard: person.differentShard }
         : { frame: null, signal: 'offline' as const, differentShard: false }
     },
-    [user?.id, me, frame, signal, roster]
+    [user?.id, ownFrame, signal, roster]
   )
 
   const shareButton = (
@@ -205,8 +206,8 @@ export default function CommandTentRoute() {
                 <div className={PANEL_GRID}>
                   <CommandTentPanel
                     handle={me?.handle ?? handle}
-                    frame={me ? me.frame : frame}
-                    signal={me ? me.signal : signal}
+                    frame={signal === 'offline' ? null : ownFrame}
+                    signal={signal}
                     sharing={sharing}
                     footer={selfFooter}
                     offlineHint={
@@ -244,12 +245,19 @@ export default function CommandTentRoute() {
             )}
           </div>
 
-          <CommandTentStatsBar frame={frame} signal={signal} />
+          <CommandTentStatsBar frame={ownFrame} signal={signal} />
         </>
       )}
 
       {shareOpen && (
-        <ShareSettingsModal prefs={prefs} saving={saving} onChange={(next) => void savePrefs(next)} onClose={() => setShareOpen(false)} />
+        <ShareSettingsModal
+          prefs={prefs}
+          view={viewPrefs}
+          saving={saving}
+          onChange={(next) => void savePrefs(next)}
+          onViewChange={(next) => void saveView(next)}
+          onClose={() => setShareOpen(false)}
+        />
       )}
     </main>
   )

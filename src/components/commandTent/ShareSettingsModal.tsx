@@ -1,18 +1,26 @@
 import AppModal from '../layout/AppModal'
 import SiteTooltip from '../SiteTooltip'
-import { SHARE_ENABLED_TIP, SHARE_GROUPS, type CommandTentSharePrefs } from '../../lib/commandTent'
+import {
+  SHARE_ENABLED_TIP,
+  SHARE_GROUPS,
+  VIEW_GROUPS,
+  type CommandTentSharePrefs,
+  type CommandTentViewPrefs,
+} from '../../lib/commandTent'
 
 interface ShareSettingsModalProps {
   prefs: CommandTentSharePrefs
+  view: CommandTentViewPrefs
   saving: boolean
   onChange: (next: Partial<CommandTentSharePrefs>) => void
+  onViewChange: (next: Partial<CommandTentViewPrefs>) => void
   onClose: () => void
 }
 
-export default function ShareSettingsModal({ prefs, saving, onChange, onClose }: ShareSettingsModalProps) {
+export default function ShareSettingsModal({ prefs, view, saving, onChange, onViewChange, onClose }: ShareSettingsModalProps) {
   return (
     <AppModal
-      title="What your team sees"
+      title="Telemetry display"
       subtitle={saving ? 'Saving...' : undefined}
       onClose={onClose}
       size="sm"
@@ -22,6 +30,29 @@ export default function ShareSettingsModal({ prefs, saving, onChange, onClose }:
         </button>
       }
     >
+      <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">What you see</p>
+      <ul className="mb-4 space-y-3 border-b border-slate-700/70 pb-3">
+        {VIEW_GROUPS.map((group) => {
+          const on = view[group.key]
+          return (
+            <li key={group.key}>
+              <SiteTooltip side="right" content={group.tooltip}>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={on}
+                  onClick={() => onViewChange({ [group.key]: !on })}
+                  className="flex w-full items-center gap-3 text-left"
+                >
+                  <div className="site-toggle" data-on={on ? 'true' : 'false'} aria-hidden />
+                  <span className="text-sm font-medium text-white">{group.label}</span>
+                </button>
+              </SiteTooltip>
+            </li>
+          )
+        })}
+      </ul>
+      <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">What your team sees</p>
       <SiteTooltip side="right" content={prefs.share_enabled ? SHARE_ENABLED_TIP.on : SHARE_ENABLED_TIP.off}>
         <button
           type="button"

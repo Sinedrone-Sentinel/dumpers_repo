@@ -9,7 +9,7 @@ Use this guide when standing up or catching up the **official** Dumper's Repo Su
 3. In **SQL Editor**, run only the migration files you are **missing**, **in numeric order** (see full list below).
 4. Each file is idempotent where practical. Errors about existing objects usually mean that step already ran - verify with the sanity checks at the end.
 
-**Latest migration:** `244_command_tent_open_to_members.sql` (Command Tent opens to every RSI-verified member). Apply missing files in numeric order if catching up. Bot setup: [`docs/DUMPER_SERVICES_BOT.md`](DUMPER_SERVICES_BOT.md).
+**Latest migration:** `245_command_tent_full_telemetry.sql` (Command Tent uploads the rest of the game telemetry, and each member chooses what they themselves see). Apply missing files in numeric order if catching up. Bot setup: [`docs/DUMPER_SERVICES_BOT.md`](DUMPER_SERVICES_BOT.md).
 
 ---
 
@@ -276,6 +276,7 @@ In **SQL Editor**, run these files **in order** from `supabase/migrations/`:
 | 205 | `242_command_tent_plan_live_and_unit_templates.sql` | Command Tent planning. Drops `command_tent_set_plan_item_published` and `command_tent_set_task_published`; `command_tent_set_plan_live(p_live)` (Commander) puts every directive, sub-directive and task live or back to draft with the main mission directive and rings the team with a `command_tent_order` notification. New rows follow the mission by trigger, and a directive or sub-directive added to a live plan rings its leader. Existing plans are brought in line once. `command_tent_save_template` becomes `(p_name, p_include_units)` and can keep the platoons and squads with their names; `command_tent_load_template` creates any unit the team lacks (matched by name, within the 10 platoon and 10 squad limits) and points directives and sub-directives back at them. Apply after **241**. No Edge Function change |
 | 206 | `243_command_tent_share_master_switch.sql` | Command Tent. Adds `command_tent_share_prefs.share_enabled` (default on). Off, `command_tent_refresh_live` removes the shared copy, so friends and teammates see No signal and role tasks stop ticking; the member still reads their own full frame. `set_command_tent_share_prefs` accepts the new key. The share settings table joins Realtime (own row only by RLS) so the Friends menu, the panel signal light and Share settings stay in step. Apply after **242**. No Edge Function change |
 | 207 | `244_command_tent_open_to_members.sql` | Command Tent opens to members. `command_tent_can_use` now accepts any approved role (member, officer, super-admin) with a verified RSI handle; pending accounts stay out. Every Command Tent RPC, RLS policy and the BP Dumper upload use this check. Apply after **243**. No Edge Function change |
+| 208 | `245_command_tent_full_telemetry.sql` | Command Tent full telemetry. Adds the `environment` group, `share_environment`, and `view_*` columns (default on) for what the member sees on their own page. `set_command_tent_view_prefs` saves those. Upload accepts frames up to 16 KB. Apply after **244**. No Edge Function change. Members need the matching `DumperApps.exe` before the new fields arrive |
 
 ### pg_cron (migrations 054, 065-068, 144, 147, 178, 179, 196)
 

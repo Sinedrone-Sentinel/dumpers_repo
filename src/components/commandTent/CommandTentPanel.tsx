@@ -197,6 +197,9 @@ export default function CommandTentPanel({
               <Stat label="Water" value={pct(water)} level={fillLevel(water)} />
               {v.body_temp != null && <Stat label="Temp" value={`${v.body_temp.toFixed(1)} C`} level={temp.level} />}
               {heart.trace !== 'unknown' && <Stat label="Heart" value={heart.label} level={heart.level} />}
+              {v.gravity != null && <Stat label="G" value={v.gravity.toFixed(2)} />}
+              {v.pressure != null && <Stat label="Pressure" value={v.pressure.toFixed(2)} />}
+              {v.intoxication != null && v.intoxication > 0 && <Stat label="Intox" value={`${v.intoxication}`} />}
             </span>
           </Row>
         )}
@@ -211,6 +214,11 @@ export default function CommandTentPanel({
               {ship.quantum_fuel != null && (
                 <Stat label="QT" value={pct(ship.quantum_fuel)} level={fillLevel(ship.quantum_fuel)} />
               )}
+              {ship.heading != null && <Stat label="Hdg" value={`${Math.round(ship.heading)}°`} />}
+              {ship.speed != null && <Stat label="Spd" value={`${Math.round(ship.speed)}`} />}
+              {ship.altitude != null && <Stat label="Alt" value={`${Math.round(ship.altitude)} m`} />}
+              {ship.g != null && <Stat label="G" value={pct(ship.g)} />}
+              {ship.boost && <Stat label="Boost" value={ship.boost_reserves != null ? pct(ship.boost_reserves) : 'On'} />}
             </span>
           </Row>
         )}
@@ -220,6 +228,17 @@ export default function CommandTentPanel({
             {quantumLabel(quantum?.state)}
             {quantum?.destination ? ` to ${quantum.destination}` : ''}
             {quantum?.eta_s != null && formatEta(quantum.eta_s) ? ` - ${formatEta(quantum.eta_s)}` : ''}
+            {quantum?.spool != null ? ` - spool ${Math.round(quantum.spool)}%` : ''}
+          </Row>
+        )}
+
+        {!collapsed && f?.environment && (
+          <Row label="Around you">
+            <span className="flex flex-wrap gap-x-3 gap-y-0.5">
+              {f.environment.external_temp != null && <Stat label="Outside" value={`${f.environment.external_temp.toFixed(1)} C`} />}
+              {f.environment.radiation != null && <Stat label="Radiation" value={`${f.environment.radiation}`} />}
+              {f.environment.breathable != null && <Stat label="Air" value={f.environment.breathable ? 'Breathable' : 'No air'} />}
+            </span>
           </Row>
         )}
 
@@ -237,6 +256,7 @@ export default function CommandTentPanel({
               weapons.total ? `${weapons.ready ?? 0}/${weapons.total} ready` : '',
               weapons.flares != null ? `Flares ${weapons.flares}` : '',
               weapons.chaff != null ? `Chaff ${weapons.chaff}` : '',
+              weapons.names?.length ? weapons.names.join(', ') : '',
             ]
               .filter(Boolean)
               .join(' - ')}
@@ -263,6 +283,8 @@ export default function CommandTentPanel({
               {[
                 connection.ping_ms != null ? `${Math.round(connection.ping_ms)} ms` : '',
                 connection.server_fps != null ? `${Math.round(connection.server_fps)} fps` : '',
+                connection.client_fps != null ? `${Math.round(connection.client_fps)} client fps` : '',
+                connection.packet_loss != null ? `${connection.packet_loss}% loss` : '',
               ]
                 .filter(Boolean)
                 .join(' - ')}
