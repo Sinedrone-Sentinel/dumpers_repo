@@ -73,6 +73,7 @@ export const siteBtn = {
   chrome: 'site-chrome-control',
   /** Add to a chrome chip with data-telemetry="live" (green) or "sharing" (blue). */
   telemetryGlow: 'site-telemetry-glow',
+  toggleView: 'site-toggle site-toggle-view',
 } as const
 
 /** Filters / tabs / chips */

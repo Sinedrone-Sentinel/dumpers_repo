@@ -823,6 +823,11 @@
     background: #fff;
   }
 
+  /* What you see: sky, so it is not the same switch as what friends and team see. */
+  .site-toggle-view[data-on='true'] {
+    @apply bg-sky-600 border-sky-400/50;
+  }
+
   /* Range slider */
   .site-range {
     @apply w-full h-1.5 rounded-lg appearance-none cursor-pointer bg-slate-800;

@@ -395,3 +395,8 @@ assert.equal(ct.statusLine({ status: { game: 'in_game', life: 'downed', locomoti
 assert.equal(ct.statusLine({ status: { game: 'in_game', life: 'downed' }, vitals: { health: 0 } }), 'Downed')
 assert.equal(ct.signalState({ status: { life: 'downed' }, vitals: { health: 100 } }, '2026-12-19T11:59:50Z', now), 'live')
 assert.equal(ct.signalState({ status: { game: 'front_end', life: 'downed' } }, '2026-12-19T11:59:50Z', now), 'live')
+
+assert.deepEqual(ct.locationLines({ location: { path: [{ name: 'Nyx System' }, { name: 'Nyx' }, { name: "People's Service Station Lambda" }] } }), { above: 'Nyx System > Nyx', place: "People's Service Station Lambda" })
+assert.deepEqual(ct.locationLines({ location: { path: [{ name: 'Stanton' }, { name: 'Hurston' }] } }), { above: 'Stanton > Hurston', place: 'Hurston' })
+assert.equal(ct.VIEW_GROUPS.some((g) => g.key === 'view_vitals' || g.key === 'view_environment'), false)
+assert.equal(ct.frameForView({ vitals: { health: 100 }, environment: { breathable: true } }, { ...ct.DEFAULT_VIEW_PREFS, view_vitals: false, view_environment: false }).vitals.health, 100)
