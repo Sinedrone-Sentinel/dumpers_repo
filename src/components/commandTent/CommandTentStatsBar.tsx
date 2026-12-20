@@ -76,21 +76,22 @@ export default function CommandTentStatsBar({ frame, signal }: CommandTentStatsB
 
   return (
     <section className={`${siteHud.statsBar} relative`} aria-label="Your stats">
-      <SiteTooltip
-        side="top"
-        className="absolute left-1 top-1 z-10"
-        content={pinned ? 'Unpin this bar. It stays on Command Tent only.' : 'Pin this bar to the bottom of every Core page.'}
-      >
-        <button
-          type="button"
-          className={`block p-0.5 leading-none ${pinned ? 'text-orange-300' : 'text-slate-400 hover:text-slate-200'}`}
-          aria-pressed={pinned}
-          aria-label={pinned ? 'Unpin stats bar' : 'Pin stats bar'}
-          onClick={() => setPinned((on) => !on)}
+      <div className="absolute left-1 top-1/2 z-10 -translate-y-1/2">
+        <SiteTooltip
+          side="top"
+          content={pinned ? 'Unpin this bar. It stays on Command Tent only.' : 'Pin this bar to the bottom of every Core page.'}
         >
-          {pinned ? <PinnedPushPin /> : <UnpinnedPushPin />}
-        </button>
-      </SiteTooltip>
+          <button
+            type="button"
+            className={`block p-0.5 leading-none ${pinned ? 'text-orange-300' : 'text-slate-400 hover:text-slate-200'}`}
+            aria-pressed={pinned}
+            aria-label={pinned ? 'Unpin stats bar' : 'Pin stats bar'}
+            onClick={() => setPinned((on) => !on)}
+          >
+            {pinned ? <PinnedPushPin /> : <UnpinnedPushPin />}
+          </button>
+        </SiteTooltip>
+      </div>
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 pl-5">
         <CrimeStatGauge level={noSignal ? undefined : frame?.crimestat?.level} />
 
