@@ -10,10 +10,12 @@ import dumperVersionData from './dumper-version.json' with { type: 'json' }
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers':
-    'authorization, x-client-info, apikey, content-type, x-dumper-version',
+    'authorization, x-client-info, apikey, content-type, x-dumper-version, x-dumper-client',
 }
 
 const AMBIGUOUS_DEDUPE_HOURS = 24
+/** Apps other than BP Dumper (`X-Dumper-Client`); their versions are not BP Dumper's. */
+const THIRD_PARTY_CLIENTS = new Set(['starorg-codex'])
 const DUMPER_DOWNLOAD_URL =
   'https://github.com/Sinedrone-Sentinel/dumpers_repo/releases/latest/download/DumperApps.exe'
 
@@ -404,8 +406,12 @@ serve(async (req) => {
     }
 
     const latest = latestDumperVersion()
-    const clientVersion = (req.headers.get('X-Dumper-Version') ?? '').trim()
-    if (!clientVersion || isVersionLessThan(clientVersion, latest)) {
+    const clientName = (req.headers.get('X-Dumper-Client') ?? '').trim()
+    const thirdParty = THIRD_PARTY_CLIENTS.has(clientName)
+    const sentVersion = (req.headers.get('X-Dumper-Version') ?? '').trim()
+    // Usage stats tell a third-party app's version apart from a BP Dumper one.
+    const clientVersion = thirdParty ? `${clientName}/${sentVersion.slice(0, 32)}` : sentVersion
+    if (!thirdParty && (!sentVersion || isVersionLessThan(sentVersion, latest))) {
       return jsonResponse(
         {
           error: 'update_required',

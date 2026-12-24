@@ -25,6 +25,12 @@ When this document changes, update the **Go Windows** and **Python** clients (se
 
 Hard version gate: outdated clients may receive **HTTP 426** — client must stop and tell the user to download the new build manually from GitHub Releases (no auto-download / self-replace).
 
+### Third-party clients
+
+An app other than BP Dumper sends `X-Dumper-Client: <id>` and its own version. Ids the webhook
+lists (`THIRD_PARTY_CLIENTS`: `starorg-codex`) are not held to the BP Dumper version gate. Same
+API key, events and rate limits otherwise.
+
 ## Event types (`POST` JSON `type`)
 
 | `type` | Purpose |
