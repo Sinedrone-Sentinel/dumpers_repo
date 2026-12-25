@@ -1,11 +1,11 @@
 {
   "_source": "Generated from game-blueprints.json + contract data",
-  "_extracted": "2026-12-19T02:05:27.156Z",
+  "_extracted": "2026-12-25T21:31:21.886Z",
   "stats": {
     "internalNames": 1721,
     "displayNames": 1711,
     "ambiguousDisplayNames": 10,
-    "contractDefinitions": 2137
+    "contractDefinitions": 2129
   },
   "byInternalName": {
     "behr_lmg_ballistic_01_mag": {
@@ -15118,9 +15118,6 @@
     "cb_mg_r_bountyhuntersguild_bounty_hard_planet": [
       "cds_legacy_armor_medium_helmet_01_01_02"
     ],
-    "cb mg r bounty hunters guild bounty hard planet": [
-      "cds_legacy_armor_medium_helmet_01_01_02"
-    ],
     "ee83d18f-52ea-4ff2-90ac-0d2316015722": [
       "arma_barrel_flhd_s1",
       "arma_barrel_flhd_s2",
@@ -15131,27 +15128,16 @@
       "arma_barrel_flhd_s2",
       "arma_barrel_flhd_s3"
     ],
-    "cb mg r bounty hunters guild bounty very hard planet": [
-      "arma_barrel_flhd_s1",
-      "arma_barrel_flhd_s2",
-      "arma_barrel_flhd_s3"
-    ],
     "e1f99602-9a28-4d0e-b1a8-109ea8d9cd9b": [
       "cds_legacy_armor_medium_legs_01_01_02"
     ],
     "cb_mg_r_bountyhuntersguild_bounty_hard_space": [
       "cds_legacy_armor_medium_legs_01_01_02"
     ],
-    "cb mg r bounty hunters guild bounty hard space": [
-      "cds_legacy_armor_medium_legs_01_01_02"
-    ],
     "fc1d77fc-94a9-49f3-b937-995958991bf4": [
       "lbco_optics_tsco_x16_s3"
     ],
     "cb_mg_r_bountyhuntersguild_bounty_veryhard_space": [
-      "lbco_optics_tsco_x16_s3"
-    ],
-    "cb mg r bounty hunters guild bounty very hard space": [
       "lbco_optics_tsco_x16_s3"
     ],
     "b0d4d762-5186-40e1-9869-130ce90109d2": [
@@ -15179,18 +15165,6 @@
       "behr_rifle_ballistic_02_mag_civilian"
     ],
     "verified bounty · hathor · planetary alignment facility": [
-      "behr_rifle_ballistic_02_civilian",
-      "qrt_utility_heavy_arms_01_01_01",
-      "qrt_utility_heavy_core_01_01_01",
-      "qrt_utility_heavy_legs_01_01_01",
-      "qrt_utility_heavy_helmet_01_01_01",
-      "qrt_utility_heavy_arms_01_01_10",
-      "qrt_utility_heavy_core_01_01_10",
-      "qrt_utility_heavy_legs_01_01_10",
-      "qrt_utility_heavy_helmet_01_01_10",
-      "behr_rifle_ballistic_02_mag_civilian"
-    ],
-    "verified bounty: ~mission(targetname) | ~mission(danger)": [
       "behr_rifle_ballistic_02_civilian",
       "qrt_utility_heavy_arms_01_01_01",
       "qrt_utility_heavy_core_01_01_01",
@@ -15656,16 +15630,10 @@
     "mg_s_bountyhuntersguild_bounty_hard_planet": [
       "cds_legacy_armor_medium_arms_01_01_02"
     ],
-    "mg s bounty hunters guild bounty hard planet": [
-      "cds_legacy_armor_medium_arms_01_01_02"
-    ],
     "9e2730df-6f50-487e-aa4c-c30ab9bdf512": [
       "cds_legacy_armor_medium_core_01_01_02"
     ],
     "mg_s_bountyhuntersguild_bounty_hard_space": [
-      "cds_legacy_armor_medium_core_01_01_02"
-    ],
-    "mg s bounty hunters guild bounty hard space": [
       "cds_legacy_armor_medium_core_01_01_02"
     ],
     "a13a4d05-22b1-4bef-a8b1-8aa126868e76": [
@@ -15674,7 +15642,7 @@
     "mg_s_bountyhuntersguild_bounty_veryhard_space": [
       "cds_legacy_armor_medium_arms_01_01_02"
     ],
-    "mg s bounty hunters guild bounty very hard space": [
+    "verified bounty: [target] | very high-risk target": [
       "cds_legacy_armor_medium_arms_01_01_02"
     ],
     "cc66e468-7ab9-4a89-8888-3c3aa75ab36f": [
@@ -17272,22 +17240,6 @@
       "klwe_rifle_energy_01_mag"
     ],
     "cfp pyro region b h hhoutpost hhxsoutpost multi sabotage": [
-      "behr_lmg_ballistic_01",
-      "behr_shotgun_ballistic_01",
-      "klwe_rifle_energy_01",
-      "cds_legacy_armor_heavy_arms_01_01_01",
-      "cds_legacy_armor_heavy_core_01_01_01",
-      "cds_legacy_armor_heavy_legs_01_01_01",
-      "cds_legacy_armor_heavy_helmet_01_01_01",
-      "cds_armor_heavy_arms_01_01_01",
-      "cds_armor_heavy_legs_01_01_01",
-      "cds_armor_heavy_core_01_01_01",
-      "cds_armor_heavy_helmet_01_01_01",
-      "behr_lmg_ballistic_01_mag",
-      "behr_shotgun_ballistic_01_mag",
-      "klwe_rifle_energy_01_mag"
-    ],
-    "<= uninitialized =>": [
       "behr_lmg_ballistic_01",
       "behr_shotgun_ballistic_01",
       "klwe_rifle_energy_01",
