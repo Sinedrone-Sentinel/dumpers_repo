@@ -87,6 +87,31 @@ async function checkAuthFailGate(supabase: SupabaseAdmin, clientKey: string): Pr
   return null
 }
 
+async function noteInvokeLimit(
+  supabase: SupabaseAdmin,
+  userId: string,
+  clientId: string,
+  kind: 'get' | 'blueprint' | 'sync'
+): Promise<Response | null> {
+  const { data, error } = await supabase.rpc('third_party_note_invoke', {
+    p_user_id: userId,
+    p_client_id: clientId,
+    p_kind: kind,
+  })
+  if (error) {
+    console.warn('third_party_note_invoke failed:', error.message)
+    return jsonResponse({ error: 'Rate limit unavailable' }, 503)
+  }
+  if (data?.blocked) {
+    const retry = Number(data.retry_after_sec) || 60
+    return new Response(JSON.stringify({ error: 'Too many sync requests', retryAfterSec: retry }), {
+      status: 429,
+      headers: { ...corsHeaders, 'Content-Type': 'application/json', 'Retry-After': String(retry) },
+    })
+  }
+  return null
+}
+
 async function noteAuthFailure(supabase: SupabaseAdmin, clientKey: string): Promise<Response | null> {
   const { data, error } = await supabase.rpc('dumper_note_auth_failure', {
     p_client_key: clientKey,
@@ -292,6 +317,8 @@ serve(async (req) => {
       .eq('id', keyRow.id)
 
     if (req.method === 'GET') {
+      const limited = await noteInvokeLimit(supabase, keyRow.user_id, keyRow.client_id, 'get')
+      if (limited) return limited
       const { data: bpsData, error: bpsError } = await supabase
         .from('acquired_blueprints')
         .select('blueprint_id')
@@ -315,6 +342,8 @@ serve(async (req) => {
 
     const eventType = typeof payload.type === 'string' ? payload.type.trim() : ''
     if (eventType === 'blueprint_received') {
+      const limited = await noteInvokeLimit(supabase, keyRow.user_id, keyRow.client_id, 'blueprint')
+      if (limited) return limited
       const raw = String(payload.blueprint ?? '').trim()
       if (!raw || raw.length > 200) return jsonResponse({ error: 'Invalid blueprint ID' }, 400)
       const result = await acquireBlueprint(supabase, keyRow.user_id, raw, true)
@@ -323,6 +352,8 @@ serve(async (req) => {
     }
 
     if (eventType === 'blueprint_sync') {
+      const limited = await noteInvokeLimit(supabase, keyRow.user_id, keyRow.client_id, 'sync')
+      if (limited) return limited
       const rawList = payload.blueprints
       if (!Array.isArray(rawList)) return jsonResponse({ error: 'blueprints must be an array' }, 400)
       if (rawList.length > MAX_BATCH) return jsonResponse({ error: 'Too many blueprints in one sync' }, 400)

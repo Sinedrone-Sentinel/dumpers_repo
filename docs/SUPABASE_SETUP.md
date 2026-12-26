@@ -9,7 +9,7 @@ Use this guide when standing up or catching up the **official** Dumper's Repo Su
 3. In **SQL Editor**, run only the migration files you are **missing**, **in numeric order** (see full list below).
 4. Each file is idempotent where practical. Errors about existing objects usually mean that step already ran - verify with the sanity checks at the end.
 
-**Latest migration:** `246_third_party_blueprint_api.sql` (StarOrg Codex sync keys and the scoped blueprint API). Apply missing files in numeric order if catching up. Bot setup: [`docs/DUMPER_SERVICES_BOT.md`](DUMPER_SERVICES_BOT.md).
+**Latest migration:** `247_third_party_blueprint_rate_limit.sql` (hard per-minute limit on StarOrg Codex blueprint sync). Apply missing files in numeric order if catching up. Bot setup: [`docs/DUMPER_SERVICES_BOT.md`](DUMPER_SERVICES_BOT.md).
 
 ---
 
@@ -278,6 +278,7 @@ In **SQL Editor**, run these files **in order** from `supabase/migrations/`:
 | 207 | `244_command_tent_open_to_members.sql` | Command Tent opens to members. `command_tent_can_use` now accepts any approved role (member, officer, super-admin) with a verified RSI handle; pending accounts stay out. Every Command Tent RPC, RLS policy and the BP Dumper upload use this check. Apply after **243**. No Edge Function change |
 | 208 | `245_command_tent_full_telemetry.sql` | Command Tent full telemetry. Adds the `environment` group, `share_environment`, and `view_*` columns (default on) for what the member sees on their own page. `set_command_tent_view_prefs` saves those. Upload accepts frames up to 16 KB. Apply after **244**. No Edge Function change. Members need the matching `DumperApps.exe` before the new fields arrive |
 | 209 | `246_third_party_blueprint_api.sql` | StarOrg Codex blueprint sync. Tables `third_party_clients` and `third_party_api_keys`. Members create or revoke a `tp_` key with `issue_third_party_api_key` / `revoke_third_party_api_key`. The key hash is stored; the raw key is returned once. Apply after **245**, then deploy `third-party-blueprints`. |
+| 210 | `247_third_party_blueprint_rate_limit.sql` | Hard rate limit for StarOrg Codex sync. `third_party_note_invoke` returns 429 after 20 GETs, 40 single blueprint adds, or 4 batch syncs per minute per member and client. Apply after **246**, then redeploy `third-party-blueprints`. |
 
 ### pg_cron (migrations 054, 065-068, 144, 147, 178, 179, 196)
 
@@ -454,7 +455,7 @@ npx supabase functions deploy log-watcher-webhook --no-verify-jwt
 
 ### StarOrg Codex blueprint sync
 
-Apply migration **246**, then deploy the scoped function. Members create a `tp_` key on Dumper Apps → StarOrg Codex. Contract: [`docs/THIRD_PARTY_BLUEPRINT_API.md`](THIRD_PARTY_BLUEPRINT_API.md).
+Apply migrations **246** and **247**, then deploy the scoped function. Members create a `tp_` key on Dumper Apps → StarOrg Codex. Contract: [`docs/THIRD_PARTY_BLUEPRINT_API.md`](THIRD_PARTY_BLUEPRINT_API.md).
 
 ```bash
 npm run copy-blueprint-lookup

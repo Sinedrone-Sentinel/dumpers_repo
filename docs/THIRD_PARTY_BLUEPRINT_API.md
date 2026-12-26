@@ -65,6 +65,18 @@ A missing or outdated `X-Client-Version` returns HTTP 426 with `minVersion` and 
 
 At most 250 names per request. The site sends one notification for the batch.
 
+## Rate limits
+
+A valid key is refused with HTTP 429 and `Retry-After` when it goes over these windows:
+
+| Call | Limit |
+|---|---|
+| `GET` owned blueprints | 20 per minute |
+| `blueprint_received` | 40 per minute |
+| `blueprint_sync` | 4 per minute |
+
+Wait for `Retry-After` seconds, then try again. Failed key attempts are limited separately by address.
+
 ## What this key cannot do
 
 - It cannot call the BP Dumper webhook.
@@ -78,6 +90,6 @@ At most 250 names per request. The site sends one notification for the batch.
 | 401 | Missing or invalid `tp_` key |
 | 403 | Banned, pending approval, or client disabled |
 | 426 | StarOrg Codex version missing or too old |
-| 429 | Too many failed key attempts from this address |
+| 429 | Too many failed key attempts from this address, or this key hit the per-minute sync limit |
 | 400 | Bad JSON, unknown blueprint, or unsupported `type` |
 | 202 | Name matches more than one blueprint; mark it on the site |
