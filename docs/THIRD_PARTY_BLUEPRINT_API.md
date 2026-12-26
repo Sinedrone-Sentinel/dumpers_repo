@@ -1,6 +1,6 @@
 # Third-party blueprint sync
 
-This is the developer contract for an approved app that adds blueprints a member already owns. It is not the BP Dumper webhook.
+This is the developer contract for an approved app that reads and adds blueprints a member already owns. It is not the BP Dumper webhook.
 
 StarOrg Codex is the first approved app. Other apps need their own approved client id from the site maintainer.
 
@@ -38,17 +38,41 @@ Headers on every request:
 
 This API does not check the app's version and does not tell the app to update.
 
-## Read owned blueprints
+## Blueprint names
 
-`GET`
+The site stores the **key name**, also called `internalName`. Example: `behr_rifle_ballistic_01`.
+
+The **display name** is what members see. Example: `P4-AR Rifle`.
+
+| Direction | Format |
+|---|---|
+| Pull (`GET`) | Each row has both `internalName` and `blueprintName` |
+| Upload (`blueprint` or `blueprints`) | Prefer the key name. The display name is accepted when it matches exactly one blueprint |
+
+Upload also accepts the same key variants BP Dumper uses, such as `BP_CRAFT_behr_rifle_ballistic_01`. Prefer the plain key name.
+
+If a display name matches more than one blueprint, the API returns HTTP 202 and does not guess. Send the key name instead.
+
+Do not send a made-up label, a localization key such as `@item_Name…` unless that is the only string you have, or a raw JSON object.
+
+## Pull the member's blueprint list
+
+`GET` returns every blueprint currently marked owned for that member.
 
 ```json
 {
   "success": true,
-  "blueprints": ["behr_rifle_ballistic_01"],
-  "client": "starorg-codex"
+  "client": "starorg-codex",
+  "blueprints": [
+    {
+      "internalName": "behr_rifle_ballistic_01",
+      "blueprintName": "P4-AR Rifle"
+    }
+  ]
 }
 ```
+
+Use this before an upload so the app can skip blueprints the member already has.
 
 ## Add one blueprint
 
@@ -57,11 +81,11 @@ This API does not check the app's version and does not tell the app to update.
 ```json
 {
   "type": "blueprint_received",
-  "blueprint": "P4-AR Rifle"
+  "blueprint": "behr_rifle_ballistic_01"
 }
 ```
 
-`blueprint` may be the internal name or the display name. A duplicate returns `success: true` and `duplicate: true`.
+`blueprint` may be the key name or the display name. A duplicate returns `success: true` and `duplicate: true`.
 
 ## First sync
 
@@ -70,7 +94,7 @@ This API does not check the app's version and does not tell the app to update.
 ```json
 {
   "type": "blueprint_sync",
-  "blueprints": ["P4-AR Rifle", "S-38 Pistol"]
+  "blueprints": ["behr_rifle_ballistic_01", "behr_pistol_ballistic_01"]
 }
 ```
 
@@ -111,4 +135,4 @@ The batch limit counts requests, not the number of names in one batch. Wait for 
 | 403 | Banned or pending approval |
 | 429 | Too many failed auth attempts from this address, or this key hit the per-minute sync limit |
 | 400 | Bad JSON, unknown blueprint, unsupported `type`, or batch longer than the awardable catalog |
-| 202 | Name matches more than one blueprint; the member marks it on the site |
+| 202 | Display name matches more than one blueprint; send the key name instead |

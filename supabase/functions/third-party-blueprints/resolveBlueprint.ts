@@ -17,3 +17,7 @@ export function resolveBlueprintInput(
 ): BlueprintResolveResult {
   return resolveWithLookup(input, context, lookupData)
 }
+
+export function blueprintDisplayName(internalName: string): string {
+  return lookupData.byInternalName[internalName]?.blueprintName || internalName
+}

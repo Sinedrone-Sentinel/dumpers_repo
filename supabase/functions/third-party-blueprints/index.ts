@@ -3,7 +3,7 @@
 
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
-import { MAX_SYNC_BLUEPRINTS, resolveBlueprintInput } from './resolveBlueprint.ts'
+import { MAX_SYNC_BLUEPRINTS, blueprintDisplayName, resolveBlueprintInput } from './resolveBlueprint.ts'
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -301,7 +301,10 @@ serve(async (req) => {
       if (bpsError) throw bpsError
       return jsonResponse({
         success: true,
-        blueprints: (bpsData ?? []).map((row: { blueprint_id: string }) => row.blueprint_id),
+        blueprints: (bpsData ?? []).map((row: { blueprint_id: string }) => ({
+          internalName: row.blueprint_id,
+          blueprintName: blueprintDisplayName(row.blueprint_id),
+        })),
         client: clientRow.id,
       })
     }
