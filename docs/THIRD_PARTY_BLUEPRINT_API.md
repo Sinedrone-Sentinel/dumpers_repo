@@ -21,9 +21,8 @@ Send these headers on every request:
 |---|---|
 | `Authorization` | `Bearer <tp_ sync key>` |
 | `Content-Type` | `application/json` on POST |
-| `X-Client-Version` | StarOrg Codex version, for example `1.2.3` |
 
-A missing or outdated `X-Client-Version` returns HTTP 426 with `minVersion` and `updateUrl` for StarOrg Codex.
+StarOrg Codex is not BP Dumper. This API does not check a StarOrg Codex version and does not tell that app to update.
 
 ## Read owned blueprints
 
@@ -33,9 +32,7 @@ A missing or outdated `X-Client-Version` returns HTTP 426 with `minVersion` and 
 {
   "success": true,
   "blueprints": ["behr_rifle_ballistic_01"],
-  "client": "starorg-codex",
-  "minVersion": "0.0.0",
-  "updateUrl": "https://github.com/voidput/starorg-strings/releases"
+  "client": "starorg-codex"
 }
 ```
 
@@ -89,7 +86,6 @@ Wait for `Retry-After` seconds, then try again. Failed key attempts are limited 
 |---|---|
 | 401 | Missing or invalid `tp_` key |
 | 403 | Banned, pending approval, or client disabled |
-| 426 | StarOrg Codex version missing or too old |
 | 429 | Too many failed key attempts from this address, or this key hit the per-minute sync limit |
 | 400 | Bad JSON, unknown blueprint, or unsupported `type` |
 | 202 | Name matches more than one blueprint; mark it on the site |

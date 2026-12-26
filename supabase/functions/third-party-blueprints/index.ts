@@ -8,7 +8,7 @@ import { resolveBlueprintInput } from './resolveBlueprint.ts'
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers':
-    'authorization, x-client-info, apikey, content-type, x-client-version',
+    'authorization, x-client-info, apikey, content-type',
 }
 
 const THIRD_PARTY_KEY_RE = /^tp_[0-9a-f]{48}$/i
@@ -38,35 +38,6 @@ async function sha256Hex(value: string): Promise<string> {
   const bytes = new TextEncoder().encode(value)
   const digest = await crypto.subtle.digest('SHA-256', bytes)
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('')
-}
-
-function parseSemver(version: string): number[] {
-  const cleaned = version.trim().toLowerCase().replace(/^v/, '')
-  const parts: number[] = []
-  for (const piece of cleaned.split(/[.+_-]/)) {
-    if (!piece) continue
-    let digits = ''
-    for (const ch of piece) {
-      if (ch >= '0' && ch <= '9') digits += ch
-      else break
-    }
-    if (!digits) break
-    parts.push(Number.parseInt(digits, 10))
-  }
-  return parts.length ? parts : [0]
-}
-
-function isVersionLessThan(a: string, b: string): boolean {
-  const left = parseSemver(a)
-  const right = parseSemver(b)
-  const len = Math.max(left.length, right.length)
-  for (let i = 0; i < len; i++) {
-    const l = left[i] ?? 0
-    const r = right[i] ?? 0
-    if (l < r) return true
-    if (l > r) return false
-  }
-  return false
 }
 
 async function checkAuthFailGate(supabase: SupabaseAdmin, clientKey: string): Promise<Response | null> {
@@ -275,7 +246,7 @@ serve(async (req) => {
 
     const { data: clientRow } = await supabase
       .from('third_party_clients')
-      .select('id, display_name, min_version, update_url, enabled')
+      .select('id, display_name, enabled')
       .eq('id', keyRow.client_id)
       .maybeSingle()
 
@@ -299,18 +270,6 @@ serve(async (req) => {
       return jsonResponse({ error: 'Account pending approval' }, 403)
     }
 
-    const clientVersion = (req.headers.get('X-Client-Version') ?? '').trim().slice(0, 32)
-    if (!clientVersion || isVersionLessThan(clientVersion, clientRow.min_version)) {
-      return jsonResponse(
-        {
-          error: 'update_required',
-          minVersion: clientRow.min_version,
-          updateUrl: clientRow.update_url,
-        },
-        426
-      )
-    }
-
     await supabase
       .from('third_party_api_keys')
       .update({ last_used_at: new Date().toISOString() })
@@ -328,8 +287,6 @@ serve(async (req) => {
         success: true,
         blueprints: (bpsData ?? []).map((row: { blueprint_id: string }) => row.blueprint_id),
         client: clientRow.id,
-        minVersion: clientRow.min_version,
-        updateUrl: clientRow.update_url,
       })
     }
 
