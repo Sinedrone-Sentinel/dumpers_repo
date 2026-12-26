@@ -9,6 +9,11 @@ enabled = true
 verify_jwt = false
 entrypoint = "./functions/log-watcher-webhook/index.ts"
 
+[functions.third-party-blueprints]
+enabled = true
+verify_jwt = false
+entrypoint = "./functions/third-party-blueprints/index.ts"
+
 # Discord POSTs interactions with ed25519 signatures (no Supabase JWT).
 [functions.discord-services-interactions]
 enabled = true

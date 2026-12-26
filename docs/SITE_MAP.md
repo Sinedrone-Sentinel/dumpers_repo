@@ -146,7 +146,7 @@ Writes on sensitive tables go through SECURITY DEFINER RPCs (see `.cursor/rules/
 
 | Area | Tables |
 |---|---|
-| Accounts | `profiles`, `banned_users`, `user_api_keys`, `user_notifications`, `user_notepads`, `app_config`, `site_settings` |
+| Accounts | `profiles`, `banned_users`, `user_api_keys`, `third_party_clients`, `third_party_api_keys`, `user_notifications`, `user_notepads`, `app_config`, `site_settings` |
 | RSI verification | `rsi_verify_challenges` |
 | Friends | `friendships`, `friend_groups`, `friend_group_members`, `friend_invite_stashes` |
 | Blueprints | `acquired_blueprints`, `blueprint_resources`, `blueprint_order_overrides`, `target_list_blueprints`, `target_list_mission_prefs`, `dumper_active_missions` |
@@ -164,7 +164,7 @@ Writes on sensitive tables go through SECURITY DEFINER RPCs (see `.cursor/rules/
 | Questionnaires | `questionnaires`, `questionnaire_questions`, `questionnaire_responses`, `questionnaire_answers`, `questionnaire_dispositions` |
 | Updates ticker | `whats_new_entries`, `ticker_categories` |
 | Analytics | `site_analytics_visitors`, `site_analytics_daily_visitors`, `site_analytics_tool_visitor_daily` |
-| Rate limits | `ai_chat_identity_daily`, `ai_chat_invoke_daily`, `ai_chat_rate_buckets`, `dumper_invoke_daily`, `dumper_invoke_burst_buckets`, `dumper_auth_fail_buckets`, `dumper_abuse_alert_cooldown` |
+| Rate limits | `ai_chat_identity_daily`, `ai_chat_invoke_daily`, `ai_chat_rate_buckets`, `dumper_invoke_daily`, `dumper_invoke_burst_buckets`, `dumper_auth_fail_buckets`, `dumper_abuse_alert_cooldown`, `third_party_invoke_buckets` |
 | Legacy game cache | `starstrings_*` (superseded by bundled `src/data/` files) |
 
 ### Client RPCs by area (`supabase.rpc(...)` in `src/`)
@@ -186,10 +186,10 @@ Writes on sensitive tables go through SECURITY DEFINER RPCs (see `.cursor/rules/
 | Contributors | `submit_contributor_application`, `list_my_contributor_application`, `request_contributor_upgrade`, `cancel_my_upgrade_request`, `leave_contributor_team`, `get_contributor_program_config`, `admin_*contributor*` |
 | Questionnaires | `get_questionnaire_for_fill`, `submit_questionnaire_response`, `decline_questionnaire`, `list_pending_questionnaires`, `sync_questionnaire_notifications_for_me`, `admin_*questionnaire*` |
 | Ticker | `list_active_whats_new`, `list_ticker_categories`, `admin_*whats_new*`, `admin_*ticker_category*` |
-| Account / site | `get_or_create_api_key`, `regenerate_api_key`, `save_my_notepad`, `get_welcome_modal_status`, `mark_welcome_seen`, `update_show_welcome_modal_always`, `issue_rsi_verify_challenge`, `get_my_rsi_verify_challenge`, `clear_my_rsi_handle`, `lookup_rsi_verified_member_by_handle`, `admin_set_user_role`, `admin_list_members_by_verification`, `admin_search_users`, `admin_save_staff_webhook`, `update_site_*`, `get_auto_approve_enabled` |
+| Account / site | `get_or_create_api_key`, `regenerate_api_key`, `issue_third_party_api_key`, `revoke_third_party_api_key`, `get_my_third_party_api_key_status`, `save_my_notepad`, `get_welcome_modal_status`, `mark_welcome_seen`, `update_show_welcome_modal_always`, `issue_rsi_verify_challenge`, `get_my_rsi_verify_challenge`, `clear_my_rsi_handle`, `lookup_rsi_verified_member_by_handle`, `admin_set_user_role`, `admin_list_members_by_verification`, `admin_search_users`, `admin_save_staff_webhook`, `update_site_*`, `get_auto_approve_enabled` |
 | Analytics / AI usage | `record_analytics_ping`, `get_site_analytics_summary`, `ai_chat_usage`, `get_ai_chat_usage_summary`, `get_dumper_usage_summary` |
 
-Server-only helpers (EXECUTE revoked from members): `command_tent_can_use`, `command_tent_team_can_view`, `command_tent_different_shard`, `command_tent_vacate` (succession when a leader steps down, leaves or is removed), `command_tent_place_leader`, `command_tent_team_of`, `command_tent_require_user`, `command_tent_clear_posts`, `command_tent_clear_invite_notifications`, `command_tent_max_members`, `command_tent_plan_item_editor`, `command_tent_plan_task_editor`, `command_tent_plan_item_visible_to`, `command_tent_task_visible_to`, `command_tent_plan_rollup`, `command_tent_plan_prune_assignee`, `command_tent_plan_eval_roles` (role tasks from telemetry), `command_tent_plan_notify`, `command_tent_task_label`, `queue_discord_message`, `mark_rsi_handle_verified`, `profiles_begin_privileged_update`, `assert_personal_stock_covers_plan`, `apply_personal_stock_deduct_plan`, `deduct_personal_resource_stock_at_quality`, `resource_line_deduct_plan`.
+Server-only helpers (EXECUTE revoked from members): `third_party_require_member`, `third_party_note_invoke`, `command_tent_can_use`, `command_tent_team_can_view`, `command_tent_different_shard`, `command_tent_vacate` (succession when a leader steps down, leaves or is removed), `command_tent_place_leader`, `command_tent_team_of`, `command_tent_require_user`, `command_tent_clear_posts`, `command_tent_clear_invite_notifications`, `command_tent_max_members`, `command_tent_plan_item_editor`, `command_tent_plan_task_editor`, `command_tent_plan_item_visible_to`, `command_tent_task_visible_to`, `command_tent_plan_rollup`, `command_tent_plan_prune_assignee`, `command_tent_plan_eval_roles` (role tasks from telemetry), `command_tent_plan_notify`, `command_tent_task_label`, `queue_discord_message`, `mark_rsi_handle_verified`, `profiles_begin_privileged_update`, `assert_personal_stock_covers_plan`, `apply_personal_stock_deduct_plan`, `deduct_personal_resource_stock_at_quality`, `resource_line_deduct_plan`.
 
 ### Edge Functions (`supabase/functions/`)
 
@@ -200,6 +200,7 @@ Server-only helpers (EXECUTE revoked from members): `command_tent_can_use`, `com
 | `send-discord` | Discord queue delivery (cron or super-admin) |
 | `discord-services-interactions`, `discord-services-dispatch`, `discord-services-expire`, `discord-services-bot-invite`, `discord-services-post-test` | Request Services Discord bot |
 | `log-watcher-webhook` | BP Dumper uploads (uses `blueprint-name-lookup.json`) |
+| `third-party-blueprints` | StarOrg Codex blueprint sync (`tp_` key; uses `blueprint-name-lookup.json`) |
 | `mining-loadout-advisor` | Smart Cracker Advisor (bundled mining catalog) |
 | `site-help-bot` | Help chat (`knowledge.json` from `npm run build-help-knowledge-base`) |
 | `smart-hauler-availability` | The only runtime UEX call (buy/sell availability) |

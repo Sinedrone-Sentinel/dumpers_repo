@@ -9,7 +9,7 @@ Use this guide when standing up or catching up the **official** Dumper's Repo Su
 3. In **SQL Editor**, run only the migration files you are **missing**, **in numeric order** (see full list below).
 4. Each file is idempotent where practical. Errors about existing objects usually mean that step already ran - verify with the sanity checks at the end.
 
-**Latest migration:** `245_command_tent_full_telemetry.sql` (Command Tent uploads the rest of the game telemetry, and each member chooses what they themselves see). Apply missing files in numeric order if catching up. Bot setup: [`docs/DUMPER_SERVICES_BOT.md`](DUMPER_SERVICES_BOT.md).
+**Latest migration:** `249_third_party_app_secret.sql` (approved apps must present a client secret). Apply missing files in numeric order if catching up. Bot setup: [`docs/DUMPER_SERVICES_BOT.md`](DUMPER_SERVICES_BOT.md).
 
 ---
 
@@ -277,6 +277,10 @@ In **SQL Editor**, run these files **in order** from `supabase/migrations/`:
 | 206 | `243_command_tent_share_master_switch.sql` | Command Tent. Adds `command_tent_share_prefs.share_enabled` (default on). Off, `command_tent_refresh_live` removes the shared copy, so friends and teammates see No signal and role tasks stop ticking; the member still reads their own full frame. `set_command_tent_share_prefs` accepts the new key. The share settings table joins Realtime (own row only by RLS) so the Friends menu, the panel signal light and Share settings stay in step. Apply after **242**. No Edge Function change |
 | 207 | `244_command_tent_open_to_members.sql` | Command Tent opens to members. `command_tent_can_use` now accepts any approved role (member, officer, super-admin) with a verified RSI handle; pending accounts stay out. Every Command Tent RPC, RLS policy and the BP Dumper upload use this check. Apply after **243**. No Edge Function change |
 | 208 | `245_command_tent_full_telemetry.sql` | Command Tent full telemetry. Adds the `environment` group, `share_environment`, and `view_*` columns (default on) for what the member sees on their own page. `set_command_tent_view_prefs` saves those. Upload accepts frames up to 16 KB. Apply after **244**. No Edge Function change. Members need the matching `DumperApps.exe` before the new fields arrive |
+| 209 | `246_third_party_blueprint_api.sql` | StarOrg Codex blueprint sync. Tables `third_party_clients` and `third_party_api_keys`. Members create or revoke a `tp_` key with `issue_third_party_api_key` / `revoke_third_party_api_key`. The key hash is stored; the raw key is returned once. Apply after **245**, then deploy `third-party-blueprints`. |
+| 210 | `247_third_party_blueprint_rate_limit.sql` | Hard rate limit for StarOrg Codex sync. `third_party_note_invoke` returns 429 after 20 GETs, 40 single blueprint adds, or 4 batch syncs per minute per member and client. Apply after **246**, then redeploy `third-party-blueprints`. |
+| 211 | `248_third_party_drop_version_gate.sql` | Drops `min_version` and `update_url` from `third_party_clients`. StarOrg Codex sync does not check that app's version. Apply after **247**, then redeploy `third-party-blueprints`. |
+| 212 | `249_third_party_app_secret.sql` | Adds `third_party_clients.secret_hash`. Approved apps must send `X-Client-Id` and `X-Client-Secret`. Members can no longer SELECT the client table. Apply after **248**, then redeploy `third-party-blueprints`. |
 
 ### pg_cron (migrations 054, 065-068, 144, 147, 178, 179, 196)
 
@@ -337,6 +341,7 @@ npx supabase functions deploy delete-account
 npx supabase functions deploy send-discord --no-verify-jwt
 npm run copy-blueprint-lookup
 npx supabase functions deploy log-watcher-webhook --no-verify-jwt
+npx supabase functions deploy third-party-blueprints --no-verify-jwt
 npx supabase functions deploy discord-services-interactions --no-verify-jwt
 npx supabase functions deploy discord-services-dispatch
 npx supabase functions deploy discord-services-expire --no-verify-jwt
@@ -358,6 +363,7 @@ npx supabase functions deploy smart-hauler-availability
 | `delete-account` | User self-service account deletion (RPC cleanup + auth user + service-request screenshots) |
 | `send-discord` | Process queued Discord webhook messages (used by pg_cron) |
 | `log-watcher-webhook` | Receives blueprint events from BP Dumper; Bearer API key + required `X-Dumper-Version` (426 outdated); IP auth-fail 429 + valid-key burst alerts (mig 174) |
+| `third-party-blueprints` | StarOrg Codex blueprint sync. Approved app id + secret, plus member `tp_` key. GET owned blueprints, POST one blueprint or a batch. Apply migrations **246–249** first |
 | `discord-services-interactions` | Partnership Dumper Services bot (Accept buttons); Discord signature auth |
 | `discord-services-dispatch` | Fan-out service requests to partner Discord channels |
 | `discord-services-expire` | Expire open Accept windows + Timed out embeds |
@@ -448,6 +454,15 @@ npx supabase functions deploy log-watcher-webhook --no-verify-jwt
 ```
 
 **Drop-offs (migration 228):** `dumper_active_missions.dropoff` stores the current turn-in (kind, place, deliver text, body-local coordinates) from BP Dumper. Members can only select their own rows. Apply 228, then redeploy `log-watcher-webhook`.
+
+### StarOrg Codex blueprint sync
+
+Apply migrations **246** through **249**, then deploy the scoped function. Members create a `tp_` key on Dumper Apps → StarOrg Codex. The approved app also sends its client id and secret. Contract: [`docs/THIRD_PARTY_BLUEPRINT_API.md`](THIRD_PARTY_BLUEPRINT_API.md).
+
+```bash
+npm run copy-blueprint-lookup
+npx supabase functions deploy third-party-blueprints --no-verify-jwt
+```
 
 **Command Tent telemetry (migration 231):** BP Dumper (Windows exe) can stream the game's local telemetry to the site. It streams automatically whenever Game Telemetry is on in Star Citizen (`COMMAND_TENT_TELEMETRY=false` in the dumper `.env` turns it off); the game's own passphrase is read from `attributes.xml` and is never uploaded or logged. The exe posts to PostgREST `/rest/v1/rpc/command_tent_upload_telemetry` with the public anon key and the member's BP Dumper API key, so apply 231 and no Edge Function is involved. While in testing only officers and super-admins with a verified RSI handle are accepted; everyone else gets `not_allowed`.
 

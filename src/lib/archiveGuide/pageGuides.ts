@@ -587,6 +587,7 @@ export const PAGE_GUIDES: ArchivePageGuide[] = [
       'While watch mode runs, use Live Tracker to see active missions and remaining pool blueprints',
       'Successful imports appear under BP Dumper — Success in the notification bell',
       '**StarOrg Codex** — on Windows, install from the Microsoft Store (recommended; updates come from the Store). Other builds (Windows installer, MSI, zip, Linux AppImage, deb, rpm, and CLI) load from the latest GitHub release',
+      'On the StarOrg Codex tab, **Create sync key** lets StarOrg Codex add blueprints you already own. Paste that key into StarOrg Codex. **Revoke sync key** stops the sync. This key is not your BP Dumper key',
       '**RSI+** — Chrome Web Store install for the StarOrg RSI site companion (Spectrum, hangar, store, CCU tools)',
       '**SC Deck** — a fan-made Android app that turns a phone or tablet into cockpit MFD touch panels (flight, power, quantum, mining, status) with soft-keys that press game actions. Install the APK on Android 8+, try **DEMO** with no PC, then install the Windows PC bridge, turn on Game Telemetry in game (Options > Comms, FOIP, VR & Head Tracking, Local Services Access on **Local Only**), and pair with the 6-digit code',
     ],

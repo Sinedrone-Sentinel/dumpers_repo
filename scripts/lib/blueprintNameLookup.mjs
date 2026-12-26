@@ -105,6 +105,7 @@ const LOOKUP_COPY_TARGETS = [
   'scripts/bp-dumper-py/lookup.json',
   'scripts/bp-dumper-go/lookup.json',
   'supabase/functions/log-watcher-webhook/lookup.json',
+  'supabase/functions/third-party-blueprints/lookup.json',
 ]
 
 const DUMPER_VERSION_SOURCE = 'scripts/bp-dumper/version.json'

@@ -9,6 +9,7 @@ import {
   type StarOrgStringsRelease,
 } from '../../lib/starOrgStringsRelease'
 import AppDownloadCard from './AppDownloadCard'
+import StarOrgBlueprintSync from './StarOrgBlueprintSync'
 
 const POLL_MS = 10 * 60 * 1000
 
@@ -70,6 +71,8 @@ export default function StarOrgStringsPanel() {
           Unofficial fan tool — not affiliated with Cloud Imperium / RSI.
         </p>
       </section>
+
+      <StarOrgBlueprintSync />
 
       <section className="space-y-3">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
