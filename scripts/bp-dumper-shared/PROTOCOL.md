@@ -25,6 +25,8 @@ When this document changes, update the **Go Windows** and **Python** clients (se
 
 Hard version gate: outdated clients may receive **HTTP 426** — client must stop and tell the user to download the new build manually from GitHub Releases (no auto-download / self-replace).
 
+BP Dumper sends only the `dr_` key and `X-Dumper-Version`. Third-party blueprint sync uses a separate `tp_` key and [`docs/THIRD_PARTY_BLUEPRINT_API.md`](../../docs/THIRD_PARTY_BLUEPRINT_API.md).
+
 ## Event types (`POST` JSON `type`)
 
 | `type` | Purpose |
