@@ -8,7 +8,7 @@ import { MAX_SYNC_BLUEPRINTS, resolveBlueprintInput } from './resolveBlueprint.t
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers':
-    'authorization, x-client-info, apikey, content-type',
+    'authorization, x-client-info, apikey, content-type, x-client-id, x-client-secret',
 }
 
 const THIRD_PARTY_KEY_RE = /^tp_[0-9a-f]{48}$/i
@@ -37,6 +37,13 @@ async function sha256Hex(value: string): Promise<string> {
   const bytes = new TextEncoder().encode(value)
   const digest = await crypto.subtle.digest('SHA-256', bytes)
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('')
+}
+
+function hashesMatch(left: string, right: string): boolean {
+  if (left.length !== right.length) return false
+  let diff = 0
+  for (let i = 0; i < left.length; i++) diff |= left.charCodeAt(i) ^ right.charCodeAt(i)
+  return diff === 0
 }
 
 async function checkAuthFailGate(supabase: SupabaseAdmin, clientKey: string): Promise<Response | null> {
@@ -229,6 +236,27 @@ serve(async (req) => {
       return jsonResponse({ error: 'Invalid sync key' }, 401)
     }
 
+    const clientId = (req.headers.get('X-Client-Id') ?? '').trim()
+    const clientSecret = (req.headers.get('X-Client-Secret') ?? '').trim()
+    if (!clientId || !clientSecret) {
+      const rateLimited = await noteAuthFailure(supabase, clientIp)
+      if (rateLimited) return rateLimited
+      return jsonResponse({ error: 'Missing approved app credentials' }, 401)
+    }
+
+    const { data: appRow } = await supabase
+      .from('third_party_clients')
+      .select('id, display_name, enabled, secret_hash')
+      .eq('id', clientId)
+      .maybeSingle()
+
+    const secretHash = await sha256Hex(clientSecret)
+    if (!appRow?.enabled || !appRow.secret_hash || !hashesMatch(secretHash, appRow.secret_hash)) {
+      const rateLimited = await noteAuthFailure(supabase, clientIp)
+      if (rateLimited) return rateLimited
+      return jsonResponse({ error: 'This app is not approved for blueprint sync' }, 401)
+    }
+
     const keyHash = await sha256Hex(apiKey)
     const { data: keyRow, error: keyError } = await supabase
       .from('third_party_api_keys')
@@ -243,15 +271,13 @@ serve(async (req) => {
       return jsonResponse({ error: 'Invalid sync key' }, 401)
     }
 
-    const { data: clientRow } = await supabase
-      .from('third_party_clients')
-      .select('id, display_name, enabled')
-      .eq('id', keyRow.client_id)
-      .maybeSingle()
-
-    if (!clientRow?.enabled) {
-      return jsonResponse({ error: 'This app is not allowed to sync blueprints' }, 403)
+    if (keyRow.client_id !== appRow.id) {
+      const rateLimited = await noteAuthFailure(supabase, clientIp)
+      if (rateLimited) return rateLimited
+      return jsonResponse({ error: 'Sync key does not belong to this app' }, 401)
     }
+
+    const clientRow = appRow
 
     const { data: banData } = await supabase
       .from('banned_users')
