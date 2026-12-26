@@ -8,6 +8,9 @@ import {
 
 const lookupData = lookup as BlueprintLookupData
 
+/** Awardable blueprints the site can mark. A sync batch may not exceed this. */
+export const MAX_SYNC_BLUEPRINTS = Object.keys(lookupData.byInternalName ?? {}).length
+
 export function resolveBlueprintInput(
   input: string,
   context: BlueprintResolveContext = {}

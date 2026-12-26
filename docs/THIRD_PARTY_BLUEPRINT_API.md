@@ -60,7 +60,7 @@ StarOrg Codex is not BP Dumper. This API does not check a StarOrg Codex version 
 }
 ```
 
-At most 250 names per request. The site sends one notification for the batch.
+One request may include every awardable blueprint on the site. A longer list is rejected. The site sends one notification for the batch. The per-minute limit counts sync requests, not the number of names in one batch.
 
 ## Rate limits
 

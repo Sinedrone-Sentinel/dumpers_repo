@@ -3,7 +3,7 @@
 
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
-import { resolveBlueprintInput } from './resolveBlueprint.ts'
+import { MAX_SYNC_BLUEPRINTS, resolveBlueprintInput } from './resolveBlueprint.ts'
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -12,7 +12,6 @@ const corsHeaders = {
 }
 
 const THIRD_PARTY_KEY_RE = /^tp_[0-9a-f]{48}$/i
-const MAX_BATCH = 250
 const AMBIGUOUS_DEDUPE_HOURS = 24
 
 type SupabaseAdmin = ReturnType<typeof createClient>
@@ -313,7 +312,9 @@ serve(async (req) => {
       if (limited) return limited
       const rawList = payload.blueprints
       if (!Array.isArray(rawList)) return jsonResponse({ error: 'blueprints must be an array' }, 400)
-      if (rawList.length > MAX_BATCH) return jsonResponse({ error: 'Too many blueprints in one sync' }, 400)
+      if (rawList.length > MAX_SYNC_BLUEPRINTS) {
+        return jsonResponse({ error: 'Too many blueprints in one sync', max: MAX_SYNC_BLUEPRINTS }, 400)
+      }
 
       let added = 0
       let duplicate = 0
