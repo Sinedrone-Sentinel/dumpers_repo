@@ -9,7 +9,7 @@ Use this guide when standing up or catching up the **official** Dumper's Repo Su
 3. In **SQL Editor**, run only the migration files you are **missing**, **in numeric order** (see full list below).
 4. Each file is idempotent where practical. Errors about existing objects usually mean that step already ran - verify with the sanity checks at the end.
 
-**Latest migration:** `249_third_party_app_secret.sql` (approved apps must present a client secret). Apply missing files in numeric order if catching up. Bot setup: [`docs/DUMPER_SERVICES_BOT.md`](DUMPER_SERVICES_BOT.md).
+**Latest migration:** `250_third_party_drop_app_secret.sql` (approved apps are an allowlist plus the member sync key). Apply missing files in numeric order if catching up. Bot setup: [`docs/DUMPER_SERVICES_BOT.md`](DUMPER_SERVICES_BOT.md).
 
 ---
 
@@ -281,6 +281,7 @@ In **SQL Editor**, run these files **in order** from `supabase/migrations/`:
 | 210 | `247_third_party_blueprint_rate_limit.sql` | Hard rate limit for StarOrg Codex sync. `third_party_note_invoke` returns 429 after 20 GETs, 40 single blueprint adds, or 4 batch syncs per minute per member and client. Apply after **246**, then redeploy `third-party-blueprints`. |
 | 211 | `248_third_party_drop_version_gate.sql` | Drops `min_version` and `update_url` from `third_party_clients`. StarOrg Codex sync does not check that app's version. Apply after **247**, then redeploy `third-party-blueprints`. |
 | 212 | `249_third_party_app_secret.sql` | Adds `third_party_clients.secret_hash`. Approved apps must send `X-Client-Id` and `X-Client-Secret`. Members can no longer SELECT the client table. Apply after **248**, then redeploy `third-party-blueprints`. |
+| 213 | `250_third_party_drop_app_secret.sql` | Drops `secret_hash`. Sync needs an enabled `X-Client-Id` and the member `tp_` key. A public desktop download cannot keep an app secret. Apply after **249**, then redeploy `third-party-blueprints`. |
 
 ### pg_cron (migrations 054, 065-068, 144, 147, 178, 179, 196)
 
@@ -363,7 +364,7 @@ npx supabase functions deploy smart-hauler-availability
 | `delete-account` | User self-service account deletion (RPC cleanup + auth user + service-request screenshots) |
 | `send-discord` | Process queued Discord webhook messages (used by pg_cron) |
 | `log-watcher-webhook` | Receives blueprint events from BP Dumper; Bearer API key + required `X-Dumper-Version` (426 outdated); IP auth-fail 429 + valid-key burst alerts (mig 174) |
-| `third-party-blueprints` | StarOrg Codex blueprint sync. Approved app id + secret, plus member `tp_` key. GET owned blueprints, POST one blueprint or a batch. Apply migrations **246–249** first |
+| `third-party-blueprints` | StarOrg Codex blueprint sync. Approved `X-Client-Id` plus member `tp_` key. GET owned blueprints, POST one blueprint or a batch. Apply migrations **246–250** first |
 | `discord-services-interactions` | Partnership Dumper Services bot (Accept buttons); Discord signature auth |
 | `discord-services-dispatch` | Fan-out service requests to partner Discord channels |
 | `discord-services-expire` | Expire open Accept windows + Timed out embeds |
@@ -457,7 +458,7 @@ npx supabase functions deploy log-watcher-webhook --no-verify-jwt
 
 ### StarOrg Codex blueprint sync
 
-Apply migrations **246** through **249**, then deploy the scoped function. Members create a `tp_` key on Dumper Apps → StarOrg Codex. The approved app also sends its client id and secret. Contract: [`docs/THIRD_PARTY_BLUEPRINT_API.md`](THIRD_PARTY_BLUEPRINT_API.md).
+Apply migrations **246** through **250**, then deploy the scoped function. Members create a `tp_` key on Dumper Apps → StarOrg Codex. The approved app sends its client id. Contract: [`docs/THIRD_PARTY_BLUEPRINT_API.md`](THIRD_PARTY_BLUEPRINT_API.md).
 
 ```bash
 npm run copy-blueprint-lookup

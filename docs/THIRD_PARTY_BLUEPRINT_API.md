@@ -2,20 +2,20 @@
 
 This is the developer contract for an approved app that adds blueprints a member already owns. It is not the BP Dumper webhook.
 
-StarOrg Codex is the first approved app. Other apps need their own approved client id and app secret from the site maintainer.
+StarOrg Codex is the first approved app. Other apps need their own approved client id from the site maintainer.
 
-## Two credentials
+## Two checks
 
 Every request needs both:
 
-| Credential | Who holds it | What it proves |
+| Check | Who holds it | What it does |
 |---|---|---|
-| App id + app secret | The approved app | The caller is an app the site has approved |
-| Member sync key (`tp_…`) | The member, pasted into that app | The member opted in |
+| App id | The approved app | Names an app on the site allowlist |
+| Member sync key (`tp_…`) | The member, pasted into that app | Proves the member opted in |
 
-A member sync key alone is rejected. An app secret alone is rejected. A BP Dumper `dr_` key is rejected.
+A member sync key alone is rejected. An unknown or disabled app id is rejected. A BP Dumper `dr_` key is rejected.
 
-The app secret is issued by the maintainer and is not shown on the member site. Do not put it in a public repo, a log, or a member-facing screen. A desktop build can still be unpacked, so treat a leaked secret as compromised and ask the maintainer to rotate it.
+There is no app secret. A public desktop download cannot keep one. The member key, the allowlist, rate limits, and revoke are the controls.
 
 ## Member setup
 
@@ -34,7 +34,6 @@ Headers on every request:
 |---|---|
 | `Authorization` | `Bearer <tp_ member sync key>` |
 | `X-Client-Id` | Approved app id, currently `starorg-codex` |
-| `X-Client-Secret` | App secret issued for that id |
 | `Content-Type` | `application/json` on POST |
 
 This API does not check the app's version and does not tell the app to update.
@@ -82,8 +81,7 @@ One request may include every awardable blueprint on the site. A longer list is 
 ```bash
 curl -X GET "https://dcyugmcvlmhlfmillzma.supabase.co/functions/v1/third-party-blueprints" \
   -H "Authorization: Bearer tp_MEMBER_SYNC_KEY" \
-  -H "X-Client-Id: starorg-codex" \
-  -H "X-Client-Secret: APP_SECRET_FROM_MAINTAINER"
+  -H "X-Client-Id: starorg-codex"
 ```
 
 ## Rate limits
@@ -103,13 +101,13 @@ The batch limit counts requests, not the number of names in one batch. Wait for 
 - It cannot call the BP Dumper webhook.
 - It cannot send live-tracker events such as `session_start`, `session_ping`, `game_tracking`, or `missions_snapshot`.
 - It cannot upload Command Tent telemetry.
-- An unapproved app cannot call it, even with a stolen member sync key.
+- A disabled or unknown app id cannot call it.
 
 ## Errors
 
 | Status | Meaning |
 |---|---|
-| 401 | Missing or invalid app credentials, or missing / invalid `tp_` key, or key issued for a different app |
+| 401 | Missing or unknown app id, missing / invalid `tp_` key, or key issued for a different app |
 | 403 | Banned or pending approval |
 | 429 | Too many failed auth attempts from this address, or this key hit the per-minute sync limit |
 | 400 | Bad JSON, unknown blueprint, unsupported `type`, or batch longer than the awardable catalog |
