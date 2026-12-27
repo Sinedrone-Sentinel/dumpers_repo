@@ -49,6 +49,7 @@
     "fetch-ship-shop-shops": "node scripts/fetch-ship-shop-shops.mjs",
     "fetch-ship-rentals": "node scripts/fetch-ship-rentals.mjs",
     "verify-dfp-premiums": "node scripts/verify-dfp-acquisition-premiums.mjs",
+    "reprice-open-listings": "node scripts/reprice-open-listings.mjs",
     "generate-dumper-mappings": "node scripts/generate-blueprint-name-lookup.mjs",
     "copy-blueprint-lookup": "node scripts/copy-blueprint-lookup.mjs",
     "copy-mining-advisor-catalog": "node scripts/copy-mining-advisor-catalog.mjs",

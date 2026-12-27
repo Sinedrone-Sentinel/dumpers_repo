@@ -11,6 +11,8 @@ Use this guide when standing up or catching up the **official** Dumper's Repo Su
 
 **Latest migration:** `250_third_party_drop_app_secret.sql` (approved apps are an allowlist plus the member sync key). Apply missing files in numeric order if catching up. Bot setup: [`docs/DUMPER_SERVICES_BOT.md`](DUMPER_SERVICES_BOT.md).
 
+Open WTB and WTS listing prices are rewritten when the DFP bundle changes. The **Reprice open listings** workflow needs repository secrets `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`. Preview locally with `npm run reprice-open-listings`, then apply with `npm run reprice-open-listings -- --apply`.
+
 ---
 
 ## 1. Create a Supabase project
