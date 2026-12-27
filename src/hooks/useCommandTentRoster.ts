@@ -36,6 +36,11 @@ interface LiveRow {
 
 type StoredMember = Omit<RosterMember, 'signal'>
 
+// Command Tent and My Squad both read the roster. Each mount needs its own
+// Realtime channel: reusing one name adds callbacks after subscribe() and
+// crashes the page.
+let rosterChannelSeq = 0
+
 /** You first, then friends sending telemetry, then everyone else, each group by RSI handle. */
 export function sortRoster(members: RosterMember[]): RosterMember[] {
   return [...members].sort((a, b) => {
@@ -103,7 +108,7 @@ export function useCommandTentRoster() {
   useEffect(() => {
     if (!user?.id) return
     const channel = supabase
-      .channel(`command-tent-roster-${user.id}`)
+      .channel(`command-tent-roster-${user.id}-${++rosterChannelSeq}`)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'command_tent_telemetry_live' }, (payload) => {
         const row = (payload.eventType === 'DELETE' ? payload.old : payload.new) as LiveRow
         if (!row?.user_id) return
