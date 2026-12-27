@@ -383,7 +383,7 @@ export const ARCHIVE_TIPS = [
   {
     title: 'Quality Tiers',
     content:
-      'Resource quality runs from Q1 to Q1000. Purchased (Q0) materials are valued like Q500 but cannot be used for crafting; Dismantled: Q500 materials are exactly Q500. Higher quality resources have exponentially higher DFP values. Band 6 is 1.5 times that curve, Band 7 is 3 times, and Band 8 is 5 times.',
+      'Resource quality runs from Q1 to Q1000. Purchased (Q0) materials are valued like Q500 but cannot be used for crafting; Dismantled: Q500 materials are exactly Q500. Higher quality resources have exponentially higher DFP values. Band 6 is 1.5 times that curve, Band 7 is 3 times, and Band 8 is 5 times. A crafted item is valued at least as much as the materials that go into it.',
   },
   {
     title: 'Standing Progression',

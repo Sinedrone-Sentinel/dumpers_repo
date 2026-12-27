@@ -27,16 +27,26 @@ function partsFromQualities(slotQualities) {
   }))
 }
 
+function bandsForResource(name) {
+  const key = String(name || '').toLowerCase().replace(/\s+/g, '').replace(/_/g, '')
+  return qualityBands.bandThresholds[key]
+}
+
 function dfpWithParts(bp, slotQualities, craftQuantity = 1) {
   return engine.calculateBlueprintDfp(bp, {
     parts: partsFromQualities(slotQualities),
     craftQuantity,
+    bandThresholdsForResource: bandsForResource,
   })
 }
 
 function dfpUniform(bp, quality, craftQuantity = 1) {
   const parts = (bp.slots ?? []).map((_, i) => ({ slotIndex: i, quality }))
-  return engine.calculateBlueprintDfp(bp, { parts, craftQuantity })
+  return engine.calculateBlueprintDfp(bp, {
+    parts,
+    craftQuantity,
+    bandThresholdsForResource: bandsForResource,
+  })
 }
 
 const behrSmg = catalog.blueprints.find((b) => b.internalName === 'behr_smg_ballistic_01')
@@ -192,3 +202,21 @@ console.assert(
   hadaniteBand6Bare > 0 && Math.abs(hadaniteBand6 / hadaniteBand6Bare - 1.5) < 0.01,
   'Hadanite Band 6 is 1.5× the unbanded gem curve',
 )
+
+const k2 = catalog.blueprints.find((b) => b.internalName === 'asad_rifle_energy_01_lr04')
+if (k2) {
+  const dolSlot = k2.slots.findIndex((s) =>
+    s.options?.some((o) => o.displayName === 'Dolivine' || o.entityName === 'Dolivine')
+  )
+  const qualities = {}
+  for (let i = 0; i < k2.slots.length; i++) qualities[i] = 743
+  qualities[dolSlot] = 1000
+  const k2Craft = dfpWithParts(k2, qualities)
+  const dolQ1000 = engine.calculateMaterialDfpPrice('Dolivine', 1000, 1, qualityBands.bandThresholds.dolivine)
+  const materialSum = k2Craft.lines.reduce((sum, line) => sum + line.lineTotal, 0)
+  console.log(`Model-K2 Copse Camo with Q1000 Dolivine: ${k2Craft.total.toLocaleString()}`)
+  console.log(`Q1000 Dolivine: ${dolQ1000.toLocaleString()}`)
+  console.assert(dolSlot >= 0, 'Model-K2 has a Dolivine slot')
+  console.assert(k2Craft.total >= dolQ1000, 'Crafted K2 with Q1000 Dolivine must be at least the Dolivine DFP')
+  console.assert(k2Craft.materialTotal >= materialSum, 'Craft material total must cover the material lines')
+}
