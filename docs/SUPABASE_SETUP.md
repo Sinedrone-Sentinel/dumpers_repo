@@ -380,7 +380,7 @@ npx supabase functions deploy supabase-usage
 | `mining-loadout-advisor` | Smart Cracker Advisor (signed-in JWT). Members paste a Gemini key, or unlock a client-wrapped copy from their profile. Apply migrations **189–190**, **195**, then **196** (usage meter + super-admin Edge analytics) |
 | `site-help-bot` | Site Help chat (signed-in JWT). Same saved Gemini key; answers from the Information Archive and only the catalogs that question needs, baked into `knowledge.json`. The hourly counter moves when the question is sent to Gemini. Apply migrations **190**, **195**, **196**, and **200** first |
 | `smart-hauler-availability` | Live UEX stock for Smart Hauler and the UEX Lookup commodity rows. Open to guests (the anon key is enough, no sign-in check). Reads the public UEX price feed, caches it for 10 minutes, and returns buy/sell availability, SCU, status, and the report date from the last 7 days. No secrets, no migration |
-| `supabase-usage` | Super-admin `/analytics`. Reads Supabase usage and API traffic with `SUPABASE_MANAGEMENT_TOKEN`. Apply migration **251** first |
+| `supabase-usage` | Super-admin `/analytics`. Reads Supabase usage and API traffic with `MANAGEMENT_API_TOKEN`. Apply migration **251** first |
 
 Edge secrets for the Partnership bot: `DISCORD_SERVICES_PUBLIC_KEY`, `DISCORD_SERVICES_BOT_TOKEN`, `DISCORD_SERVICES_APPLICATION_ID` (see [`DUMPER_SERVICES_BOT.md`](DUMPER_SERVICES_BOT.md)).
 
@@ -404,7 +404,7 @@ Set these under **Project Settings → Edge Functions → Secrets** (or let sema
 | Secret | Purpose | How it is updated |
 |--------|---------|-------------------|
 | `LATEST_DUMPER_VERSION` | Optional hotfix raise for the desktop version gate | Auto-set to the new semver by `build-releases.yml` after VirusTotal publish. Bundled `dumper-version.json` on Edge is the baseline; a **stale older** secret cannot pin below the bundle. |
-| `SUPABASE_MANAGEMENT_TOKEN` | Super-admin `/analytics` reads project usage and API traffic | Create a personal access token with analytics read, then `npx supabase secrets set SUPABASE_MANAGEMENT_TOKEN=...`. Optional: `SUPABASE_PROJECT_REF`, `SUPABASE_ORG_SLUG`. |
+| `MANAGEMENT_API_TOKEN` | Super-admin `/analytics` reads project usage and API traffic | Create a personal access token with analytics read, then `npx supabase secrets set MANAGEMENT_API_TOKEN=...`. Secret names cannot start with `SUPABASE_`. Optional: `USAGE_PROJECT_REF`, `USAGE_ORG_SLUG`. |
 
 BP Dumper's minimum Star Citizen **major.minor** (e.g. `4.8`) is **baked into each release build**, not stored in Supabase. When game data is parsed (`parse-extracted-data.mjs`), `npm run sync-min-game-version` updates `scripts/bp-dumper-py/_min_game_version.py` from `src/data/game-build-version.json`.
 
