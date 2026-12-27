@@ -62,7 +62,7 @@ History: migration `227_purchased_quality_zero.sql` moved Purchased stock from 5
 | Guild Hall missions | Blueprint contracts from Nyx I Guild Hall terminals (`guildHall` on `game-blueprint-missions.json`). Mission Tracker shows a Guild Hall icon. Parse marks them in `scripts/lib/guildHallMissions.mjs`. |
 | Theme tokens | `src/index.css` (`.site-*`), `src/lib/siteTheme.ts` |
 | Tooltips | `src/components/SiteTooltip.tsx` |
-| Analytics | Super-admin `/analytics` reads Supabase usage through `supabase-usage`. No client pings. |
+| Analytics | Super-admin `/analytics` reads Supabase usage through `supabase-usage`: plan, disk, accounts, signed-in Auth activity, and API traffic. No client pings. |
 | Navigation | `src/config/appNav.ts` |
 | SEO | `src/config/seo.ts` (`SEO_PRERENDER_PATHS`, `SEO_SITEMAP_PATHS`), `src/components/seo/`, `src/config/seoFaqs.ts` |
 | Guest / Offline Mode cache | `src/lib/localGuestCache.ts` |
