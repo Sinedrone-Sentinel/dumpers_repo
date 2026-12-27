@@ -55,9 +55,9 @@ Deno.serve(async (req) => {
   try {
     const supabaseUrl = Deno.env.get('SUPABASE_URL') ?? ''
     const anonKey = Deno.env.get('SUPABASE_ANON_KEY') ?? ''
-    const token = Deno.env.get('SUPABASE_MANAGEMENT_TOKEN')?.trim() ?? ''
-    const projectRef = Deno.env.get('SUPABASE_PROJECT_REF')?.trim() || projectRefFromUrl(supabaseUrl)
-    const orgSlug = Deno.env.get('SUPABASE_ORG_SLUG')?.trim() || ''
+    const token = Deno.env.get('MANAGEMENT_API_TOKEN')?.trim() ?? ''
+    const projectRef = Deno.env.get('USAGE_PROJECT_REF')?.trim() || projectRefFromUrl(supabaseUrl)
+    const orgSlug = Deno.env.get('USAGE_ORG_SLUG')?.trim() || ''
 
     if (!token) {
       return json(503, { error: 'Usage is not configured yet. Ask a site admin to finish setup.' })
