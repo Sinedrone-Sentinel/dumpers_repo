@@ -92,12 +92,12 @@ export default function AnalyticsRoute() {
         </button>
       }
     >
-      {loading && <p className="text-slate-400 py-8 text-center">Loading usage…</p>}
+      {loading && <p className="text-slate-200 py-8 text-center">Loading usage…</p>}
       {error && <div className="mb-4 site-banner-error">{error}</div>}
       {usage && !loading && (
-        <div className="space-y-4">
+        <div className="space-y-4 text-slate-100">
           <section className="site-surface p-4">
-            <h2 className="site-label mb-3">Project</h2>
+            <h2 className="site-label mb-3 text-slate-200">Project</h2>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               <Stat label="Plan" value={usage.organization.plan ?? 'Unknown'} />
               <Stat label="Status" value={usage.project.status ?? 'Unknown'} />
@@ -110,64 +110,72 @@ export default function AnalyticsRoute() {
           </section>
 
           <section className="site-surface p-4">
-            <h2 className="site-label mb-3">API requests</h2>
+            <h2 className="site-label mb-3 text-slate-200">API requests</h2>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               <Stat label="Requests counted" value={formatCount(usage.api.requestCount)} />
               <Stat label="REST (7 days)" value={formatCount(usage.api.totals7d.rest)} />
               <Stat label="Auth (7 days)" value={formatCount(usage.api.totals7d.auth)} />
               <Stat label="Realtime (7 days)" value={formatCount(usage.api.totals7d.realtime)} />
             </div>
-            <p className="mt-3 text-xs text-slate-500">
+            <p className="mt-3 text-sm text-slate-200">
               Edge Function invocations in the last 3 hours: {formatCount(usage.functionsLast3Hours)}
             </p>
           </section>
 
-          <section className="site-table-wrap overflow-hidden">
-            <div className="px-4 py-3 site-section-header">Daily API requests</div>
-            <table className="site-table">
-              <thead>
-                <tr>
-                  <th className="px-4 py-2 text-left">Day</th>
-                  <th className="px-4 py-2 text-right">REST</th>
-                  <th className="px-4 py-2 text-right">Auth</th>
-                  <th className="px-4 py-2 text-right">Realtime</th>
-                  <th className="px-4 py-2 text-right">Storage</th>
-                </tr>
-              </thead>
-              <tbody>
-                {dayRows.map((row) => (
-                  <tr key={row.timestamp}>
-                    <td className="px-4 py-2">{dayLabel(row.timestamp)}</td>
-                    <td className="px-4 py-2 text-right tabular-nums">{formatCount(row.total_rest_requests)}</td>
-                    <td className="px-4 py-2 text-right tabular-nums">{formatCount(row.total_auth_requests)}</td>
-                    <td className="px-4 py-2 text-right tabular-nums">{formatCount(row.total_realtime_requests)}</td>
-                    <td className="px-4 py-2 text-right tabular-nums">{formatCount(row.total_storage_requests)}</td>
+          <section className="site-section">
+            <div className="site-section-header">
+              <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-100">Daily API requests</h2>
+            </div>
+            <div className="site-table-wrap overflow-hidden rounded-none border-0">
+              <table className="site-table text-slate-100">
+                <thead>
+                  <tr className="text-slate-300">
+                    <th className="px-4 py-2 text-left">Day</th>
+                    <th className="px-4 py-2 text-right">REST</th>
+                    <th className="px-4 py-2 text-right">Auth</th>
+                    <th className="px-4 py-2 text-right">Realtime</th>
+                    <th className="px-4 py-2 text-right">Storage</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {dayRows.map((row) => (
+                    <tr key={row.timestamp}>
+                      <td className="px-4 py-2 text-slate-100">{dayLabel(row.timestamp)}</td>
+                      <td className="px-4 py-2 text-right tabular-nums text-slate-100">{formatCount(row.total_rest_requests)}</td>
+                      <td className="px-4 py-2 text-right tabular-nums text-slate-100">{formatCount(row.total_auth_requests)}</td>
+                      <td className="px-4 py-2 text-right tabular-nums text-slate-100">{formatCount(row.total_realtime_requests)}</td>
+                      <td className="px-4 py-2 text-right tabular-nums text-slate-100">{formatCount(row.total_storage_requests)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </section>
 
-          <section className="site-table-wrap overflow-hidden">
-            <div className="px-4 py-3 site-section-header">Top routes, last 3 hours</div>
-            <table className="site-table">
-              <thead>
-                <tr>
-                  <th className="px-4 py-2 text-left">Request</th>
-                  <th className="px-4 py-2 text-right">Count</th>
-                </tr>
-              </thead>
-              <tbody>
-                {usage.topRoutes.map((row) => (
-                  <tr key={row.method + row.status + row.path}>
-                    <td className="px-4 py-2 font-mono text-xs">
-                      {row.method} {row.status} {row.path}
-                    </td>
-                    <td className="px-4 py-2 text-right tabular-nums">{formatCount(row.count)}</td>
+          <section className="site-section">
+            <div className="site-section-header">
+              <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-100">Top routes, last 3 hours</h2>
+            </div>
+            <div className="site-table-wrap overflow-hidden rounded-none border-0">
+              <table className="site-table text-slate-100">
+                <thead>
+                  <tr className="text-slate-300">
+                    <th className="px-4 py-2 text-left">Request</th>
+                    <th className="px-4 py-2 text-right">Count</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {usage.topRoutes.map((row) => (
+                    <tr key={row.method + row.status + row.path}>
+                      <td className="px-4 py-2 font-mono text-xs text-slate-100">
+                        {row.method} {row.status} {row.path}
+                      </td>
+                      <td className="px-4 py-2 text-right tabular-nums text-slate-100">{formatCount(row.count)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </section>
         </div>
       )}
@@ -178,7 +186,7 @@ export default function AnalyticsRoute() {
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="site-card p-3">
-      <p className="text-xs uppercase tracking-wide text-slate-500">{label}</p>
+      <p className="text-xs uppercase tracking-wide text-slate-300">{label}</p>
       <p className="mt-1 text-lg font-semibold text-white">{value}</p>
     </div>
   )
