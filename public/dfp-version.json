@@ -1,5 +1,5 @@
 {
-  "version": "1.7.6-high-band-dfp",
-  "sha256": "3a3d65c77899c022ca7aa74a118b86dacc7a5fbe99e1bf77a5fa40f0902a5b19",
+  "version": "1.7.7-craft-material-floor",
+  "sha256": "5e13ce776e4f91e884ae383482f2134684b3f8ced64bce522b93639a0c63d344",
   "module": "dfp-engine.js"
 }
