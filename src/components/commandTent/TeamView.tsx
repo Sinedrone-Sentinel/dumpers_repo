@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import SiteTooltip from '../SiteTooltip'
 import CommandTentPanel from './CommandTentPanel'
+import MySquadSlots from './MySquadSlots'
 import OrdersStrip from './OrdersStrip'
 import PlanningDrawer from './PlanningDrawer'
 import { useCommandTentPlan } from '../../hooks/useCommandTentPlan'
@@ -256,6 +257,7 @@ export default function TeamView({ team, maxMembers, viewerId, panelFor, friendS
     return (
       <CommandTentPanel
         key={member.userId}
+        dragUserId={isSelf ? undefined : member.userId}
         handle={member.handle}
         frame={data.frame}
         signal={data.signal}
@@ -427,6 +429,7 @@ export default function TeamView({ team, maxMembers, viewerId, panelFor, friendS
       {actionError && <div className="site-banner-error">{actionError}</div>}
       {planError && <div className="site-banner-error">{planError}</div>}
       <PlanBoard team={team} plan={plan} />
+      <MySquadSlots mode="assign" />
       {planning && (
         <PlanningDrawer
           team={team}

@@ -79,7 +79,7 @@ const FEATURES: FeatureCard[] = [
   },
   {
     title: 'Command Tent',
-    body: "Live status panels for you and your friends from the game's telemetry and BP Dumper: health, location, ship, quantum and more, with you choosing what is shared. Take Command to run a team with platoons, squads and a mission plan. Needs a verified RSI handle.",
+    body: "Live status panels for you and your friends from the game's telemetry and BP Dumper: health, location, ship, quantum and more, with you choosing what is shared. Pin up to four people to My Squad and see their short status on Core pages. Take Command to run a team with platoons, squads and a mission plan. Needs a verified RSI handle.",
     action: 'signin',
     cta: 'Sign in to use Command Tent →',
   },

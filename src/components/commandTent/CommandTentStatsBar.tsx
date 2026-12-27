@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import SiteTooltip from '../SiteTooltip'
 import { setStatsBarPinned, statsBarPinned } from '../../lib/statsBarPin'
+import { setMySquadOpen } from '../../lib/mySquad'
+import { useMySquad } from '../../hooks/useMySquad'
 import { StatIcon } from './StatGauge'
 import {
   AirGauge,
@@ -69,6 +71,7 @@ export default function CommandTentStatsBar({ frame, signal }: CommandTentStatsB
   const env = noSignal ? undefined : frame?.environment
   const auec = noSignal ? undefined : frame?.wallet?.auec
   const [pinned, setPinned] = useState(() => statsBarPinned())
+  const squad = useMySquad()
 
   useEffect(() => {
     setStatsBarPinned(pinned)
@@ -125,6 +128,23 @@ export default function CommandTentStatsBar({ frame, signal }: CommandTentStatsB
             </div>
             <div className="font-mono text-xl font-semibold text-white">{formatAuec(auec)}</div>
           </div>
+        </SiteTooltip>
+
+        <SiteTooltip side="top" content={squad.open ? 'Hide My Squad.' : 'Show My Squad.'}>
+          <button
+            type="button"
+            className="flex min-w-[4.5rem] flex-col items-center text-slate-300 hover:text-white"
+            aria-pressed={squad.open}
+            aria-label={squad.open ? 'Hide My Squad' : 'Show My Squad'}
+            onClick={() => {
+              if (squad.userId) setMySquadOpen(squad.userId, !squad.open)
+            }}
+          >
+            <span className="text-lg leading-none" aria-hidden>
+              {squad.open ? '︾' : '︽'}
+            </span>
+            <span className="text-[11px] uppercase tracking-wide">My Squad</span>
+          </button>
         </SiteTooltip>
       </div>
     </section>

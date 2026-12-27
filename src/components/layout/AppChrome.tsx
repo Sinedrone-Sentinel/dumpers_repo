@@ -23,6 +23,7 @@ import ServiceRequestAcceptedListener from '../ServiceRequestAcceptedListener'
 import DealChatListener from '../DealChatListener'
 import TimeoutWarningListener from '../TimeoutWarningListener'
 import PinnedStatsBar from '../commandTent/PinnedStatsBar'
+import MySquadDock from '../commandTent/MySquadDock'
 import {
   buildSiteTickerItems,
   fetchActiveWhatsNewEntries,
@@ -243,6 +244,7 @@ export default function AppChrome({
       )}
 
       <PinnedStatsBar />
+      <MySquadDock />
       <NotepadPanel />
       <NotepadLeaveModal />
       <SiteTicker
