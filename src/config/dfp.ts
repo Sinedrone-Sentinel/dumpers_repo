@@ -12,7 +12,7 @@ import { isHarvestResource, isWikeloItemResource } from './resourceTypes'
 import { isNoQualityGameCommodity } from './gameCommodities'
 
 /** Public DFP UX constants only — formula lives in dfp-engine-private → public/dfp-engine.js */
-export const DFP_VERSION = '1.7.5-no-drop-runs'
+export const DFP_VERSION = '1.7.6-high-band-dfp'
 
 /** Q0 = purchased stock (priced at the Q500 anchor). Mined ores use game band thresholds (Band 1, 2, …). */
 export const STOCK_QUALITY_TIERS: readonly number[] = [

@@ -74,7 +74,7 @@ export const DFP_SECTION = {
     bullets: [
       'Time investment required to acquire/craft',
       'Resource rarity and availability',
-      'Quality tier (Q1-1000 scale with exponential value curves; Purchased (Q0) is valued like Q500)',
+      'Quality tier (Q1-1000 scale with exponential value curves; Purchased (Q0) is valued like Q500). Band 6 DFP is 1.5 times the quality curve, Band 7 is 3 times, and Band 8 is 5 times',
       'Blueprint acquisition difficulty and reputation requirements',
     ],
   },
@@ -383,7 +383,7 @@ export const ARCHIVE_TIPS = [
   {
     title: 'Quality Tiers',
     content:
-      'Resource quality runs from Q1 to Q1000. Purchased (Q0) materials are valued like Q500 but cannot be used for crafting; Dismantled: Q500 materials are exactly Q500. Higher quality resources have exponentially higher DFP values, especially at Q850 and above.',
+      'Resource quality runs from Q1 to Q1000. Purchased (Q0) materials are valued like Q500 but cannot be used for crafting; Dismantled: Q500 materials are exactly Q500. Higher quality resources have exponentially higher DFP values. Band 6 is 1.5 times that curve, Band 7 is 3 times, and Band 8 is 5 times.',
   },
   {
     title: 'Standing Progression',
