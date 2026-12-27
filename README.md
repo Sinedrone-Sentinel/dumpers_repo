@@ -347,7 +347,7 @@ The production build regenerates [`public/archive-guide.html`](public/archive-gu
 |------|-----|---------|
 | **Admin Panel** | Officers + super-admins | Approve `pending` users, promote/demote roles, ban/unban |
 | **Support Dashboard** | Officers + super-admins | Ticket queue |
-| **Site Analytics** (`/analytics`) | Super-admins | Supabase plan, disk, API request counts, and top routes |
+| **Site Analytics** (`/analytics`) | Super-admins | Supabase plan, disk, registered accounts, signed-in Auth activity, API request counts, and top routes |
 | **DB Actions** | Super-admins | Game-data update runbook reference; wipe all personal inventory; revoke RSI verification; reset buyer/seller rep |
 | **Discord** (modal) | Super-admins | Official webhook, queue status, coalesce minutes, manual send |
 | **Updates Ticker** (modal) | Super-admins | Create/edit/delete ticker messages; manage layout categories (label, accent color, TTL kind) |
