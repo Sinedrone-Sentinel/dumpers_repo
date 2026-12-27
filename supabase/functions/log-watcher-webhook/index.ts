@@ -184,7 +184,7 @@ function latestDumperVersion(): string {
   return bundled || fromEnv || '0.0.0'
 }
 
-/** Bump last_used_at + lifetime/daily invoke counters (Edge usage analytics). */
+/** Bump last_used_at when a Dumper key is accepted. */
 async function recordApiInvoke(supabase: SupabaseAdmin, apiKey: string) {
   const { error } = await supabase.rpc('record_dumper_api_invoke', { p_api_key: apiKey })
   if (error) {

@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { getRouteApi, useNavigate } from '@tanstack/react-router'
 import FeaturePageLayout from '../components/layout/FeaturePageLayout'
 import UexLookupButton from '../components/shop/UexLookupButton'
-import { setAnalyticsSubTool } from '../lib/analytics'
 import { useMiningData, type MiningData } from '../hooks/useArchiveData'
 import { useMiningTracker } from '../hooks/useMiningTracker'
 import { useAuth } from '../contexts/AuthContext'
@@ -205,22 +204,6 @@ export default function MiningTrackerRoute() {
       setViewMode('caves')
     }
   }, [search.view])
-
-  useEffect(() => {
-    if (smartCrackerOpen) {
-      setAnalyticsSubTool('smart_cracker')
-      return
-    }
-    const subTool =
-      viewMode === 'guide'
-        ? 'mining_guide'
-        : viewMode === 'ledger'
-          ? 'ledger'
-          : viewMode === 'caves'
-            ? 'caves'
-            : 'rs_tracker'
-    setAnalyticsSubTool(subTool)
-  }, [viewMode, smartCrackerOpen])
 
   useEffect(() => {
     if (viewMode !== 'ledger' || isGuestPreview) return

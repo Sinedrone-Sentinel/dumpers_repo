@@ -1,10 +1,9 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useMemo, useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import FeaturePageLayout from '../components/layout/FeaturePageLayout'
 import DropoffGlyph from '../components/missions/DropoffGlyph'
 import DropoffRouteModals from '../components/missions/DropoffRouteModals'
 import SupplyRouteModal from '../components/missions/SupplyRouteModal'
-import { setAnalyticsSubTool } from '../lib/analytics'
 import { DUMPER_APPS_DISPLAY_NAME } from '../config/bpDumper'
 import { useLiveMissionTracker } from '../hooks/useLiveMissionTracker'
 import {
@@ -42,10 +41,6 @@ export default function TargetsLiveRoute() {
       dropoff: (mission.dropoff ?? null) as MissionDropoff | null,
     })))
   }, [activeMissions, missions, hideMissionLists])
-
-  useEffect(() => {
-    setAnalyticsSubTool('live_tracker')
-  }, [])
 
   return (
     <FeaturePageLayout

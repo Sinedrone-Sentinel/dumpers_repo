@@ -4,7 +4,6 @@ import StarMapHandoffListener from '../components/starMap/StarMapHandoffListener
 import StarMapSystemView from '../components/starMap/StarMapSystemView'
 import { starMapCanvasClass, starMapStageClass } from '../components/starMap/starMapFrame'
 import { useAuth } from '../contexts/AuthContext'
-import { setAnalyticsSubTool } from '../lib/analytics'
 import type { StarMapMarker } from '../lib/starMap'
 import { expandRoute, isDedicatedStarMapWindow, markedIdsInSystem, type StarMapPayload } from '../lib/starMapHighlight'
 import { getStarMapData } from '../lib/starMapData'
@@ -33,9 +32,6 @@ export default function StarMapSystemRoute() {
 
   useEffect(() => () => clearStarMapSessionIfLeft(), [])
 
-  useEffect(() => {
-    if (system) setAnalyticsSubTool(system.id)
-  }, [system])
 
   const back = () => {
     updateStarMapSession({ wholeSystem: undefined, choicePending: false })

@@ -9,7 +9,7 @@ Use this guide when standing up or catching up the **official** Dumper's Repo Su
 3. In **SQL Editor**, run only the migration files you are **missing**, **in numeric order** (see full list below).
 4. Each file is idempotent where practical. Errors about existing objects usually mean that step already ran - verify with the sanity checks at the end.
 
-**Latest migration:** `250_third_party_drop_app_secret.sql` (approved apps are an allowlist plus the member sync key). Apply missing files in numeric order if catching up. Bot setup: [`docs/DUMPER_SERVICES_BOT.md`](DUMPER_SERVICES_BOT.md).
+**Latest migration:** `251_drop_site_analytics.sql` (drops custom visitor, tool-time, and invoke analytics; `/analytics` reads Supabase usage). Apply missing files in numeric order if catching up. Bot setup: [`docs/DUMPER_SERVICES_BOT.md`](DUMPER_SERVICES_BOT.md).
 
 Open WTB and WTS listing prices are rewritten when the DFP bundle changes. The **Reprice open listings** workflow needs repository secrets `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`. Preview locally with `npm run reprice-open-listings`, then apply with `npm run reprice-open-listings -- --apply`.
 
@@ -284,6 +284,7 @@ In **SQL Editor**, run these files **in order** from `supabase/migrations/`:
 | 211 | `248_third_party_drop_version_gate.sql` | Drops `min_version` and `update_url` from `third_party_clients`. StarOrg Codex sync does not check that app's version. Apply after **247**, then redeploy `third-party-blueprints`. |
 | 212 | `249_third_party_app_secret.sql` | Adds `third_party_clients.secret_hash`. Approved apps must send `X-Client-Id` and `X-Client-Secret`. Members can no longer SELECT the client table. Apply after **248**, then redeploy `third-party-blueprints`. |
 | 213 | `250_third_party_drop_app_secret.sql` | Drops `secret_hash`. Sync needs an enabled `X-Client-Id` and the member `tp_` key. A public desktop download cannot keep an app secret. Apply after **249**, then redeploy `third-party-blueprints`. |
+| 214 | `251_drop_site_analytics.sql` | Drops custom site analytics tables, RPCs, and cleanup cron. `record_dumper_api_invoke` only updates `last_used_at`. Apply after **250**, then deploy `supabase-usage` and redeploy `log-watcher-webhook`, `mining-loadout-advisor`, and `site-help-bot`. |
 
 ### pg_cron (migrations 054, 065-068, 144, 147, 178, 179, 196)
 
@@ -358,6 +359,7 @@ npx supabase functions deploy mining-loadout-advisor
 npm run build-help-knowledge-base
 npx supabase functions deploy site-help-bot
 npx supabase functions deploy smart-hauler-availability
+npx supabase functions deploy supabase-usage
 ```
 
 | Function | Purpose |
@@ -378,6 +380,7 @@ npx supabase functions deploy smart-hauler-availability
 | `mining-loadout-advisor` | Smart Cracker Advisor (signed-in JWT). Members paste a Gemini key, or unlock a client-wrapped copy from their profile. Apply migrations **189–190**, **195**, then **196** (usage meter + super-admin Edge analytics) |
 | `site-help-bot` | Site Help chat (signed-in JWT). Same saved Gemini key; answers from the Information Archive and only the catalogs that question needs, baked into `knowledge.json`. The hourly counter moves when the question is sent to Gemini. Apply migrations **190**, **195**, **196**, and **200** first |
 | `smart-hauler-availability` | Live UEX stock for Smart Hauler and the UEX Lookup commodity rows. Open to guests (the anon key is enough, no sign-in check). Reads the public UEX price feed, caches it for 10 minutes, and returns buy/sell availability, SCU, status, and the report date from the last 7 days. No secrets, no migration |
+| `supabase-usage` | Super-admin `/analytics`. Reads Supabase usage and API traffic with `SUPABASE_MANAGEMENT_TOKEN`. Apply migration **251** first |
 
 Edge secrets for the Partnership bot: `DISCORD_SERVICES_PUBLIC_KEY`, `DISCORD_SERVICES_BOT_TOKEN`, `DISCORD_SERVICES_APPLICATION_ID` (see [`DUMPER_SERVICES_BOT.md`](DUMPER_SERVICES_BOT.md)).
 
@@ -385,7 +388,7 @@ Edge Functions receive platform secrets automatically (`SUPABASE_SECRET_KEYS`, p
 
 ### Edge Function secrets
 
-**AI chats (Smart Cracker Advisor and site Help):** no site Gemini/OpenAI secret and no wrap secret. Members paste a key each visit, or save a copy they encrypt in the browser with a lock phrase (PBKDF2 + AES-GCM). The database stores ciphertext only, and one saved key serves both chats. Each chat gets its own 20/hour bucket from migration **195**, and both report usage back so the chat can show a live `x/20 this hour` meter. Help spends a question only when it sends the prompt to Gemini; migration **200** returns that question if the request never goes out. Super-admin Site Analytics (`get_ai_chat_usage_summary`) needs migration **196** and a redeploy of both functions so invokes are recorded. Apply migrations **189–190**, **195**, **196**, and **200**, then:
+**AI chats (Smart Cracker Advisor and site Help):** no site Gemini/OpenAI secret and no wrap secret. Members paste a key each visit, or save a copy they encrypt in the browser with a lock phrase (PBKDF2 + AES-GCM). The database stores ciphertext only, and one saved key serves both chats. Each chat gets its own 20/hour bucket from migration **195**, and both report usage back so the chat can show a live `x/20 this hour` meter. Help spends a question only when it sends the prompt to Gemini; migration **200** returns that question if the request never goes out. Apply migrations **189–190**, **195**, and **200**, then:
 
 ```bash
 npm run copy-mining-advisor-catalog
@@ -401,6 +404,7 @@ Set these under **Project Settings → Edge Functions → Secrets** (or let sema
 | Secret | Purpose | How it is updated |
 |--------|---------|-------------------|
 | `LATEST_DUMPER_VERSION` | Optional hotfix raise for the desktop version gate | Auto-set to the new semver by `build-releases.yml` after VirusTotal publish. Bundled `dumper-version.json` on Edge is the baseline; a **stale older** secret cannot pin below the bundle. |
+| `SUPABASE_MANAGEMENT_TOKEN` | Super-admin `/analytics` reads project usage and API traffic | Create a personal access token with analytics read, then `npx supabase secrets set SUPABASE_MANAGEMENT_TOKEN=...`. Optional: `SUPABASE_PROJECT_REF`, `SUPABASE_ORG_SLUG`. |
 
 BP Dumper's minimum Star Citizen **major.minor** (e.g. `4.8`) is **baked into each release build**, not stored in Supabase. When game data is parsed (`parse-extracted-data.mjs`), `npm run sync-min-game-version` updates `scripts/bp-dumper-py/_min_game_version.py` from `src/data/game-build-version.json`.
 

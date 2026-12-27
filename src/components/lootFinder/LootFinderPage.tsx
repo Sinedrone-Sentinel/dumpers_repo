@@ -1,7 +1,6 @@
 import React from 'react'
 import FeaturePageLayout from '../layout/FeaturePageLayout'
 import SiteTooltip from '../SiteTooltip'
-import { setAnalyticsSubTool } from '../../lib/analytics'
 import {
   SITE_LOOT_BY_LOCATION,
   SITE_LOOT_EXTRACTED,
@@ -119,10 +118,6 @@ export default function LootFinderPage() {
   const [locationQuery, setLocationQuery] = React.useState('')
   const [suggestOpen, setSuggestOpen] = React.useState(false)
   const blurTimer = React.useRef<number | null>(null)
-
-  React.useEffect(() => {
-    setAnalyticsSubTool(mode === 'item' ? 'by_item' : 'by_location')
-  }, [mode])
 
   React.useEffect(() => {
     return () => {

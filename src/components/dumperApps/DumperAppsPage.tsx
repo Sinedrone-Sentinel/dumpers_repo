@@ -9,7 +9,6 @@ import {
   parseDumperAppTab,
 } from '../../config/dumperApps'
 import { useAuth } from '../../contexts/AuthContext'
-import { setAnalyticsSubTool } from '../../lib/analytics'
 import { getGuestFeatureCopy, GUEST_MEMBERSHIP_PITCH } from '../../lib/guestFeatureCopy'
 import BpDumperPanel from './BpDumperPanel'
 import RsiPlusPanel from './RsiPlusPanel'
@@ -107,10 +106,6 @@ export default function DumperAppsPage() {
       replace: true,
     })
   }, [canUseBpDumper, hasExplicitApp, requestedTab, navigate])
-
-  useEffect(() => {
-    setAnalyticsSubTool(activeTab.replace(/-/g, '_'))
-  }, [activeTab])
 
   const setTab = (id: DumperAppTabId) => {
     // Guests must keep ?app=bp-dumper so the lock panel is not redirected away.
