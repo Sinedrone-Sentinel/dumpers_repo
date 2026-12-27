@@ -160,7 +160,7 @@ export const PAGE_GUIDES: ArchivePageGuide[] = [
       'Optional notes (e.g. location) split the same resource and quality into separate stock cards — notes match case-insensitively when adding, and the note box suggests your existing location tags as you type. You can edit a note at any time. If that location already has this resource and quality, the amounts are combined into one card',
       'On My Resources, stock notes (e.g. hangar / ship) automatically become location filter chips — variants like `arcL1`, `Arc l1`, and `ARC-l1` collapse into one; cards with no note use an **Empty** chip; chips refresh when you add or edit cards',
       'Filter by quality band on both views — each Q-tier stays on its own row',
-      'Mined/refined ore uses quality bands (typically Q500–Q1000) — higher quality = exponentially higher DFP value',
+      'Mined/refined ore uses quality bands (typically Q500–Q1000) — higher quality = exponentially higher DFP value. Band 6 is 1.5 times that curve, Band 7 is 3 times, and Band 8 is 5 times',
       'Salvage and trade goods use fixed Q0 tiers',
       'Perfect for tracking what you have available for crafting or trading',
       'Each stock card and list row shows a blue **UEX** chip (on commodities) — click it to see every terminal that buys or sells that material, with SCU box sizes, in a popup. Powered by UEX',

@@ -151,3 +151,44 @@ console.log(`Iron ${qty} SCU Band4 Q${ironBands[3]}: ${ironBand4.toLocaleString(
 
 console.assert(ironBand1 < ironQ0, 'Iron Band 1 must be below Q0 (Q500 purchased)')
 console.assert(ironBand4 > ironQ0, 'Iron Band 4 must exceed Q0 purchased anchor')
+
+const ironBand5 = engine.calculateMaterialDfpPrice('Iron', ironBands[4], qty, ironBands)
+const ironBand6 = engine.calculateMaterialDfpPrice('Iron', ironBands[5], qty, ironBands)
+const ironBand7 = engine.calculateMaterialDfpPrice('Iron', ironBands[6], qty, ironBands)
+const ironBand8 = engine.calculateMaterialDfpPrice('Iron', ironBands[7], qty, ironBands)
+const ironPerScu = 3421
+function ironCurvePrice(quality) {
+  const tiers = [500, 550, 600, 650, 700, 750, 800, 850, 900, 950, 1000]
+  const bases = { 500: 50, 550: 80, 600: 126, 650: 200, 700: 314, 750: 500, 800: 800, 850: 1875, 900: 4365, 950: 10150, 1000: 25000 }
+  const scaleAt = (tier) => bases[tier] / bases[500]
+  let scale = scaleAt(1000)
+  if (quality <= 500) scale = scaleAt(500)
+  else if (quality < 1000) {
+    for (let i = 0; i < tiers.length - 1; i++) {
+      const lo = tiers[i]
+      const hi = tiers[i + 1]
+      if (quality <= hi) {
+        const t = (quality - lo) / (hi - lo)
+        scale = Math.exp(Math.log(scaleAt(lo)) + t * (Math.log(scaleAt(hi)) - Math.log(scaleAt(lo))))
+        break
+      }
+    }
+  }
+  return ironPerScu * scale * qty
+}
+console.log(`Iron ${qty} SCU Band5 Q${ironBands[4]}: ${ironBand5.toLocaleString()}`)
+console.log(`Iron ${qty} SCU Band6 Q${ironBands[5]}: ${ironBand6.toLocaleString()}`)
+console.log(`Iron ${qty} SCU Band7 Q${ironBands[6]}: ${ironBand7.toLocaleString()}`)
+console.log(`Iron ${qty} SCU Band8 Q${ironBands[7]}: ${ironBand8.toLocaleString()}`)
+console.assert(ironBand5 === Math.round(ironCurvePrice(ironBands[4])), 'Iron Band 5 stays on the quality curve')
+console.assert(ironBand6 === Math.round(ironCurvePrice(ironBands[5]) * 1.5), 'Iron Band 6 is 1.5× the quality curve')
+console.assert(ironBand7 === Math.round(ironCurvePrice(ironBands[6]) * 3), 'Iron Band 7 is 3× the quality curve')
+console.assert(ironBand8 === Math.round(ironCurvePrice(ironBands[7]) * 5), 'Iron Band 8 is 5× the quality curve')
+
+const hadaniteBands = qualityBands.bandThresholds.hadanite
+const hadaniteBand6 = engine.calculateMaterialDfpPrice('Hadanite', hadaniteBands[5], 1, hadaniteBands)
+const hadaniteBand6Bare = engine.calculateMaterialDfpPrice('Hadanite', hadaniteBands[5], 1)
+console.assert(
+  hadaniteBand6Bare > 0 && Math.abs(hadaniteBand6 / hadaniteBand6Bare - 1.5) < 0.01,
+  'Hadanite Band 6 is 1.5× the unbanded gem curve',
+)

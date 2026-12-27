@@ -29,7 +29,7 @@ Stock cards, wishlists, orders and ledgers all store one integer `quality` per m
 - Order labels: `formatResourceOrderQualityLabel` / `formatBlueprintOrderQualityLabel` in `src/lib/dfp.ts`
 - Stock tiers per resource: `stockQualityTiersForResource` in `src/config/dfp.ts`
 - Band tables: `src/data/game-quality-bands.json` (from game files)
-- DFP engine: `public/dfp-engine.js` prices banded Q0 the same as Q500
+- DFP engine: `public/dfp-engine.js` prices banded Q0 the same as Q500. Band 6 is 1.5× the quality-curve DFP, Band 7 is 3×, and Band 8 is 5×. Bands 1–5 stay on the quality curve.
 
 | Picker | Offers |
 |---|---|

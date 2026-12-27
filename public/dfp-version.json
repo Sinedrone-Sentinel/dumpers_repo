@@ -1,5 +1,5 @@
 {
-  "version": "1.7.5-no-drop-runs",
-  "sha256": "037957f1e07495b0ddb9fa7724b5734514686597157b86f15ef880a539bb44c1",
+  "version": "1.7.6-high-band-dfp",
+  "sha256": "3a3d65c77899c022ca7aa74a118b86dacc7a5fbe99e1bf77a5fa40f0902a5b19",
   "module": "dfp-engine.js"
 }
