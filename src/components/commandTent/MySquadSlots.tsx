@@ -52,6 +52,9 @@ export default function MySquadSlots({ mode }: MySquadSlotsProps) {
           onEmpty={() => {
             if (!assign) void navigate({ to: '/command-tent' })
           }}
+          onDragStartSlot={() => {
+            droppedOnSlot.current = false
+          }}
           onDragOut={(memberId) => {
             if (droppedOnSlot.current) {
               droppedOnSlot.current = false
@@ -72,6 +75,7 @@ function SquadSlot({
   roster,
   onDrop,
   onEmpty,
+  onDragStartSlot,
   onDragOut,
 }: {
   index: number
@@ -80,6 +84,7 @@ function SquadSlot({
   roster: ReturnType<typeof useCommandTentRoster>['roster']
   onDrop: (event: DragEvent) => void
   onEmpty: () => void
+  onDragStartSlot: () => void
   onDragOut: (memberId: string) => void
 }) {
   const person = slot ? roster.find((row) => row.userId === slot.userId) : undefined
@@ -100,7 +105,7 @@ function SquadSlot({
         <div
           draggable
           onDragStart={(event) => {
-            droppedOnSlot.current = false
+            onDragStartSlot()
             event.dataTransfer.setData(MY_SQUAD_DRAG, slot.userId)
             event.dataTransfer.setData('text/plain', slot.userId)
             event.dataTransfer.effectAllowed = 'move'
