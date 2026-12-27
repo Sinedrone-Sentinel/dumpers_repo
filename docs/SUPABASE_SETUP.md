@@ -404,7 +404,7 @@ Set these under **Project Settings → Edge Functions → Secrets** (or let sema
 | Secret | Purpose | How it is updated |
 |--------|---------|-------------------|
 | `LATEST_DUMPER_VERSION` | Optional hotfix raise for the desktop version gate | Auto-set to the new semver by `build-releases.yml` after VirusTotal publish. Bundled `dumper-version.json` on Edge is the baseline; a **stale older** secret cannot pin below the bundle. |
-| `MANAGEMENT_API_TOKEN` | Super-admin `/analytics` reads project usage and API traffic | Create a personal access token with analytics read, then `npx supabase secrets set MANAGEMENT_API_TOKEN=...`. Secret names cannot start with `SUPABASE_`. Optional: `USAGE_PROJECT_REF`, `USAGE_ORG_SLUG`. |
+| `MANAGEMENT_API_TOKEN` | Super-admin `/analytics` reads project usage and API traffic | Create a personal access token with Read only on Project settings, Organization settings, Disk config, Add-ons, Usage analytics, and Logs, then `npx supabase secrets set MANAGEMENT_API_TOKEN=...`. Secret names cannot start with `SUPABASE_`. Optional: `USAGE_PROJECT_REF`, `USAGE_ORG_SLUG`. |
 
 BP Dumper's minimum Star Citizen **major.minor** (e.g. `4.8`) is **baked into each release build**, not stored in Supabase. When game data is parsed (`parse-extracted-data.mjs`), `npm run sync-min-game-version` updates `scripts/bp-dumper-py/_min_game_version.py` from `src/data/game-build-version.json`.
 

@@ -21,15 +21,31 @@ type TopRoute = {
 type UsagePayload = {
   fetchedAt: string
   project: { name: string; ref: string; status: string | null; region: string | null }
-  organization: { name: string | null; plan: string | null }
+  organization: { name: string | null; plan: string | null; planUnavailable?: boolean }
   compute: string | null
   disk: { size_gb?: number; iops?: number; throughput_mibps?: number; type?: string } | null
+  diskUsedBytes: number | null
+  diskSizeBytes: number | null
+  accounts: {
+    registered: number
+    pending: number
+    members: number
+    officers: number
+    superAdmins: number
+    rsiVerified: number
+  }
+  activity24h: {
+    signedInUsers: number
+    logins: number
+    signups: number
+    tokenRefreshes: number
+  }
   api: {
     requestCount: number
     last7Days: DailyCount[]
     totals7d: { auth: number; rest: number; realtime: number; storage: number }
   }
-  functionsLast3Hours: number
+  functionsLast24Hours: number
   topRoutes: TopRoute[]
 }
 
@@ -39,6 +55,19 @@ function formatCount(value: number): string {
 
 function dayLabel(timestamp: string): string {
   return timestamp.slice(0, 10)
+}
+
+function formatBytes(value: number | null): string {
+  if (value == null || !Number.isFinite(value) || value <= 0) return 'Unknown'
+  const gb = value / (1024 * 1024 * 1024)
+  if (gb >= 1) return gb.toFixed(2) + ' GB'
+  return (value / (1024 * 1024)).toFixed(0) + ' MB'
+}
+
+function planLabel(usage: UsagePayload): string {
+  if (usage.organization.plan) return usage.organization.plan
+  if (usage.organization.planUnavailable) return 'Token needs Organization settings read'
+  return 'Unknown'
 }
 
 export default function AnalyticsRoute() {
@@ -99,14 +128,46 @@ export default function AnalyticsRoute() {
           <section className="site-surface p-4">
             <h2 className="site-label mb-3 text-slate-200">Project</h2>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              <Stat label="Plan" value={usage.organization.plan ?? 'Unknown'} />
+              <Stat label="Plan" value={planLabel(usage)} />
               <Stat label="Status" value={usage.project.status ?? 'Unknown'} />
               <Stat label="Compute" value={usage.compute ?? 'Unknown'} />
               <Stat
                 label="Disk"
-                value={usage.disk?.size_gb != null ? usage.disk.size_gb + ' GB' : 'Unknown'}
+                value={
+                  usage.diskUsedBytes
+                    ? formatBytes(usage.diskUsedBytes) + ' used of ' + (usage.disk?.size_gb != null ? usage.disk.size_gb + ' GB' : formatBytes(usage.diskSizeBytes))
+                    : usage.disk?.size_gb != null
+                      ? usage.disk.size_gb + ' GB'
+                      : 'Unknown'
+                }
               />
             </div>
+          </section>
+
+          <section className="site-surface p-4">
+            <h2 className="site-label mb-3 text-slate-200">Accounts</h2>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <Stat label="Registered users" value={formatCount(usage.accounts?.registered ?? 0)} />
+              <Stat label="Members" value={formatCount(usage.accounts?.members ?? 0)} />
+              <Stat label="Pending" value={formatCount(usage.accounts?.pending ?? 0)} />
+              <Stat label="RSI verified" value={formatCount(usage.accounts?.rsiVerified ?? 0)} />
+            </div>
+            <p className="mt-3 text-sm text-slate-200">
+              Officers: {formatCount(usage.accounts?.officers ?? 0)}. Super-admins: {formatCount(usage.accounts?.superAdmins ?? 0)}.
+            </p>
+          </section>
+
+          <section className="site-surface p-4">
+            <h2 className="site-label mb-3 text-slate-200">Signed-in activity, last 24 hours</h2>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <Stat label="Signed-in users" value={formatCount(usage.activity24h?.signedInUsers ?? 0)} />
+              <Stat label="Logins" value={formatCount(usage.activity24h?.logins ?? 0)} />
+              <Stat label="Signups" value={formatCount(usage.activity24h?.signups ?? 0)} />
+              <Stat label="Session refreshes" value={formatCount(usage.activity24h?.tokenRefreshes ?? 0)} />
+            </div>
+            <p className="mt-3 text-sm text-slate-200">
+              Supabase does not record site page views or anonymous visitor IDs. These counts are signed-in Auth activity only.
+            </p>
           </section>
 
           <section className="site-surface p-4">
@@ -118,7 +179,7 @@ export default function AnalyticsRoute() {
               <Stat label="Realtime (7 days)" value={formatCount(usage.api.totals7d.realtime)} />
             </div>
             <p className="mt-3 text-sm text-slate-200">
-              Edge Function invocations in the last 3 hours: {formatCount(usage.functionsLast3Hours)}
+              Edge Function invocations in the last 24 hours: {formatCount(usage.functionsLast24Hours ?? 0)}
             </p>
           </section>
 
@@ -154,7 +215,7 @@ export default function AnalyticsRoute() {
 
           <section className="site-section">
             <div className="site-section-header">
-              <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-100">Top routes, last 3 hours</h2>
+              <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-100">Top API routes, last 24 hours</h2>
             </div>
             <div className="site-table-wrap overflow-hidden rounded-none border-0">
               <table className="site-table text-slate-100">
