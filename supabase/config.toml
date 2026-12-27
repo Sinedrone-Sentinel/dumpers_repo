@@ -43,3 +43,8 @@ entrypoint = "./functions/discord-services-bot-invite/index.ts"
 enabled = true
 verify_jwt = true
 entrypoint = "./functions/mining-loadout-advisor/index.ts"
+
+[functions.supabase-usage]
+enabled = true
+verify_jwt = true
+entrypoint = "./functions/supabase-usage/index.ts"

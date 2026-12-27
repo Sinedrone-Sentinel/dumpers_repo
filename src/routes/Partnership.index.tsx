@@ -3,7 +3,6 @@ import { Link } from '@tanstack/react-router'
 import FeaturePageLayout from '../components/layout/FeaturePageLayout'
 import SiteTooltip from '../components/SiteTooltip'
 import { useAuth } from '../contexts/AuthContext'
-import { setAnalyticsSubTool } from '../lib/analytics'
 import {
   fetchDumperServicesBotInviteUrl,
   listMyPartnerApplications,
@@ -42,10 +41,6 @@ export default function PartnershipPage() {
 
   const hasApps = myApps.length > 0
   const hasManageableOrg = myOrgs.some((o) => o.active)
-
-  useEffect(() => {
-    setAnalyticsSubTool(tab === 'officer' ? 'officer_pending' : tab)
-  }, [tab])
 
   useEffect(() => {
     if (!isRsiVerified) {

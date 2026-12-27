@@ -1,6 +1,5 @@
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { setAnalyticsSubTool } from '../../lib/analytics'
 import {
   askMiningAdvisor,
   deleteMiningAdvisorSavedKey,
@@ -151,12 +150,6 @@ export default function MiningAdvisorChat({
     window.addEventListener(MINING_ADVISOR_SAVED_KEY_EVENT, sync)
     return () => window.removeEventListener(MINING_ADVISOR_SAVED_KEY_EVENT, sync)
   }, [])
-
-  useEffect(() => {
-    if (ui.minimized) return
-    setAnalyticsSubTool('smart_cracker_advisor')
-    return () => setAnalyticsSubTool('smart_cracker')
-  }, [ui.minimized])
 
   useEffect(() => {
     const el = listRef.current

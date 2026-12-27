@@ -6,7 +6,6 @@ import OrdersStrip from './OrdersStrip'
 import PlanningDrawer from './PlanningDrawer'
 import { useCommandTentPlan } from '../../hooks/useCommandTentPlan'
 import { notifyNotificationsChanged } from '../../hooks/useNotificationInbox'
-import { setAnalyticsSubTool } from '../../lib/analytics'
 import { canPlan, canTickTask, ordersFor, planActions, unitOrdersFor } from '../../lib/commandTentPlan'
 import PlanBoard from './PlanBoard'
 import { ConfirmModal, InviteModal, ManageMemberModal, NameModal, RelinquishModal, type InviteFriend } from './TeamModals'
@@ -119,10 +118,6 @@ export default function TeamView({ team, maxMembers, viewerId, panelFor, friendS
   ])
   const { plan, templates, error: planError, refresh: refreshPlan } = useCommandTentPlan(team.id, planKey)
   const mayPlan = canPlan(team, viewerId)
-
-  useEffect(() => {
-    setAnalyticsSubTool(planning ? 'planning' : 'team')
-  }, [planning])
 
   useEffect(() => {
     if (!mayPlan) setPlanning(false)

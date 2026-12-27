@@ -13,7 +13,6 @@ import { useCommandTentSelf } from '../hooks/useCommandTentSelf'
 import { useCommandTentRoster } from '../hooks/useCommandTentRoster'
 import { useCommandTentTeam } from '../hooks/useCommandTentTeam'
 import { notifyNotificationsChanged } from '../hooks/useNotificationInbox'
-import { setAnalyticsSubTool } from '../lib/analytics'
 import { DUMPER_APPS_DISPLAY_NAME } from '../config/bpDumper'
 import { EXPOSURE_TEXT, frameForView } from '../lib/commandTent'
 import { teamActions } from '../lib/commandTentTeam'
@@ -37,10 +36,6 @@ export default function CommandTentRoute() {
   useEffect(() => {
     setView(inTeam ? 'command' : 'friends')
   }, [inTeam])
-
-  useEffect(() => {
-    setAnalyticsSubTool(commandView ? 'team' : 'monitors')
-  }, [commandView])
 
   // Who you may see changes with your post, so reload the roster when the team changes.
   const teamShape = team

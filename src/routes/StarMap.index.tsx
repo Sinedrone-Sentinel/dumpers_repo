@@ -5,7 +5,6 @@ import StarMapOverview from '../components/starMap/StarMapOverview'
 import { starMapCanvasClass, starMapStageClass } from '../components/starMap/starMapFrame'
 import { usePanelDrag } from '../components/starMap/usePanelDrag'
 import { useAuth } from '../contexts/AuthContext'
-import { setAnalyticsSubTool } from '../lib/analytics'
 import { isDedicatedStarMapWindow, payloadFromSearch, readStarMapHandoff, resolveStarMapSystem, type StarMapSearch } from '../lib/starMapHighlight'
 import { getStarMapData } from '../lib/starMapData'
 import {
@@ -26,7 +25,6 @@ export default function StarMapIndexRoute() {
   const hasIncoming = !!(search.marks || search.route || search.start)
 
   useEffect(() => {
-    setAnalyticsSubTool('overview')
     return () => clearStarMapSessionIfLeft()
   }, [])
 

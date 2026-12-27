@@ -25,7 +25,6 @@ import { useResourceCatalog } from '../hooks/useResourceCatalog'
 import { useBlueprintData } from './blueprints'
 import type { BlueprintWithSlots } from '../lib/blueprintResources'
 import { useAuth } from '../contexts/AuthContext'
-import { setAnalyticsSubTool } from '../lib/analytics'
 import { useOrderDraft } from '../contexts/OrderDraftContext'
 import { filterOrderableBlueprints } from '../lib/blueprintOrderable'
 import { WIKELO_ITEM_RESOURCES } from '../config/wikeloItems'
@@ -209,10 +208,6 @@ export default function CustomOrdersRoute() {
   useEffect(() => {
     void loadOrders()
   }, [loadOrders])
-
-  useEffect(() => {
-    setAnalyticsSubTool(listTab)
-  }, [listTab])
 
   useEffect(() => {
     if (search.tab) setListTab(search.tab)

@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useState } from 'react'
 import FeaturePageLayout from '../components/layout/FeaturePageLayout'
 import SiteTooltip from '../components/SiteTooltip'
 import { useAuth } from '../contexts/AuthContext'
-import { setAnalyticsSubTool } from '../lib/analytics'
 import {
   ENTRY_SEATS,
   INTEREST_AREA_OPTIONS,
@@ -61,10 +60,6 @@ export default function ContributePage() {
   const active = isActiveSeat(application?.seat)
   const canReapply =
     !application || application.seat === 'denied' || application.seat === 'left' || application.seat === 'revoked'
-
-  useEffect(() => {
-    setAnalyticsSubTool(tab)
-  }, [tab])
 
   useEffect(() => {
     if (authLoading) return

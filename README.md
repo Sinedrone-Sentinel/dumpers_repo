@@ -347,7 +347,7 @@ The production build regenerates [`public/archive-guide.html`](public/archive-gu
 |------|-----|---------|
 | **Admin Panel** | Officers + super-admins | Approve `pending` users, promote/demote roles, ban/unban |
 | **Support Dashboard** | Officers + super-admins | Ticket queue |
-| **Site Analytics** (`/analytics`) | Super-admins | Visitors, tool-time, guest vs signed-in split, geo, AI chat Edge aggregates (no questions or keys), BP Dumper Edge usage |
+| **Site Analytics** (`/analytics`) | Super-admins | Supabase plan, disk, API request counts, and top routes |
 | **DB Actions** | Super-admins | Game-data update runbook reference; wipe all personal inventory; revoke RSI verification; reset buyer/seller rep |
 | **Discord** (modal) | Super-admins | Official webhook, queue status, coalesce minutes, manual send |
 | **Updates Ticker** (modal) | Super-admins | Create/edit/delete ticker messages; manage layout categories (label, accent color, TTL kind) |
@@ -445,7 +445,7 @@ cp .env.example .env   # VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY
 ```
 
 1. Database — [docs/SUPABASE_SETUP.md](docs/SUPABASE_SETUP.md)  
-   Apply migrations in numeric order through **`196_ai_chat_invoke_analytics.sql`** (see full table in `SUPABASE_SETUP.md`)
+   Apply migrations in numeric order through **`251_drop_site_analytics.sql`** (see full table in `SUPABASE_SETUP.md`)
 2. Edge Functions — deploy all functions listed in `SUPABASE_SETUP.md` (including `log-watcher-webhook --no-verify-jwt` and `send-discord --no-verify-jwt`)
 3. Enable **pg_cron** + **pg_net** if using automated Discord queue drain; set `app_config.supabase_service_key` to the **Secret API key** (`sb_secret_…`) from Settings → API Keys → **Publishable and secret API keys**
 4. Promote your first super-admin (SQL in `SUPABASE_SETUP.md`)

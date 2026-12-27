@@ -68,23 +68,8 @@ export default function PrivacyRoute() {
 
             <h3 className="pt-2 font-medium text-slate-100">Usage of site tools (analytics)</h3>
             <p>
-              We collect anonymous usage metrics to understand which tools people use and for how long
-              (active time while the browser tab is visible). This includes:
-            </p>
-            <ul className="list-disc space-y-1 pl-5">
-              <li>A random visitor ID stored in your browser (local storage)</li>
-              <li>Which tool / section you are using and active seconds</li>
-              <li>Whether you are in guest / Offline Mode</li>
-              <li>
-                Approximate location derived once per visitor (country / region / city / timezone) via a
-                one-time lookup through <strong className="text-slate-100">ipwho.is</strong> on our
-                server—we do not retain your raw IP address in analytics storage
-              </li>
-            </ul>
-            <p>
-              When you are signed in, analytics events may be associated with your account for reporting.
-              Site operators with elevated admin access are excluded from this tracking. Analytics records
-              are retained on a rolling window of about 30 days.
+              The site does not keep its own visitor IDs, tool-time logs, or location lookups. Super-admins
+              review project usage and API traffic from Supabase.
             </p>
 
             <h3 className="pt-2 font-medium text-slate-100">AI chats (Smart Cracker Advisor and Help)</h3>
@@ -102,8 +87,7 @@ export default function PrivacyRoute() {
               send rock and loadout context you choose to include (for example mass, resistance,
               instability, ship, heads, modules, gadgets, and ore). Help includes which page you are on
               and a baked copy of the Information Archive so answers stay about this site. We do not keep
-              the question text. Each chat is limited to 20 asks per hour. Super-admin usage reports keep
-              about 30 days of counts and a one-way fingerprint of the key (not the key itself).
+              the question text. Each chat is limited to 20 asks per hour.
             </p>
 
             <h3 className="pt-2 font-medium text-slate-100">Content you create on the site</h3>
@@ -143,7 +127,7 @@ export default function PrivacyRoute() {
             <h3 className="pt-2 font-medium text-slate-100">Browser storage</h3>
             <p>
               We use browser local storage and session storage for sign-in session data, Offline / guest
-              tool data, UI preferences, analytics visitor ID, friend-invite tokens during sign-in, and
+              tool data, UI preferences, friend-invite tokens during sign-in, and
               similar client-side state. We do not use a third-party advertising cookie stack on the site.
               The page also loads fonts from Google Fonts so the site can render consistently.
             </p>
@@ -167,7 +151,7 @@ export default function PrivacyRoute() {
               <li>Run Advisor and Help when you supply a Gemini key</li>
               <li>Send Discord notifications you or officers configure</li>
               <li>Respond to support tickets and moderate abuse</li>
-              <li>Improve the site using aggregated usage analytics</li>
+              <li>Review project usage and API traffic in Supabase</li>
               <li>Sync blueprint unlocks when you use BP Dumper</li>
             </ul>
           </section>
@@ -208,11 +192,6 @@ export default function PrivacyRoute() {
                 <strong className="text-slate-100">Discord:</strong> if webhooks or bot notifications are
                 configured, event content (including Request Services details and intel screenshots) is
                 delivered to the Discord destinations involved
-              </li>
-              <li>
-                <strong className="text-slate-100">Geolocation lookup:</strong> a one-time IP-based lookup
-                may be performed through <strong className="text-slate-100">ipwho.is</strong> to populate
-                approximate location fields for analytics; raw IP is not kept in our analytics tables
               </li>
               <li>
                 <strong className="text-slate-100">RSI website:</strong> public citizen pages may be fetched
@@ -260,10 +239,7 @@ export default function PrivacyRoute() {
               <li>Marketplace / tracker / order history: kept as needed to operate those features</li>
               <li>Deal chat: removed when the related trade ends or times out</li>
               <li>Encrypted Gemini key copy: kept until you clear it or delete your account</li>
-              <li>
-                Site analytics, BP Dumper invoke analytics, and AI-chat usage rollups: about 30 days
-                (rolling cleanup)
-              </li>
+              <li>AI chat hourly counters: kept only as long as the current hour window needs</li>
               <li>Support tickets: removed after resolution as part of normal support handling</li>
               <li>Certain temporary uploads: deleted after the related delivery workflow completes</li>
             </ul>
@@ -299,7 +275,7 @@ export default function PrivacyRoute() {
                 marketplace, Friends, Discord webhook, and ledger features)
               </li>
               <li>Clear a saved Advisor / Help Gemini key in Settings without deleting your account</li>
-              <li>Clear browser storage to remove local visitor IDs and Offline cached data</li>
+              <li>Clear browser storage to remove Offline cached data</li>
               <li>Uninstall BP Dumper and revoke any API keys you created</li>
               <li>
                 Delete your account from Settings (type DELETE to confirm). Super-admins cannot use

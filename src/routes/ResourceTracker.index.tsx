@@ -17,7 +17,6 @@ import { useFriends } from '../contexts/FriendsContext'
 import { useResourceCatalog } from '../hooks/useResourceCatalog'
 import { useBlueprintCraftTracker } from '../hooks/useBlueprintCraftTracker'
 import { canUseFeature } from '../lib/featureAccess'
-import { setAnalyticsSubTool } from '../lib/analytics'
 import { BP_WISHLIST_LOCK_TOOLTIP, BP_WISHLIST_MAX_LISTS, useBpWishlists } from '../lib/bpWishlist'
 import { friendLabel, getFriendPersonalInventory } from '../lib/friends'
 import StockCardListingShortcut from '../components/resourceTracker/StockCardListingShortcut'
@@ -105,20 +104,6 @@ export default function ResourceTrackerRoute() {
     if (activeTab !== 'wishlist' || !signedIn) return
     void wishlistsState.reload()
   }, [activeTab, signedIn, wishlistsState.reload])
-
-  useEffect(() => {
-    setAnalyticsSubTool(
-      activeTab === 'site'
-        ? 'site_total'
-        : activeTab === 'can_craft'
-          ? 'can_craft'
-          : activeTab === 'friends'
-            ? 'friends_resources'
-            : activeTab === 'wishlist'
-              ? 'bp_wishlist'
-              : 'my_resources'
-    )
-  }, [activeTab])
 
   useEffect(() => {
     if (!showFriendsTab) {

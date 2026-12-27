@@ -21,7 +21,6 @@ import BpDumperCallout from '../components/bpDumper/BpDumperCallout'
 import MissionListingTags, { RewardSplitChips } from '../components/MissionListingTags'
 import { collectRewardSplitKinds } from '../lib/missionSplits'
 import { readMissionTrackerUiState, writeMissionTrackerUiState, makeBrowseMissionKey } from '../lib/missionTrackerUiState'
-import { setAnalyticsSubTool } from '../lib/analytics'
 import SiteTooltip from '../components/SiteTooltip'
 
 type ViewMode = 'tracker' | 'browse' | 'asd'
@@ -257,10 +256,6 @@ export default function TargetsRoute() {
       collapsedBlueprintIds: [...collapsedIds],
     })
   }, [viewMode, collapsedIds])
-
-  useEffect(() => {
-    setAnalyticsSubTool(viewMode === 'browse' ? 'browse_missions' : viewMode === 'asd' ? 'asd_finder' : 'my_tracker')
-  }, [viewMode])
 
   const toggleCollapsed = useCallback((id: string) => {
     setCollapsedIds(prev => {
