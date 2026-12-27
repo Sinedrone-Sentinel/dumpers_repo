@@ -494,7 +494,7 @@ const WREATH_LEAVES = (() => {
 })()
 
 /** CrimeStat as the game shows it: a laurel wreath with the level in bold in the middle. */
-export function CrimeStatGauge({ level }: { level?: number }) {
+export function CrimeStatGauge({ level, compact = false }: { level?: number; compact?: boolean }) {
   const known = level != null && Number.isFinite(level)
   const cs = known ? Math.max(0, Math.min(5, Math.round(level!))) : 0
   const color = CRIMESTAT_COLORS[cs]
@@ -512,7 +512,7 @@ export function CrimeStatGauge({ level }: { level?: number }) {
       <figure aria-label={known ? `CrimeStat ${cs}` : 'CrimeStat unknown'}>
         <svg
           viewBox="0 0 48 48"
-          className="h-14 w-14"
+          className={compact ? 'h-8 w-8' : 'h-14 w-14'}
           style={cs > 0 ? { filter: `drop-shadow(0 0 4px ${color}88)` } : undefined}
           aria-hidden
         >

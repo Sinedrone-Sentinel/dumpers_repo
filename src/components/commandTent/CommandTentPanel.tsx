@@ -1,4 +1,5 @@
-import { useState, type ReactNode } from 'react'
+import { useState, type DragEvent, type ReactNode } from 'react'
+import { MY_SQUAD_DRAG } from '../../lib/mySquad'
 import {
   fillLevel,
   formatAuec,
@@ -35,6 +36,10 @@ interface CommandTentPanelProps {
   footer?: ReactNode
   /** Your own panel only: the signal light turns sharing with friends and team on or off. */
   sharing?: { on: boolean; busy?: boolean; onToggle: () => void }
+  /** When set, the panel can be dragged into a My Squad slot. */
+  dragUserId?: string
+  /** My Squad on other pages shows only the short card. */
+  lockCollapsed?: boolean
 }
 
 const SIGNAL_TEXT: Record<SignalState, string> = {
@@ -110,8 +115,11 @@ export default function CommandTentPanel({
   orders,
   footer,
   sharing,
+  dragUserId,
+  lockCollapsed = false,
 }: CommandTentPanelProps) {
-  const [collapsed, setCollapsed] = useState(true)
+  const [collapsedState, setCollapsed] = useState(true)
+  const collapsed = lockCollapsed || collapsedState
   const offline = signal === 'offline'
   const f = offline ? null : frame
   const v = f?.vitals
@@ -128,8 +136,21 @@ export default function CommandTentPanel({
   const heart = heartReading(v?.heart_rate, shownLife(f))
   const temp = temperatureLevel(v?.body_temp)
 
+  const onDragStart = (event: DragEvent<HTMLElement>) => {
+    if (!dragUserId) return
+    event.dataTransfer.setData(MY_SQUAD_DRAG, dragUserId)
+    event.dataTransfer.setData('text/plain', dragUserId)
+    event.dataTransfer.effectAllowed = 'move'
+  }
+
   return (
-    <article className={`${siteHud.monitor} flex flex-col`} data-state={signal} aria-label={`${handle} panel`}>
+    <article
+      className={`${siteHud.monitor} flex flex-col`}
+      data-state={signal}
+      aria-label={`${handle} panel`}
+      draggable={Boolean(dragUserId)}
+      onDragStart={onDragStart}
+    >
       <header className={siteHud.monitorHeader}>
         {sharing ? (
           <SiteTooltip side="top" content={sharing.on ? SHARE_ENABLED_TIP.on : SHARE_ENABLED_TIP.off}>
@@ -149,12 +170,15 @@ export default function CommandTentPanel({
           <span className={siteHud.monitorSignal} data-state={signal} aria-hidden />
         )}
         <h2 className="min-w-0 flex-1 text-sm font-semibold uppercase tracking-wide text-white">
-          <SiteTooltip side="top" content={collapsed ? 'Show their full status.' : 'Show only their health.'}>
+          <SiteTooltip side="top" content={lockCollapsed ? handle : collapsed ? 'Show their full status.' : 'Show only their health.'}>
             <button
               type="button"
               className="flex max-w-full items-center gap-1.5 text-left uppercase hover:text-orange-200"
               aria-expanded={!collapsed}
-              onClick={() => setCollapsed((c) => !c)}
+              disabled={lockCollapsed}
+              onClick={() => {
+                if (!lockCollapsed) setCollapsed((c) => !c)
+              }}
             >
               <span className={`shrink-0 text-[10px] text-slate-400 transition-transform ${collapsed ? '' : 'rotate-90'}`} aria-hidden>
                 &#9654;

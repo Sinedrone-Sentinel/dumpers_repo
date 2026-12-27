@@ -3,6 +3,7 @@ import { Link } from '@tanstack/react-router'
 import SiteTooltip from '../components/SiteTooltip'
 import CommandTentPanel from '../components/commandTent/CommandTentPanel'
 import CommandTentStatsBar from '../components/commandTent/CommandTentStatsBar'
+import MySquadSlots from '../components/commandTent/MySquadSlots'
 import ShareSettingsModal from '../components/commandTent/ShareSettingsModal'
 import TeamView from '../components/commandTent/TeamView'
 import { useAuth } from '../contexts/AuthContext'
@@ -203,7 +204,8 @@ export default function CommandTentRoute() {
               />
             ) : (
               <div className="flex flex-1 flex-col gap-4 p-4">
-                <div className={PANEL_GRID}>
+                <div className="flex flex-col gap-3 xl:flex-row xl:items-start">
+                  <div className="w-full xl:w-[17rem] xl:shrink-0">
                   <CommandTentPanel
                     handle={me?.handle ?? handle}
                     frame={signal === 'offline' ? null : ownFrame}
@@ -222,6 +224,8 @@ export default function CommandTentRoute() {
                       )
                     }
                   />
+                  </div>
+                  <MySquadSlots mode="assign" />
                 </div>
                 {friendSections.map((section) => (
                   <section key={section.id} aria-label={section.label}>
@@ -232,6 +236,7 @@ export default function CommandTentRoute() {
                       {section.people.map((m) => (
                         <CommandTentPanel
                           key={m.userId}
+                          dragUserId={m.userId}
                           handle={m.handle}
                           frame={m.frame}
                           signal={m.signal}
