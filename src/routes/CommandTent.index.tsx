@@ -145,7 +145,7 @@ export default function CommandTentRoute() {
         </div>
       ) : (
         <>
-          <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain">
+          <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
             {(banner !== 'none' || pageError || (!team && invitesToMe.length > 0)) && (
               <div className="space-y-2 px-4 pt-4">
                 {banner !== 'none' && (
@@ -181,6 +181,7 @@ export default function CommandTentRoute() {
             )}
 
             {commandView && team && user?.id ? (
+              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
               <TeamView
                 team={team}
                 maxMembers={maxMembers}
@@ -197,50 +198,55 @@ export default function CommandTentRoute() {
                   void refresh()
                 }}
               />
+              </div>
             ) : (
-              <div className="flex flex-1 flex-col gap-4 p-4">
-                <div className="flex flex-col gap-3 xl:flex-row xl:items-start">
-                  <div className="w-full xl:w-[17rem] xl:shrink-0">
-                  <CommandTentPanel
-                    handle={me?.handle ?? handle}
-                    frame={signal === 'offline' ? null : ownFrame}
-                    signal={signal}
-                    sharing={sharing}
-                    footer={selfFooter}
-                    offlineHint={
-                      loading ? null : (
-                        <>
-                          Turn on Game Telemetry in Star Citizen under Options, Comms, FOIP, VR &amp; Head Tracking, then play
-                          with {DUMPER_APPS_DISPLAY_NAME} running and your panel lights up.{' '}
-                          <Link to="/dumper-apps" search={{ app: 'bp-dumper' }} className="text-orange-300 underline">
-                            Get {DUMPER_APPS_DISPLAY_NAME}
-                          </Link>
-                        </>
-                      )
-                    }
-                  />
-                  </div>
-                  <MySquadSlots mode="assign" />
-                </div>
-                {friendSections.map((section) => (
-                  <section key={section.id} aria-label={section.label}>
-                    <h2 className="site-label mb-2">
-                      {section.label} ({section.people.length})
-                    </h2>
-                    <div className={PANEL_GRID}>
-                      {section.people.map((m) => (
-                        <CommandTentPanel
-                          key={m.userId}
-                          dragUserId={m.userId}
-                          handle={m.handle}
-                          frame={m.frame}
-                          signal={m.signal}
-                          differentShard={m.differentShard}
-                        />
-                      ))}
+              <div className="flex min-h-0 flex-1 flex-col">
+                <div className="max-h-[60%] shrink-0 overflow-y-auto overscroll-contain p-4 pb-3">
+                  <div className="flex flex-col gap-3 xl:flex-row xl:items-start">
+                    <div className="w-full xl:w-[17rem] xl:shrink-0">
+                    <CommandTentPanel
+                      handle={me?.handle ?? handle}
+                      frame={signal === 'offline' ? null : ownFrame}
+                      signal={signal}
+                      sharing={sharing}
+                      footer={selfFooter}
+                      offlineHint={
+                        loading ? null : (
+                          <>
+                            Turn on Game Telemetry in Star Citizen under Options, Comms, FOIP, VR &amp; Head Tracking, then play
+                            with {DUMPER_APPS_DISPLAY_NAME} running and your panel lights up.{' '}
+                            <Link to="/dumper-apps" search={{ app: 'bp-dumper' }} className="text-orange-300 underline">
+                              Get {DUMPER_APPS_DISPLAY_NAME}
+                            </Link>
+                          </>
+                        )
+                      }
+                    />
                     </div>
-                  </section>
-                ))}
+                    <MySquadSlots mode="assign" />
+                  </div>
+                </div>
+                <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-4">
+                  {friendSections.map((section) => (
+                    <section key={section.id} className="mb-4 last:mb-0" aria-label={section.label}>
+                      <h2 className="site-label mb-2">
+                        {section.label} ({section.people.length})
+                      </h2>
+                      <div className={PANEL_GRID}>
+                        {section.people.map((m) => (
+                          <CommandTentPanel
+                            key={m.userId}
+                            dragUserId={m.userId}
+                            handle={m.handle}
+                            frame={m.frame}
+                            signal={m.signal}
+                            differentShard={m.differentShard}
+                          />
+                        ))}
+                      </div>
+                    </section>
+                  ))}
+                </div>
               </div>
             )}
           </div>
