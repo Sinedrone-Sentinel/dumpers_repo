@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { resourceLabelClassName, resourceQuantityUnitLabel } from '../config/resourceTypes'
 import { slugifyResourceName } from '../lib/blueprintResources'
+import { isNoQualityResource } from '../config/dfp'
 import { clampSlotQuality, slotMinQuality } from '../lib/blueprintQuality'
 import {
   DISMANTLED_QUALITY_LABEL,
@@ -89,8 +90,9 @@ export default function BlueprintSlotQualityCard({
   const hasModifiers = (option?.modifiers?.length ?? 0) > 0
   const isMineable = (option?.standardCargoUnits ?? 0) > 0
   const isItem = option?.type === 'item'
-  const showQualitySelector = hasModifiers || (isMineable && !isItem)
   const craftResKey = craftResourceKey ?? slugifyResourceName(resourceName)
+  const noQuality = isNoQualityResource(craftResKey)
+  const showQualitySelector = !noQuality && (hasModifiers || (isMineable && !isItem))
   const craftUnit = resourceQuantityUnitLabel(craftResKey)
   const minQuality = slotMinQuality(slot)
   const craftQualityOptions = (craftAvailableQualities ?? [])
@@ -289,6 +291,8 @@ export default function BlueprintSlotQualityCard({
           {modifierRows}
         </div>
       )}
+
+      {!craftMode && noQuality && modifierRows}
     </div>
   )
 }

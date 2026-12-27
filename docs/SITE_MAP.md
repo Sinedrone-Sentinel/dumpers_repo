@@ -17,7 +17,7 @@ Stock cards, wishlists, orders and ledgers all store one integer `quality` per m
 | `0` on a resource that has quality tiers | **Purchased (Q0)** | Priced like Q500 | **Never.** Not in Can Craft, CRAFT, craft pickers, wishlist coverage, Got it, RS Track Missing, or blueprint stock deductions |
 | `500` | **Dismantled: Q500** | Q500 | Exactly Q500. Fills any slot whose minimum is 500 or lower, like any other material |
 | `1`–`1000` (game band values) | `Q###` / `Band N: Q###` | By quality | Fills slots whose minimum is at or below it |
-| `0` on salvage, harvest, Wikelo items and other single-tier resources | `Q0 (salvage)` / `Harvest` / `Wikelo item` | Fixed | Yes, Q0 is their only tier |
+| `0` on salvage, harvest, Wikelo items and other single-tier resources | `Q0 (salvage)` / `Harvest` / `Wikelo item` / `Q0 (no quality)` | Fixed | Yes, Q0 is their only tier. SCU goods with no game bands (Widow, Elespo, RMC) stay in SCU and do not get a quality slider |
 
 - Constants and helpers: `src/lib/qualityBands.ts`
   - `PURCHASED_STOCK_QUALITY = 0`, `DISMANTLED_STOCK_QUALITY = 500`, `DISMANTLED_QUALITY_LABEL`

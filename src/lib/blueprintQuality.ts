@@ -1,11 +1,11 @@
-import { AMMO_CRAFT_MATERIAL_QUALITY } from '../config/dfp'
+import { AMMO_CRAFT_MATERIAL_QUALITY, isNoQualityResource } from '../config/dfp'
 import {
   DEFAULT_QUALITY,
   getDefaultBandQuality,
   getResourceBands,
   PURCHASED_STOCK_QUALITY,
 } from './qualityBands'
-import type { BlueprintSlot, BlueprintWithSlots } from './blueprintResources'
+import { craftMaterialResourceKey, type BlueprintSlot, type BlueprintWithSlots } from './blueprintResources'
 
 interface SlotWithMinQuality {
   options?: { minQuality?: number; resourceName?: string; entityName?: string; displayName?: string; itemName?: string }[]
@@ -77,8 +77,10 @@ export function resolveSlotResourceName(slot: BlueprintSlot | undefined): string
   )
 }
 
-/** Band 2 default per resource (matches PersonalStockAddPanel). */
+/** Band 2 default per resource (matches PersonalStockAddPanel). No-quality SCU goods stay Q0. */
 export function defaultQualityForSlotResource(resourceName: string): number {
+  const key = craftMaterialResourceKey({ resourceName })
+  if (key && isNoQualityResource(key)) return PURCHASED_STOCK_QUALITY
   return getDefaultBandQuality(resourceName)
 }
 
@@ -105,6 +107,11 @@ export function mergeSlotQualities(
   const slots = blueprint.slots ?? []
   for (const key of Object.keys(merged)) {
     const idx = Number(key)
+    const resourceName = resolveSlotResourceName(slots[idx])
+    if (isNoQualityResource(craftMaterialResourceKey({ resourceName }))) {
+      merged[idx] = PURCHASED_STOCK_QUALITY
+      continue
+    }
     merged[idx] = clampSlotQuality(slots[idx], merged[idx])
   }
   return merged
