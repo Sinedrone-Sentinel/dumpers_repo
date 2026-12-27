@@ -16,12 +16,12 @@ import (
 )
 
 type Options struct {
-	Path            string
-	Client          *api.Client
-	Acquired        map[string]struct{}
-	CachePath       string
-	DryRun          bool
-	DumperVersion   string
+	Path          string
+	Client        *api.Client
+	Acquired      map[string]struct{}
+	CachePath     string
+	DryRun        bool
+	DumperVersion string
 }
 
 func postGameSession(c *api.Client, eventType string) {
@@ -401,7 +401,6 @@ func Run(opts Options) {
 
 				if active != nil {
 					session.OnMissionAccepted()
-					fmt.Printf("  [%s] [%s] %sMission started: %s (%s)%s\n", tsStr, filepathBase(path), colors.Green, active.DebugName, active.GUID, colors.Reset)
 					if opts.Client != nil && !opts.DryRun && parse.IsLiveMissionSyncReady(session) {
 						started := map[string]any{
 							"missionGuid":          active.GUID,
@@ -417,6 +416,7 @@ func Run(opts Options) {
 					} else if pingCtrl.IsPaused() && parse.IsLiveMissionSyncReady(session) {
 						pingCtrl.Resume("mission activity")
 					}
+					fmt.Printf("  [%s] [%s] %sMission started: %s (%s)%s\n", tsStr, filepathBase(path), colors.Green, active.DebugName, active.GUID, colors.Reset)
 				} else if missionEnd != nil {
 					// ApplyMissionLogLine already recorded end; fetch names from maps
 					guid, completion, reason := missionEnd[1], missionEnd[2], missionEnd[3]
@@ -424,16 +424,6 @@ func Run(opts Options) {
 					debugName := "Unknown"
 					if entry != nil {
 						debugName = entry.DebugName
-					}
-					switch completion {
-					case "Complete":
-						fmt.Printf("  [%s] [%s] %sMission complete: %s (%s) [%s]%s\n", tsStr, filepathBase(path), colors.Cyan, debugName, guid, reason, colors.Reset)
-					case "Abandon":
-						fmt.Printf("  [%s] [%s] %sMission abandoned: %s (%s) [%s]%s\n", tsStr, filepathBase(path), colors.Red, debugName, guid, reason, colors.Reset)
-					case "Fail":
-						fmt.Printf("  [%s] [%s] %sMission failed: %s (%s) [%s]%s\n", tsStr, filepathBase(path), colors.Yellow, debugName, guid, reason, colors.Reset)
-					default:
-						fmt.Printf("  [%s] [%s] %sMission ended (%s): %s (%s) [%s]%s\n", tsStr, filepathBase(path), colors.Yellow, completion, debugName, guid, reason, colors.Reset)
 					}
 					if opts.Client != nil && !opts.DryRun && parse.IsLiveMissionSyncReady(session) {
 						_ = opts.Client.PostEvent("mission_ended", map[string]any{
@@ -445,6 +435,16 @@ func Run(opts Options) {
 						pingCtrl.Resume("mission ended")
 					}
 					noteMissionActivity()
+					switch completion {
+					case "Complete":
+						fmt.Printf("  [%s] [%s] %sMission complete: %s (%s) [%s]%s\n", tsStr, filepathBase(path), colors.Cyan, debugName, guid, reason, colors.Reset)
+					case "Abandon":
+						fmt.Printf("  [%s] [%s] %sMission abandoned: %s (%s) [%s]%s\n", tsStr, filepathBase(path), colors.Red, debugName, guid, reason, colors.Reset)
+					case "Fail":
+						fmt.Printf("  [%s] [%s] %sMission failed: %s (%s) [%s]%s\n", tsStr, filepathBase(path), colors.Yellow, debugName, guid, reason, colors.Reset)
+					default:
+						fmt.Printf("  [%s] [%s] %sMission ended (%s): %s (%s) [%s]%s\n", tsStr, filepathBase(path), colors.Yellow, completion, debugName, guid, reason, colors.Reset)
+					}
 				} else if blueprintHit != nil {
 					ImportDiscoveredBlueprint(
 						strings.TrimSpace(blueprintHit[1]), ts, state, filepathBase(path),
