@@ -246,6 +246,7 @@ Each member keeps at most **one open WTB listing** and **one open WTS listing** 
 - **Add to my WTB listing** — request crafted items or supplied resources at DFP
 - **Add to my WTS listing** — offer stock on hand; every listing is **always partially shoppable**
 - **Pure DFP pricing** — no price sliders or adjustments; line totals must equal DFP
+- When the DFP bundle changes, `npm run reprice-open-listings -- --apply` rewrites open WTB and WTS listing prices. The **Reprice open listings** workflow does the same on `main`
 - Expand cart lines to set per-slot material qualities; live DFP total and stat preview
 - **My open listings** panel: edit line quantities, remove lines, or close a listing inline; WTS commodity lines can optionally deduct from Tracked Resources
 - Tabs: active, completed, archive track **child transactions**; **Message** on accepted deals; confirm pickup; **Archive & rate** after completion

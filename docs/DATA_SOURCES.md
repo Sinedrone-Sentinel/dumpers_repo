@@ -211,6 +211,7 @@ When a new Star Citizen patch drops, follow these steps locally. The super-admin
    - Writes `public/dfp-engine.js` + `public/dfp-version.json` here — commit both with the game-data commit
    - `npm run patch-audit` includes `verify-dfp-acquisition-premiums.mjs` (fails if premiums/bundle are stale)
    - **Pricing formulas live only in dfp-engine-private** — do not edit DFP math in this repo
+   - After the new bundle is on `main`, open WTB and WTS listings are repriced by the **Reprice open listings** workflow. Locally: `npm run reprice-open-listings` to preview, then `npm run reprice-open-listings -- --apply`
 8. **BP Dumper — every patch, even when no blueprints changed:** run
    `npm run generate-dumper-mappings` and commit `src/data/blueprint-name-lookup.json`
    with the game data, then include a **`dumper`-scoped** commit (e.g.
