@@ -25,6 +25,8 @@ func EnableWindowsANSI() {
 	}
 	// Best-effort; failures just leave colors as-is (often already enabled).
 	_ = enableVT()
+	// A click in the window must not freeze Game.log watching.
+	_ = disableQuickEdit()
 }
 
 func MaybeDisableForNonTTY() {
