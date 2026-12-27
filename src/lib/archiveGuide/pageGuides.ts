@@ -161,7 +161,7 @@ export const PAGE_GUIDES: ArchivePageGuide[] = [
       'On My Resources, stock notes (e.g. hangar / ship) automatically become location filter chips — variants like `arcL1`, `Arc l1`, and `ARC-l1` collapse into one; cards with no note use an **Empty** chip; chips refresh when you add or edit cards',
       'Filter by quality band on both views — each Q-tier stays on its own row',
       'Mined/refined ore uses quality bands (typically Q500–Q1000) — higher quality = exponentially higher DFP value. Band 6 is 1.5 times that curve, Band 7 is 3 times, and Band 8 is 5 times',
-      'Salvage and trade goods use fixed Q0 tiers',
+      'Salvage and trade goods use fixed Q0 tiers. Crafting materials with no quality bands, such as Widow, Elespo and RMC, are the same: Q0 only, still counted in SCU, with no quality slider',
       'Perfect for tracking what you have available for crafting or trading',
       'Each stock card and list row shows a blue **UEX** chip (on commodities) — click it to see every terminal that buys or sells that material, with SCU box sizes, in a popup. Powered by UEX',
       'On My Resources cards, **WTS** and **WTB** post that card’s resource and quality to your open listing. The quantity box starts with SCU on hand; Finish sets the listing line to that amount (or creates the listing). WTS turns on deduct from Tracked Resources when you mark the sale ready. Requires a verified RSI Handle',

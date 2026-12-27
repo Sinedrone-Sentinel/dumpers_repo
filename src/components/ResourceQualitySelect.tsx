@@ -42,6 +42,14 @@ export default function ResourceQualitySelect({
     )
   }
 
+  if (!selectedIsSalvage && !supportsPurchasedQuality(resourceKey, resourceLabel)) {
+    return (
+      <div className="site-input w-full h-full px-3 py-2 text-slate-300 text-sm">
+        Q0 (no quality)
+      </div>
+    )
+  }
+
   if (resourceBands) {
     return (
       <select

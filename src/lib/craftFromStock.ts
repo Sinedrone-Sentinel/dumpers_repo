@@ -10,6 +10,7 @@ import {
   craftMaterialResourceKey,
 } from './blueprintResources'
 import { isCraftableStockQuality } from './qualityBands'
+import { isNoQualityResource } from '../config/dfp'
 import { fromMilliScu, toMilliScu } from './resourceQuantity'
 
 /**
@@ -62,19 +63,20 @@ export function buildOwnedStockIndex(cards: CraftStockCardLite[]): OwnedStockInd
     const qty = Number(card.quantity)
     if (!Number.isFinite(qty) || qty <= 0) continue
     const key = card.resource_key
+    const quality = isNoQualityResource(key) ? 0 : card.quality
     let entry = index.get(key)
     if (!entry) {
       entry = { byQuality: new Map(), qualities: [], cardsByQuality: new Map() }
       index.set(key, entry)
     }
-    const list = entry.cardsByQuality.get(card.quality) ?? []
+    const list = entry.cardsByQuality.get(quality) ?? []
     list.push({
       resource_key: key,
-      quality: card.quality,
+      quality,
       note: card.note ?? null,
       quantity: qty,
     })
-    entry.cardsByQuality.set(card.quality, list)
+    entry.cardsByQuality.set(quality, list)
   }
 
   for (const [key, entry] of index) {

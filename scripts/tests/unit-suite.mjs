@@ -2132,6 +2132,9 @@ check(
 const dfpConfig = await import(pathToFileURL(path.join(outDir, 'dfp.mjs')).href)
 const resourceTypeConfig = await import(pathToFileURL(path.join(outDir, 'resourceTypes.mjs')).href)
 check(dfpConfig.isNoQualityResource('ship_ammunition'), 'Ship Ammunition is Q0 only')
+check(dfpConfig.isNoQualityResource('widow'), 'Widow is Q0 only')
+check(dfpConfig.isNoQualityResource('elespo'), 'Elespo is Q0 only')
+check(dfpConfig.isNoQualityResource('rmc'), 'RMC is Q0 only')
 check(!dfpConfig.isNoQualityResource('carinite_pure'), 'mined game minerals keep quality bands')
 check(resourceTypeConfig.getResourceType('ship_ammunition') === 'trade_good', 'Ship Ammunition styled as trade good')
 check(resourceTypeConfig.getResourceType('uncut_slam') === 'contraband', 'Uncut SLAM styled as contraband')
@@ -2493,6 +2496,10 @@ check(
 )
 
 const bpQuality = await import(pathToFileURL(path.join(outDir, 'blueprintQuality.mjs')).href)
+check(bpQuality.defaultQualityForSlotResource('Widow') === 0, 'Widow blueprint slots default to Q0')
+check(bpQuality.defaultQualityForSlotResource('Elespo') === 0, 'Elespo blueprint slots default to Q0')
+check(bpQuality.defaultQualityForSlotResource('RMC') === 0, 'RMC blueprint slots default to Q0')
+check(qualityBandsLib.getResourceBands('Carinitepure')?.length === 8, 'Carinitepure uses Carinite quality bands')
 const canCraftLib = await import(pathToFileURL(path.join(outDir, 'canCraft.mjs')).href)
 const craftStock = await import(pathToFileURL(path.join(outDir, 'craftFromStock.mjs')).href)
 const gameBps = JSON.parse(readFileSync(path.join(root, 'src/data/game-blueprints.json'), 'utf8')).blueprints

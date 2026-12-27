@@ -9,7 +9,7 @@
 import { SALVAGE_ORDER_MIN_QUALITY } from '../config/extraResources'
 import { stockQualityTiersForResource } from '../config/dfp'
 import { isSalvageResource } from '../config/extraResources'
-import { isHarvestResource, isWholeUnitResource } from '../config/resourceTypes'
+import { isHarvestResource, isWholeUnitResource, isWikeloItemResource } from '../config/resourceTypes'
 import qualityBandsData from '../data/game-quality-bands.json'
 import { fromMilliScu, toMilliScu } from './resourceQuantity'
 
@@ -61,6 +61,7 @@ const RESOURCE_ALIASES: Record<string, string> = {
   'yormandieye': 'beryl',       // Yormandi Eye is a variant of Beryl (use Beryl's bands)
   'yormanditongue': 'beryl',    // Yormandi Tongue — harvest item, bands unused (Q0 only)
   'sileron': 'stileron',        // Game composition typo vs quality band key
+  'carinitepure': 'carinite',   // Blueprint item name vs Carinite bands
 }
 
 /**
@@ -280,6 +281,8 @@ export function resolveLedgerQuality(
 export function formatInventoryQualityLabel(resourceKey: string, quality: number): string {
   if (isSalvageResource(resourceKey)) return 'Q0 (salvage)'
   if (isHarvestResource(resourceKey)) return 'Harvest'
+  if (isWikeloItemResource(resourceKey)) return 'Wikelo item'
+  if (!supportsPurchasedQuality(resourceKey)) return 'Q0 (no quality)'
   if (quality === PURCHASED_STOCK_QUALITY) return 'Purchased (Q0)'
   if (quality === DISMANTLED_STOCK_QUALITY) return DISMANTLED_QUALITY_LABEL
   return `Q${quality}`
