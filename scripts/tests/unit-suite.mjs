@@ -2601,13 +2601,14 @@ check(
 )
 const optimax = gameBps.find((bp) => bp.internalName === 'mining_gadget_grin_optimax')
 check(
-  optimax?.categoryName === 'Ind. Comp. S2' && optimax?.subtype === 'gadgets',
-  'industrial: OptiMax is an S2 gadget',
+  optimax?.categoryName === 'Ind. Comp.' && optimax?.subtype === 'gadgets',
+  'industrial: OptiMax is a carryable gadget with no component size',
 )
 check(
   bpTags.collectBlueprintCategoryTags(optimax).some((tag) => tag.label === 'Gadgets') &&
-    bpTags.collectBlueprintCategoryTags(optimax).length === 3,
-  'industrial: a gadget has category, size, and Gadgets',
+    !bpTags.collectBlueprintCategoryTags(optimax).some((tag) => tag.kind === 'size') &&
+    bpTags.collectBlueprintCategoryTags(optimax).length === 2,
+  'industrial: a gadget has category and Gadgets, and no size chip',
 )
 check(
   a23?.armorWeight === 'flight' && a23?.subtype === 'standard' &&
@@ -2625,8 +2626,9 @@ check(
 )
 check(
   bpTags.blueprintTagRequirement({ categoryName: 'Veh. Comp. S1' })?.required === 5 &&
-    bpTags.blueprintTagRequirement({ categoryName: 'Ind. Comp. S2' })?.required === 3,
-  'tag minimums: vehicle components are 5 and industrial components are 3',
+    bpTags.blueprintTagRequirement({ categoryName: 'Ind. Comp. S2' })?.required === 3 &&
+    bpTags.blueprintTagRequirement({ categoryName: 'Ind. Comp.' })?.required === 2,
+  'tag minimums: vehicle components are 5, sized industrial parts are 3, gadgets are 2',
 )
 
 const shipShopMath = await import(pathToFileURL(path.join(outDir, 'shipShopMath.mjs')).href)

@@ -4129,18 +4129,11 @@ function parseBlueprintDefinitions(localization = {}) {
     if (category === 'FPSWeapons' && ecLower.includes('_mag')) {
       categoryName = 'Ammo'
     }
-    // Mining gadgets live under Industrial Components as Gadgets, sized from the entity.
+    // Mining gadgets are carryable FPS items. They list under Industrial Components
+    // as Gadgets and have no ship-component size.
     if ((internalName || '').toLowerCase().startsWith('mining_gadget_')) {
       subtype = 'gadgets'
-      const entityFile = resolveEntityFile(entityClass || internalName, entityPathIndex)
-      const entityJson = entityFile ? readJson(entityFile) : null
-      const attachComp = (entityJson?._RecordValue_?.Components ?? []).find(
-        (comp) => comp?._Type_ === 'SAttachableComponentParams'
-      )
-      const gadgetSize = attachComp?.AttachDef?.Size
-      if (gadgetSize != null && gadgetSize !== '') {
-        categoryName = `Ind. Comp. S${gadgetSize}`
-      }
+      categoryName = 'Ind. Comp.'
     }
     
     // Convert craftTimeMinutes to craftTime object for UI compatibility

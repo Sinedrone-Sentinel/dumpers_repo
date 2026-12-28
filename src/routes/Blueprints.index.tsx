@@ -74,7 +74,7 @@ const MAIN_CATEGORY_GROUPS = {
   'Ammo': ['Ammo'],
   'Vehicle Components': ['Veh. Comp. S0', 'Veh. Comp. S1', 'Veh. Comp. S2', 'Veh. Comp. S3', 'Veh. Comp. S4'],
   'Vehicle Weapons': ['Veh. Weapons S1', 'Veh. Weapons S2', 'Veh. Weapons S3', 'Veh. Weapons S4', 'Veh. Weapons S5', 'Veh. Weapons S6'],
-  'Industrial Components': ['Ind. Comp. S0', 'Ind. Comp. S1', 'Ind. Comp. S2', 'Ind. Comp. S3'],
+  'Industrial Components': ['Ind. Comp.', 'Ind. Comp. S0', 'Ind. Comp. S1', 'Ind. Comp. S2', 'Ind. Comp. S3'],
   'Mission Items': ['MissionItem'],
 }
 
