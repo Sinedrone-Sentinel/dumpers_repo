@@ -55,6 +55,7 @@ History: migration `227_purchased_quality_zero.sql` moved Purchased stock from 5
 | Resource types (gem, salvage, harvest, whole-unit) | `src/config/resourceTypes.ts`, `src/config/extraResources.ts` |
 | Quantities (SCU, milli-SCU, whole units) | `src/lib/resourceQuantity.ts` |
 | Blueprint slots, materials, min quality | `src/lib/blueprintResources.ts`, `src/lib/blueprintQuality.ts` |
+| Listed blueprints | `isBlueprintListable` in `src/lib/defaultBlueprints.ts`. Hides null `entityClass` rows and mining gadgets (`mining_gadget_*`) from Blueprints, Can Craft, and the public catalog |
 | Craft from stock | `src/lib/craftFromStock.ts`, `src/lib/canCraft.ts`, `src/lib/inventoryStock.ts` |
 | Wishlist demand | `src/lib/bpWishlistDemand.ts` |
 | Display names only | `scripts/lib/tickerLanguage.mjs`, `src/lib/missionDisplay.ts`. Contract titles inherit the generator Title when the contract has none, then fill fixed blanks such as BHG Danger. |

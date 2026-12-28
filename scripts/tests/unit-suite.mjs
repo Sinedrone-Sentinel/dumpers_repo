@@ -112,6 +112,13 @@ check(slug.slugifyBlueprintLabel('P4-AR Rifle') === 'p4-ar-rifle', 'slugify keba
 check(slug.slugifyBlueprintLabel('') === 'blueprint', 'slugify empty → blueprint')
 check(slug.hasBlueprintSeoEntity({ entityClass: 'Foo' }) === true, 'has entityClass')
 check(slug.hasBlueprintSeoEntity({ entityClass: null }) === false, 'null entityClass hidden from SEO')
+check(
+  slug.hasBlueprintSeoEntity({
+    entityClass: 'mining_gadget_grin_optimax',
+    internalName: 'mining_gadget_grin_optimax',
+  }) === false,
+  'mining gadgets hidden from SEO',
+)
 check(slug.blueprintSeoPath('p4-ar-rifle') === '/blueprints/p4-ar-rifle/', 'SEO path')
 
 const map = slug.buildBlueprintSeoSlugMap([

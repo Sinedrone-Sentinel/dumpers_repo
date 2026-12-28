@@ -5,6 +5,7 @@ import { SITE_COPYRIGHT, SITE_SLOGAN } from '../config/site'
 import { useAuth } from '../contexts/AuthContext'
 import { useBlueprintData } from './blueprints'
 import { getSeoSlugForInternalName } from '../lib/blueprintSeoContent'
+import { isBlueprintListable } from '../lib/defaultBlueprints'
 import SiteSupportLink from '../components/layout/SiteSupportLink'
 import SitePrivacyLink from '../components/layout/SitePrivacyLink'
 
@@ -15,8 +16,12 @@ type CatalogRow = {
   slug: string | null
 }
 
-function hasEntityClass(bp: { entityClass?: string | null }): boolean {
-  return Boolean(bp.entityClass && String(bp.entityClass).trim())
+function hasEntityClass(bp: {
+  entityClass?: string | null
+  internalName?: string
+  file?: string
+}): boolean {
+  return isBlueprintListable(bp)
 }
 
 export default function PublicBlueprintsCatalog() {

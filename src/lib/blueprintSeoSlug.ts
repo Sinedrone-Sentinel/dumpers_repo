@@ -7,8 +7,14 @@ export type BlueprintSeoSlugInput = {
   entityClass?: string | null
 }
 
-export function hasBlueprintSeoEntity(bp: { entityClass?: string | null }): boolean {
-  return Boolean(bp.entityClass && String(bp.entityClass).trim())
+export function hasBlueprintSeoEntity(bp: {
+  entityClass?: string | null
+  internalName?: string | null
+  file?: string | null
+}): boolean {
+  if (!bp.entityClass || !String(bp.entityClass).trim()) return false
+  const id = (bp.internalName || bp.file || bp.entityClass || '').toLowerCase()
+  return !id.startsWith('mining_gadget_')
 }
 
 /** Kebab-case slug from a display name (or internal id). */
