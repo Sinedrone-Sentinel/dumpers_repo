@@ -106,7 +106,7 @@ const STATIC_SUBTYPE_OPTIONS = {
     'shoes',
     'gloves',
   ],
-  'Industrial Components': ['mininglaser', 'modules', 'orepod', 'refuelling', 'salvage', 'tractorbeam'],
+  'Industrial Components': ['mininglaser', 'modules', 'gadgets', 'orepod', 'refuelling', 'salvage', 'tractorbeam'],
 }
 
 const formatSubType = formatSubtypeLabel

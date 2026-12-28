@@ -102,6 +102,8 @@ export function formatOrderQualityLabel(minQuality: number): string {
 export function resolveDfpTypeKey(blueprint: BlueprintDfpInput): string {
   const eng = tryGetEngine()
   if (eng?.isAmmoBlueprint(blueprint)) return 'ammo'
+  const gadgetId = (blueprint.internalName || blueprint.file || '').toLowerCase()
+  if (gadgetId.startsWith('mining_gadget_')) return 'other'
   const cat = blueprint.categoryName ?? ''
   if (cat === 'FPSArmours') return 'armor'
   if (cat === 'FPSWeapons') return 'fps_weapon'

@@ -4129,6 +4129,19 @@ function parseBlueprintDefinitions(localization = {}) {
     if (category === 'FPSWeapons' && ecLower.includes('_mag')) {
       categoryName = 'Ammo'
     }
+    // Mining gadgets live under Industrial Components as Gadgets, sized from the entity.
+    if ((internalName || '').toLowerCase().startsWith('mining_gadget_')) {
+      subtype = 'gadgets'
+      const entityFile = resolveEntityFile(entityClass || internalName, entityPathIndex)
+      const entityJson = entityFile ? readJson(entityFile) : null
+      const attachComp = (entityJson?._RecordValue_?.Components ?? []).find(
+        (comp) => comp?._Type_ === 'SAttachableComponentParams'
+      )
+      const gadgetSize = attachComp?.AttachDef?.Size
+      if (gadgetSize != null && gadgetSize !== '') {
+        categoryName = `Ind. Comp. S${gadgetSize}`
+      }
+    }
     
     // Convert craftTimeMinutes to craftTime object for UI compatibility
     const totalMinutes = Math.round(craftTimeMinutes * 10) / 10

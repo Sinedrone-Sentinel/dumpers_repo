@@ -9,16 +9,6 @@ export interface BlueprintDefaultFlag {
   entityClass?: string | null
 }
 
-/** Mining gadgets are craftable, but they are not part of the Blueprints filters. */
-export function isMiningGadgetBlueprint(blueprint: {
-  internalName?: string | null
-  file?: string | null
-  entityClass?: string | null
-}): boolean {
-  const id = (blueprint.internalName || blueprint.file || blueprint.entityClass || '').toLowerCase()
-  return id.startsWith('mining_gadget_')
-}
-
 const defaultIds = new Set(
   (gameBlueprints.blueprints as BlueprintDefaultFlag[])
     .filter((bp) => bp.isDefault)
@@ -45,11 +35,10 @@ export function applyDefaultAcquiredState(
   return merged
 }
 
-/** Hide unreleased stubs (null entityClass) and mining gadgets from the member blueprint browser. */
+/** Hide unreleased stubs (null entityClass) from the member blueprint browser. */
 export function isBlueprintListable(blueprint: BlueprintDefaultFlag): boolean {
   if (!blueprint.internalName && !blueprint.file) return false
   if (blueprint.entityClass == null) return false
-  if (isMiningGadgetBlueprint(blueprint)) return false
   return true
 }
 

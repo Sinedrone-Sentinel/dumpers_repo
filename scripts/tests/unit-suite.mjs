@@ -116,8 +116,8 @@ check(
   slug.hasBlueprintSeoEntity({
     entityClass: 'mining_gadget_grin_optimax',
     internalName: 'mining_gadget_grin_optimax',
-  }) === false,
-  'mining gadgets hidden from SEO',
+  }) === true,
+  'mining gadgets stay on public blueprint pages',
 )
 check(slug.blueprintSeoPath('p4-ar-rifle') === '/blueprints/p4-ar-rifle/', 'SEO path')
 
@@ -2598,6 +2598,16 @@ check(
   helix?.categoryName?.startsWith('Ind. Comp.') &&
     bpTags.collectBlueprintCategoryTags(helix).some((tag) => tag.label === 'A'),
   'industrial: mining lasers keep their grade chip',
+)
+const optimax = gameBps.find((bp) => bp.internalName === 'mining_gadget_grin_optimax')
+check(
+  optimax?.categoryName === 'Ind. Comp. S2' && optimax?.subtype === 'gadgets',
+  'industrial: OptiMax is an S2 gadget',
+)
+check(
+  bpTags.collectBlueprintCategoryTags(optimax).some((tag) => tag.label === 'Gadgets') &&
+    bpTags.collectBlueprintCategoryTags(optimax).length === 3,
+  'industrial: a gadget has category, size, and Gadgets',
 )
 check(
   a23?.armorWeight === 'flight' && a23?.subtype === 'standard' &&
