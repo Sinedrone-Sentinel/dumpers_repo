@@ -16,8 +16,9 @@ Members filter blueprints by the chips on the card. A listed blueprint (`entityC
 | Vehicle Weapons | 3 | category, size, type |
 | Vehicle Components | 5 | category, size, type, class, grade |
 | Industrial Components | 3 | category, size, type |
+| Mining gadgets | 2 | category, Gadgets |
 
-Industrial Components is the main filter after Vehicle Weapons. Stored categories are `Ind. Comp. S0`–`S3`. It holds mining lasers, mining modules (`modules`), ore pods (`orepod`, label **Ore Pod**), salvage scrapers, refuelling nozzles, and tractor beams. Grade still shows when the wiki already has one. Do not invent a class or a grade. The Military / Civilian filter stays on Vehicle Components only.
+Industrial Components is the main filter after Vehicle Weapons. Stored categories are `Ind. Comp. S0`–`S3` for sized parts, and `Ind. Comp.` for mining gadgets. It holds mining lasers, mining modules (`modules`), mining gadgets (`gadgets`, label **Gadgets**), ore pods (`orepod`, label **Ore Pod**), salvage scrapers, refuelling nozzles, and tractor beams. Gadgets are carryable FPS items: they need category and Gadgets only, with no size chip. Do not copy `AttachDef.Size` onto a gadget; that field is the generic item attach size, and FPS rifles use it too. Grade still shows when the wiki already has one. Do not invent a class or a grade. The Military / Civilian filter stays on Vehicle Components only.
 
 Capital vehicle components that were left without a class or grade stay in Vehicle Components. `scripts/audit-blueprint-tags.mjs` prints them every parse under "Still open" and does not fail on that allowlist. A new shortfall is a failure.
 

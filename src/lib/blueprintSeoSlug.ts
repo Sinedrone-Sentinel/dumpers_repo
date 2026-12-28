@@ -12,9 +12,7 @@ export function hasBlueprintSeoEntity(bp: {
   internalName?: string | null
   file?: string | null
 }): boolean {
-  if (!bp.entityClass || !String(bp.entityClass).trim()) return false
-  const id = (bp.internalName || bp.file || bp.entityClass || '').toLowerCase()
-  return !id.startsWith('mining_gadget_')
+  return Boolean(bp.entityClass && String(bp.entityClass).trim())
 }
 
 /** Kebab-case slug from a display name (or internal id). */

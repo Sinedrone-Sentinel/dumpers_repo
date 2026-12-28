@@ -131,6 +131,7 @@ export function formatTaxonomyLabel(value: string | null | undefined): string | 
 export function formatSubtypeLabel(sub: string | null | undefined): string | null {
   if (!sub) return null
   if (sub === 'orepod') return 'Ore Pod'
+  if (sub === 'gadgets') return 'Gadgets'
   return sub.charAt(0).toUpperCase() + sub.slice(1).replace(/([A-Z])/g, ' $1')
 }
 
@@ -269,6 +270,9 @@ export function getBlueprintSubType(bp: BlueprintTaxonomyInput): string | null {
     )
     if (fromInternal) return fromInternal
   }
+
+  const gadgetId = (bp.internalName || bp.file || '').toLowerCase()
+  if (gadgetId.startsWith('mining_gadget_')) return 'gadgets'
 
   return null
 }

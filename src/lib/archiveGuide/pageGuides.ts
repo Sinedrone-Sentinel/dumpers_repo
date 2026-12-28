@@ -16,7 +16,7 @@ export const PAGE_GUIDES: ArchivePageGuide[] = [
     details: [
       'Browse and filter blueprints by type, manufacturer, and availability. FPS Weapons can be filtered by gun type, optics, barrel attachment, underbarrel, launcher, melee, medical, or salvage',
       'Vehicle Components: pick a type (Cooler, Shield, …) to filter by class (Military, Civilian, Stealth, Industrial, Competition) and grade (A–D). Cards show those as chips next to size and type',
-      'Industrial Components (after Vehicle Weapons) holds mining lasers, mining modules, ore pods, salvage scrapers, refuelling nozzles, and tractor beams. Filter those by size and type. Mining gadgets are not on this page',
+      'Industrial Components (after Vehicle Weapons) holds mining lasers, mining modules, mining gadgets, ore pods, salvage scrapers, refuelling nozzles, and tractor beams. Filter sized parts by size and type. Gadgets lists the carryable mining gadgets: OptiMax, Waveshift, Okunis, Sabir, BoreMax, and Stalwart',
       'FPS Armour includes combat clothing (armored apparel like the Bellator set): these show a Combat Clothing tag, a garment type (Shirt, Jacket, Pants, Shoes, Gloves), and Standard instead of an armor weight/slot, and you can filter by garment type',
       'Material filter (cyan): type or pick any crafting material to show blueprints that require it — runs before category filters',
       'Search, category, material, and acquisition filters are remembered when you return (per account in this browser; Offline Mode uses local guest storage)',

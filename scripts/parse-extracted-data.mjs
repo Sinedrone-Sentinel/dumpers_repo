@@ -4129,6 +4129,12 @@ function parseBlueprintDefinitions(localization = {}) {
     if (category === 'FPSWeapons' && ecLower.includes('_mag')) {
       categoryName = 'Ammo'
     }
+    // Mining gadgets are carryable FPS items. They list under Industrial Components
+    // as Gadgets and have no ship-component size.
+    if ((internalName || '').toLowerCase().startsWith('mining_gadget_')) {
+      subtype = 'gadgets'
+      categoryName = 'Ind. Comp.'
+    }
     
     // Convert craftTimeMinutes to craftTime object for UI compatibility
     const totalMinutes = Math.round(craftTimeMinutes * 10) / 10

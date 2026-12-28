@@ -85,7 +85,7 @@ const MAIN_CATEGORY_GROUPS: Record<string, string[]> = {
     'Veh. Weapons S5',
     'Veh. Weapons S6',
   ],
-  'Industrial Components': ['Ind. Comp. S0', 'Ind. Comp. S1', 'Ind. Comp. S2', 'Ind. Comp. S3'],
+  'Industrial Components': ['Ind. Comp.', 'Ind. Comp. S0', 'Ind. Comp. S1', 'Ind. Comp. S2', 'Ind. Comp. S3'],
   'Mission Items': ['MissionItem'],
 }
 
@@ -119,7 +119,7 @@ const STATIC_SUBTYPE_OPTIONS: Record<string, string[]> = {
     'shoes',
     'gloves',
   ],
-  'Industrial Components': ['mininglaser', 'modules', 'orepod', 'refuelling', 'salvage', 'tractorbeam'],
+  'Industrial Components': ['mininglaser', 'modules', 'gadgets', 'orepod', 'refuelling', 'salvage', 'tractorbeam'],
 }
 
 const formatSubType = formatSubtypeLabel

@@ -25,6 +25,7 @@ export function blueprintTagRequirement(
   if (cat === 'FPSArmours') return { family: 'FPS Armour', required: 4 }
   if (cat.startsWith('Veh. Weapons')) return { family: 'Vehicle Weapons', required: 3 }
   if (cat.startsWith('Veh. Comp.')) return { family: 'Vehicle Components', required: 5 }
+  if (cat === 'Ind. Comp.') return { family: 'Industrial Components', required: 2 }
   if (cat.startsWith('Ind. Comp.')) return { family: 'Industrial Components', required: 3 }
   return null
 }

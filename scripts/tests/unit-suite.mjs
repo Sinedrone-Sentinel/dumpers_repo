@@ -116,8 +116,8 @@ check(
   slug.hasBlueprintSeoEntity({
     entityClass: 'mining_gadget_grin_optimax',
     internalName: 'mining_gadget_grin_optimax',
-  }) === false,
-  'mining gadgets hidden from SEO',
+  }) === true,
+  'mining gadgets stay on public blueprint pages',
 )
 check(slug.blueprintSeoPath('p4-ar-rifle') === '/blueprints/p4-ar-rifle/', 'SEO path')
 
@@ -2599,6 +2599,17 @@ check(
     bpTags.collectBlueprintCategoryTags(helix).some((tag) => tag.label === 'A'),
   'industrial: mining lasers keep their grade chip',
 )
+const optimax = gameBps.find((bp) => bp.internalName === 'mining_gadget_grin_optimax')
+check(
+  optimax?.categoryName === 'Ind. Comp.' && optimax?.subtype === 'gadgets',
+  'industrial: OptiMax is a carryable gadget with no component size',
+)
+check(
+  bpTags.collectBlueprintCategoryTags(optimax).some((tag) => tag.label === 'Gadgets') &&
+    !bpTags.collectBlueprintCategoryTags(optimax).some((tag) => tag.kind === 'size') &&
+    bpTags.collectBlueprintCategoryTags(optimax).length === 2,
+  'industrial: a gadget has category and Gadgets, and no size chip',
+)
 check(
   a23?.armorWeight === 'flight' && a23?.subtype === 'standard' &&
     bpTags.collectBlueprintCategoryTags(a23).length === 4,
@@ -2615,8 +2626,9 @@ check(
 )
 check(
   bpTags.blueprintTagRequirement({ categoryName: 'Veh. Comp. S1' })?.required === 5 &&
-    bpTags.blueprintTagRequirement({ categoryName: 'Ind. Comp. S2' })?.required === 3,
-  'tag minimums: vehicle components are 5 and industrial components are 3',
+    bpTags.blueprintTagRequirement({ categoryName: 'Ind. Comp. S2' })?.required === 3 &&
+    bpTags.blueprintTagRequirement({ categoryName: 'Ind. Comp.' })?.required === 2,
+  'tag minimums: vehicle components are 5, sized industrial parts are 3, gadgets are 2',
 )
 
 const shipShopMath = await import(pathToFileURL(path.join(outDir, 'shipShopMath.mjs')).href)

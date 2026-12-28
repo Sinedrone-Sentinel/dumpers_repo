@@ -4,9 +4,7 @@
  */
 
 export function hasBlueprintSeoEntity(bp) {
-  if (!bp?.entityClass || !String(bp.entityClass).trim()) return false
-  const id = String(bp.internalName || bp.file || bp.entityClass || '').toLowerCase()
-  return !id.startsWith('mining_gadget_')
+  return Boolean(bp?.entityClass && String(bp.entityClass).trim())
 }
 
 export function slugifyBlueprintLabel(label) {
