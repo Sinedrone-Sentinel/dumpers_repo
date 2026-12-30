@@ -10,21 +10,29 @@ export interface MySquadSlot {
 export interface MySquadState {
   slots: (MySquadSlot | null)[]
   open: boolean
+  /** Empty slots hidden from My Squad on other pages. Command Tent still shows them. */
+  hiddenEmpty: boolean[]
 }
 
 const EMPTY: MySquadState = {
   slots: [null, null, null, null],
   open: true,
+  hiddenEmpty: [false, false, false, false],
 }
 
 function storageKey(userId: string) {
   return `my-squad:${userId}`
 }
 
+function emptyHidden(): boolean[] {
+  return [false, false, false, false]
+}
+
 function normalize(raw: unknown): MySquadState {
   const slots: (MySquadSlot | null)[] = [null, null, null, null]
-  if (!raw || typeof raw !== 'object') return { ...EMPTY, slots }
-  const row = raw as { slots?: unknown; open?: unknown }
+  const hiddenEmpty = emptyHidden()
+  if (!raw || typeof raw !== 'object') return { ...EMPTY, slots, hiddenEmpty }
+  const row = raw as { slots?: unknown; open?: unknown; hiddenEmpty?: unknown }
   if (Array.isArray(row.slots)) {
     for (let i = 0; i < MY_SQUAD_SIZE; i++) {
       const slot = row.slots[i]
@@ -34,15 +42,22 @@ function normalize(raw: unknown): MySquadState {
       if (userId) slots[i] = { userId, handle: handle || 'Member' }
     }
   }
-  return { slots, open: row.open !== false }
+  if (Array.isArray(row.hiddenEmpty)) {
+    for (let i = 0; i < MY_SQUAD_SIZE; i++) {
+      hiddenEmpty[i] = row.hiddenEmpty[i] === true
+    }
+  }
+  return { slots, open: row.open !== false, hiddenEmpty }
 }
 
 export function readMySquad(userId: string | undefined): MySquadState {
-  if (!userId || typeof localStorage === 'undefined') return { ...EMPTY, slots: [null, null, null, null] }
+  if (!userId || typeof localStorage === 'undefined') {
+    return { slots: [null, null, null, null], open: true, hiddenEmpty: emptyHidden() }
+  }
   try {
     return normalize(JSON.parse(localStorage.getItem(storageKey(userId)) || 'null'))
   } catch {
-    return { ...EMPTY, slots: [null, null, null, null] }
+    return { slots: [null, null, null, null], open: true, hiddenEmpty: emptyHidden() }
   }
 }
 
@@ -58,6 +73,14 @@ function writeMySquad(userId: string, state: MySquadState) {
 export function setMySquadOpen(userId: string, open: boolean) {
   const current = readMySquad(userId)
   writeMySquad(userId, { ...current, open })
+}
+
+export function setMySquadEmptyHidden(userId: string, index: number, hidden: boolean) {
+  if (index < 0 || index >= MY_SQUAD_SIZE) return
+  const current = readMySquad(userId)
+  const hiddenEmpty = [...current.hiddenEmpty]
+  hiddenEmpty[index] = hidden
+  writeMySquad(userId, { ...current, hiddenEmpty })
 }
 
 export function assignMySquadSlot(userId: string, index: number, member: MySquadSlot) {

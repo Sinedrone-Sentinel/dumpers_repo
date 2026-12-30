@@ -3,7 +3,7 @@ import { useRouterState } from '@tanstack/react-router'
 import CommandTentStatsBar from './CommandTentStatsBar'
 import { useAuth } from '../../contexts/AuthContext'
 import { useCommandTentSelf } from '../../hooks/useCommandTentSelf'
-import { frameForView } from '../../lib/commandTent'
+import { frameForView, qtEtaText } from '../../lib/commandTent'
 import { isCoreStatsPath, onStatsBarPin, statsBarPinned } from '../../lib/statsBarPin'
 
 /** Pinned stats bar on Core pages other than Command Tent, which already shows its own. */
@@ -50,5 +50,11 @@ export default function PinnedStatsBar() {
 
 function PinnedStatsBarBody() {
   const { frame, signal, view } = useCommandTentSelf()
-  return <CommandTentStatsBar frame={frameForView(frame, view)} signal={signal} />
+  return (
+    <CommandTentStatsBar
+      frame={frameForView(frame, view)}
+      signal={signal}
+      qtEta={view.view_qt_eta && signal !== 'offline' ? qtEtaText(frame) : ''}
+    />
+  )
 }

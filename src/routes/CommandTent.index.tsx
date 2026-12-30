@@ -14,10 +14,10 @@ import { useCommandTentRoster } from '../hooks/useCommandTentRoster'
 import { useCommandTentTeam } from '../hooks/useCommandTentTeam'
 import { notifyNotificationsChanged } from '../hooks/useNotificationInbox'
 import { DUMPER_APPS_DISPLAY_NAME } from '../config/bpDumper'
-import { EXPOSURE_TEXT, frameForView } from '../lib/commandTent'
+import { EXPOSURE_TEXT, frameForView, qtEtaText } from '../lib/commandTent'
 import { teamActions } from '../lib/commandTentTeam'
 
-const PANEL_GRID = 'grid grid-cols-[repeat(auto-fill,minmax(17rem,1fr))] content-start gap-3'
+const PANEL_GRID = 'grid grid-cols-[repeat(auto-fill,minmax(17rem,1fr))] content-start items-start gap-3'
 
 export default function CommandTentRoute() {
   const { user, profile } = useAuth()
@@ -251,7 +251,11 @@ export default function CommandTentRoute() {
             )}
           </div>
 
-          <CommandTentStatsBar frame={ownFrame} signal={signal} />
+          <CommandTentStatsBar
+            frame={ownFrame}
+            signal={signal}
+            qtEta={viewPrefs.view_qt_eta && signal !== 'offline' ? qtEtaText(frame) : ''}
+          />
         </>
       )}
 
