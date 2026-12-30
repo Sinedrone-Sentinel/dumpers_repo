@@ -145,7 +145,7 @@ export default function CommandTentPanel({
 
   return (
     <article
-      className={`${siteHud.monitor} flex flex-col`}
+      className={`${siteHud.monitor} flex flex-col ${collapsed ? '' : 'max-h-[20rem]'}`}
       data-state={signal}
       aria-label={`${handle} panel`}
       draggable={Boolean(dragUserId)}
@@ -196,7 +196,7 @@ export default function CommandTentPanel({
         <span className="text-[11px] uppercase tracking-wide text-slate-400">{SIGNAL_TEXT[signal]}</span>
       </header>
 
-      <div className="flex flex-1 flex-col gap-1.5 px-3 py-2.5">
+      <div className={`flex flex-1 flex-col gap-1.5 px-3 py-2.5 ${collapsed ? '' : 'min-h-0 overflow-y-auto overscroll-contain'}`}>
         {post && <div className="text-xs font-semibold uppercase tracking-wide text-orange-300">{post}</div>}
         <div className={`text-base font-semibold ${offline ? 'text-slate-500' : 'text-white'}`}>
           {offline ? 'No signal' : statusLine(f)}
@@ -252,7 +252,7 @@ export default function CommandTentPanel({
           <Row label="Quantum">
             {quantumLabel(quantum?.state)}
             {quantum?.destination ? ` to ${quantum.destination}` : ''}
-            {quantum?.eta_s != null && formatEta(quantum.eta_s) ? ` - ${formatEta(quantum.eta_s)}` : ''}
+            {!sharing && quantum?.eta_s != null && formatEta(quantum.eta_s) ? ` - ${formatEta(quantum.eta_s)}` : ''}
             {quantum?.spool != null ? ` - spool ${Math.round(quantum.spool)}%` : ''}
           </Row>
         )}

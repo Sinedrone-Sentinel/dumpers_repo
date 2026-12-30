@@ -35,6 +35,8 @@ interface CommandTentStatsBarProps {
   /** The viewer's own full frame, never a filtered one. */
   frame: CommandTentFrame | null
   signal: SignalState
+  /** Quantum travel timer for the top location line. Empty hides it. */
+  qtEta?: string
 }
 
 /** Loose push pin, tilted, when the bar is not pinned. */
@@ -61,7 +63,7 @@ function PinnedPushPin() {
 }
 
 /** Bottom bar of the viewer's own page. Teammates never see it. */
-export default function CommandTentStatsBar({ frame, signal }: CommandTentStatsBarProps) {
+export default function CommandTentStatsBar({ frame, signal, qtEta = '' }: CommandTentStatsBarProps) {
   const noSignal = signal === 'offline'
   const v = noSignal ? undefined : frame?.vitals
   const food = fullnessPercent(v?.hunger)
@@ -115,7 +117,10 @@ export default function CommandTentStatsBar({ frame, signal }: CommandTentStatsB
 
         <SiteTooltip side="top" content="Where you are now: system, then planet or moon, then place.">
           <div className="min-w-[8rem] max-w-xs flex-1">
-            <div className="truncate text-[11px] text-slate-400">{place.above || 'Location'}</div>
+            <div className="flex items-baseline justify-between gap-2 text-[11px] text-slate-400">
+              <span className="min-w-0 truncate">{place.above || 'Location'}</span>
+              {qtEta ? <span className="shrink-0 font-mono text-slate-200">{qtEta}</span> : null}
+            </div>
             <div className="truncate text-base font-semibold text-white">{place.place || '-'}</div>
           </div>
         </SiteTooltip>

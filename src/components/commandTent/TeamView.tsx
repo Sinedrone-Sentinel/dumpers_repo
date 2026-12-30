@@ -77,7 +77,7 @@ interface OpenedLevel {
   level: CommandLevel
 }
 
-const GRID = 'grid grid-cols-[repeat(auto-fill,minmax(17rem,1fr))] content-start gap-3'
+const GRID = 'grid grid-cols-[repeat(auto-fill,minmax(17rem,1fr))] content-start items-start gap-3'
 const OPEN_PARAM = 'open'
 
 function readOpenFromUrl(): string[] {

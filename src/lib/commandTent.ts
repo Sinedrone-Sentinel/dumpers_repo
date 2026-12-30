@@ -115,6 +115,7 @@ export interface CommandTentViewPrefs {
   view_location: boolean
   view_ship: boolean
   view_quantum: boolean
+  view_qt_eta: boolean
   view_weapons: boolean
   view_contract: boolean
   view_crimestat: boolean
@@ -142,6 +143,7 @@ export const DEFAULT_VIEW_PREFS: CommandTentViewPrefs = {
   view_location: true,
   view_ship: true,
   view_quantum: true,
+  view_qt_eta: true,
   view_weapons: true,
   view_contract: true,
   view_crimestat: true,
@@ -180,13 +182,17 @@ export interface ViewGroupInfo {
   tooltip: string
 }
 
-export const VIEW_GROUPS: ViewGroupInfo[] = SHARE_GROUPS.filter(
-  (group) => group.key !== 'share_vitals' && group.key !== 'share_environment',
-).map((group) => ({
-  key: group.key.replace('share_', 'view_') as keyof CommandTentViewPrefs,
-  label: group.label,
-  tooltip: group.tooltip,
-}))
+export const VIEW_GROUPS: ViewGroupInfo[] = [
+  { key: 'view_location', label: 'Location', tooltip: 'System, planet or moon, and place, with armistice and jurisdiction.' },
+  { key: 'view_ship', label: 'Ship', tooltip: 'Vehicle name, hull, shields, fuel, heading, speed, altitude and the other flight readings.' },
+  { key: 'view_quantum', label: 'Quantum', tooltip: 'Quantum drive state, spool, destination and time left.' },
+  { key: 'view_qt_eta', label: 'QT ETA', tooltip: 'The quantum travel timer on your stats bar, on the same line as the places above you.' },
+  { key: 'view_weapons', label: 'Weapons', tooltip: 'Weapon preset, weapon names, weapons ready, flares and chaff.' },
+  { key: 'view_contract', label: 'Contract', tooltip: 'Your tracked contract, its current objective and progress.' },
+  { key: 'view_crimestat', label: 'CrimeStat', tooltip: 'Your CrimeStat level.' },
+  { key: 'view_wallet', label: 'Wallet', tooltip: 'Your aUEC balance. Off unless you turn it on.' },
+  { key: 'view_connection', label: 'Connection', tooltip: 'Ping, packet loss, and game and server frame rate.' },
+]
 
 /** Drop the groups this member has hidden on their own page. Status always stays. */
 export function frameForView(frame: CommandTentFrame | null, view: CommandTentViewPrefs): CommandTentFrame | null {
@@ -374,6 +380,13 @@ export function formatEta(seconds: number | undefined): string {
   if (s < 60) return `${s}s`
   const m = Math.floor(s / 60)
   return `${m}m ${String(s % 60).padStart(2, '0')}s`
+}
+
+/** Timer text while aligning or traveling. Empty when there is no live ETA. */
+export function qtEtaText(frame: CommandTentFrame | null): string {
+  const quantum = frame?.quantum
+  if (!quantum || (quantum.state !== 'aligning' && quantum.state !== 'traveling')) return ''
+  return formatEta(quantum.eta_s)
 }
 
 export function quantumLabel(state: string | undefined): string {
