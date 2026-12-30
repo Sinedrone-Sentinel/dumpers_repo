@@ -98,42 +98,49 @@ export default function CommandTentStatsBar({ frame, signal, qtEta = '' }: Comma
         </SiteTooltip>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 pl-5">
-        <CrimeStatGauge level={noSignal ? undefined : frame?.crimestat?.level} />
+        {frame?.crimestat?.level != null && <CrimeStatGauge level={noSignal ? undefined : frame.crimestat.level} />}
 
         <div className="flex flex-wrap items-end gap-x-1.5 gap-y-1">
-          <HealthGauge percent={v?.health} level={fillLevel(v?.health)} />
-          <FoodGauge percent={food} level={fillLevel(food)} />
-          <WaterGauge percent={water} level={fillLevel(water)} />
-          <HeartGauge bpm={v?.heart_rate} life={noSignal ? undefined : shownLife(frame)} />
-          <OxygenGauge percent={v?.oxygen} level={fillLevel(v?.oxygen)} />
-          <TemperatureGauge celsius={v?.body_temp} level={temp.level} cold={temp.cold} />
-          <GravityGauge g={v?.gravity} />
-          <PressureGauge pressure={v?.pressure} />
-          <OutsideTempGauge celsius={env?.external_temp} />
-          <RadiationGauge rate={env?.radiation} />
-          <AirGauge breathable={env?.breathable} />
+          {v?.health != null && <HealthGauge percent={v.health} level={fillLevel(v.health)} />}
+          {food != null && <FoodGauge percent={food} level={fillLevel(food)} />}
+          {water != null && <WaterGauge percent={water} level={fillLevel(water)} />}
+          {v?.heart_rate != null && <HeartGauge bpm={v.heart_rate} life={noSignal ? undefined : shownLife(frame)} />}
+          {v?.oxygen != null && <OxygenGauge percent={v.oxygen} level={fillLevel(v.oxygen)} />}
+          {v?.body_temp != null && <TemperatureGauge celsius={v.body_temp} level={temp.level} cold={temp.cold} />}
+          {v?.gravity != null && <GravityGauge g={v.gravity} />}
+          {v?.pressure != null && <PressureGauge pressure={v.pressure} />}
+          {env?.external_temp != null && <OutsideTempGauge celsius={env.external_temp} />}
+          {env?.radiation != null && <RadiationGauge rate={env.radiation} />}
+          {env?.breathable != null && <AirGauge breathable={env.breathable} />}
           {v?.intoxication != null && v.intoxication > 0 && <IntoxGauge level={v.intoxication} />}
         </div>
 
-        <SiteTooltip side="top" content="Where you are now: system, then planet or moon, then place.">
-          <div className="min-w-[8rem] max-w-xs flex-1">
-            <div className="flex items-baseline justify-between gap-2 text-[11px] text-slate-400">
-              <span className="min-w-0 truncate">{place.above || 'Location'}</span>
-              {qtEta ? <span className="shrink-0 font-mono text-slate-200">{qtEta}</span> : null}
+        {(place.above || place.place) && (
+          <SiteTooltip side="top" content="Where you are now: system, then planet or moon, then place.">
+            <div className="min-w-[8rem] max-w-xs flex-1">
+              <div className="flex items-baseline justify-between gap-2 text-[11px] text-slate-400">
+                <span className="min-w-0 truncate">{place.above || 'Location'}</span>
+                {qtEta ? <span className="shrink-0 font-mono text-slate-200">{qtEta}</span> : null}
+              </div>
+              <div className="truncate text-base font-semibold text-white">{place.place || '-'}</div>
             </div>
-            <div className="truncate text-base font-semibold text-white">{place.place || '-'}</div>
-          </div>
-        </SiteTooltip>
+          </SiteTooltip>
+        )}
+        {!place.above && !place.place && qtEta ? (
+          <span className="font-mono text-sm text-slate-200">{qtEta}</span>
+        ) : null}
 
-        <SiteTooltip side="top" content="Your aUEC balance. Only you see it here unless you share your wallet.">
-          <div className="min-w-[9rem] sm:text-right">
-            <div className="flex items-center gap-1 text-[11px] uppercase tracking-wide text-orange-300 sm:justify-end">
-              <StatIcon name="coin" className="h-3.5 w-3.5" />
-              Balance
+        {auec != null && (
+          <SiteTooltip side="top" content="Your aUEC balance. Only you see it here unless you share your wallet.">
+            <div className="min-w-[9rem] sm:text-right">
+              <div className="flex items-center gap-1 text-[11px] uppercase tracking-wide text-orange-300 sm:justify-end">
+                <StatIcon name="coin" className="h-3.5 w-3.5" />
+                Balance
+              </div>
+              <div className="font-mono text-xl font-semibold text-white">{formatAuec(auec)}</div>
             </div>
-            <div className="font-mono text-xl font-semibold text-white">{formatAuec(auec)}</div>
-          </div>
-        </SiteTooltip>
+          </SiteTooltip>
+        )}
 
         <SiteTooltip side="top" content={squad.open ? 'Hide My Squad.' : 'Show My Squad.'}>
           <button

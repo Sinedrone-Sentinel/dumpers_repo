@@ -54,7 +54,7 @@ function PinnedStatsBarBody() {
     <CommandTentStatsBar
       frame={frameForView(frame, view)}
       signal={signal}
-      qtEta={view.view_qt_eta && signal !== 'offline' ? qtEtaText(frame) : ''}
+      qtEta={view.view_qt_eta && signal !== 'offline' ? qtEtaText(frameForView(frame, { ...view, view_quantum: true, view_qt_eta: true })) : ''}
     />
   )
 }

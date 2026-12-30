@@ -35,18 +35,26 @@ function subscribe(listener: () => void) {
 
 function toPrefs(row: unknown): CommandTentSharePrefs {
   const r = (row ?? {}) as Record<string, unknown>
-  const out = { ...DEFAULT_SHARE_PREFS }
+  const out = { ...DEFAULT_SHARE_PREFS, share_fields: { ...DEFAULT_SHARE_PREFS.share_fields } }
   for (const key of Object.keys(out) as (keyof CommandTentSharePrefs)[]) {
+    if (key === 'share_fields') continue
     if (typeof r[key] === 'boolean') out[key] = r[key] as boolean
+  }
+  if (r.share_fields && typeof r.share_fields === 'object' && !Array.isArray(r.share_fields)) {
+    out.share_fields = r.share_fields as CommandTentSharePrefs['share_fields']
   }
   return out
 }
 
 function toView(row: unknown): CommandTentViewPrefs {
   const r = (row ?? {}) as Record<string, unknown>
-  const out = { ...DEFAULT_VIEW_PREFS }
+  const out = { ...DEFAULT_VIEW_PREFS, view_fields: { ...DEFAULT_VIEW_PREFS.view_fields } }
   for (const key of Object.keys(out) as (keyof CommandTentViewPrefs)[]) {
+    if (key === 'view_fields') continue
     if (typeof r[key] === 'boolean') out[key] = r[key] as boolean
+  }
+  if (r.view_fields && typeof r.view_fields === 'object' && !Array.isArray(r.view_fields)) {
+    out.view_fields = r.view_fields as CommandTentViewPrefs['view_fields']
   }
   return out
 }

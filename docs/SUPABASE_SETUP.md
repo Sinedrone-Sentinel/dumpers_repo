@@ -9,7 +9,7 @@ Use this guide when standing up or catching up the **official** Dumper's Repo Su
 3. In **SQL Editor**, run only the migration files you are **missing**, **in numeric order** (see full list below).
 4. Each file is idempotent where practical. Errors about existing objects usually mean that step already ran - verify with the sanity checks at the end.
 
-**Latest migration:** `252_command_tent_qt_eta_view.sql` (adds `view_qt_eta` so a member can hide the quantum travel timer on their own stats bar). Apply missing files in numeric order if catching up. Bot setup: [`docs/DUMPER_SERVICES_BOT.md`](DUMPER_SERVICES_BOT.md).
+**Latest migration:** `253_command_tent_field_share_view.sql` (per-field Command Tent share and view maps). Apply missing files in numeric order if catching up. Bot setup: [`docs/DUMPER_SERVICES_BOT.md`](DUMPER_SERVICES_BOT.md).
 
 Open WTB and WTS listing prices are rewritten when the DFP bundle changes. The **Reprice open listings** workflow needs repository secrets `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`. Preview locally with `npm run reprice-open-listings`, then apply with `npm run reprice-open-listings -- --apply`.
 
@@ -286,6 +286,7 @@ In **SQL Editor**, run these files **in order** from `supabase/migrations/`:
 | 213 | `250_third_party_drop_app_secret.sql` | Drops `secret_hash`. Sync needs an enabled `X-Client-Id` and the member `tp_` key. A public desktop download cannot keep an app secret. Apply after **249**, then redeploy `third-party-blueprints`. |
 | 214 | `251_drop_site_analytics.sql` | Drops custom site analytics tables, RPCs, and cleanup cron. `record_dumper_api_invoke` only updates `last_used_at`. Apply after **250**, then deploy `supabase-usage` and redeploy `log-watcher-webhook`, `mining-loadout-advisor`, and `site-help-bot`. |
 | 215 | `252_command_tent_qt_eta_view.sql` | Command Tent. Adds `view_qt_eta` (default on) so a member can hide the quantum travel timer on their own stats bar. `set_command_tent_view_prefs` accepts the new key. Apply after **251**. No Edge Function change. |
+| 216 | `253_command_tent_field_share_view.sql` | Command Tent. Adds `share_fields` and `view_fields` so each shown telemetry reading can be shared or hidden on its own. Adds `share_status` and `view_status`. `command_tent_refresh_live` strips unshared and unshown fields. Apply after **252**. No Edge Function change. |
 
 ### pg_cron (migrations 054, 065-068, 144, 147, 178, 179, 196)
 
