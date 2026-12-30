@@ -22,10 +22,15 @@ import {
 interface ShareSettingsModalProps {
   prefs: CommandTentSharePrefs
   view: CommandTentViewPrefs
-  saving: boolean
   onChange: (next: Partial<CommandTentSharePrefs>) => void
   onViewChange: (next: Partial<CommandTentViewPrefs>) => void
   onClose: () => void
+}
+
+function toggleDataOn(fill: GroupFill): 'true' | 'false' | 'mixed' {
+  if (fill === 'on') return 'true'
+  if (fill === 'mixed') return 'mixed'
+  return 'false'
 }
 
 function ToggleRow({
@@ -49,9 +54,9 @@ function ToggleRow({
 }) {
   return (
     <div className="flex items-center gap-2">
-      <SiteTooltip side="top" content={tooltip}>
-        <button type="button" role="switch" aria-checked={fill === 'on'} onClick={onToggle} className="flex min-w-0 flex-1 items-center gap-2 text-left">
-          <div className={`site-toggle ${view ? 'site-toggle-view' : ''}`} data-on={fill} aria-hidden />
+      <SiteTooltip side="top" content={tooltip} className="min-w-0 flex-1">
+        <button type="button" role="switch" aria-checked={fill === 'mixed' ? 'mixed' : fill === 'on'} onClick={onToggle} className="flex w-full min-w-0 items-center gap-2 text-left">
+          <div className={`site-toggle ${view ? 'site-toggle-view' : ''}`} data-on={toggleDataOn(fill)} aria-hidden />
           <span className="text-sm font-medium text-white">{label}</span>
         </button>
       </SiteTooltip>
@@ -102,7 +107,7 @@ function FieldList({
   )
 }
 
-export default function ShareSettingsModal({ prefs, view, saving, onChange, onViewChange, onClose }: ShareSettingsModalProps) {
+export default function ShareSettingsModal({ prefs, view, onChange, onViewChange, onClose }: ShareSettingsModalProps) {
   const [openView, setOpenView] = useState<string | null>(null)
   const [openShare, setOpenShare] = useState<string | null>(null)
 
@@ -112,7 +117,6 @@ export default function ShareSettingsModal({ prefs, view, saving, onChange, onVi
   return (
     <AppModal
       title="Telemetry display"
-      subtitle={saving ? 'Saving...' : undefined}
       onClose={onClose}
       size="lg"
       footer={

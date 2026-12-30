@@ -263,7 +263,6 @@ export default function CommandTentRoute() {
         <ShareSettingsModal
           prefs={prefs}
           view={viewPrefs}
-          saving={saving}
           onChange={(next) => void savePrefs(next)}
           onViewChange={(next) => void saveView(next)}
           onClose={() => setShareOpen(false)}

@@ -809,23 +809,27 @@
   }
 
   .site-toggle[data-on='false'],
+  .site-toggle[data-on='off'],
   .site-toggle-off {
     @apply bg-slate-800 border-slate-600;
   }
 
   .site-toggle[data-on='true'],
+  .site-toggle[data-on='on'],
   .site-toggle-on {
     @apply bg-orange-600 border-orange-500/50;
   }
 
   .site-toggle[data-on='true']::after,
+  .site-toggle[data-on='on']::after,
   .site-toggle-on::after {
     transform: translateX(1.25rem);
     background: #fff;
   }
 
   /* What you see: sky, so it is not the same switch as what friends and team see. */
-  .site-toggle-view[data-on='true'] {
+  .site-toggle-view[data-on='true'],
+  .site-toggle-view[data-on='on'] {
     @apply bg-sky-600 border-sky-400/50;
   }
 
