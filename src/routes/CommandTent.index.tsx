@@ -254,7 +254,7 @@ export default function CommandTentRoute() {
           <CommandTentStatsBar
             frame={ownFrame}
             signal={signal}
-            qtEta={viewPrefs.view_qt_eta && signal !== 'offline' ? qtEtaText(frame) : ''}
+            qtEta={viewPrefs.view_qt_eta && signal !== 'offline' ? qtEtaText(frameForView(frame, { ...viewPrefs, view_quantum: true, view_qt_eta: true })) : ''}
           />
         </>
       )}

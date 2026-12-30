@@ -95,9 +95,12 @@ export interface CommandTentFrame {
   }
 }
 
+export type FieldMap = Record<string, boolean>
+
 export interface CommandTentSharePrefs {
   /** Off: friends and team see No signal, whatever the groups below say. */
   share_enabled: boolean
+  share_status: boolean
   share_vitals: boolean
   share_location: boolean
   share_ship: boolean
@@ -108,9 +111,11 @@ export interface CommandTentSharePrefs {
   share_wallet: boolean
   share_connection: boolean
   share_environment: boolean
+  share_fields: FieldMap
 }
 
 export interface CommandTentViewPrefs {
+  view_status: boolean
   view_vitals: boolean
   view_location: boolean
   view_ship: boolean
@@ -122,10 +127,12 @@ export interface CommandTentViewPrefs {
   view_wallet: boolean
   view_connection: boolean
   view_environment: boolean
+  view_fields: FieldMap
 }
 
 export const DEFAULT_SHARE_PREFS: CommandTentSharePrefs = {
   share_enabled: true,
+  share_status: true,
   share_vitals: true,
   share_location: true,
   share_ship: true,
@@ -136,9 +143,11 @@ export const DEFAULT_SHARE_PREFS: CommandTentSharePrefs = {
   share_wallet: false,
   share_connection: true,
   share_environment: true,
+  share_fields: {},
 }
 
 export const DEFAULT_VIEW_PREFS: CommandTentViewPrefs = {
+  view_status: true,
   view_vitals: true,
   view_location: true,
   view_ship: true,
@@ -150,6 +159,7 @@ export const DEFAULT_VIEW_PREFS: CommandTentViewPrefs = {
   view_wallet: true,
   view_connection: true,
   view_environment: true,
+  view_fields: {},
 }
 
 export const SHARE_ENABLED_TIP = {
@@ -157,56 +167,314 @@ export const SHARE_ENABLED_TIP = {
   off: 'Hidden. Friends and team see you as No signal. You still see your own. Turn on to share again.',
 } as const
 
+export interface FieldInfo {
+  key: string
+  label: string
+}
+
 export interface ShareGroupInfo {
-  key: Exclude<keyof CommandTentSharePrefs, 'share_enabled'>
+  key: Exclude<keyof CommandTentSharePrefs, 'share_enabled' | 'share_fields'>
+  group: string
   label: string
   tooltip: string
+  fields: FieldInfo[]
 }
 
 export const SHARE_GROUPS: ShareGroupInfo[] = [
-  { key: 'share_vitals', label: 'Vitals', tooltip: 'Health, oxygen, food, water, body temperature and heart rate.' },
-  { key: 'share_location', label: 'Location', tooltip: 'System, planet or moon, and place, with armistice and jurisdiction.' },
-  { key: 'share_ship', label: 'Ship', tooltip: 'Vehicle name, hull, shields, fuel, heading, speed, altitude and the other flight readings.' },
-  { key: 'share_quantum', label: 'Quantum', tooltip: 'Quantum drive state, spool, destination and time left.' },
-  { key: 'share_weapons', label: 'Weapons', tooltip: 'Weapon preset, weapon names, weapons ready, flares and chaff.' },
-  { key: 'share_contract', label: 'Contract', tooltip: 'Your tracked contract, its current objective and progress.' },
-  { key: 'share_crimestat', label: 'CrimeStat', tooltip: 'Your CrimeStat level.' },
-  { key: 'share_wallet', label: 'Wallet', tooltip: 'Your aUEC balance. Off unless you turn it on.' },
-  { key: 'share_connection', label: 'Connection', tooltip: 'Ping, packet loss, and game and server frame rate.' },
-  { key: 'share_environment', label: 'Environment', tooltip: 'Outside temperature, radiation and whether the air is breathable.' },
+  {
+    key: 'share_status',
+    group: 'status',
+    label: 'Status',
+    tooltip: 'Paused, on foot, EVA, crew role and operator mode. Live, Downed and Dead always stay.',
+    fields: [
+      { key: 'status.menu_open', label: 'Paused' },
+      { key: 'status.locomotion', label: 'On foot / EVA / Seated' },
+      { key: 'status.crew_role', label: 'Pilot / Gunner / Crew' },
+      { key: 'status.operator_mode', label: 'Operator mode' },
+    ],
+  },
+  {
+    key: 'share_vitals',
+    group: 'vitals',
+    label: 'Vitals',
+    tooltip: 'Health, oxygen, food, water, body temperature and heart rate.',
+    fields: [
+      { key: 'vitals.health', label: 'Health' },
+      { key: 'vitals.oxygen', label: 'Oxygen' },
+      { key: 'vitals.hunger', label: 'Food' },
+      { key: 'vitals.thirst', label: 'Water' },
+      { key: 'vitals.body_temp', label: 'Temp' },
+      { key: 'vitals.heart_rate', label: 'Heart' },
+      { key: 'vitals.gravity', label: 'G' },
+      { key: 'vitals.pressure', label: 'Pressure' },
+      { key: 'vitals.intoxication', label: 'Intox' },
+    ],
+  },
+  {
+    key: 'share_location',
+    group: 'location',
+    label: 'Location',
+    tooltip: 'System, planet or moon, and place, with armistice.',
+    fields: [
+      { key: 'location.path', label: 'Place' },
+      { key: 'location.armistice', label: 'Armistice' },
+    ],
+  },
+  {
+    key: 'share_ship',
+    group: 'ship',
+    label: 'Ship',
+    tooltip: 'Vehicle name, hull, shields, fuel, heading, speed, altitude and boost.',
+    fields: [
+      { key: 'ship.name', label: 'Name' },
+      { key: 'ship.hull', label: 'Hull' },
+      { key: 'ship.shield', label: 'Shield' },
+      { key: 'ship.hydrogen', label: 'Fuel' },
+      { key: 'ship.quantum_fuel', label: 'QT fuel' },
+      { key: 'ship.heading', label: 'Heading' },
+      { key: 'ship.speed', label: 'Speed' },
+      { key: 'ship.altitude', label: 'Altitude' },
+      { key: 'ship.g', label: 'G' },
+      { key: 'ship.boost', label: 'Boost' },
+    ],
+  },
+  {
+    key: 'share_quantum',
+    group: 'quantum',
+    label: 'Quantum',
+    tooltip: 'Quantum drive state, spool, destination and time left.',
+    fields: [
+      { key: 'quantum.state', label: 'State' },
+      { key: 'quantum.destination', label: 'Destination' },
+      { key: 'quantum.eta_s', label: 'Time left' },
+      { key: 'quantum.spool', label: 'Spool' },
+    ],
+  },
+  {
+    key: 'share_weapons',
+    group: 'weapons',
+    label: 'Weapons',
+    tooltip: 'Weapon preset, weapon names, weapons ready, flares and chaff.',
+    fields: [
+      { key: 'weapons.preset', label: 'Preset' },
+      { key: 'weapons.ready', label: 'Ready' },
+      { key: 'weapons.total', label: 'Total' },
+      { key: 'weapons.flares', label: 'Flares' },
+      { key: 'weapons.chaff', label: 'Chaff' },
+      { key: 'weapons.names', label: 'Names' },
+    ],
+  },
+  {
+    key: 'share_contract',
+    group: 'contract',
+    label: 'Contract',
+    tooltip: 'Your tracked contract and progress.',
+    fields: [
+      { key: 'contract.title', label: 'Title' },
+      { key: 'contract.done', label: 'Done' },
+      { key: 'contract.total', label: 'Total' },
+    ],
+  },
+  { key: 'share_crimestat', group: 'crimestat', label: 'CrimeStat', tooltip: 'Your CrimeStat level.', fields: [{ key: 'crimestat.level', label: 'CrimeStat' }] },
+  { key: 'share_wallet', group: 'wallet', label: 'Wallet', tooltip: 'Your aUEC balance. Off unless you turn it on.', fields: [{ key: 'wallet.auec', label: 'Balance' }] },
+  {
+    key: 'share_connection',
+    group: 'connection',
+    label: 'Connection',
+    tooltip: 'Ping, packet loss, and game and server frame rate.',
+    fields: [
+      { key: 'connection.ping_ms', label: 'Ping' },
+      { key: 'connection.server_fps', label: 'Server fps' },
+      { key: 'connection.client_fps', label: 'Client fps' },
+      { key: 'connection.packet_loss', label: 'Packet loss' },
+    ],
+  },
+  {
+    key: 'share_environment',
+    group: 'environment',
+    label: 'Environment',
+    tooltip: 'Outside temperature, radiation and whether the air is breathable.',
+    fields: [
+      { key: 'environment.external_temp', label: 'Outside' },
+      { key: 'environment.radiation', label: 'Radiation' },
+      { key: 'environment.breathable', label: 'Air' },
+    ],
+  },
 ]
 
 export interface ViewGroupInfo {
-  key: keyof CommandTentViewPrefs
+  key: Exclude<keyof CommandTentViewPrefs, 'view_fields'>
+  group: string
   label: string
   tooltip: string
+  fields: FieldInfo[]
 }
 
 export const VIEW_GROUPS: ViewGroupInfo[] = [
-  { key: 'view_location', label: 'Location', tooltip: 'System, planet or moon, and place, with armistice and jurisdiction.' },
-  { key: 'view_ship', label: 'Ship', tooltip: 'Vehicle name, hull, shields, fuel, heading, speed, altitude and the other flight readings.' },
-  { key: 'view_quantum', label: 'Quantum', tooltip: 'Quantum drive state, spool, destination and time left.' },
-  { key: 'view_qt_eta', label: 'QT ETA', tooltip: 'The quantum travel timer on your stats bar, on the same line as the places above you.' },
-  { key: 'view_weapons', label: 'Weapons', tooltip: 'Weapon preset, weapon names, weapons ready, flares and chaff.' },
-  { key: 'view_contract', label: 'Contract', tooltip: 'Your tracked contract, its current objective and progress.' },
-  { key: 'view_crimestat', label: 'CrimeStat', tooltip: 'Your CrimeStat level.' },
-  { key: 'view_wallet', label: 'Wallet', tooltip: 'Your aUEC balance. Off unless you turn it on.' },
-  { key: 'view_connection', label: 'Connection', tooltip: 'Ping, packet loss, and game and server frame rate.' },
+  {
+    key: 'view_status',
+    group: 'status',
+    label: 'Status',
+    tooltip: 'Paused, on foot, EVA, crew role and operator mode on your own status line.',
+    fields: SHARE_GROUPS[0].fields,
+  },
+  { key: 'view_vitals', group: 'vitals', label: 'Vitals', tooltip: 'Health, oxygen, food, water, body temperature and heart rate on your stats bar.', fields: SHARE_GROUPS[1].fields },
+  { key: 'view_location', group: 'location', label: 'Location', tooltip: 'System, planet or moon, and place.', fields: [{ key: 'location.path', label: 'Place' }] },
+  { key: 'view_ship', group: 'ship', label: 'Ship', tooltip: 'Vehicle name, hull, shields, fuel, heading, speed, altitude and boost.', fields: SHARE_GROUPS[3].fields },
+  { key: 'view_quantum', group: 'quantum', label: 'Quantum', tooltip: 'Quantum drive state, spool and destination.', fields: SHARE_GROUPS[4].fields.filter((field) => field.key !== 'quantum.eta_s') },
+  { key: 'view_qt_eta', group: 'qt_eta', label: 'QT ETA', tooltip: 'The quantum travel timer on your stats bar, on the same line as the places above you.', fields: [{ key: 'quantum.eta_s', label: 'QT ETA' }] },
+  { key: 'view_weapons', group: 'weapons', label: 'Weapons', tooltip: 'Weapon preset, weapon names, weapons ready, flares and chaff.', fields: SHARE_GROUPS[5].fields },
+  { key: 'view_contract', group: 'contract', label: 'Contract', tooltip: 'Your tracked contract and progress.', fields: SHARE_GROUPS[6].fields },
+  { key: 'view_crimestat', group: 'crimestat', label: 'CrimeStat', tooltip: 'Your CrimeStat level.', fields: SHARE_GROUPS[7].fields },
+  { key: 'view_wallet', group: 'wallet', label: 'Wallet', tooltip: 'Your aUEC balance.', fields: SHARE_GROUPS[8].fields },
+  { key: 'view_connection', group: 'connection', label: 'Connection', tooltip: 'Ping, packet loss, and game and server frame rate.', fields: SHARE_GROUPS[9].fields },
+  { key: 'view_environment', group: 'environment', label: 'Environment', tooltip: 'Outside temperature, radiation and whether the air is breathable.', fields: SHARE_GROUPS[10].fields },
 ]
 
-/** Drop the groups this member has hidden on their own page. Status always stays. */
+export type GroupFill = 'on' | 'off' | 'mixed'
+
+export function fieldOn(fields: FieldMap | undefined, key: string, groupOn: boolean): boolean {
+  if (fields && Object.prototype.hasOwnProperty.call(fields, key)) return fields[key] === true
+  return groupOn
+}
+
+export function groupFill(fields: FieldMap | undefined, groupOn: boolean, keys: FieldInfo[]): GroupFill {
+  if (keys.length === 0) return groupOn ? 'on' : 'off'
+  const states = keys.map((field) => fieldOn(fields, field.key, groupOn))
+  if (states.every(Boolean)) return 'on'
+  if (states.every((on) => !on)) return 'off'
+  return 'mixed'
+}
+
+function pickFields<T extends Record<string, unknown>>(source: T | undefined, fields: FieldMap | undefined, groupOn: boolean, map: Record<string, string>): T | undefined {
+  if (!source) return undefined
+  const next: Record<string, unknown> = {}
+  for (const [from, key] of Object.entries(map)) {
+    if (source[from] !== undefined && fieldOn(fields, key, groupOn)) next[from] = source[from]
+  }
+  return Object.keys(next).length ? (next as T) : undefined
+}
+
+/** Drop the groups and fields this member has hidden on their own page. */
 export function frameForView(frame: CommandTentFrame | null, view: CommandTentViewPrefs): CommandTentFrame | null {
   if (!frame) return null
-  const next: CommandTentFrame = { status: frame.status, vitals: frame.vitals, environment: frame.environment }
-  if (view.view_location) next.location = frame.location
-  if (view.view_ship) next.ship = frame.ship
-  if (view.view_quantum) next.quantum = frame.quantum
-  if (view.view_weapons) next.weapons = frame.weapons
-  if (view.view_contract) next.contract = frame.contract
-  if (view.view_crimestat) next.crimestat = frame.crimestat
-  if (view.view_wallet) next.wallet = frame.wallet
-  if (view.view_connection) next.connection = frame.connection
-  return next
+  const fields = view.view_fields
+  const status = frame.status
+    ? {
+        game: frame.status.game,
+        game_mode: frame.status.game_mode,
+        life: frame.status.life,
+        menu_open: fieldOn(fields, 'status.menu_open', view.view_status) ? frame.status.menu_open : undefined,
+        locomotion: fieldOn(fields, 'status.locomotion', view.view_status) ? frame.status.locomotion : undefined,
+        seat: frame.status.seat,
+        crew_role: fieldOn(fields, 'status.crew_role', view.view_status) ? frame.status.crew_role : undefined,
+        operator_mode: fieldOn(fields, 'status.operator_mode', view.view_status) ? frame.status.operator_mode : undefined,
+      }
+    : undefined
+  const vitals = pickFields(frame.vitals as Record<string, unknown> | undefined, fields, view.view_vitals, {
+    health: 'vitals.health',
+    oxygen: 'vitals.oxygen',
+    hunger: 'vitals.hunger',
+    thirst: 'vitals.thirst',
+    body_temp: 'vitals.body_temp',
+    heart_rate: 'vitals.heart_rate',
+    gravity: 'vitals.gravity',
+    pressure: 'vitals.pressure',
+    intoxication: 'vitals.intoxication',
+  }) as CommandTentFrame['vitals']
+  const environment = pickFields(frame.environment as Record<string, unknown> | undefined, fields, view.view_environment, {
+    external_temp: 'environment.external_temp',
+    radiation: 'environment.radiation',
+    breathable: 'environment.breathable',
+  }) as CommandTentFrame['environment']
+  const location = frame.location && fieldOn(fields, 'location.path', view.view_location)
+    ? { path: frame.location.path, armistice: fieldOn(fields, 'location.armistice', view.view_location) ? frame.location.armistice : undefined }
+    : undefined
+  const ship = pickFields(frame.ship as Record<string, unknown> | undefined, fields, view.view_ship, {
+    name: 'ship.name',
+    class_name: 'ship.name',
+    hull: 'ship.hull',
+    shield: 'ship.shield',
+    hydrogen: 'ship.hydrogen',
+    quantum_fuel: 'ship.quantum_fuel',
+    heading: 'ship.heading',
+    speed: 'ship.speed',
+    altitude: 'ship.altitude',
+    g: 'ship.g',
+    boost: 'ship.boost',
+    boost_reserves: 'ship.boost',
+  }) as CommandTentFrame['ship']
+  const quantum = pickFields(frame.quantum as Record<string, unknown> | undefined, fields, view.view_quantum, {
+    state: 'quantum.state',
+    destination: 'quantum.destination',
+    spool: 'quantum.spool',
+    eta_s: 'quantum.eta_s',
+  }) as CommandTentFrame['quantum']
+  if (quantum && !view.view_qt_eta) delete quantum.eta_s
+  const weapons = pickFields(frame.weapons as Record<string, unknown> | undefined, fields, view.view_weapons, {
+    preset: 'weapons.preset',
+    ready: 'weapons.ready',
+    total: 'weapons.total',
+    flares: 'weapons.flares',
+    chaff: 'weapons.chaff',
+    names: 'weapons.names',
+  }) as CommandTentFrame['weapons']
+  const contract = pickFields(frame.contract as Record<string, unknown> | undefined, fields, view.view_contract, {
+    title: 'contract.title',
+    done: 'contract.done',
+    total: 'contract.total',
+  }) as CommandTentFrame['contract']
+  const connection = pickFields(frame.connection as Record<string, unknown> | undefined, fields, view.view_connection, {
+    ping_ms: 'connection.ping_ms',
+    server_fps: 'connection.server_fps',
+    client_fps: 'connection.client_fps',
+    packet_loss: 'connection.packet_loss',
+  }) as CommandTentFrame['connection']
+  return {
+    status,
+    vitals,
+    environment,
+    location,
+    ship,
+    quantum,
+    weapons,
+    contract,
+    crimestat: view.view_crimestat ? frame.crimestat : undefined,
+    wallet: view.view_wallet ? frame.wallet : undefined,
+    connection,
+  }
+}
+
+export function shareGroupPatch(prefs: CommandTentSharePrefs, group: ShareGroupInfo, on: boolean): Partial<CommandTentSharePrefs> {
+  const share_fields = { ...prefs.share_fields }
+  for (const field of group.fields) share_fields[field.key] = on
+  return { [group.key]: on, share_fields }
+}
+
+export function shareFieldPatch(prefs: CommandTentSharePrefs, group: ShareGroupInfo, key: string, on: boolean): Partial<CommandTentSharePrefs> {
+  const share_fields = { ...prefs.share_fields }
+  for (const field of group.fields) {
+    if (share_fields[field.key] == null) share_fields[field.key] = prefs[group.key]
+  }
+  share_fields[key] = on
+  const groupOn = group.fields.some((field) => share_fields[field.key])
+  return { [group.key]: groupOn, share_fields }
+}
+
+export function viewGroupPatch(view: CommandTentViewPrefs, group: ViewGroupInfo, on: boolean): Partial<CommandTentViewPrefs> {
+  const view_fields = { ...view.view_fields }
+  for (const field of group.fields) view_fields[field.key] = on
+  return { [group.key]: on, view_fields }
+}
+
+export function viewFieldPatch(view: CommandTentViewPrefs, group: ViewGroupInfo, key: string, on: boolean): Partial<CommandTentViewPrefs> {
+  const view_fields = { ...view.view_fields }
+  for (const field of group.fields) {
+    if (view_fields[field.key] == null) view_fields[field.key] = view[group.key]
+  }
+  view_fields[key] = on
+  const groupOn = group.fields.some((field) => view_fields[field.key])
+  return { [group.key]: groupOn, view_fields }
 }
 
 export function parseFrame(raw: unknown): CommandTentFrame | null {
@@ -268,7 +536,8 @@ export function statusLine(frame: CommandTentFrame | null): string {
   if (s.crew_role === 'gunner') return ship ? `Gunner - ${ship}` : 'Gunner'
   if (s.crew_role === 'crew') return ship ? `Crew - ${ship}` : 'Crew'
   if (s.operator_mode && OPERATOR_LABEL[s.operator_mode]) return OPERATOR_LABEL[s.operator_mode]
-  return s.locomotion === 'seated' ? 'Seated' : 'In game'
+  if (s.locomotion === 'seated') return 'Seated'
+  return 'In game'
 }
 
 export function locationPath(frame: CommandTentFrame | null): string[] {

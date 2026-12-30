@@ -829,6 +829,20 @@
     @apply bg-sky-600 border-sky-400/50;
   }
 
+  /* Mixed: some fields in the group are on, some are off. */
+  .site-toggle[data-on='mixed'] {
+    @apply bg-amber-600 border-amber-400/50;
+  }
+
+  .site-toggle-view[data-on='mixed'] {
+    @apply bg-violet-600 border-violet-400/50;
+  }
+
+  .site-toggle[data-on='mixed']::after {
+    transform: translateX(0.625rem);
+    background: #fff;
+  }
+
   /* Range slider */
   .site-range {
     @apply w-full h-1.5 rounded-lg appearance-none cursor-pointer bg-slate-800;

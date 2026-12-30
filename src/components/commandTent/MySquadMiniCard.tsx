@@ -26,20 +26,22 @@ export default function MySquadMiniCard({
     <article className={`${siteHud.monitor} flex flex-col gap-1.5 px-3 py-2`} aria-label={`${handle} squad card`}>
       <h2 className="truncate text-sm font-semibold uppercase tracking-wide text-white">{handle}</h2>
       <div className="flex items-center gap-2">
-        <CrimeStatGauge compact level={live?.crimestat?.level} />
-        <div
-          className="h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-slate-700/80"
-          role="meter"
-          aria-label={`${handle} health`}
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={health != null && Number.isFinite(health) ? Math.round(width) : undefined}
-        >
+        {live?.crimestat?.level != null && <CrimeStatGauge compact level={live.crimestat.level} />}
+        {health != null && Number.isFinite(health) && (
           <div
-            className={`h-full rounded-full ${BAR_FILL[fillLevel(health)]}`}
-            style={{ width: `${health != null && Number.isFinite(health) ? width : 0}%` }}
-          />
-        </div>
+            className="h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-slate-700/80"
+            role="meter"
+            aria-label={`${handle} health`}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.round(width)}
+          >
+            <div
+              className={`h-full rounded-full ${BAR_FILL[fillLevel(health)]}`}
+              style={{ width: `${width}%` }}
+            />
+          </div>
+        )}
       </div>
     </article>
   )

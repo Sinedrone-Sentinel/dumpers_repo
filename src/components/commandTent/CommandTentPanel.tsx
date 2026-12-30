@@ -229,9 +229,9 @@ export default function CommandTentPanel({
           </Row>
         )}
 
-        {!collapsed && ship?.name && (
+        {!collapsed && ship && (ship.name || ship.hull != null || ship.shield != null || ship.hydrogen != null || ship.quantum_fuel != null || ship.heading != null || ship.speed != null || ship.altitude != null || ship.g != null || ship.boost) && (
           <Row label="Ship">
-            <span className="block truncate">{shipNameOf(ship.name, ship.class_name)}</span>
+            {ship.name ? <span className="block truncate">{shipNameOf(ship.name, ship.class_name)}</span> : null}
             <span className="flex flex-wrap gap-x-3 gap-y-0.5">
               {ship.hull != null && <Stat label="Hull" value={pct(ship.hull)} level={fillLevel(ship.hull)} />}
               {ship.shield != null && <Stat label="Shield" value={pct(ship.shield)} level={fillLevel(ship.shield)} />}
@@ -267,14 +267,14 @@ export default function CommandTentPanel({
           </Row>
         )}
 
-        {!collapsed && contract?.title && (
+        {!collapsed && contract && (contract.title || contract.done != null || contract.total != null) && (
           <Row label="Contract">
             {contract.title}
-            {contract.total ? <span className="ml-1 font-mono text-slate-400">{contract.done ?? 0}/{contract.total}</span> : null}
+            {contract.total != null ? <span className="ml-1 font-mono text-slate-400">{contract.done ?? 0}/{contract.total}</span> : null}
           </Row>
         )}
 
-        {!collapsed && weapons && (weapons.preset || weapons.total) ? (
+        {!collapsed && weapons && (weapons.preset || weapons.total != null || weapons.ready != null || weapons.flares != null || weapons.chaff != null || weapons.names?.length) ? (
           <Row label="Weapons">
             {[
               weapons.preset,

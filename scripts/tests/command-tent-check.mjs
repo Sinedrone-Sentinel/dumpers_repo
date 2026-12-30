@@ -86,16 +86,16 @@ assert.equal(ct.quantumLabel('spooling_up'), 'Spooling Up')
 
 // Wallet is off until the member turns it on; everything else starts on
 assert.equal(ct.DEFAULT_SHARE_PREFS.share_wallet, false)
-const others = Object.entries(ct.DEFAULT_SHARE_PREFS).filter(([key]) => key !== 'share_wallet')
+const others = Object.entries(ct.DEFAULT_SHARE_PREFS).filter(([key]) => key !== 'share_wallet' && key !== 'share_fields')
 assert.ok(others.every(([, on]) => on === true))
 assert.equal(ct.DEFAULT_SHARE_PREFS.share_enabled, true, 'sharing starts on')
 assert.equal(ct.DEFAULT_SHARE_PREFS.share_environment, true)
-assert.ok(Object.values(ct.DEFAULT_VIEW_PREFS).every((on) => on === true), 'you see every group until you hide one')
+assert.ok(Object.entries(ct.DEFAULT_VIEW_PREFS).filter(([key]) => key !== 'view_fields').every(([, on]) => on === true), 'you see every group until you hide one')
 assert.equal(ct.frameForView({ status: { life: 'alive' }, ship: { name: 'Cyclone', heading: 90 }, wallet: { auec: 5 } }, { ...ct.DEFAULT_VIEW_PREFS, view_ship: false }).ship, undefined)
 assert.equal(ct.frameForView({ status: { life: 'alive' }, wallet: { auec: 5 } }, ct.DEFAULT_VIEW_PREFS).wallet.auec, 5)
 assert.deepEqual(
   ct.SHARE_GROUPS.map((g) => g.key).sort(),
-  Object.keys(ct.DEFAULT_SHARE_PREFS).filter((k) => k !== 'share_enabled').sort(),
+  Object.keys(ct.DEFAULT_SHARE_PREFS).filter((k) => k !== 'share_enabled' && k !== 'share_fields').sort(),
   'every share group has a label and tooltip; the master switch sits above them'
 )
 
@@ -402,7 +402,11 @@ assert.equal(ct.signalState({ status: { game: 'front_end', life: 'downed' } }, '
 
 assert.deepEqual(ct.locationLines({ location: { path: [{ name: 'Nyx System' }, { name: 'Nyx' }, { name: "People's Service Station Lambda" }] } }), { above: 'Nyx System > Nyx', place: "People's Service Station Lambda" })
 assert.deepEqual(ct.locationLines({ location: { path: [{ name: 'Stanton' }, { name: 'Hurston' }] } }), { above: 'Stanton > Hurston', place: 'Hurston' })
-assert.equal(ct.VIEW_GROUPS.some((g) => g.key === 'view_vitals' || g.key === 'view_environment'), false)
+assert.equal(ct.VIEW_GROUPS.some((g) => g.key === 'view_vitals' || g.key === 'view_environment'), true)
 assert.equal(ct.VIEW_GROUPS.some((g) => g.key === 'view_qt_eta'), true)
 assert.equal(ct.DEFAULT_VIEW_PREFS.view_qt_eta, true)
-assert.equal(ct.frameForView({ vitals: { health: 100 }, environment: { breathable: true } }, { ...ct.DEFAULT_VIEW_PREFS, view_vitals: false, view_environment: false }).vitals.health, 100)
+assert.equal(ct.frameForView({ vitals: { health: 100, hunger: 40 }, environment: { breathable: true } }, { ...ct.DEFAULT_VIEW_PREFS, view_vitals: false, view_environment: false }).vitals, undefined)
+assert.equal(ct.frameForView({ vitals: { health: 100, hunger: 40 } }, { ...ct.DEFAULT_VIEW_PREFS, view_fields: { 'vitals.hunger': false } }).vitals.hunger, undefined)
+assert.equal(ct.frameForView({ vitals: { health: 100, hunger: 40 } }, { ...ct.DEFAULT_VIEW_PREFS, view_fields: { 'vitals.hunger': false } }).vitals.health, 100)
+assert.equal(ct.groupFill({ 'vitals.hunger': false }, true, ct.SHARE_GROUPS.find((g) => g.key === 'share_vitals').fields), 'mixed')
+assert.equal(ct.frameForView({ quantum: { state: 'traveling', eta_s: 12 } }, { ...ct.DEFAULT_VIEW_PREFS, view_fields: { 'quantum.state': false } }).quantum.state, undefined)
