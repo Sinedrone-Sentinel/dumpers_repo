@@ -17,10 +17,12 @@ type Frame map[string]any
 const lifeSettle = 5 * time.Second
 
 // Builder keeps the last life event, and clears it when live health says the player is up.
+// It also keeps the last tracked-contract details: the game sends those once per revision.
 type Builder struct {
-	life      string
-	lifeSince time.Time
-	now       func() time.Time
+	life         string
+	lifeSince    time.Time
+	now          func() time.Time
+	contractData map[string]any
 }
 
 func NewBuilder() *Builder { return &Builder{life: "alive", now: time.Now} }
@@ -89,7 +91,7 @@ func (b *Builder) Build(r *pb.TelemetryStreamResponse) (frame Frame, playerName 
 		w["turret_night_vision"] = r.GetTurret().GetLightAmplification()
 		frame["weapons"] = w
 	}
-	if c := contract(st.GetTrackedContract()); c != nil {
+	if c := b.trackedContract(st.GetTrackedContract()); c != nil {
 		frame["contract"] = c
 	}
 	frame["crimestat"] = map[string]any{"level": st.GetCrimeStat()}
@@ -396,6 +398,23 @@ func weapons(w *pb.WeaponsFrame) map[string]any {
 		}
 	}
 	return out
+}
+
+// trackedContract keeps the last details the game sent. Later frames of the same
+// revision carry only the revision number, so dropping those frames would hide the contract.
+func (b *Builder) trackedContract(c *pb.ActorContract) map[string]any {
+	if c == nil {
+		b.contractData = nil
+		return nil
+	}
+	if details := contract(c); details != nil {
+		b.contractData = details
+		return details
+	}
+	if b.contractData != nil {
+		return b.contractData
+	}
+	return nil
 }
 
 func contract(c *pb.ActorContract) map[string]any {

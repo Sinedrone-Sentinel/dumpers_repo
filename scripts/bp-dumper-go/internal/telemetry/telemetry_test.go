@@ -161,6 +161,63 @@ func TestBuilderFrame(t *testing.T) {
 	}
 }
 
+func TestBuilderKeepsTrackedContract(t *testing.T) {
+	b := NewBuilder()
+	inGame := func(contract *pb.ActorContract) *pb.TelemetryStreamResponse {
+		return &pb.TelemetryStreamResponse{
+			Game: &pb.GameFrame{State: pb.GameState_GAME_STATE_IN_GAME},
+			Actor: &pb.ActorFrame{
+				Vitals: &pb.ActorVitals{Health: &pb.Gauge{Current: 100, Max: 100}},
+				State:  &pb.ActorState{PlayerName: "Sinedrone", TrackedContract: contract},
+			},
+		}
+	}
+
+	first, _ := b.Build(inGame(&pb.ActorContract{
+		Revision: 3,
+		Details: &pb.ContractDetails{
+			Title:               "Blackbox Retrieval",
+			ObjectivesCompleted: 0,
+			ObjectivesTotal:     2,
+			CurrentObjective:    &pb.ContractObjective{Text: "Go to Keeger Belt Wreck Site"},
+		},
+	}))
+	got, _ := first["contract"].(map[string]any)
+	if got["title"] != "Blackbox Retrieval" || got["done"] != uint32(0) || got["total"] != uint32(2) {
+		t.Fatalf("first contract frame: %v", first["contract"])
+	}
+
+	kept, _ := b.Build(inGame(&pb.ActorContract{Revision: 3}))
+	got, _ = kept["contract"].(map[string]any)
+	if got["title"] != "Blackbox Retrieval" || got["objective"] != "Go to Keeger Belt Wreck Site" {
+		t.Fatalf("details should persist when the next frame omits them: %v", kept["contract"])
+	}
+
+	pending, _ := b.Build(inGame(&pb.ActorContract{Revision: 4}))
+	got, _ = pending["contract"].(map[string]any)
+	if got["title"] != "Blackbox Retrieval" {
+		t.Fatalf("keep last details until the new revision sends them: %v", pending["contract"])
+	}
+
+	updated, _ := b.Build(inGame(&pb.ActorContract{
+		Revision: 4,
+		Details: &pb.ContractDetails{
+			Title:               "Blackbox Retrieval",
+			ObjectivesCompleted: 1,
+			ObjectivesTotal:     2,
+		},
+	}))
+	got, _ = updated["contract"].(map[string]any)
+	if got["done"] != uint32(1) {
+		t.Fatalf("new revision should replace details: %v", updated["contract"])
+	}
+
+	cleared, _ := b.Build(inGame(nil))
+	if _, ok := cleared["contract"]; ok {
+		t.Fatalf("untracked contract should clear: %v", cleared["contract"])
+	}
+}
+
 func mustBuild(b *Builder, r *pb.TelemetryStreamResponse) Frame {
 	f, _ := b.Build(r)
 	return f
