@@ -118,7 +118,7 @@ function SquadSlot({
 
   return (
     <div
-      className={slot ? '' : `${siteHud.monitor} relative ${assign ? 'min-h-[5.5rem]' : 'min-h-[4.5rem]'}`}
+      className={slot ? '' : `${siteHud.monitor} relative ${assign ? 'h-[5.5rem]' : 'min-h-[4.5rem]'}`}
       data-squad-slot={index}
       onDragOver={(event) => {
         if (!assign) return
@@ -158,34 +158,37 @@ function SquadSlot({
         </div>
       ) : (
         <>
-          {assign ? (
-            <SiteTooltip side="top" content={hidden ? 'Show this empty slot on other pages.' : 'Hide this empty slot on other pages.'}>
-              <button
-                type="button"
-                className="absolute right-1.5 top-1.5 z-10 rounded p-0.5 text-slate-400 hover:text-white"
-                aria-pressed={!hidden}
-                aria-label={hidden ? 'Show this empty slot on other pages' : 'Hide this empty slot on other pages'}
-                onClick={(event) => {
-                  event.stopPropagation()
-                  onToggleHidden()
-                }}
-              >
-                <EyeIcon hidden={hidden} />
-              </button>
-            </SiteTooltip>
-          ) : null}
           <SiteTooltip
             side="top"
+            className="block h-full w-full"
             content={assign ? 'Drag a friend or teammate into this slot.' : 'Open Command Tent to add someone to My Squad.'}
           >
             <button
               type="button"
-              className={`flex h-full w-full items-center justify-center px-3 text-sm text-slate-500 ${assign ? 'min-h-[5.5rem]' : 'min-h-[4.5rem]'}`}
+              className={`flex h-full w-full items-center justify-center px-3 text-sm text-slate-500 ${assign ? 'h-[5.5rem]' : 'min-h-[4.5rem]'}`}
               onClick={onEmpty}
             >
               {assign ? 'Drop a member here' : 'Empty squad slot'}
             </button>
           </SiteTooltip>
+          {assign ? (
+            <div className="absolute right-1.5 top-1.5 z-10">
+              <SiteTooltip side="top" content={hidden ? 'Show this empty slot on other pages.' : 'Hide this empty slot on other pages.'}>
+                <button
+                  type="button"
+                  className="rounded p-0.5 text-slate-400 hover:text-white"
+                  aria-pressed={!hidden}
+                  aria-label={hidden ? 'Show this empty slot on other pages' : 'Hide this empty slot on other pages'}
+                  onClick={(event) => {
+                    event.stopPropagation()
+                    onToggleHidden()
+                  }}
+                >
+                  <EyeIcon hidden={hidden} />
+                </button>
+              </SiteTooltip>
+            </div>
+          ) : null}
         </>
       )}
     </div>
