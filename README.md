@@ -138,7 +138,7 @@ Header (signed-in): **?** Help, **Friends**, **Request Services** (RSI verified)
 - Plans a cargo run for a flyable ship with cargo, to **a profit goal** or **a number of trades** (1–20). A ship picked from My Hangar uses the cargo modules saved on that build, including a freight elevator when that lift has a cargo grid. On the Galaxy, only the cargo module adds that lift. Profit goals are a dropdown by cargo size (`profitGoalOptions` in `src/lib/smartHauler.ts`), about one hour of hauling; ships under 4 SCU can only set trades
 - Uses the aUEC on hand, then the aUEC each sale should leave, to size the next load. Each stop is capped by live stock, cash, hold space, and crate sizes both terminals list
 - Prices, terminals, and crate sizes come from the baked UEX index. Live buy/sell availability comes from the `smart-hauler-availability` Edge Function whenever a buy or sell list is built, and only a check from the last 7 days is used. If it fails, the baked list is used and the step says local info may not match demand
-- **Sell what I have**: per-commodity rows (SCU, smallest and largest crate) and **Find buyer** for the nearest terminal that buys it, with Zero / Partial / Full follow-ups
+- **Sell what I have**: per-commodity rows (SCU, smallest and largest crate) and **Find buyers** for one route that sells every added commodity, with Zero / Partial / Full follow-ups
 
 ### Flight Profile (`/flight-profile`)
 

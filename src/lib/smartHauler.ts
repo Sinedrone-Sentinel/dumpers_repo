@@ -814,6 +814,121 @@ export function findSellBuyer(input: {
   return scu > 0 ? { offer: best.offer, scu, km: best.km } : null
 }
 
+export interface SellCargoNeed {
+  commodity: string
+  scu: number
+  minCrateScu: number
+  maxCrateScu: number
+}
+
+export interface SellCargoStopLine {
+  commodity: string
+  scu: number
+  offer: HaulOffer
+}
+
+export interface SellCargoStop {
+  pointId: string
+  place: string
+  fromId: string
+  lines: SellCargoStopLine[]
+}
+
+export interface SellCargoRoute {
+  stops: SellCargoStop[]
+  unsold: { commodity: string; scu: number }[]
+}
+
+function sellTakesCrate(offer: HaulOffer, minCrateScu: number, maxCrateScu: number): boolean {
+  return offer.boxSizes.length === 0 || offer.boxSizes.some((size) => {
+    const rounded = Math.round(size)
+    return rounded >= minCrateScu && rounded <= maxCrateScu
+  })
+}
+
+function sellOfferAtPoint(
+  sells: HaulOffer[],
+  need: SellCargoNeed,
+  pointId: string,
+): HaulOffer | null {
+  const matches = sells.filter((offer) => (
+    offer.commodity === need.commodity
+    && offer.pointId === pointId
+    && sellTakesCrate(offer, need.minCrateScu, need.maxCrateScu)
+  ))
+  if (matches.length === 0) return null
+  return matches.sort((a, b) => b.price - a.price)[0]
+}
+
+/**
+ * Sell what I have, for every added commodity. From the current location, go to the
+ * nearest terminal that still buys any remaining cargo, sell everything that terminal
+ * takes, then repeat until the hold is empty or no buyer remains.
+ */
+export function planSellCargoRoute(input: {
+  fromId: string
+  cargo: SellCargoNeed[]
+  sells: HaulOffer[]
+  avoid?: { pointId: string; commodity: string }[]
+  km: (fromId: string, toId: string) => number
+}): SellCargoRoute {
+  const remaining = input.cargo
+    .map((row) => ({ ...row, scu: Math.round(row.scu) }))
+    .filter((row) => row.commodity && row.scu > 0)
+  const avoid = [...(input.avoid || [])]
+  const stops: SellCargoStop[] = []
+  let fromId = input.fromId
+  const guard = Math.max(8, remaining.length * 16)
+
+  for (let n = 0; n < guard && remaining.some((row) => row.scu > 0); n += 1) {
+    let best: { offer: HaulOffer; km: number } | null = null
+    for (const need of remaining) {
+      if (need.scu <= 0) continue
+      const hit = findSellBuyer({
+        commodity: need.commodity,
+        fromId,
+        scu: need.scu,
+        minCrateScu: need.minCrateScu,
+        maxCrateScu: need.maxCrateScu,
+        sells: input.sells,
+        avoidPointIds: avoid.filter((row) => row.commodity === need.commodity).map((row) => row.pointId),
+        km: input.km,
+      })
+      if (!hit) continue
+      if (!best || hit.km < best.km || (hit.km === best.km && hit.offer.price > best.offer.price)) {
+        best = { offer: hit.offer, km: hit.km }
+      }
+    }
+    if (!best) break
+
+    const lines: SellCargoStopLine[] = []
+    for (const need of remaining) {
+      if (need.scu <= 0) continue
+      if (avoid.some((row) => row.commodity === need.commodity && row.pointId === best.offer.pointId)) continue
+      const offer = sellOfferAtPoint(input.sells, need, best.offer.pointId)
+      if (!offer) continue
+      const scu = Math.min(need.scu, offer.stockScu ?? Number.POSITIVE_INFINITY)
+      if (!(scu > 0)) continue
+      lines.push({ commodity: need.commodity, scu, offer })
+      need.scu -= scu
+      avoid.push({ pointId: offer.pointId, commodity: need.commodity })
+    }
+    if (lines.length === 0) break
+    stops.push({
+      pointId: best.offer.pointId,
+      place: best.offer.place,
+      fromId,
+      lines,
+    })
+    fromId = best.offer.pointId
+  }
+
+  return {
+    stops,
+    unsold: remaining.filter((row) => row.scu > 0).map((row) => ({ commodity: row.commodity, scu: row.scu })),
+  }
+}
+
 function retargetSell(input: HaulRouteInput, sell: HaulStop, destination: HaulOffer, scu: number, cashBefore: number): HaulPlan | null {
   const crates = cratesForQuantity(scu, boxSizesFor(input.buys, sell.commodity, input.stops[input.step - 1]?.pointId || sell.pointId), input.maxCrateScu)
   const updated: HaulStop = {

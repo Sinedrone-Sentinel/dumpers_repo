@@ -394,7 +394,7 @@ export default function SmartHaulerPanel({ rsiVerified }: { rsiVerified: boolean
 
   return (
     <div className="space-y-4">
-      <SiteTooltip side="top" content="Sell cargo you already carry. Add each commodity, the SCU you have, and the crate sizes. Find buyer sends you to the nearest terminal that buys it.">
+      <SiteTooltip side="top" content="Sell cargo you already carry. Add each commodity, the SCU you have, and the crate sizes. Find buyers builds one route that sells every added commodity.">
         <label className="flex items-center gap-2 text-sm text-white">
           <input
             type="checkbox"

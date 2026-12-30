@@ -280,6 +280,61 @@ assert.equal(nextBuyer.scu, 15)
 assert.equal(hauler.findSellBuyer({ commodity: 'Ore', fromId: 'a', scu: 15, minCrateScu: 8, maxCrateScu: 16, sells: sellOnly, avoidPointIds: [], km }), null)
 assert.equal(hauler.findSellBuyer({ commodity: 'Ore', fromId: 'a', scu: 15, minCrateScu: 16, maxCrateScu: 32, sells: sellOnly, avoidPointIds: [], km }).offer.pointId, 'b')
 
+const twoBuyers = [
+  { commodity: 'Ore', pointId: 'b', place: 'B', price: 10, boxSizes: [1] },
+  { commodity: 'Scrap', pointId: 'c', place: 'C', price: 8, boxSizes: [1] },
+]
+const splitRoute = hauler.planSellCargoRoute({
+  fromId: 'a',
+  cargo: [
+    { commodity: 'Ore', scu: 10, minCrateScu: 1, maxCrateScu: 1 },
+    { commodity: 'Scrap', scu: 6, minCrateScu: 1, maxCrateScu: 1 },
+  ],
+  sells: twoBuyers,
+  km,
+})
+assert.equal(splitRoute.stops.length, 2)
+assert.equal(splitRoute.stops[0].pointId, 'b')
+assert.equal(splitRoute.stops[0].lines[0].commodity, 'Ore')
+assert.equal(splitRoute.stops[1].pointId, 'c')
+assert.equal(splitRoute.stops[1].lines[0].commodity, 'Scrap')
+assert.deepEqual(splitRoute.unsold, [])
+
+const sameBuyer = [
+  { commodity: 'Ore', pointId: 'b', place: 'B', price: 10, boxSizes: [1] },
+  { commodity: 'Scrap', pointId: 'b', place: 'B', price: 8, boxSizes: [1] },
+]
+const sharedRoute = hauler.planSellCargoRoute({
+  fromId: 'a',
+  cargo: [
+    { commodity: 'Ore', scu: 10, minCrateScu: 1, maxCrateScu: 1 },
+    { commodity: 'Scrap', scu: 6, minCrateScu: 1, maxCrateScu: 1 },
+  ],
+  sells: sameBuyer,
+  km,
+})
+assert.equal(sharedRoute.stops.length, 1)
+assert.equal(sharedRoute.stops[0].pointId, 'b')
+assert.equal(sharedRoute.stops[0].lines.length, 2)
+assert.deepEqual(sharedRoute.unsold, [])
+
+const partialBuyers = [
+  { commodity: 'Ore', pointId: 'b', place: 'B', price: 10, boxSizes: [1], stockScu: 4 },
+  { commodity: 'Ore', pointId: 'c', place: 'C', price: 12, boxSizes: [1] },
+]
+const partialRoute = hauler.planSellCargoRoute({
+  fromId: 'a',
+  cargo: [{ commodity: 'Ore', scu: 10, minCrateScu: 1, maxCrateScu: 1 }],
+  sells: partialBuyers,
+  km,
+})
+assert.equal(partialRoute.stops.length, 2)
+assert.equal(partialRoute.stops[0].pointId, 'b')
+assert.equal(partialRoute.stops[0].lines[0].scu, 4)
+assert.equal(partialRoute.stops[1].pointId, 'c')
+assert.equal(partialRoute.stops[1].lines[0].scu, 6)
+assert.deepEqual(partialRoute.unsold, [])
+
 assert.equal(hauler.pointsShareSystem(nav, 'a', 'c'), true)
 assert.equal(hauler.pointsShareSystem(nav, 'a', 'd'), false)
 assert.equal(hauler.runningHaulProfit([
