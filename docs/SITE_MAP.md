@@ -80,7 +80,7 @@ Routes are registered in `src/routes/root.tsx`. Tab names below are the in-page 
 | `/` | `Blueprints.index.tsx` (signed in), `components/seo/PublicSeoLanding.tsx` (signed out) | `blueprints` | | Public landing for guests and crawlers |
 | `/blueprints` | `PublicBlueprintsCatalog.tsx` | `blueprints` | | Crawlable catalog |
 | `/blueprints/$slug` | `PublicBlueprintPage.tsx` | `blueprints` | | One page per public blueprint (`generate-blueprint-seo-pages.mjs`) |
-| `/wikelo` | `Wikelo.index.tsx` | `wikelo` | | |
+| `/wikelo` | `Wikelo.index.tsx` | `wikelo` | | Hand-in dropdown (`src/lib/wikeloTurnInFilter.ts`) lists turn-in items and filters trades that ask for the selected item |
 | `/targets` | `Targets.index.tsx` | `mission_tracker` | `my_tracker`, `browse_missions`, `asd_finder` | Mission Tracker |
 | `/targets/live` | `TargetsLive.index.tsx` | `mission_tracker` | `live_tracker` | BP Dumper live sync. `dumper_active_missions.dropoff` holds the current turn-in, including supply cargo read from the deliver line |
 | `/resources` | `ResourceTracker.index.tsx` | `resource_tracker` | `my_resources`, `friends_resources`, `can_craft`, `bp_wishlist`, `site_total` | Components in `components/resourceTracker/` |

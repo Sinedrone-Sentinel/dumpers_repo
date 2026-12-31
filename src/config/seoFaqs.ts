@@ -20,7 +20,7 @@ export const SEO_LANDING_FAQS: SeoFaq[] = [
   },
   {
     q: 'Where can I look up Wikelo favors, reputation, and barter trades?',
-    a: 'Use the Wikelo tool for every Wikelo Emporium barter trade — hand-ins, rewards, customer rank, favors, and reputation context. Filter by ships, armor, weapons, gear, and favors.',
+    a: 'Use the Wikelo tool for every Wikelo Emporium barter trade — hand-ins, rewards, customer rank, favors, and reputation context. Filter by ships, armor, weapons, gear, and favors, or pick a hand-in item to see every trade that asks for it.',
   },
   {
     q: 'How do crafting blueprints unlock in Star Citizen?',

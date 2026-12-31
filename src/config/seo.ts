@@ -70,7 +70,7 @@ const pages: Record<string, SeoPageConfig> = {
   '/wikelo': {
     title: "Wikelo Favors, Rep & Barter Trades Guide — Star Citizen | Dumper's Repo",
     description:
-      'Complete Wikelo Emporium barter guide for Star Citizen — favors, reputation (rep), hand-in costs, rewards, customer rank, ships, armor, weapons, and gear. Search every trade in one place.',
+      'Complete Wikelo Emporium barter guide for Star Citizen — favors, reputation (rep), hand-in costs, rewards, customer rank, ships, armor, weapons, and gear. Search every trade, or filter by a hand-in item.',
     canonicalPath: '/wikelo/',
   },
   '/targets': {

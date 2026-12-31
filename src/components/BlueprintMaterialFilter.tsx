@@ -6,6 +6,13 @@ interface BlueprintMaterialFilterProps {
   selectedMaterial: string | null
   onSelect: (label: string) => void
   onClear: () => void
+  placeholder?: string
+  ariaLabel?: string
+  clearAriaLabel?: string
+  openListAriaLabel?: string
+  closeListAriaLabel?: string
+  emptyMatchLabel?: (query: string) => string
+  emptyListLabel?: string
 }
 
 export default function BlueprintMaterialFilter({
@@ -13,6 +20,13 @@ export default function BlueprintMaterialFilter({
   selectedMaterial,
   onSelect,
   onClear,
+  placeholder = 'Material…',
+  ariaLabel = 'Filter by crafting material',
+  clearAriaLabel = 'Clear material filter',
+  openListAriaLabel = 'Show all materials',
+  closeListAriaLabel = 'Close material list',
+  emptyMatchLabel = (query) => `No material matches "${query}"`,
+  emptyListLabel = 'No materials found',
 }: BlueprintMaterialFilterProps) {
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState(false)
@@ -116,8 +130,8 @@ export default function BlueprintMaterialFilter({
           onFocus={() => setOpen(true)}
           onBlur={handleBlur}
           onKeyDown={handleKeyDown}
-          placeholder="Material…"
-          aria-label="Filter by crafting material"
+          placeholder={placeholder}
+          aria-label={ariaLabel}
           aria-expanded={open}
           aria-autocomplete="list"
           className={`min-w-0 flex-1 px-2.5 py-1 sm:py-1.5 text-xs sm:text-sm bg-transparent outline-none placeholder:text-slate-500 ${
@@ -130,7 +144,7 @@ export default function BlueprintMaterialFilter({
             type="button"
             onClick={handleClear}
             className="px-2 text-cyan-300/80 hover:text-cyan-100 border-l border-cyan-500/30"
-            aria-label="Clear material filter"
+            aria-label={clearAriaLabel}
           >
             ×
           </button>
@@ -146,7 +160,7 @@ export default function BlueprintMaterialFilter({
               ? 'border-cyan-500/30 text-cyan-300 hover:text-cyan-100'
               : 'border-orange-500/15 text-slate-400 hover:text-slate-200'
           }`}
-          aria-label={open ? 'Close material list' : 'Show all materials'}
+          aria-label={open ? closeListAriaLabel : openListAriaLabel}
         >
           <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
@@ -158,7 +172,7 @@ export default function BlueprintMaterialFilter({
         <div className="site-dropdown-list z-30 max-h-60">
           {options.length === 0 ? (
             <p className="site-hint px-3 py-2 !mt-0">
-              {query.trim() ? `No material matches "${query.trim()}"` : 'No materials found'}
+              {query.trim() ? emptyMatchLabel(query.trim()) : emptyListLabel}
             </p>
           ) : (
             <ul>

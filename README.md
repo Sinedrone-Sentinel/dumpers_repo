@@ -91,6 +91,7 @@ Header (signed-in): **?** Help, **Friends**, **Request Services** (RSI verified)
 
 - All **Wikelo Emporium barter trades** parsed from game contract data (`game-wikelo-trades.json`)
 - Category filter tags: Ships, Ground Vehicles, Armor, Weapons, Gear, Favors
+- Hand-in dropdown lists every turn-in item and shows trades that ask for the selected item
 - Cards show hand-in costs, rewards, Wikelo rep gained, customer-rank gates, and intro-mission requirements
 - **DFP** prices each trade from the fair value of its hand-in items; game-bound vehicle rewards show **N/A**
 - **Mission** button jumps to the Wikelo Emporium faction in Mission Tracker browse
