@@ -2406,6 +2406,25 @@ check(
   'mission prereqs: Rayari intro keeps both the Stanton/Pyro and Nyx copies',
 )
 check(
+  Array.isArray(parsedMissions.allContracts) &&
+    parsedMissions.allContracts.length > parsedMissions.contracts.length,
+  'browse catalog: allContracts includes missions that award no blueprint',
+)
+check(
+  parsedMissions.allContracts.some((contract) => (contract.blueprintPools || []).length === 0 && (contract.repPoints || 0) > 0),
+  'browse catalog: a rep-only contract keeps its reputation award',
+)
+check(
+  parsedMissions.contracts
+    .filter((contract) => String(contract.debugName || '').startsWith('RoX_ScenarioProgress_'))
+    .every((contract) => contract.faction === 'Foxwell Enforcement'),
+  'scenario progress: Return of XenoThreat tiers list under Foxwell Enforcement',
+)
+check(
+  !parsedMissions.contracts.some((contract) => contract.faction === 'lawfulsecurity_foxwell'),
+  'scenario progress: Foxwell does not appear as a second internal faction name',
+)
+check(
   parsedMissions.contracts.filter((c) => c.maxStanding?.topRank).length > 500,
   'contract rep: most blueprint contracts carry the top-rank flag on their max standing',
 )

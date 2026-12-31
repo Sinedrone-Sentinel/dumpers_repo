@@ -15,6 +15,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const missionData = JSON.parse(readFileSync(join(root, 'src/data/game-blueprint-missions.json'), 'utf-8'))
 const missionBlueprints = missionData.missionBlueprints || {}
 const contracts = missionData.contracts || []
+const allContracts = missionData.allContracts || contracts
 
 const SYSTEM_SIGNALS = [
   {
@@ -115,12 +116,15 @@ function isBrowseEligible(contract) {
 const issues = []
 const factionSummary = {}
 
-for (const contract of contracts) {
+for (const contract of allContracts) {
   if (isUnresolvedFaction(contract)) {
     issues.push(
       `Unknown faction [${contract.debugName}] "${contract.displayTitle || contract.title}" → faction=${contract.faction} key=${contract.factionKey}`
     )
   }
+}
+
+for (const contract of contracts) {
 
   if (!contractHasBlueprints(contract)) continue
 

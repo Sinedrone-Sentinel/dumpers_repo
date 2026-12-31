@@ -356,6 +356,71 @@ function itemDisplayName(rawDisplayName, recordName, localization) {
     .trim()
 }
 
+function contractorOverride(list) {
+  return (list || []).find((param) => param?.param === 'Contractor')?.value || null
+}
+
+function localizedContractorName(value, localization) {
+  if (!value || typeof value !== 'string') return null
+  const raw = value.startsWith('@')
+    ? localization[value.slice(1)] || localization[`${value.slice(1)},P`] || null
+    : value
+  if (!raw || typeof raw !== 'string') return null
+  const text = raw.trim()
+  if (
+    !text ||
+    text.includes('~mission') ||
+    text.includes('PLACEHOLDER') ||
+    text.includes('UNINITIALIZED') ||
+    text.includes('procedural_text_null')
+  ) {
+    return null
+  }
+  return text
+}
+
+function resolveContractContractorName({ contract, generator, localization, readTemplate, templateCache }) {
+  const fromContract = localizedContractorName(
+    contractorOverride(contract?.paramOverrides?.stringParamOverrides),
+    localization
+  )
+  if (fromContract) return fromContract
+
+  const fromGenerator = localizedContractorName(
+    contractorOverride(generator?.contractParams?.stringParamOverrides),
+    localization
+  )
+  if (fromGenerator) return fromGenerator
+
+  const templateRef = contract?.template
+  if (!templateRef || !readTemplate) return null
+  let template = templateCache?.get(templateRef)
+  if (template === undefined) {
+    template = readTemplate(templateRef)
+    templateCache?.set(templateRef, template)
+  }
+  const display = template?._RecordValue_?.contractDisplayInfo?.displayString
+  const templateContractor = Array.isArray(display) ? display[3] : null
+  return localizedContractorName(templateContractor, localization)
+}
+
+function resolveBoardFactionFallback(file, debugName, localization) {
+  const signal = `${file} ${debugName || ''}`.toLowerCase()
+  if (signal.includes('noticeboard') || signal.includes('personalcontracts') || /^nb_/.test(String(debugName || '').toLowerCase())) {
+    return { name: localization.MB_NoticeBoard || 'Personal Contracts', key: 'personalcontracts' }
+  }
+  if (signal.includes('tutorial')) {
+    return { name: localization.tutorial_from || 'How to Play Guide', key: 'tutorial' }
+  }
+  if (signal.includes('luminalia')) {
+    return { name: 'Luminalia', key: 'luminalia' }
+  }
+  if (signal.includes('manfred')) {
+    return { name: localization['Maps_Jurisdiction_Unaffiliated'] || localization['Maps_Jurisdiction_Unaffiliated,P'] || 'Unaffiliated', key: 'unaffiliated' }
+  }
+  return null
+}
+
 function isUnresolvedFactionKey(factionKey) {
   const key = String(factionKey || '').trim().toLowerCase()
   return !key || key === 'unknown'
@@ -1621,7 +1686,7 @@ function parseContractGenerators(localization, reputationCaches = {}) {
   }
   if (contractFiles.length === 0) {
     validationIssues.push('No contract generator files found')
-    return { contracts: [], missionsByPool: {}, poolsByBlueprint: {}, factionNames: {}, standingDefs: {}, repRewardAmounts: {}, missionRewards: { byId: {}, aliases: {} } }
+    return { contracts: [], allContracts: [], missionsByPool: {}, poolsByBlueprint: {}, factionNames: {}, standingDefs: {}, repRewardAmounts: {}, missionRewards: { byId: {}, aliases: {} } }
   }
   
   console.log(`  Found ${contractFiles.length} contract generator files`)
@@ -1678,6 +1743,7 @@ function parseContractGenerators(localization, reputationCaches = {}) {
   const missionLocalityCatalog = buildMissionLocalityCatalog(localization)
   
   const contracts = []
+  const allContracts = []
   const missionsByPool = {} // Pool key -> array of missions
   const poolsByBlueprint = {} // Blueprint name -> array of pool keys
 
@@ -1890,6 +1956,15 @@ function parseContractGenerators(localization, reputationCaches = {}) {
           titleKey = '@Hockrow_FacilityDelve_P3M1_title'
           title = localization.Hockrow_FacilityDelve_P3M1_title || title
         }
+        if (!title || title === debugName || title === 'Unknown Mission') {
+          const template = contract.template ? readFoundryRef(contract.template) : null
+          const templateTitle = template?._RecordValue_?.contractDisplayInfo?.displayString?.[0]
+          const localizedTitle = localizedContractorName(templateTitle, localization)
+          if (localizedTitle) {
+            titleKey = typeof templateTitle === 'string' ? templateTitle : titleKey
+            title = localizedTitle
+          }
+        }
         const body = resolveMissionDescription({
           contract,
           generator,
@@ -1910,9 +1985,13 @@ function parseContractGenerators(localization, reputationCaches = {}) {
         // Attack → Retake Platforms From Nine Tails / superheavy).
         const blueprintPools = inheritSiblingBlueprintPools(contract, siblingPoolIndexes)
 
+        // Per contract: later contracts on the same generator must not inherit
+        // the previous contract's contractor or reputation faction.
+        let contractFactionKey = factionKey
+        let contractFactionName = factionName
         const resolvedFaction = resolveContractFaction({
-          generatorFactionKey: factionKey,
-          generatorFactionName: factionName,
+          generatorFactionKey: contractFactionKey,
+          generatorFactionName: contractFactionName,
           generatorFile: file,
           generatorDebugName: generator.debugName,
           contractDebugName: contract.debugName,
@@ -1920,15 +1999,15 @@ function parseContractGenerators(localization, reputationCaches = {}) {
           templatePath: contract.template,
           blueprintPoolPaths: blueprintPools.map(pool => pool.path),
         })
-        factionKey = resolvedFaction.factionKey
-        factionName = resolvedFaction.factionName
+        contractFactionKey = resolvedFaction.factionKey
+        contractFactionName = resolvedFaction.factionName
 
         // Backfill canonical factionKey when the generator lacks a rep binding
         // but the display name matches a known faction record (e.g. board
         // escort templates offered under Foxwell / Headhunters generators).
-        if ((factionKey === 'unknown' || !factionKey) && factionName && factionName !== 'Unknown') {
-          const canonicalKey = factionKeyByName[factionName.toLowerCase()]
-          if (canonicalKey) factionKey = canonicalKey
+        if ((contractFactionKey === 'unknown' || !contractFactionKey) && contractFactionName && contractFactionName !== 'Unknown') {
+          const canonicalKey = factionKeyByName[contractFactionName.toLowerCase()]
+          if (canonicalKey) contractFactionKey = canonicalKey
         }
         
         // Extract rep effects (gains + cross-faction losses on completion)
@@ -1936,20 +2015,45 @@ function parseContractGenerators(localization, reputationCaches = {}) {
           contract,
           repRewardAmounts,
           factionNames,
-          factionKey
+          contractFactionKey
         )
 
         // Generator often omits factionReputation for mission-provider NPCs.
         // The reputation the contract actually awards is the real contractor.
         if (
-          (isUnresolvedFactionKey(factionKey) || isUnresolvedDisplayName(factionName)) &&
+          (isUnresolvedFactionKey(contractFactionKey) || isUnresolvedDisplayName(contractFactionName)) &&
           repEffects.length
         ) {
           const primary =
             repEffects.find((e) => !isUnresolvedFactionKey(e.factionKey)) || repEffects[0]
           if (primary && !isUnresolvedFactionKey(primary.factionKey)) {
-            factionKey = primary.factionKey
-            if (!isUnresolvedDisplayName(primary.faction)) factionName = primary.faction
+            contractFactionKey = primary.factionKey
+            if (!isUnresolvedDisplayName(primary.faction)) contractFactionName = primary.faction
+          }
+        }
+
+        // Many non-blueprint contracts have no factionReputation. The Contracts
+        // app still names the contractor, and that is the faction members see.
+        if (isUnresolvedFactionKey(contractFactionKey) || isUnresolvedDisplayName(contractFactionName)) {
+          const contractor = resolveContractContractorName({
+            contract,
+            generator,
+            localization,
+            readTemplate: readFoundryRef,
+            templateCache,
+          })
+          if (contractor) {
+            contractFactionName = contractor
+            if (isUnresolvedFactionKey(contractFactionKey)) {
+              contractFactionKey = contractor.toLowerCase().replace(/[^a-z0-9]+/g, '')
+            }
+          }
+        }
+        if (isUnresolvedFactionKey(contractFactionKey) || isUnresolvedDisplayName(contractFactionName)) {
+          const board = resolveBoardFactionFallback(file, debugName, localization)
+          if (board) {
+            contractFactionName = board.name
+            contractFactionKey = board.key
           }
         }
 
@@ -1988,7 +2092,7 @@ function parseContractGenerators(localization, reputationCaches = {}) {
 
         if (system === 'Unknown') {
           if (
-            factionKey === 'wikelo' ||
+            contractFactionKey === 'wikelo' ||
             nameToCheck.includes('thecollector') ||
             nameToCheck.includes('collectorwikelo')
           ) {
@@ -2084,13 +2188,13 @@ function parseContractGenerators(localization, reputationCaches = {}) {
           const emitterMeta = {
             debugName: contract.debugName,
             title: emitterTitle,
-            faction: factionName,
-            factionKey,
+            faction: contractFactionName,
+            factionKey: contractFactionKey,
             system,
             region,
             category,
             locality,
-            isLawful: resolveContractIsLawful(factionKey, contract.debugName),
+            isLawful: resolveContractIsLawful(contractFactionKey, contract.debugName),
             hasBlueprints: blueprintPools.length > 0,
             isIntro: introContractSet.has(contract),
             frequency,
@@ -2101,59 +2205,61 @@ function parseContractGenerators(localization, reputationCaches = {}) {
           }
         }
 
+        const displayTitle = resolveContractDisplayTitle({
+          title,
+          titleKey,
+          debugName,
+          localization,
+          category,
+          system,
+          tokenValues: titleTokenValues,
+        })
+
+        const contractData = {
+          id: contract.id || contract.debugName,
+          debugName: contract.debugName,
+          title,
+          displayTitle,
+          titleKey,
+          description,
+          descriptionKey: descriptionKey || null,
+          faction: contractFactionName,
+          factionKey: contractFactionKey,
+          system,
+          region,
+          category,
+          blueprintPools,
+          minStanding,
+          maxStanding,
+          repPoints,
+          repEffects,
+          locality,
+          frequency,
+          /** true = CIG marked notForRelease — still listed; UI shows an NFR tag. */
+          notForRelease: contract.notForRelease === true,
+          /** True = offered only on a Guild Hall terminal (Nyx I career / notice board). */
+          guildHall: isGuildHallBoard(file, generator),
+          ...(isGuildHallBoard(file, generator) && guildHallGuildName(file, localization)
+            ? { guildHallGuild: guildHallGuildName(file, localization) }
+            : {}),
+          isLawful: resolveContractIsLawful(contractFactionKey, contract.debugName),
+          __minStandingPath: repPrereq?.minStandingPath ?? null,
+          __maxStandingPath: repPrereq?.maxStandingPath ?? null,
+          __repScopePath: repPrereq?.scopePath ?? null,
+        }
+
+        allContracts.push(contractData)
+
+        // Queue completed-contract-tag prerequisites for every contract, including
+        // rep-only missions that unlock later blueprint contracts.
+        const prereqDefs = combineTagPrereqDefs(contract, generatorPrereqDefs)
+        if (prereqDefs.length > 0) {
+          prereqPending.push({ contractData, prereqDefs })
+        }
+
         if (blueprintPools.length > 0) {
           contractsWithBlueprints++
-
-          const displayTitle = resolveContractDisplayTitle({
-            title,
-            titleKey,
-            debugName,
-            localization,
-            category,
-            system,
-            tokenValues: titleTokenValues,
-          })
-
-          const contractData = {
-            id: contract.id || contract.debugName,
-            debugName: contract.debugName,
-            title,
-            displayTitle,
-            titleKey,
-            description,
-            descriptionKey: descriptionKey || null,
-            faction: factionName,
-            factionKey,
-            system,
-            region,
-            category,
-            blueprintPools,
-            minStanding,
-            maxStanding,
-            repPoints,
-            repEffects,
-            locality,
-            frequency,
-            /** true = CIG marked notForRelease — still listed; UI shows an NFR tag. */
-            notForRelease: contract.notForRelease === true,
-            /** True = offered only on a Guild Hall terminal (Nyx I career / notice board). */
-            guildHall: isGuildHallBoard(file, generator),
-            ...(isGuildHallBoard(file, generator) && guildHallGuildName(file, localization)
-              ? { guildHallGuild: guildHallGuildName(file, localization) }
-              : {}),
-            isLawful: resolveContractIsLawful(factionKey, contract.debugName),
-            __minStandingPath: repPrereq?.minStandingPath ?? null,
-            __maxStandingPath: repPrereq?.maxStandingPath ?? null,
-            __repScopePath: repPrereq?.scopePath ?? null,
-          }
-          
           contracts.push(contractData)
-
-          // Queue completed-contract-tag prerequisites for post-loop resolution
-          const prereqDefs = combineTagPrereqDefs(contract, generatorPrereqDefs)
-          if (prereqDefs.length > 0) {
-            prereqPending.push({ contractData, prereqDefs })
-          }
 
           // Index by pool
           for (const pool of blueprintPools) {
@@ -2164,8 +2270,8 @@ function parseContractGenerators(localization, reputationCaches = {}) {
               title,
               displayTitle,
               titleKey,
-              faction: factionName,
-              factionKey,
+              faction: contractFactionName,
+              factionKey: contractFactionKey,
               debugName: contract.debugName,
               isLawful: contractData.isLawful,
               system,
@@ -2200,11 +2306,12 @@ function parseContractGenerators(localization, reputationCaches = {}) {
   }
 
   console.log(`  Parsed ${totalContracts} total contracts`)
+  console.log(`  Kept ${allContracts.length} contracts for Browse Missions`)
   console.log(`  Found ${contractsWithBlueprints} contracts with blueprint rewards`)
   console.log(`  Indexed ${Object.keys(missionsByPool).length} unique blueprint pools`)
   console.log(`  Resolved prerequisite mission chains for ${prereqResolved} of ${prereqPending.length} gated contract(s)`)
 
-  const unresolvedFaction = contracts.filter(
+  const unresolvedFaction = allContracts.filter(
     (c) => isUnresolvedDisplayName(c.faction) || isUnresolvedFactionKey(c.factionKey)
   )
   if (unresolvedFaction.length) {
@@ -2222,7 +2329,7 @@ function parseContractGenerators(localization, reputationCaches = {}) {
     `  Mission rewards index: ${Object.keys(missionRewards.byId).length} contract(s), ${Object.keys(missionRewards.aliases).length} sub-contract alias(es)`
   )
 
-  return { contracts, missionsByPool, poolsByBlueprint, factionNames, standingDefs, repRewardAmounts, missionRewards }
+  return { contracts, allContracts, missionsByPool, poolsByBlueprint, factionNames, standingDefs, repRewardAmounts, missionRewards }
 }
 
 function resolveStandingFromPath(standingPath, standingDefs, localization) {
@@ -2540,7 +2647,7 @@ function enrichContractStandingData(contractData, reputationSystem, localization
   console.log('\n[CONTRACT STANDINGS] Resolving scope-aware reputation requirements...')
   let updated = 0
 
-  for (const contract of contractData.contracts) {
+  for (const contract of contractData.allContracts ?? contractData.contracts) {
     const enriched = enrichContractStandingFields(contract, reputationSystem, localization, topRankKeys)
     if (!enriched.minStanding && !enriched.maxStanding) continue
 
@@ -2569,9 +2676,10 @@ function enrichContractStandingData(contractData, reputationSystem, localization
 function resolveScenarioFaction(factionPath, factionNames, hints = '') {
   const path = String(factionPath || '')
 
-  let keyMatch =
-    path.match(/factionreputation_([\w]+)\.json/i) ||
-    path.match(/faction_reputation_([\w]+)\.json/i)
+  // Faction records are named faction_reputation_*.json even when they only
+  // point at the real reputation record. Follow that pointer first so
+  // Return of XenoThreat stays on Foxwell Enforcement instead of a second card.
+  let keyMatch = path.match(/factionreputation_([\w]+)\.json/i)
 
   if (!keyMatch) {
     const baseMatch = path.match(/([^/\\]+)\.json$/i)
@@ -2587,6 +2695,9 @@ function resolveScenarioFaction(factionPath, factionNames, hints = '') {
         keyMatch =
           repRef.match(/factionreputation_([\w]+)\.json/i) ||
           repRef.match(/faction_reputation_([\w]+)\.json/i)
+      }
+      if (!keyMatch) {
+        keyMatch = path.match(/faction_reputation_([\w]+)\.json/i)
       }
       if (!keyMatch) {
         const stripped = baseMatch[1]
@@ -2607,7 +2718,7 @@ function resolveScenarioFaction(factionPath, factionNames, hints = '') {
   const factionName =
     lookedUp ||
     resolveFactionDisplayName({
-      rawName: factionKey === 'unknown' ? null : factionKey,
+      rawName: null,
       factionKey: `factionreputation_${factionKey}`,
       hints,
     })
@@ -2859,6 +2970,7 @@ function mergeSupplementalContracts(contractData, localization, factionNames, st
 
   for (const contract of supplemental) {
     contractData.contracts.push(contract)
+    contractData.allContracts.push(contract)
     indexContractInMissionsByPool(contract, contractData.missionsByPool)
   }
 
@@ -5434,11 +5546,13 @@ async function main() {
     blueprintMissions,
     // NEW: Contract-based mission data with titles, rep, aUEC
     contracts: contractData.contracts,
+    allContracts: contractData.allContracts,
     missionsByPool: contractData.missionsByPool,
     summary: {
       totalPools: Object.keys(missionBlueprints).length,
       totalBlueprints: Object.keys(blueprintMissions).length,
       contractsWithBlueprints: contractData.contracts.length,
+      contractsTotal: contractData.allContracts.length,
       poolsWithMissionData: Object.keys(contractData.missionsByPool).length
     }
   })
