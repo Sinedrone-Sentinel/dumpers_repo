@@ -58,6 +58,7 @@ const modules = [
   'src/lib/flightProfile/catalog.ts',
   'src/lib/flightProfile/parseProfile.ts',
   'src/lib/lootBlueprintLookup.ts',
+  'src/lib/wikeloTurnInFilter.ts',
   'src/lib/starMap.ts',
   'src/lib/starMapHighlight.ts',
   'src/lib/starMapLocationInfo.ts',
@@ -1575,6 +1576,38 @@ check(
 check(
   Buffer.byteLength(wikeloPrompt) < 400_000,
   'a single help question stays under the Gemini request size',
+)
+
+const wikeloTurnIn = await import(pathToFileURL(path.join(outDir, 'wikeloTurnInFilter.mjs')).href)
+const wikeloTrades = JSON.parse(readFileSync(path.join(root, 'src/data/game-wikelo-trades.json'), 'utf8')).trades
+const wikeloTurnInItems = wikeloTurnIn.collectWikeloTurnInItems(wikeloTrades)
+check(wikeloTurnInItems.length > 20, 'wikelo turn-in list includes the hand-in catalog')
+check(
+  wikeloTurnInItems.some((item) => item.label === 'Quantainium'),
+  'wikelo turn-in list includes Quantainium',
+)
+check(
+  wikeloTurnInItems.some((item) => item.label === 'Argo ATLS'),
+  'wikelo turn-in list includes Argo ATLS',
+)
+const quantaniumTrades = wikeloTrades.filter((trade) =>
+  wikeloTurnIn.tradeUsesTurnInItem(trade, 'Quantainium'),
+)
+check(quantaniumTrades.length > 0, 'wikelo Quantainium filter finds trades')
+check(
+  quantaniumTrades.every((trade) =>
+    (trade.costs || []).some((cost) => String(cost.name || '') === 'Quantainium'),
+  ),
+  'wikelo Quantainium filter keeps only trades that hand in Quantainium',
+)
+check(
+  quantaniumTrades.some((trade) => trade.title === 'ATLS Orange Line'),
+  'wikelo Quantainium filter includes ATLS Orange Line',
+)
+check(
+  wikeloTrades.filter((trade) => wikeloTurnIn.tradeUsesTurnInItem(trade, null)).length ===
+    wikeloTrades.length,
+  'wikelo turn-in filter with no selection keeps every trade',
 )
 
 const missionPrompt = helpPrompt.buildHelpSystemPrompt({

@@ -39,7 +39,7 @@ const FEATURES: FeatureCard[] = [
   },
   {
     title: 'Wikelo',
-    body: 'Every Wikelo Emporium trade — favors, reputation, hand-ins, rewards, customer rank, ships, armor, weapons, and gear.',
+    body: 'Every Wikelo Emporium trade — favors, reputation, hand-ins, rewards, customer rank, ships, armor, weapons, and gear. Filter by a hand-in item to see every trade that asks for it.',
     href: '/wikelo',
     action: 'offline',
     cta: 'Open Wikelo offline →',

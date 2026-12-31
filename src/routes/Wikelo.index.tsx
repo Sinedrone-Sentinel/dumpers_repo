@@ -4,9 +4,12 @@ import { useWikeloTrades, WIKELO_FACTION_NAME, type WikeloTrade } from './wikelo
 import WikeloTradeCard from '../components/WikeloTradeCard'
 import WikeloTradeDetailsModal from '../components/WikeloTradeDetailsModal'
 import FeaturePageLayout from '../components/layout/FeaturePageLayout'
+import BlueprintMaterialFilter from '../components/BlueprintMaterialFilter'
+import SiteTooltip from '../components/SiteTooltip'
 import { useAuth } from '../contexts/AuthContext'
 import { findBrowseMissionEntry } from '../lib/blueprintMissionRewards'
 import { makeBrowseMissionKey, writeMissionTrackerUiState } from '../lib/missionTrackerUiState'
+import { collectWikeloTurnInItems, tradeUsesTurnInItem } from '../lib/wikeloTurnInFilter'
 
 /** Filter tag order on the page (id = trade subCategory). */
 const CATEGORY_FILTERS: { id: string; label: string }[] = [
@@ -27,21 +30,35 @@ export default function WikeloRoute() {
 
   const [searchTerm, setSearchTerm] = React.useState('')
   const [selectedCategory, setSelectedCategory] = React.useState<string | null>(null)
+  const [selectedTurnIn, setSelectedTurnIn] = React.useState<string | null>(null)
   const [selectedTrade, setSelectedTrade] = React.useState<WikeloTrade | null>(null)
 
   const { data: trades = [] } = useWikeloTrades()
 
+  const turnInItems = React.useMemo(() => collectWikeloTurnInItems(trades), [trades])
+
+  const tradesForTurnIn = React.useMemo(
+    () => trades.filter((trade) => tradeUsesTurnInItem(trade, selectedTurnIn)),
+    [trades, selectedTurnIn]
+  )
+
   const categoryCounts = React.useMemo(() => {
     const counts: Record<string, number> = {}
-    for (const trade of trades) {
+    for (const trade of tradesForTurnIn) {
       counts[trade.subCategory] = (counts[trade.subCategory] ?? 0) + 1
     }
     return counts
-  }, [trades])
+  }, [tradesForTurnIn])
+
+  React.useEffect(() => {
+    if (selectedCategory && (categoryCounts[selectedCategory] ?? 0) === 0) {
+      setSelectedCategory(null)
+    }
+  }, [selectedCategory, categoryCounts])
 
   const filteredTrades = React.useMemo(() => {
     const term = searchTerm.trim().toLowerCase()
-    return trades.filter((trade) => {
+    return tradesForTurnIn.filter((trade) => {
       if (selectedCategory && trade.subCategory !== selectedCategory) return false
       if (!term) return true
       if (trade.title.toLowerCase().includes(term)) return true
@@ -49,7 +66,7 @@ export default function WikeloRoute() {
       if (trade.rewards.some((r) => r.name.toLowerCase().includes(term))) return true
       return false
     })
-  }, [trades, searchTerm, selectedCategory])
+  }, [tradesForTurnIn, searchTerm, selectedCategory])
 
   const handleOpenMission = React.useCallback(
     (trade: WikeloTrade) => {
@@ -88,6 +105,21 @@ export default function WikeloRoute() {
         </div>
 
         <div className="flex flex-wrap gap-1.5 lg:gap-2 items-center">
+          <SiteTooltip content="Show trades that ask you to hand in this item.">
+            <BlueprintMaterialFilter
+              materials={turnInItems}
+              selectedMaterial={selectedTurnIn}
+              onSelect={setSelectedTurnIn}
+              onClear={() => setSelectedTurnIn(null)}
+              placeholder="Hand-in…"
+              ariaLabel="Filter by hand-in item"
+              clearAriaLabel="Clear hand-in filter"
+              openListAriaLabel="Show all hand-in items"
+              closeListAriaLabel="Close hand-in list"
+              emptyMatchLabel={(query) => `No hand-in item matches "${query}"`}
+              emptyListLabel="No hand-in items found"
+            />
+          </SiteTooltip>
           {CATEGORY_FILTERS.map(({ id, label }) => {
             const count = categoryCounts[id] ?? 0
             return (
@@ -112,7 +144,9 @@ export default function WikeloRoute() {
 
         <div className="text-slate-500 text-sm">
           Showing {filteredTrades.length} trades
-          {(selectedCategory || searchTerm) && <span> (filtered from {trades.length})</span>}
+          {(selectedCategory || searchTerm || selectedTurnIn) && (
+            <span> (filtered from {trades.length})</span>
+          )}
         </div>
       </div>
 
@@ -125,6 +159,7 @@ export default function WikeloRoute() {
               onClick={() => {
                 setSelectedCategory(null)
                 setSearchTerm('')
+                setSelectedTurnIn(null)
               }}
               className="mt-4 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-semibold transition-colors shadow-lg shadow-blue-500/25"
             >

@@ -49,6 +49,7 @@ export const PAGE_GUIDES: ArchivePageGuide[] = [
     details: [
       'Every Wikelo trade is listed as a card: hand-in items on the front, full details on click',
       'Filter tags by reward category: Ships, Ground Vehicles, Armor, Weapons, Gear, Favors',
+      'Hand-in filter: type or pick any turn-in item to show trades that ask you to hand it in',
       'Search by trade name, hand-in item, or reward item',
       'Each card shows the Wikelo reputation gained and any customer-rank requirement',
       'Trades marked "Intro required" unlock after completing "Wikelo Arrive to System"',
