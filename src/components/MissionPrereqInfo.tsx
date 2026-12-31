@@ -14,7 +14,7 @@ export function collectUniquePrereqs(
   for (const list of lists) {
     for (const prereq of list ?? []) {
       const key = prereq.missions
-        .map((m) => m.debugName || `${m.faction}|${m.title}`)
+        .map((m) => `${m.debugName || `${m.faction}|${m.title}`}|${m.locality?.key || ''}|${m.system || ''}`)
         .sort()
         .join('||') + `#${prereq.requiredCount}`
       if (seen.has(key)) continue
@@ -100,7 +100,7 @@ export function MissionPrereqList({ prereqs }: { prereqs: MissionPrereq[] }) {
           <div className="space-y-1.5">
             {prereq.missions.map((mission) => (
               <PrereqMissionRow
-                key={mission.debugName || mission.title}
+                key={`${mission.debugName || mission.title}|${mission.locality?.key || ''}|${mission.system || ''}`}
                 mission={mission}
                 showAsIntroPath={prereq.missions.length > 1}
               />

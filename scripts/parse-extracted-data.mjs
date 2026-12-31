@@ -2000,11 +2000,34 @@ function parseContractGenerators(localization, reputationCaches = {}) {
 
         // Locality prerequisite: where the player must BE for the mission to
         // appear in Contracts. Contract-level overrides the generator gate.
-        const localityKey = extractLocalityKey(contract.additionalPrerequisites) ?? generatorLocalityKey
+        // A generator default copied onto the wrong system (Foxwell "Stanton"
+        // handler gated to nyx.json) must not relabel a contract whose own
+        // name already names Stanton, Pyro, or Nyx.
+        const contractLocalityKey = extractLocalityKey(contract.additionalPrerequisites)
+        let localityKey = contractLocalityKey ?? generatorLocalityKey
+        if (!contractLocalityKey && localityKey) {
+          const namedSystem = inferSystemFromContractSignals(`${generator.debugName || ''} ${debugName}`)
+          const localitySystems = missionLocalityCatalog[localityKey]?.systems ?? []
+          if (
+            namedSystem &&
+            localitySystems.length > 0 &&
+            !localitySystems.some((entry) => String(entry).toLowerCase() === namedSystem.toLowerCase())
+          ) {
+            localityKey = null
+          }
+        }
         const locality = localityKey ? missionLocalityCatalog[localityKey] ?? null : null
 
-        // Locality is ground truth when name-based system inference failed
-        if (system === 'Unknown' && locality?.systems.length === 1) {
+        // Locality is where the contract is actually offered. A name guess such as
+        // Rayari -> Stanton must not override a Nyx (or other) locality gate.
+        if (locality?.systems.length === 1) {
+          system = locality.systems[0]
+        } else if (system === 'Unknown' && locality?.systems.length > 1) {
+          system = locality.systems[0]
+        } else if (
+          locality?.systems.length > 1 &&
+          !locality.systems.some((entry) => String(entry).toLowerCase() === String(system).toLowerCase())
+        ) {
           system = locality.systems[0]
         }
 
@@ -2164,7 +2187,12 @@ function parseContractGenerators(localization, reputationCaches = {}) {
   // Resolve prerequisite chains now that every generator's completion tags are indexed
   let prereqResolved = 0
   for (const { contractData, prereqDefs } of prereqPending) {
-    const prereqMissions = resolveContractPrereqMissions(prereqDefs, completionTagEmitters, contractData.debugName)
+    const prereqMissions = resolveContractPrereqMissions(
+      prereqDefs,
+      completionTagEmitters,
+      contractData.debugName,
+      contractData.locality?.systems ?? (contractData.system && contractData.system !== 'Unknown' ? [contractData.system] : []),
+    )
     if (prereqMissions.length > 0) {
       contractData.prereqMissions = prereqMissions
       prereqResolved++
@@ -2341,7 +2369,17 @@ function combineTagPrereqDefs(contract, generatorPrereqDefs) {
  * Never drops emitters that lack blueprint pools — faction intro/starter missions
  * frequently give no BP but are still the unlock gate for later BP contracts.
  */
-function resolveContractPrereqMissions(prereqDefs, completionTagEmitters, ownDebugName) {
+function resolveContractPrereqMissions(prereqDefs, completionTagEmitters, ownDebugName, parentSystems = []) {
+  const parent = new Set((parentSystems || []).map((entry) => String(entry || '').toLowerCase()).filter(Boolean))
+  const emitterSystems = (emitter) => {
+    const fromLocality = emitter.locality?.systems ?? []
+    if (fromLocality.length > 0) return fromLocality.map((entry) => String(entry).toLowerCase())
+    return emitter.system ? [String(emitter.system).toLowerCase()] : []
+  }
+  const overlapsParent = (emitter) => {
+    if (parent.size === 0) return false
+    return emitterSystems(emitter).some((entry) => parent.has(entry))
+  }
   const prereqMissions = []
 
   for (const def of prereqDefs) {
@@ -2353,8 +2391,9 @@ function resolveContractPrereqMissions(prereqDefs, completionTagEmitters, ownDeb
       for (const emitter of completionTagEmitters.get(tagId) ?? []) {
         if (emitter.debugName === ownDebugName) continue
         totalEmitters++
-        // Dedupe display rows only — hasBlueprints is intentionally NOT a filter.
-        const key = `${emitter.faction}|${emitter.title}`
+        // Same title can be offered in more than one system. Keep each locality
+        // so a Stanton unlock is not shown as a Nyx-only prerequisite.
+        const key = `${emitter.debugName || ''}|${emitter.faction}|${emitter.title}|${emitter.locality?.key || ''}|${emitter.system || ''}`
         if (seen.has(key)) continue
         seen.add(key)
         missions.push({
@@ -2382,6 +2421,9 @@ function resolveContractPrereqMissions(prereqDefs, completionTagEmitters, ownDeb
       if (Boolean(a.hasBlueprints) !== Boolean(b.hasBlueprints)) {
         return a.hasBlueprints ? 1 : -1
       }
+      const aHere = overlapsParent(a)
+      const bHere = overlapsParent(b)
+      if (aHere !== bHere) return aHere ? -1 : 1
       return String(a.title || '').localeCompare(String(b.title || ''))
     })
 
