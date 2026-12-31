@@ -1,6 +1,6 @@
 {
   "_source": "Star Citizen Game Files (extracted)",
-  "_extracted": "2026-12-24T01:43:20.852Z",
+  "_extracted": "2026-12-31T03:58:46.535Z",
   "version": "5.0.x",
   "blueprints": [
     {
@@ -4826,7 +4826,7 @@
           "poolKey": "shubin_resourcegathering_shipmining_stanton",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -4866,7 +4866,8 @@
           "poolKey": "shubin_resourcegathering_shipmining_stanton",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -4906,7 +4907,8 @@
           "poolKey": "shubin_resourcegathering_shipmining_stanton",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -4926,7 +4928,8 @@
           "poolKey": "shubin_resourcegathering_shipmining_stanton",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -4946,7 +4949,8 @@
           "poolKey": "shubin_resourcegathering_fpsmining_pyro",
           "locations": [
             "Pyro",
-            "Stanton"
+            "Stanton",
+            "Nyx"
           ],
           "system": "Pyro",
           "region": null,
@@ -4965,9 +4969,9 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_pyronyx",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": "Ship Mining",
           "repPoints": 250,
@@ -5025,7 +5029,8 @@
           "poolKey": "shubin_resourcegathering_shipmining_stanton",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -5045,6 +5050,7 @@
           "poolKey": "shubin_resourcegathering_shipmining_stanton",
           "locations": [
             "Stanton",
+            "Nyx",
             "Pyro"
           ],
           "system": "Stanton",
@@ -5990,9 +5996,9 @@
           "poolChance": 1,
           "poolKey": "bitzeros_recoveritem_pyronyx",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": null,
           "repPoints": 100,
@@ -8080,9 +8086,9 @@
           "poolChance": 1,
           "poolKey": "rdc_exclusive",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": null,
           "repPoints": 100,
@@ -21267,9 +21273,9 @@
           "poolChance": 1,
           "poolKey": "rdc_exclusive",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": null,
           "repPoints": 100,
@@ -21713,9 +21719,9 @@
           "poolChance": 1,
           "poolKey": "rdc_exclusive",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": null,
           "repPoints": 100,
@@ -23430,9 +23436,9 @@
           "poolChance": 1,
           "poolKey": "rdc_exclusive",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": null,
           "repPoints": 100,
@@ -23876,9 +23882,9 @@
           "poolChance": 1,
           "poolKey": "rdc_exclusive",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": null,
           "repPoints": 100,
@@ -25369,9 +25375,9 @@
           "poolChance": 1,
           "poolKey": "rdc_exclusive",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": null,
           "repPoints": 100,
@@ -25815,9 +25821,9 @@
           "poolChance": 1,
           "poolKey": "rdc_exclusive",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": null,
           "repPoints": 100,
@@ -27425,9 +27431,9 @@
           "poolChance": 1,
           "poolKey": "rdc_exclusive",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": null,
           "repPoints": 100,
@@ -27871,9 +27877,9 @@
           "poolChance": 1,
           "poolKey": "rdc_exclusive",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": null,
           "repPoints": 100,
@@ -65891,9 +65897,9 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_pyronyx",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": "Ship Mining",
           "repPoints": 100,
@@ -65910,7 +65916,8 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_pyronyx",
           "locations": [
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Pyro",
           "region": null,
@@ -65929,7 +65936,8 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_pyronyx",
           "locations": [
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Pyro",
           "region": null,
@@ -65948,7 +65956,8 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_pyronyx",
           "locations": [
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Pyro",
           "region": null,
@@ -65967,9 +65976,9 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_pyronyx",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": "Ship Mining",
           "repPoints": 250,
@@ -66024,7 +66033,8 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_pyronyx",
           "locations": [
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Pyro",
           "region": null,
@@ -66043,9 +66053,10 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_pyronyx",
           "locations": [
+            "Nyx",
             "Pyro"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": "Ship Mining",
           "repPoints": 250,
@@ -66228,9 +66239,9 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_pyronyx",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": "Ship Mining",
           "repPoints": 100,
@@ -66247,7 +66258,8 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_pyronyx",
           "locations": [
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Pyro",
           "region": null,
@@ -66266,7 +66278,8 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_pyronyx",
           "locations": [
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Pyro",
           "region": null,
@@ -66285,7 +66298,8 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_pyronyx",
           "locations": [
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Pyro",
           "region": null,
@@ -66304,9 +66318,9 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_pyronyx",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": "Ship Mining",
           "repPoints": 250,
@@ -66361,7 +66375,8 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_pyronyx",
           "locations": [
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Pyro",
           "region": null,
@@ -66380,9 +66395,10 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_pyronyx",
           "locations": [
+            "Nyx",
             "Pyro"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": "Ship Mining",
           "repPoints": 250,
@@ -66484,9 +66500,9 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_pyronyx",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": "Ship Mining",
           "repPoints": 100,
@@ -66503,7 +66519,8 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_pyronyx",
           "locations": [
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Pyro",
           "region": null,
@@ -66522,7 +66539,8 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_pyronyx",
           "locations": [
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Pyro",
           "region": null,
@@ -66541,7 +66559,8 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_pyronyx",
           "locations": [
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Pyro",
           "region": null,
@@ -66560,9 +66579,9 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_pyronyx",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": "Ship Mining",
           "repPoints": 250,
@@ -66617,7 +66636,8 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_pyronyx",
           "locations": [
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Pyro",
           "region": null,
@@ -66636,9 +66656,10 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_pyronyx",
           "locations": [
+            "Nyx",
             "Pyro"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": "Ship Mining",
           "repPoints": 250,
@@ -66821,9 +66842,9 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_pyronyx",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": "Ship Mining",
           "repPoints": 100,
@@ -66840,7 +66861,8 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_pyronyx",
           "locations": [
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Pyro",
           "region": null,
@@ -66859,7 +66881,8 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_pyronyx",
           "locations": [
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Pyro",
           "region": null,
@@ -66878,7 +66901,8 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_pyronyx",
           "locations": [
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Pyro",
           "region": null,
@@ -66897,9 +66921,9 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_pyronyx",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": "Ship Mining",
           "repPoints": 250,
@@ -66954,7 +66978,8 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_pyronyx",
           "locations": [
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Pyro",
           "region": null,
@@ -66973,9 +66998,10 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_pyronyx",
           "locations": [
+            "Nyx",
             "Pyro"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": "Ship Mining",
           "repPoints": 250,
@@ -81670,7 +81696,8 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_fpsmining_pyro",
           "locations": [
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Pyro",
           "region": null,
@@ -81850,7 +81877,8 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_fpsmining_pyro",
           "locations": [
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Pyro",
           "region": null,
@@ -82332,7 +82360,8 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_fpsmining_pyro",
           "locations": [
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Pyro",
           "region": null,
@@ -82616,7 +82645,8 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_fpsmining_pyro",
           "locations": [
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Pyro",
           "region": null,
@@ -99603,9 +99633,9 @@
           "poolChance": 1,
           "poolKey": "bitzeros_recoveritem_pyronyx",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": null,
           "repPoints": 100,
@@ -99707,9 +99737,9 @@
           "poolChance": 1,
           "poolKey": "bitzeros_recoveritem_pyronyx",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": null,
           "repPoints": 100,
@@ -99811,9 +99841,9 @@
           "poolChance": 1,
           "poolKey": "bitzeros_recoveritem_pyronyx",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": null,
           "repPoints": 100,
@@ -99915,9 +99945,9 @@
           "poolChance": 1,
           "poolKey": "bitzeros_recoveritem_pyronyx",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": null,
           "repPoints": 100,
@@ -111462,8 +111492,7 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_stanton",
           "locations": [
-            "Stanton",
-            "Pyro"
+            "Stanton"
           ],
           "system": "Stanton",
           "region": null,
@@ -111793,8 +111822,7 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_stanton",
           "locations": [
-            "Stanton",
-            "Pyro"
+            "Stanton"
           ],
           "system": "Stanton",
           "region": null,
@@ -112044,8 +112072,7 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_stanton",
           "locations": [
-            "Stanton",
-            "Pyro"
+            "Stanton"
           ],
           "system": "Stanton",
           "region": null,
@@ -112295,8 +112322,7 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_stanton",
           "locations": [
-            "Stanton",
-            "Pyro"
+            "Stanton"
           ],
           "system": "Stanton",
           "region": null,
@@ -133627,9 +133653,9 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_pyronyx",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": "Ship Mining",
           "repPoints": 100,
@@ -133646,7 +133672,8 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_pyronyx",
           "locations": [
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Pyro",
           "region": null,
@@ -133665,7 +133692,8 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_pyronyx",
           "locations": [
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Pyro",
           "region": null,
@@ -133684,7 +133712,8 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_pyronyx",
           "locations": [
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Pyro",
           "region": null,
@@ -133703,9 +133732,9 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_pyronyx",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": "Ship Mining",
           "repPoints": 250,
@@ -133760,7 +133789,8 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_pyronyx",
           "locations": [
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Pyro",
           "region": null,
@@ -133779,9 +133809,10 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_pyronyx",
           "locations": [
+            "Nyx",
             "Pyro"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": "Ship Mining",
           "repPoints": 250,
@@ -134280,8 +134311,7 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_stanton",
           "locations": [
-            "Stanton",
-            "Pyro"
+            "Stanton"
           ],
           "system": "Stanton",
           "region": null,
@@ -134503,7 +134533,8 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_fpsmining_pyro",
           "locations": [
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Pyro",
           "region": null,
@@ -134905,8 +134936,7 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_stanton",
           "locations": [
-            "Stanton",
-            "Pyro"
+            "Stanton"
           ],
           "system": "Stanton",
           "region": null,
@@ -135128,7 +135158,8 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_fpsmining_pyro",
           "locations": [
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Pyro",
           "region": null,
@@ -135274,9 +135305,9 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_pyronyx",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": "Ship Mining",
           "repPoints": 100,
@@ -135293,7 +135324,8 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_pyronyx",
           "locations": [
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Pyro",
           "region": null,
@@ -135312,7 +135344,8 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_pyronyx",
           "locations": [
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Pyro",
           "region": null,
@@ -135331,7 +135364,8 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_pyronyx",
           "locations": [
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Pyro",
           "region": null,
@@ -135350,9 +135384,9 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_pyronyx",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": "Ship Mining",
           "repPoints": 250,
@@ -135407,7 +135441,8 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_pyronyx",
           "locations": [
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Pyro",
           "region": null,
@@ -135426,9 +135461,10 @@
           "poolChance": 1,
           "poolKey": "shubin_resourcegathering_shipmining_pyronyx",
           "locations": [
+            "Nyx",
             "Pyro"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": "Ship Mining",
           "repPoints": 250,
@@ -149682,9 +149718,9 @@
           "poolChance": 1,
           "poolKey": "rdc_exclusive",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": null,
           "repPoints": 100,
@@ -149901,9 +149937,9 @@
           "poolChance": 1,
           "poolKey": "rdc_exclusive",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": null,
           "repPoints": 100,
@@ -155238,9 +155274,9 @@
           "poolChance": 1,
           "poolKey": "bitzeros_recoveritem_pyronyx",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": null,
           "repPoints": 100,
@@ -155386,9 +155422,9 @@
           "poolChance": 1,
           "poolKey": "bitzeros_recoveritem_pyronyx",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": null,
           "repPoints": 100,
@@ -155784,9 +155820,9 @@
           "poolChance": 1,
           "poolKey": "bitzeros_recoveritem_pyronyx",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": null,
           "repPoints": 100,
@@ -181399,7 +181435,8 @@
           "poolKey": "shubinrank2to3",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -181419,7 +181456,8 @@
           "poolKey": "shubinrank2to3",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -181438,9 +181476,9 @@
           "poolChance": 1,
           "poolKey": "shubinrank2to3",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": "Ship Mining",
           "repPoints": 250,
@@ -181631,7 +181669,8 @@
           "poolKey": "shubinrank2to3",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -181651,6 +181690,7 @@
           "poolKey": "shubinrank2to3",
           "locations": [
             "Stanton",
+            "Nyx",
             "Pyro"
           ],
           "system": "Stanton",
@@ -181791,7 +181831,7 @@
           "poolKey": "shubinrank0to1",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -181811,7 +181851,8 @@
           "poolKey": "shubinrank0to1",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -181830,9 +181871,9 @@
           "poolChance": 1,
           "poolKey": "shubinrank0to1",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": "Ship Mining",
           "repPoints": 250,
@@ -181890,7 +181931,8 @@
           "poolKey": "shubinrank0to1",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -181910,6 +181952,7 @@
           "poolKey": "shubinrank0to1",
           "locations": [
             "Stanton",
+            "Nyx",
             "Pyro"
           ],
           "system": "Stanton",
@@ -182061,7 +182104,8 @@
           "poolKey": "shubinrank2to3",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -182081,7 +182125,8 @@
           "poolKey": "shubinrank2to3",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -182100,9 +182145,9 @@
           "poolChance": 1,
           "poolKey": "shubinrank2to3",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": "Ship Mining",
           "repPoints": 250,
@@ -182160,7 +182205,8 @@
           "poolKey": "shubinrank2to3",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -182408,6 +182454,7 @@
           "poolKey": "shubinrank2to3",
           "locations": [
             "Stanton",
+            "Nyx",
             "Pyro"
           ],
           "system": "Stanton",
@@ -182560,9 +182607,9 @@
           "poolChance": 1,
           "poolKey": "shubinrank4",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": "Ship Mining",
           "repPoints": 250,
@@ -182620,7 +182667,8 @@
           "poolKey": "shubinrank4",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -182640,6 +182688,7 @@
           "poolKey": "shubinrank4",
           "locations": [
             "Stanton",
+            "Nyx",
             "Pyro"
           ],
           "system": "Stanton",
@@ -182791,7 +182840,8 @@
           "poolKey": "shubinrank2to3",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -182811,7 +182861,8 @@
           "poolKey": "shubinrank2to3",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -182830,9 +182881,9 @@
           "poolChance": 1,
           "poolKey": "shubinrank2to3",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": "Ship Mining",
           "repPoints": 250,
@@ -182890,7 +182941,8 @@
           "poolKey": "shubinrank2to3",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -182910,6 +182962,7 @@
           "poolKey": "shubinrank2to3",
           "locations": [
             "Stanton",
+            "Nyx",
             "Pyro"
           ],
           "system": "Stanton",
@@ -183060,9 +183113,9 @@
           "poolChance": 1,
           "poolKey": "shubinrank4",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": "Ship Mining",
           "repPoints": 250,
@@ -183120,7 +183173,8 @@
           "poolKey": "shubinrank4",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -183140,6 +183194,7 @@
           "poolKey": "shubinrank4",
           "locations": [
             "Stanton",
+            "Nyx",
             "Pyro"
           ],
           "system": "Stanton",
@@ -183433,7 +183488,7 @@
           "poolKey": "shubinrank0to1",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -183453,7 +183508,8 @@
           "poolKey": "shubinrank0to1",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -183472,9 +183528,9 @@
           "poolChance": 1,
           "poolKey": "shubinrank0to1",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": "Ship Mining",
           "repPoints": 250,
@@ -183532,7 +183588,8 @@
           "poolKey": "shubinrank0to1",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -183552,6 +183609,7 @@
           "poolKey": "shubinrank0to1",
           "locations": [
             "Stanton",
+            "Nyx",
             "Pyro"
           ],
           "system": "Stanton",
@@ -183706,7 +183764,8 @@
           "poolKey": "shubinrank2to3",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -183726,7 +183785,8 @@
           "poolKey": "shubinrank2to3",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -183745,9 +183805,9 @@
           "poolChance": 1,
           "poolKey": "shubinrank2to3",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": "Ship Mining",
           "repPoints": 250,
@@ -183805,7 +183865,8 @@
           "poolKey": "shubinrank2to3",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -184053,6 +184114,7 @@
           "poolKey": "shubinrank2to3",
           "locations": [
             "Stanton",
+            "Nyx",
             "Pyro"
           ],
           "system": "Stanton",
@@ -184206,9 +184268,9 @@
           "poolChance": 1,
           "poolKey": "shubinrank4",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": "Ship Mining",
           "repPoints": 250,
@@ -184266,7 +184328,8 @@
           "poolKey": "shubinrank4",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -184286,6 +184349,7 @@
           "poolKey": "shubinrank4",
           "locations": [
             "Stanton",
+            "Nyx",
             "Pyro"
           ],
           "system": "Stanton",
@@ -184579,7 +184643,7 @@
           "poolKey": "shubinrank0to1",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -184599,7 +184663,8 @@
           "poolKey": "shubinrank0to1",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -184618,9 +184683,9 @@
           "poolChance": 1,
           "poolKey": "shubinrank0to1",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": "Ship Mining",
           "repPoints": 250,
@@ -184678,7 +184743,8 @@
           "poolKey": "shubinrank0to1",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -184698,6 +184764,7 @@
           "poolKey": "shubinrank0to1",
           "locations": [
             "Stanton",
+            "Nyx",
             "Pyro"
           ],
           "system": "Stanton",
@@ -184851,7 +184918,8 @@
           "poolKey": "shubinrank2to3",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -184871,7 +184939,8 @@
           "poolKey": "shubinrank2to3",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -184890,9 +184959,9 @@
           "poolChance": 1,
           "poolKey": "shubinrank2to3",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": "Ship Mining",
           "repPoints": 250,
@@ -184950,7 +185019,8 @@
           "poolKey": "shubinrank2to3",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -185198,6 +185268,7 @@
           "poolKey": "shubinrank2to3",
           "locations": [
             "Stanton",
+            "Nyx",
             "Pyro"
           ],
           "system": "Stanton",
@@ -185350,9 +185421,9 @@
           "poolChance": 1,
           "poolKey": "shubinrank4",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": "Ship Mining",
           "repPoints": 250,
@@ -185410,7 +185481,8 @@
           "poolKey": "shubinrank4",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -185430,6 +185502,7 @@
           "poolKey": "shubinrank4",
           "locations": [
             "Stanton",
+            "Nyx",
             "Pyro"
           ],
           "system": "Stanton",
@@ -185569,7 +185642,7 @@
           "poolKey": "shubinrank0to1",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -185589,7 +185662,8 @@
           "poolKey": "shubinrank0to1",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -185608,9 +185682,9 @@
           "poolChance": 1,
           "poolKey": "shubinrank0to1",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": "Ship Mining",
           "repPoints": 250,
@@ -185801,7 +185875,8 @@
           "poolKey": "shubinrank0to1",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -185821,6 +185896,7 @@
           "poolKey": "shubinrank0to1",
           "locations": [
             "Stanton",
+            "Nyx",
             "Pyro"
           ],
           "system": "Stanton",
@@ -185973,7 +186049,8 @@
           "poolKey": "shubinrank2to3",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -185993,7 +186070,8 @@
           "poolKey": "shubinrank2to3",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -186012,9 +186090,9 @@
           "poolChance": 1,
           "poolKey": "shubinrank2to3",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": "Ship Mining",
           "repPoints": 250,
@@ -186072,7 +186150,8 @@
           "poolKey": "shubinrank2to3",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -186320,6 +186399,7 @@
           "poolKey": "shubinrank2to3",
           "locations": [
             "Stanton",
+            "Nyx",
             "Pyro"
           ],
           "system": "Stanton",
@@ -186471,9 +186551,9 @@
           "poolChance": 1,
           "poolKey": "shubinrank4",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": "Ship Mining",
           "repPoints": 250,
@@ -186531,7 +186611,8 @@
           "poolKey": "shubinrank4",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -186551,6 +186632,7 @@
           "poolKey": "shubinrank4",
           "locations": [
             "Stanton",
+            "Nyx",
             "Pyro"
           ],
           "system": "Stanton",
@@ -186703,7 +186785,8 @@
           "poolKey": "shubinrank2to3",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -186723,7 +186806,8 @@
           "poolKey": "shubinrank2to3",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -186742,9 +186826,9 @@
           "poolChance": 1,
           "poolKey": "shubinrank2to3",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": "Ship Mining",
           "repPoints": 250,
@@ -186802,7 +186886,8 @@
           "poolKey": "shubinrank2to3",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -187050,6 +187135,7 @@
           "poolKey": "shubinrank2to3",
           "locations": [
             "Stanton",
+            "Nyx",
             "Pyro"
           ],
           "system": "Stanton",
@@ -187203,9 +187289,9 @@
           "poolChance": 1,
           "poolKey": "shubinrank4",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": "Ship Mining",
           "repPoints": 250,
@@ -187263,7 +187349,8 @@
           "poolKey": "shubinrank4",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -187283,6 +187370,7 @@
           "poolKey": "shubinrank4",
           "locations": [
             "Stanton",
+            "Nyx",
             "Pyro"
           ],
           "system": "Stanton",
@@ -206497,8 +206585,7 @@
           "locations": [
             "Stanton",
             "Nyx",
-            "Pyro",
-            "Unknown"
+            "Pyro"
           ],
           "system": "Stanton",
           "region": null,
@@ -206674,8 +206761,7 @@
           "locations": [
             "Stanton",
             "Nyx",
-            "Pyro",
-            "Unknown"
+            "Pyro"
           ],
           "system": "Stanton",
           "region": null,
@@ -209411,8 +209497,7 @@
           "locations": [
             "Stanton",
             "Nyx",
-            "Pyro",
-            "Unknown"
+            "Pyro"
           ],
           "system": "Stanton",
           "region": null,
@@ -209588,8 +209673,7 @@
           "locations": [
             "Stanton",
             "Nyx",
-            "Pyro",
-            "Unknown"
+            "Pyro"
           ],
           "system": "Stanton",
           "region": null,
@@ -211439,8 +211523,7 @@
           "locations": [
             "Stanton",
             "Nyx",
-            "Pyro",
-            "Unknown"
+            "Pyro"
           ],
           "system": "Stanton",
           "region": null,
@@ -211749,8 +211832,7 @@
           "locations": [
             "Stanton",
             "Nyx",
-            "Pyro",
-            "Unknown"
+            "Pyro"
           ],
           "system": "Stanton",
           "region": null,
@@ -212990,7 +213072,8 @@
           "poolKey": "shubinrank2to3",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -213010,7 +213093,8 @@
           "poolKey": "shubinrank2to3",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -213029,9 +213113,9 @@
           "poolChance": 1,
           "poolKey": "shubinrank2to3",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": "Ship Mining",
           "repPoints": 250,
@@ -213089,7 +213173,8 @@
           "poolKey": "shubinrank2to3",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -213109,6 +213194,7 @@
           "poolKey": "shubinrank2to3",
           "locations": [
             "Stanton",
+            "Nyx",
             "Pyro"
           ],
           "system": "Stanton",
@@ -213268,9 +213354,9 @@
           "poolChance": 1,
           "poolKey": "shubinrank4",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": "Ship Mining",
           "repPoints": 250,
@@ -213328,7 +213414,8 @@
           "poolKey": "shubinrank4",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -213348,6 +213435,7 @@
           "poolKey": "shubinrank4",
           "locations": [
             "Stanton",
+            "Nyx",
             "Pyro"
           ],
           "system": "Stanton",
@@ -213644,7 +213732,7 @@
           "poolKey": "shubinrank0to1",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -213664,7 +213752,8 @@
           "poolKey": "shubinrank0to1",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -213683,9 +213772,9 @@
           "poolChance": 1,
           "poolKey": "shubinrank0to1",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": "Ship Mining",
           "repPoints": 250,
@@ -213743,7 +213832,8 @@
           "poolKey": "shubinrank0to1",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -213763,6 +213853,7 @@
           "poolKey": "shubinrank0to1",
           "locations": [
             "Stanton",
+            "Nyx",
             "Pyro"
           ],
           "system": "Stanton",
@@ -214059,7 +214150,7 @@
           "poolKey": "shubinrank0to1",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -214079,7 +214170,8 @@
           "poolKey": "shubinrank0to1",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -214098,9 +214190,9 @@
           "poolChance": 1,
           "poolKey": "shubinrank0to1",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": "Ship Mining",
           "repPoints": 250,
@@ -214158,7 +214250,8 @@
           "poolKey": "shubinrank0to1",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -214178,6 +214271,7 @@
           "poolKey": "shubinrank0to1",
           "locations": [
             "Stanton",
+            "Nyx",
             "Pyro"
           ],
           "system": "Stanton",
@@ -214338,7 +214432,8 @@
           "poolKey": "shubinrank2to3",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -214358,7 +214453,8 @@
           "poolKey": "shubinrank2to3",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -214377,9 +214473,9 @@
           "poolChance": 1,
           "poolKey": "shubinrank2to3",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": "Ship Mining",
           "repPoints": 250,
@@ -214437,7 +214533,8 @@
           "poolKey": "shubinrank2to3",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -214457,6 +214554,7 @@
           "poolKey": "shubinrank2to3",
           "locations": [
             "Stanton",
+            "Nyx",
             "Pyro"
           ],
           "system": "Stanton",
@@ -214616,9 +214714,9 @@
           "poolChance": 1,
           "poolKey": "shubinrank4",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": "Ship Mining",
           "repPoints": 250,
@@ -214676,7 +214774,8 @@
           "poolKey": "shubinrank4",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -214696,6 +214795,7 @@
           "poolKey": "shubinrank4",
           "locations": [
             "Stanton",
+            "Nyx",
             "Pyro"
           ],
           "system": "Stanton",
@@ -214992,7 +215092,7 @@
           "poolKey": "shubinrank0to1",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -215012,7 +215112,8 @@
           "poolKey": "shubinrank0to1",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -215031,9 +215132,9 @@
           "poolChance": 1,
           "poolKey": "shubinrank0to1",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": "Ship Mining",
           "repPoints": 250,
@@ -215091,7 +215192,8 @@
           "poolKey": "shubinrank0to1",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -215111,6 +215213,7 @@
           "poolKey": "shubinrank0to1",
           "locations": [
             "Stanton",
+            "Nyx",
             "Pyro"
           ],
           "system": "Stanton",
@@ -215271,7 +215374,8 @@
           "poolKey": "shubinrank2to3",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -215291,7 +215395,8 @@
           "poolKey": "shubinrank2to3",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -215310,9 +215415,9 @@
           "poolChance": 1,
           "poolKey": "shubinrank2to3",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": "Ship Mining",
           "repPoints": 250,
@@ -215370,7 +215475,8 @@
           "poolKey": "shubinrank2to3",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -215390,6 +215496,7 @@
           "poolKey": "shubinrank2to3",
           "locations": [
             "Stanton",
+            "Nyx",
             "Pyro"
           ],
           "system": "Stanton",
@@ -215549,9 +215656,9 @@
           "poolChance": 1,
           "poolKey": "shubinrank4",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": "Ship Mining",
           "repPoints": 250,
@@ -215609,7 +215716,8 @@
           "poolKey": "shubinrank4",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -215629,6 +215737,7 @@
           "poolKey": "shubinrank4",
           "locations": [
             "Stanton",
+            "Nyx",
             "Pyro"
           ],
           "system": "Stanton",
@@ -215925,7 +216034,7 @@
           "poolKey": "shubinrank0to1",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -215945,7 +216054,8 @@
           "poolKey": "shubinrank0to1",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -215964,9 +216074,9 @@
           "poolChance": 1,
           "poolKey": "shubinrank0to1",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": "Ship Mining",
           "repPoints": 250,
@@ -216024,7 +216134,8 @@
           "poolKey": "shubinrank0to1",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -216044,6 +216155,7 @@
           "poolKey": "shubinrank0to1",
           "locations": [
             "Stanton",
+            "Nyx",
             "Pyro"
           ],
           "system": "Stanton",
@@ -216204,7 +216316,8 @@
           "poolKey": "shubinrank2to3",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -216224,7 +216337,8 @@
           "poolKey": "shubinrank2to3",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -216243,9 +216357,9 @@
           "poolChance": 1,
           "poolKey": "shubinrank2to3",
           "locations": [
-            "Pyro"
+            "Nyx"
           ],
-          "system": "Pyro",
+          "system": "Nyx",
           "region": null,
           "category": "Ship Mining",
           "repPoints": 250,
@@ -216303,7 +216417,8 @@
           "poolKey": "shubinrank2to3",
           "locations": [
             "Stanton",
-            "Pyro"
+            "Pyro",
+            "Nyx"
           ],
           "system": "Stanton",
           "region": null,
@@ -216323,6 +216438,7 @@
           "poolKey": "shubinrank2to3",
           "locations": [
             "Stanton",
+            "Nyx",
             "Pyro"
           ],
           "system": "Stanton",
@@ -231002,8 +231118,7 @@
           "locations": [
             "Stanton",
             "Nyx",
-            "Pyro",
-            "Unknown"
+            "Pyro"
           ],
           "system": "Stanton",
           "region": null,
@@ -231870,8 +231985,7 @@
           "locations": [
             "Stanton",
             "Nyx",
-            "Pyro",
-            "Unknown"
+            "Pyro"
           ],
           "system": "Stanton",
           "region": null,
@@ -232270,8 +232384,7 @@
           "locations": [
             "Stanton",
             "Nyx",
-            "Pyro",
-            "Unknown"
+            "Pyro"
           ],
           "system": "Stanton",
           "region": null,

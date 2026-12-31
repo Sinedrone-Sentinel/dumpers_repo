@@ -2393,6 +2393,19 @@ check(
   'contract rep: a real upper cap below the top rank is not flagged topRank',
 )
 check(
+  foxwellDefendM?.system === 'Stanton' && foxwellDefendM?.locality?.label !== 'Anywhere in Nyx',
+  'mission locality: a Stanton Foxwell contract is not labeled Anywhere in Nyx',
+)
+const rayariGems = parsedMissions.contracts.find((c) => c.debugName === 'Rayari_Rank1_Gems_Single_Saldynium')
+const rayariIntroLocales = (rayariGems?.prereqMissions || [])
+  .flatMap((group) => group.missions || [])
+  .filter((mission) => mission.debugName === 'Rayari_Intro')
+  .map((mission) => mission.locality?.label)
+check(
+  rayariIntroLocales.includes('Anywhere in Stanton or Pyro') && rayariIntroLocales.includes('Anywhere in Nyx'),
+  'mission prereqs: Rayari intro keeps both the Stanton/Pyro and Nyx copies',
+)
+check(
   parsedMissions.contracts.filter((c) => c.maxStanding?.topRank).length > 500,
   'contract rep: most blueprint contracts carry the top-rank flag on their max standing',
 )
