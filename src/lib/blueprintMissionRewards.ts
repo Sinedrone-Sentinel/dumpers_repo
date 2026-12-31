@@ -141,6 +141,9 @@ type ContractEntry = {
 
 const missionBlueprints = blueprintMissionData.missionBlueprints as Record<string, MissionPoolBlueprint[]>
 const contracts = blueprintMissionData.contracts as ContractEntry[]
+const browseContracts = (
+  (blueprintMissionData as { allContracts?: ContractEntry[] }).allContracts ?? contracts
+) as ContractEntry[]
 
 function resolveBlueprintInternalName(blueprintId: string | null | undefined): string | null {
   if (!blueprintId?.trim()) return null
@@ -589,7 +592,7 @@ function isValidBrowseContract(contract: ContractEntry): boolean {
 function buildContractBrowseCatalog(): ContractMissionBrowseEntry[] {
   const entries: ContractMissionBrowseEntry[] = []
 
-  for (const contract of contracts) {
+  for (const contract of browseContracts) {
     if (!isValidBrowseContract(contract)) continue
 
     const poolKeys = (contract.blueprintPools ?? []).map((pool) => pool.key)
@@ -613,8 +616,6 @@ function buildContractBrowseCatalog(): ContractMissionBrowseEntry[] {
         blueprints.push({ name, dropChance, poolKey: poolRef.key })
       }
     }
-
-    if (blueprints.length === 0) continue
 
     const poolChances = (contract.blueprintPools ?? []).map((pool) => pool.chance ?? 1)
     const minPoolChance = poolChances.length > 0 ? Math.min(...poolChances) : 1

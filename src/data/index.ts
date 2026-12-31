@@ -173,11 +173,14 @@ export interface GameBlueprintMissionsData {
   missionBlueprints: Record<string, GameBlueprintMission[]>
   blueprintMissions: Record<string, string[]>
   contracts: MissionContract[]
+  /** Every parsed contract, including missions that award no blueprint. */
+  allContracts?: MissionContract[]
   missionsByPool: Record<string, MissionPoolEntry[]>
   summary: {
     totalPools: number
     totalBlueprints: number
     contractsWithBlueprints: number
+    contractsTotal?: number
     poolsWithMissionData: number
   }
 }

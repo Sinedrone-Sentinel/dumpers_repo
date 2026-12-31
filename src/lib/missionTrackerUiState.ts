@@ -17,6 +17,8 @@ export interface BrowseMissionNavState {
   hideCompleted: boolean
   /** When true, Browse Missions lists only factions and contracts offered at a Guild Hall. */
   guildHallOnly: boolean
+  /** When true, Browse Missions lists every contract, including those with no blueprint reward. */
+  showAllMissions: boolean
   sortMode: BrowseSortMode
 }
 
@@ -36,6 +38,7 @@ const DEFAULT_STATE: MissionTrackerUiState = {
     hideNfr: false,
     hideCompleted: false,
     guildHallOnly: false,
+    showAllMissions: false,
     sortMode: 'rep',
   },
 }
@@ -71,6 +74,7 @@ export function readMissionTrackerUiState(): MissionTrackerUiState {
       hideNfr: browse.hideNfr === true,
       hideCompleted: browse.hideCompleted === true,
       guildHallOnly: browse.guildHallOnly === true,
+      showAllMissions: browse.showAllMissions === true,
       sortMode: browse.sortMode === 'title' ? 'title' : 'rep',
     },
   }

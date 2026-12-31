@@ -341,6 +341,9 @@ export default function BrowseMissionsView({
   const [guildHallOnly, setGuildHallOnly] = useState(
     () => readMissionTrackerUiState().browse.guildHallOnly
   )
+  const [showAllMissions, setShowAllMissions] = useState(
+    () => readMissionTrackerUiState().browse.showAllMissions
+  )
   const [sortMode, setSortMode] = useState<BrowseSortMode>(
     () => readMissionTrackerUiState().browse.sortMode
   )
@@ -390,12 +393,13 @@ export default function BrowseMissionsView({
   const visibleInBrowse = useCallback(
     (mission: MissionDisplay, system: SystemFilter): boolean => {
       if (!missionVisibleInBrowse(mission, system, hideNfr)) return false
+      if (!showAllMissions && mission.blueprints.length === 0) return false
       if (guildHallOnly && !mission.guildHall) return false
       if (!hideCompleted) return true
       const { acquiredCount, total } = getMissionBlueprintStats(mission)
       return total === 0 || acquiredCount < total
     },
-    [hideNfr, hideCompleted, guildHallOnly, getMissionBlueprintStats]
+    [hideNfr, hideCompleted, guildHallOnly, showAllMissions, getMissionBlueprintStats]
   )
 
   const missionsByFaction = useMemo(() => {
@@ -451,10 +455,11 @@ export default function BrowseMissionsView({
         hideNfr,
         hideCompleted,
         guildHallOnly,
+        showAllMissions,
         sortMode,
       },
     })
-  }, [selectedFaction, selectedMissionKey, searchTerm, hideNfr, hideCompleted, guildHallOnly, sortMode])
+  }, [selectedFaction, selectedMissionKey, searchTerm, hideNfr, hideCompleted, guildHallOnly, showAllMissions, sortMode])
 
   useEffect(() => {
     setSelectedTagIds([])
@@ -689,12 +694,18 @@ export default function BrowseMissionsView({
           {renderMissionTags(mission)}
         </div>
         <div className="shrink-0 text-right">
-          <span className={`text-sm font-medium ${
-            acquiredCount === total ? 'text-green-400' : 'text-amber-400'
-          }`}>
-            {acquiredCount}/{total}
-          </span>
-          <p className="text-[10px] text-slate-500">blueprints</p>
+          {total > 0 ? (
+            <>
+              <span className={`text-sm font-medium ${
+                acquiredCount === total ? 'text-green-400' : 'text-amber-400'
+              }`}>
+                {acquiredCount}/{total}
+              </span>
+              <p className="text-[10px] text-slate-500">blueprints</p>
+            </>
+          ) : (
+            <p className="text-[10px] text-slate-500">No blueprint</p>
+          )}
         </div>
       </button>
     )
@@ -725,12 +736,18 @@ export default function BrowseMissionsView({
               </div>
             </div>
             <div className="shrink-0 text-right">
-              <span className={`text-sm font-medium ${
-                acquiredCount === total ? 'text-green-400' : 'text-amber-400'
-              }`}>
-                {acquiredCount}/{total}
-              </span>
-              <p className="text-[10px] text-slate-500">blueprints</p>
+              {total > 0 ? (
+                <>
+                  <span className={`text-sm font-medium ${
+                    acquiredCount === total ? 'text-green-400' : 'text-amber-400'
+                  }`}>
+                    {acquiredCount}/{total}
+                  </span>
+                  <p className="text-[10px] text-slate-500">blueprints</p>
+                </>
+              ) : (
+                <p className="text-[10px] text-slate-500">No blueprint</p>
+              )}
             </div>
           </div>
         </button>
@@ -851,6 +868,20 @@ export default function BrowseMissionsView({
         onChange={(event) => setHideNfr(event.target.checked)}
       />
       <span className="text-xs text-slate-300">Hide NFR</span>
+    </label></SiteTooltip>
+  )
+
+  const renderShowAllMissionsToggle = () => (
+    <SiteTooltip content="Off, Browse Missions lists only contracts that award blueprints. On, it also lists contracts that award reputation and no blueprint."><label
+      className="inline-flex items-center gap-2 cursor-pointer select-none"
+    >
+      <input
+        type="checkbox"
+        className="site-checkbox"
+        checked={showAllMissions}
+        onChange={(event) => setShowAllMissions(event.target.checked)}
+      />
+      <span className="text-xs text-slate-300">Show ALL Missions</span>
     </label></SiteTooltip>
   )
 
@@ -1035,6 +1066,7 @@ export default function BrowseMissionsView({
 
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             {renderSystemFilter()}
+            {renderShowAllMissionsToggle()}
             {renderGuildHallToggle()}
             {renderHideNfrToggle()}
             {renderHideCompletedToggle()}
@@ -1157,6 +1189,7 @@ export default function BrowseMissionsView({
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             {renderSystemFilter()}
             {renderSortToggle()}
+            {renderShowAllMissionsToggle()}
             {renderGuildHallToggle()}
             {renderHideNfrToggle()}
             {renderHideCompletedToggle()}
@@ -1244,16 +1277,24 @@ export default function BrowseMissionsView({
                   </div>
                 </details>
               ) : null}
-              <p className="text-sm text-slate-400 mt-3">
-                Blueprint rewards from this contract
-              </p>
-              <p className="text-lg font-semibold mt-0.5">
-                <span className={blueprintStats.acquired === blueprintStats.total ? 'text-green-400' : 'text-amber-400'}>
-                  {blueprintStats.acquired}
-                </span>
-                <span className="text-slate-500">/{blueprintStats.total}</span>
-                <span className="text-slate-500 text-sm ml-2">acquired</span>
-              </p>
+              {blueprintStats.total > 0 ? (
+                <>
+                  <p className="text-sm text-slate-400 mt-3">
+                    Blueprint rewards from this contract
+                  </p>
+                  <p className="text-lg font-semibold mt-0.5">
+                    <span className={blueprintStats.acquired === blueprintStats.total ? 'text-green-400' : 'text-amber-400'}>
+                      {blueprintStats.acquired}
+                    </span>
+                    <span className="text-slate-500">/{blueprintStats.total}</span>
+                    <span className="text-slate-500 text-sm ml-2">acquired</span>
+                  </p>
+                </>
+              ) : (
+                <p className="text-sm text-slate-400 mt-3">
+                  This contract awards reputation and no blueprint.
+                </p>
+              )}
             </div>
             <button
               onClick={handleBack}
