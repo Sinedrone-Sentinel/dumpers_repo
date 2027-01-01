@@ -34,6 +34,14 @@ Applies to `contracts` and `allContracts` in `game-blueprint-missions.json`. Rul
   mission with that name gives are final, and the rest show as **Potential** in red. Never pick one of them.
 - `scripts/audit-blueprint-links.mjs` reads the raw files without the parser and fails on any difference.
 
+## Verified or Unverified
+
+- The game sets it per contract with the `Illegal` switch: the contract's override, then the generator's, then
+  `illegal` on the template (`scripts/lib/contractVerified.mjs`). It is the Verified switch in the Contracts app.
+- Never decide it from the faction. Headhunters offers both, and one title can be offered as both.
+- The site reads `isLawful` from the data. Do not recompute it in `src/`.
+- `scripts/audit-mission-verified.mjs` checks every contract against the raw files.
+
 ## Can the member get it now
 
 | State | Source | Browse Missions |

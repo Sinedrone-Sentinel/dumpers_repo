@@ -4,7 +4,6 @@ import {
   getContractsForMissionLabel,
   getRewardMissionsForBlueprint,
 } from './blueprintMissionRewards'
-import { resolveMissionIsLawful } from './missionLawfulStatus'
 
 export interface MissionRepInfo {
   repMin: number | null
@@ -54,6 +53,7 @@ type MissionPoolEntry = {
   maxStanding: { name: string; minReputation: number } | null
   repCareerLabel?: string | null
   repPoints: number
+  isLawful: boolean
 }
 
 const missionBlueprints = blueprintMissionData.missionBlueprints as Record<string, MissionPoolBlueprint[]>
@@ -64,6 +64,7 @@ const contractEntries = blueprintMissionData.contracts as Array<{
   displayTitle?: string
   faction: string
   factionKey?: string
+  isLawful: boolean
   repCareerLabel?: string | null
   blueprintPools?: { key: string }[]
 }>
@@ -72,6 +73,8 @@ function findContractForPoolMission(poolKey: string, mission?: MissionPoolEntry)
   factionKey?: string
   debugName?: string
   faction: string
+  isLawful: boolean
+  repCareerLabel?: string | null
 } | null {
   const normalizedKey = poolKey.toLowerCase()
   const titleNeedle = (mission?.displayTitle || mission?.title || '').toLowerCase()
@@ -280,11 +283,7 @@ export function getMissionRepInfoFromPool(poolKey: string, missionTitle?: string
     variantCount: poolMissions.length,
     missionGiver: mission.faction,
     matched: true,
-    isLawful: resolveMissionIsLawful({
-      factionKey: matchedContract?.factionKey,
-      factionName: matchedContract?.faction ?? mission.faction,
-      debugName: matchedContract?.debugName,
-    }),
+    isLawful: matchedContract?.isLawful ?? mission.isLawful,
     missionType: null,
     missionLocations: mission.system ? [mission.system] : [],
     repPoints: mission.repPoints,
@@ -354,9 +353,7 @@ export function getMissionRepInfo(missionLabel: string): MissionRepInfo {
           variantCount: missions.length,
           missionGiver: mission.faction,
           matched: true,
-          isLawful: resolveMissionIsLawful({
-            factionName: mission.faction,
-          }),
+          isLawful: mission.isLawful,
           missionType: null,
           missionLocations: mission.system ? [mission.system] : [],
           repPoints: mission.repPoints,
@@ -382,6 +379,7 @@ function contractToMissionRepInfo(contract: {
   minStanding: { name: string; minReputation: number } | null
   repCareerLabel?: string | null
   repPoints: number
+  isLawful: boolean
 }): MissionRepInfo {
   return {
     repMin: contract.repPoints,
@@ -392,11 +390,7 @@ function contractToMissionRepInfo(contract: {
     variantCount: 1,
     missionGiver: contract.faction,
     matched: true,
-    isLawful: resolveMissionIsLawful({
-      factionKey: contract.factionKey,
-      factionName: contract.faction,
-      debugName: contract.debugName,
-    }),
+    isLawful: contract.isLawful,
     missionType: null,
     missionLocations: contract.system ? [contract.system] : [],
     repPoints: contract.repPoints,

@@ -81,23 +81,6 @@ function humanizeDebugTitle(debugName) {
     .join(' ')
 }
 
-function isHeadhunterLawfulEscort(contract) {
-  return /_(defendentitiesandescort|defenddestructibleentities)_/i.test(contract.debugName || '')
-}
-
-function resolveContractIsLawful(contract) {
-  const factionKey = String(contract.factionKey || '').toLowerCase()
-
-  // Board escort/defend templates stay lawful even under an unlawful faction's
-  // generator (mirrors src/lib/missionLawfulStatus.ts ordering).
-  if (isHeadhunterLawfulEscort(contract)) return true
-
-  if (factionKey.startsWith('unlawful_')) return false
-  if (factionKey.startsWith('lawful_')) return true
-
-  return true
-}
-
 function isUnresolvedFaction(contract) {
   const faction = String(contract.faction || '').trim()
   const key = String(contract.factionKey || '').trim().toLowerCase()
@@ -174,12 +157,6 @@ for (const contract of contracts) {
   if (isBadTitle(contract)) {
     issues.push(`Bad title [${faction}] ${contract.debugName} → "${contract.displayTitle || contract.title}"`)
   }
-
-  if (isHeadhunterLawfulEscort(contract) && !resolveContractIsLawful(contract)) {
-    issues.push(
-      `Board escort resolves unlawful [${contract.debugName}] factionKey=${contract.factionKey}`
-    )
-  }
 }
 
 // Locality gates: most blueprint contracts carry a "where you must be" gate.
@@ -227,7 +204,7 @@ if (bhg.length) {
 }
 
 console.log('')
-console.log('Lawful / illegal summary (by factionKey):')
+console.log('Verified / Unverified summary:')
 const lawfulSummary = {}
 for (const contract of contracts) {
   if (!contractHasBlueprints(contract)) continue
@@ -235,13 +212,13 @@ for (const contract of contracts) {
   if (!lawfulSummary[faction]) {
     lawfulSummary[faction] = { lawful: 0, illegal: 0, unknownKey: 0 }
   }
-  if (resolveContractIsLawful(contract)) lawfulSummary[faction].lawful++
+  if (contract.isLawful) lawfulSummary[faction].lawful++
   else lawfulSummary[faction].illegal++
   if ((contract.factionKey || 'unknown') === 'unknown') lawfulSummary[faction].unknownKey++
 }
 for (const [faction, stats] of Object.entries(lawfulSummary).sort((a, b) => a[0].localeCompare(b[0]))) {
   console.log(
-    `  ${faction}: ${stats.lawful} lawful, ${stats.illegal} illegal (${stats.unknownKey} unknown factionKey)`
+    `  ${faction}: ${stats.lawful} verified, ${stats.illegal} unverified (${stats.unknownKey} unknown factionKey)`
   )
 }
 

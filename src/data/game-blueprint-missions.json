@@ -1,6 +1,6 @@
 {
   "_source": "Star Citizen Game Files (contract generators)",
-  "_extracted": "2027-01-01T05:02:12.509Z",
+  "_extracted": "2027-01-01T08:29:19.788Z",
   "missionBlueprints": {
     "adagioresourcegatheringshipsalvage": [
       {
@@ -65779,7 +65779,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -65840,7 +65840,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -65901,7 +65901,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -65962,7 +65962,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -66029,7 +66029,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -66090,7 +66090,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -66151,7 +66151,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -66212,7 +66212,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -66273,7 +66273,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -66334,7 +66334,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -66401,7 +66401,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -66468,7 +66468,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -66535,7 +66535,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -66602,7 +66602,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -66669,7 +66669,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -66736,7 +66736,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -66803,7 +66803,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -66870,7 +66870,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -66937,7 +66937,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -67004,7 +67004,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -67071,7 +67071,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -67138,7 +67138,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -67205,7 +67205,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -67272,7 +67272,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -67339,7 +67339,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -67406,7 +67406,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -67473,7 +67473,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -67540,7 +67540,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -67607,7 +67607,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -67674,7 +67674,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -67740,7 +67740,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -67806,7 +67806,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -67873,7 +67873,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -67940,7 +67940,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -68007,7 +68007,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -68074,7 +68074,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -68141,7 +68141,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -68208,7 +68208,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -68275,7 +68275,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -68342,7 +68342,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -68409,7 +68409,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -68476,7 +68476,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -68543,7 +68543,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -68610,7 +68610,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -68677,7 +68677,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -68744,7 +68744,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -68811,7 +68811,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -68878,7 +68878,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -68945,7 +68945,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -69012,7 +69012,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -69079,7 +69079,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -69146,7 +69146,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -69213,7 +69213,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -69280,7 +69280,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -69609,7 +69609,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -69670,7 +69670,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -69737,7 +69737,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -69804,7 +69804,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -69871,7 +69871,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -69938,7 +69938,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -70005,7 +70005,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -70072,7 +70072,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -70139,7 +70139,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -70206,7 +70206,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -70273,7 +70273,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -70340,7 +70340,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -70401,7 +70401,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -70462,7 +70462,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -70529,7 +70529,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -70590,7 +70590,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -70657,7 +70657,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -70724,7 +70724,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -70791,7 +70791,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -70858,7 +70858,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -70925,7 +70925,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -70992,7 +70992,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -71059,7 +71059,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -71126,7 +71126,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -71193,7 +71193,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -71260,7 +71260,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -71327,7 +71327,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -71394,7 +71394,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -71461,7 +71461,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -71528,7 +71528,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -71595,7 +71595,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -300528,7 +300528,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": true,
+      "isLawful": false,
       "repScopeKey": null,
       "repCareerLabel": null
     },
@@ -300899,7 +300899,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": true,
+      "isLawful": false,
       "__minStandingPath": null,
       "__maxStandingPath": null,
       "__repScopePath": null
@@ -300954,7 +300954,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": true,
+      "isLawful": false,
       "prereqMissions": [
         {
           "requiredCount": 1,
@@ -300968,7 +300968,7 @@
               "region": null,
               "category": null,
               "locality": null,
-              "isLawful": true,
+              "isLawful": false,
               "hasBlueprints": false,
               "isIntro": true,
               "frequency": {
@@ -301046,7 +301046,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": true,
+      "isLawful": false,
       "prereqMissions": [
         {
           "requiredCount": 1,
@@ -301060,7 +301060,7 @@
               "region": null,
               "category": null,
               "locality": null,
-              "isLawful": true,
+              "isLawful": false,
               "hasBlueprints": false,
               "isIntro": true,
               "frequency": {
@@ -301138,7 +301138,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": true,
+      "isLawful": false,
       "prereqMissions": [
         {
           "requiredCount": 1,
@@ -301152,7 +301152,7 @@
               "region": null,
               "category": null,
               "locality": null,
-              "isLawful": true,
+              "isLawful": false,
               "hasBlueprints": false,
               "isIntro": true,
               "frequency": {
@@ -301230,7 +301230,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": true,
+      "isLawful": false,
       "prereqMissions": [
         {
           "requiredCount": 1,
@@ -301244,7 +301244,7 @@
               "region": null,
               "category": null,
               "locality": null,
-              "isLawful": true,
+              "isLawful": false,
               "hasBlueprints": false,
               "isIntro": true,
               "frequency": {
@@ -301322,7 +301322,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": true,
+      "isLawful": false,
       "prereqMissions": [
         {
           "requiredCount": 1,
@@ -301336,7 +301336,7 @@
               "region": null,
               "category": null,
               "locality": null,
-              "isLawful": true,
+              "isLawful": false,
               "hasBlueprints": false,
               "isIntro": true,
               "frequency": {
@@ -301414,7 +301414,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": true,
+      "isLawful": false,
       "prereqMissions": [
         {
           "requiredCount": 1,
@@ -301428,7 +301428,7 @@
               "region": null,
               "category": null,
               "locality": null,
-              "isLawful": true,
+              "isLawful": false,
               "hasBlueprints": false,
               "isIntro": true,
               "frequency": {
@@ -301506,7 +301506,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": true,
+      "isLawful": false,
       "prereqMissions": [
         {
           "requiredCount": 1,
@@ -301520,7 +301520,7 @@
               "region": null,
               "category": null,
               "locality": null,
-              "isLawful": true,
+              "isLawful": false,
               "hasBlueprints": false,
               "isIntro": true,
               "frequency": {
@@ -301598,7 +301598,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": true,
+      "isLawful": false,
       "prereqMissions": [
         {
           "requiredCount": 1,
@@ -301612,7 +301612,7 @@
               "region": null,
               "category": null,
               "locality": null,
-              "isLawful": true,
+              "isLawful": false,
               "hasBlueprints": false,
               "isIntro": true,
               "frequency": {
@@ -301690,7 +301690,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": true,
+      "isLawful": false,
       "prereqMissions": [
         {
           "requiredCount": 1,
@@ -301704,7 +301704,7 @@
               "region": null,
               "category": null,
               "locality": null,
-              "isLawful": true,
+              "isLawful": false,
               "hasBlueprints": false,
               "isIntro": true,
               "frequency": {
@@ -301770,7 +301770,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": true,
+      "isLawful": false,
       "__minStandingPath": null,
       "__maxStandingPath": null,
       "__repScopePath": null,
@@ -301787,7 +301787,7 @@
               "region": null,
               "category": null,
               "locality": null,
-              "isLawful": true,
+              "isLawful": false,
               "hasBlueprints": false,
               "isIntro": true,
               "frequency": {
@@ -301857,7 +301857,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": true,
+      "isLawful": false,
       "__minStandingPath": null,
       "__maxStandingPath": null,
       "__repScopePath": null
@@ -301912,7 +301912,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": true,
+      "isLawful": false,
       "repScopeKey": null,
       "repCareerLabel": null
     },
@@ -305594,7 +305594,7 @@
                   "Stanton"
                 ]
               },
-              "isLawful": true,
+              "isLawful": false,
               "hasBlueprints": false,
               "isIntro": false,
               "frequency": {
@@ -338773,7 +338773,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -338834,7 +338834,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -338956,7 +338956,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -339017,7 +339017,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -339072,7 +339072,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -339127,7 +339127,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -339182,7 +339182,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -339243,7 +339243,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -339304,7 +339304,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -339365,7 +339365,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -339426,7 +339426,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -339487,7 +339487,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -339542,7 +339542,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -339597,7 +339597,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -339652,7 +339652,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -339713,7 +339713,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -339774,7 +339774,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -339835,7 +339835,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -339896,7 +339896,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -339957,7 +339957,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -340018,7 +340018,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -340079,7 +340079,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -340140,7 +340140,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -340201,7 +340201,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -340262,7 +340262,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -340317,7 +340317,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -340372,7 +340372,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -340427,7 +340427,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -340488,7 +340488,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -340549,7 +340549,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -340610,7 +340610,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -340671,7 +340671,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -340732,7 +340732,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -340793,7 +340793,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -340854,7 +340854,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -340915,7 +340915,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -340976,7 +340976,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -341037,7 +341037,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -341098,7 +341098,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -341159,7 +341159,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -341220,7 +341220,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -341281,7 +341281,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -341342,7 +341342,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -341403,7 +341403,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -341464,7 +341464,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -341525,7 +341525,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -341586,7 +341586,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -341647,7 +341647,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -341708,7 +341708,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -341830,7 +341830,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -341891,7 +341891,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -341952,7 +341952,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -342013,7 +342013,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -342338,7 +342338,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -342399,7 +342399,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -342460,7 +342460,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -342521,7 +342521,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -342588,7 +342588,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -342649,7 +342649,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -342710,7 +342710,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -342771,7 +342771,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -342832,7 +342832,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -342893,7 +342893,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -342960,7 +342960,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -343027,7 +343027,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -343094,7 +343094,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -343161,7 +343161,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -343228,7 +343228,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -343295,7 +343295,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -343362,7 +343362,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -343429,7 +343429,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -343496,7 +343496,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -343563,7 +343563,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -343630,7 +343630,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -343697,7 +343697,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -343764,7 +343764,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -343831,7 +343831,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -343898,7 +343898,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -343965,7 +343965,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -344032,7 +344032,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -344099,7 +344099,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -344166,7 +344166,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -344233,7 +344233,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -344299,7 +344299,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -344365,7 +344365,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -344432,7 +344432,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -344499,7 +344499,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -344566,7 +344566,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -344633,7 +344633,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -344700,7 +344700,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -344767,7 +344767,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -344834,7 +344834,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -344901,7 +344901,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -344968,7 +344968,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -345035,7 +345035,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -345102,7 +345102,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -345169,7 +345169,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -345236,7 +345236,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -345303,7 +345303,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -345370,7 +345370,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -345437,7 +345437,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -345504,7 +345504,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -345571,7 +345571,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -345638,7 +345638,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -345705,7 +345705,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -345772,7 +345772,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -345839,7 +345839,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -346168,7 +346168,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -346229,7 +346229,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -346296,7 +346296,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -346363,7 +346363,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -346430,7 +346430,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -346497,7 +346497,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -346564,7 +346564,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -346631,7 +346631,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -346698,7 +346698,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -346765,7 +346765,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -346832,7 +346832,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -346899,7 +346899,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -346960,7 +346960,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -347021,7 +347021,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -347088,7 +347088,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -347149,7 +347149,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -347216,7 +347216,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -347283,7 +347283,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -347350,7 +347350,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -347417,7 +347417,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -347484,7 +347484,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -347551,7 +347551,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -347618,7 +347618,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -347685,7 +347685,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -347752,7 +347752,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -347819,7 +347819,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -347886,7 +347886,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -347953,7 +347953,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -348020,7 +348020,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -348087,7 +348087,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -348154,7 +348154,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -372996,7 +372996,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -373051,7 +373051,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -373326,7 +373326,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -373381,7 +373381,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -373656,7 +373656,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -373711,7 +373711,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -373986,7 +373986,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -374041,7 +374041,7 @@
       },
       "notForRelease": false,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -374303,7 +374303,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "__minStandingPath": null,
       "__maxStandingPath": null,
       "__repScopePath": null
@@ -374346,7 +374346,7 @@
       },
       "notForRelease": true,
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "__minStandingPath": null,
       "__maxStandingPath": null,
       "__repScopePath": null
@@ -423535,7 +423535,7 @@
       "notForRelease": true,
       "eventId": "supply-or-die",
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -423596,7 +423596,7 @@
       "notForRelease": true,
       "eventId": "supply-or-die",
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -423657,7 +423657,7 @@
       "notForRelease": true,
       "eventId": "supply-or-die",
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -423718,7 +423718,7 @@
       "notForRelease": true,
       "eventId": "supply-or-die",
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -423779,7 +423779,7 @@
       "notForRelease": true,
       "eventId": "supply-or-die",
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -423840,7 +423840,7 @@
       "notForRelease": true,
       "eventId": "supply-or-die",
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -423901,7 +423901,7 @@
       "notForRelease": true,
       "eventId": "supply-or-die",
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -423962,7 +423962,7 @@
       "notForRelease": true,
       "eventId": "supply-or-die",
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -424023,7 +424023,7 @@
       "notForRelease": true,
       "eventId": "supply-or-die",
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -424084,7 +424084,7 @@
       "notForRelease": true,
       "eventId": "supply-or-die",
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -424145,7 +424145,7 @@
       "notForRelease": true,
       "eventId": "supply-or-die",
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -424206,7 +424206,7 @@
       "notForRelease": true,
       "eventId": "supply-or-die",
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -424266,7 +424266,7 @@
       "notForRelease": true,
       "eventId": "supply-or-die",
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -424326,7 +424326,7 @@
       "notForRelease": true,
       "eventId": "supply-or-die",
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -424386,7 +424386,7 @@
       "notForRelease": true,
       "eventId": "supply-or-die",
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -424446,7 +424446,7 @@
       "notForRelease": true,
       "eventId": "supply-or-die",
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -424506,7 +424506,7 @@
       "notForRelease": true,
       "eventId": "supply-or-die",
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -424566,7 +424566,7 @@
       "notForRelease": true,
       "eventId": "supply-or-die",
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -424626,7 +424626,7 @@
       "notForRelease": true,
       "eventId": "supply-or-die",
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -424686,7 +424686,7 @@
       "notForRelease": true,
       "eventId": "supply-or-die",
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -424746,7 +424746,7 @@
       "notForRelease": true,
       "eventId": "supply-or-die",
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -424806,7 +424806,7 @@
       "notForRelease": true,
       "eventId": "supply-or-die",
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -424866,7 +424866,7 @@
       "notForRelease": true,
       "eventId": "supply-or-die",
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -424926,7 +424926,7 @@
       "notForRelease": true,
       "eventId": "supply-or-die",
       "guildHall": false,
-      "isLawful": false,
+      "isLawful": true,
       "repScopeKey": "FactionReputationScope",
       "repCareerLabel": "Standing"
     },
@@ -474935,7 +474935,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionA_E_DerelictOutpostsCaves_EliminateAll",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "A",
         "category": null,
@@ -474983,7 +474983,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionA_E_Rustville_XSOutposts_EliminateAll",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "A",
         "category": null,
@@ -475031,7 +475031,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionA_M_Rustville_XSOutposts_EliminateAll",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "A",
         "category": null,
@@ -475079,7 +475079,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionA_M_TradingOutpost_XSOutposts_EliminateAll",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "A",
         "category": null,
@@ -475127,7 +475127,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionB_VH_TheGoldenRiviera_EliminateAll",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "B",
         "category": null,
@@ -475175,7 +475175,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionB_M_XSOutposts_TheYard_EliminateAll",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "B",
         "category": null,
@@ -475223,7 +475223,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionB_M_XSOutposts_WindFall_EliminateAll",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "B",
         "category": null,
@@ -475271,7 +475271,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionB_M_XSOutposts_CarversRidge_EliminateAll",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "B",
         "category": null,
@@ -475319,7 +475319,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionB_H_XSOutposts_TheGoldenRiviera_EliminateAll",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "B",
         "category": null,
@@ -475367,7 +475367,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionB_M_XSOutposts_TheGoldenRiviera_EliminateAll",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "B",
         "category": null,
@@ -475415,7 +475415,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionB_M_CFPOutposts_EliminateAll",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "B",
         "category": null,
@@ -475463,7 +475463,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionB_E_CFPXSOutposts_EliminateAll",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "B",
         "category": null,
@@ -475511,7 +475511,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionB_M_GenericXSOutposts_EliminateAll",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "B",
         "category": null,
@@ -475559,7 +475559,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionB_VH_ShadowFall_EliminateAll",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "B",
         "category": null,
@@ -475607,7 +475607,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionB_H_XTXSOutposts_EliminateAll",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "B",
         "category": null,
@@ -475655,7 +475655,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionB_E_DerelictsCaves_EliminateAnimals",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "B",
         "category": null,
@@ -475703,7 +475703,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionB_M_DerelictsCaves_EliminateAnimals",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "B",
         "category": null,
@@ -475751,7 +475751,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionB_H_DerelictsCaves_EliminateAnimals",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "B",
         "category": null,
@@ -475799,7 +475799,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionA_E_1AsteroidBase_Criminals_EliminateAll",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "A",
         "category": null,
@@ -475847,7 +475847,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionB_E_1AsteroidBase_Criminals_EliminateAll",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "B",
         "category": null,
@@ -475895,7 +475895,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionA_M_2AsteroidBase_Criminals_EliminateAll_RetrieveStolenGoods",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "A",
         "category": null,
@@ -475943,7 +475943,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionB_M_2AsteroidBase_Criminals_EliminateAll_RetrieveStolenGoods",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "B",
         "category": null,
@@ -475991,7 +475991,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionA_H_2AsteroidBase_Criminals_EliminateAll_MissingPerson_RetrieveStolenGoods",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "A",
         "category": null,
@@ -476039,7 +476039,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionB_H_2AsteroidBase_Criminals_EliminateAll_MissingPerson_RetrieveStolenGoods",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "B",
         "category": null,
@@ -476087,7 +476087,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionB_M_ChainElimAll_1Cluster_AttackXT",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "B",
         "category": null,
@@ -476135,7 +476135,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionB_E_ChainElimAll_1Cluster_AttackCFP",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "B",
         "category": null,
@@ -476183,7 +476183,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionB_M_ChainElimAll_1Cluster_ElimSpec_AttackCFP",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "B",
         "category": null,
@@ -476231,7 +476231,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionB_H_ChainElimAll_2Cluster_ElimSpec_AttackCFP",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "B",
         "category": null,
@@ -476279,7 +476279,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionB_VH_ChainElimAll_3Cluster_ElimSpec_AttackCFP",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "B",
         "category": null,
@@ -476327,7 +476327,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionB_H_ChainElimAll_2Cluster_ElimSpec_AttackXT",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "B",
         "category": null,
@@ -476375,7 +476375,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionB_VH_ChainElimAll_3Cluster_ElimSpec_AttackXT",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "B",
         "category": null,
@@ -476423,7 +476423,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionA_VH_3AsteroidBase_XenoThreat_MultiEliminateAll_Boss",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "A",
         "category": null,
@@ -476471,7 +476471,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionB_VH_3AsteroidBase_XenoThreat_MultiEliminateAll_Boss",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "B",
         "category": null,
@@ -476519,7 +476519,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_EliminateAll_FrontierFighters",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "A",
         "category": "Mercenary",
@@ -476569,7 +476569,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionC_E_1AsteroidBase_Criminals_EliminateAll",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "C",
         "category": null,
@@ -476617,7 +476617,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionD_E_1AsteroidBase_Criminals_EliminateAll",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "D",
         "category": null,
@@ -476665,7 +476665,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionC_M_2AsteroidBase_Criminals_EliminateAll_RetrieveStolenGoods",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "C",
         "category": null,
@@ -476713,7 +476713,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionD_M_2AsteroidBase_Criminals_EliminateAll_RetrieveStolenGoods",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "D",
         "category": null,
@@ -476761,7 +476761,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionC_H_2AsteroidBase_Criminals_EliminateAll_MissingPerson_RetrieveStolenGoods",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "C",
         "category": null,
@@ -476809,7 +476809,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionD_H_2AsteroidBase_Criminals_EliminateAll_MissingPerson_RetrieveStolenGoods",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "D",
         "category": null,
@@ -476857,7 +476857,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionC_DerelictOutpost_EliminateAll",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "C",
         "category": null,
@@ -476904,7 +476904,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionD_DerelictOutpost_EliminateAll",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "D",
         "category": null,
@@ -476951,7 +476951,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionC_HHXSOutpost_EliminateAll",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "C",
         "category": null,
@@ -476999,7 +476999,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionD_HHXSOutpost_EliminateAll",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "D",
         "category": null,
@@ -477047,7 +477047,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionC_CFPXSOutpost_EliminateAll",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "C",
         "category": null,
@@ -477095,7 +477095,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionD_CFPXSOutpost_EliminateAll",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "D",
         "category": null,
@@ -477143,7 +477143,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionC_HHOutpost_EliminateAll",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "C",
         "category": null,
@@ -477191,7 +477191,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionD_HHOutpost_EliminateAll",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "D",
         "category": null,
@@ -477239,7 +477239,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionD_XTOutpost_EliminateAll",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "D",
         "category": null,
@@ -477287,7 +477287,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionC_CFPXSOutposts_ChainEliminateAll",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "C",
         "category": null,
@@ -477335,7 +477335,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionD_CFPXSOutposts_ChainEliminateAll",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "D",
         "category": null,
@@ -477383,7 +477383,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionD_XTXSOutposts_ChainEliminateAll",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "D",
         "category": null,
@@ -477431,7 +477431,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionC_VH_3AsteroidBase_XenoThreat_MultiEliminateAll_Boss",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "C",
         "category": null,
@@ -477479,7 +477479,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionD_VH_3AsteroidBase_XenoThreat_MultiEliminateAll_Boss",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "D",
         "category": null,
@@ -477723,7 +477723,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionA_E_Rustville_XSOutposts_EliminateSpecifc",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "A",
         "category": null,
@@ -477771,7 +477771,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionA_E_TradingOutpost_XSOutposts_EliminateSpecific",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "A",
         "category": null,
@@ -477819,7 +477819,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionA_E_DerelictOutpostsCaves_EliminateSpecific",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "A",
         "category": null,
@@ -477867,7 +477867,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionA_M_CFPOutposts_EliminateSpecific",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "A",
         "category": null,
@@ -477915,7 +477915,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionA_VH_LastDitch_EliminateSpecific",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "A",
         "category": null,
@@ -477963,7 +477963,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionB_H_XSOutposts_TheYard_EliminateSpecific",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "B",
         "category": null,
@@ -478011,7 +478011,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionB_H_XSOutposts_Windfall_EliminateSpecific",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "B",
         "category": null,
@@ -478059,7 +478059,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionB_H_XSOutposts_CarversRidge_EliminateSpecific",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "B",
         "category": null,
@@ -478107,7 +478107,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionB_VH_XSOutposts_TheGoldenRiviera_EliminateSpecific",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "B",
         "category": null,
@@ -478155,7 +478155,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionB_M_CFPOutposts_EliminateSpecific",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "B",
         "category": null,
@@ -478203,7 +478203,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionB_E_CFPXSOutposts_EliminateSpecific",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "B",
         "category": null,
@@ -478251,7 +478251,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionB_M_GenericXSOutposts_EliminateSpecific",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "B",
         "category": null,
@@ -478299,7 +478299,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionB_VH_ShadowFall_EliminateSpecific",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "B",
         "category": null,
@@ -478347,7 +478347,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionB_H_XTXSOutposts_EliminateSpecific",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "B",
         "category": null,
@@ -478395,7 +478395,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionA_Rank0_VE_1AsteroidBase_Criminals_EliminateSpecific",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "A",
         "category": null,
@@ -478443,7 +478443,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionA_VE_1AsteroidBase_Criminals_EliminateSpecific",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "A",
         "category": null,
@@ -478491,7 +478491,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionB_Rank0_VE_1AsteroidBase_Criminals_EliminateSpecific",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "B",
         "category": null,
@@ -478539,7 +478539,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionB_VE_1AsteroidBase_Criminals_EliminateSpecific",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "B",
         "category": null,
@@ -478589,7 +478589,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionC_DerelictOutpost_EliminateSpecific",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "C",
         "category": null,
@@ -478637,7 +478637,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionD_DerelictOutpost_EliminateSpecific",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "D",
         "category": null,
@@ -478685,7 +478685,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionC_CFPXSOutpost_EliminateSpecific",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "C",
         "category": null,
@@ -478733,7 +478733,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionD_CFPXSOutpost_EliminateSpecific",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "D",
         "category": null,
@@ -478781,7 +478781,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionC_CFPOutpost_EliminateSpecific",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "C",
         "category": null,
@@ -478829,7 +478829,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionD_CFPOutpost_EliminateSpecific",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "D",
         "category": null,
@@ -478877,7 +478877,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionD_XTOutpost_EliminateSpecific",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "D",
         "category": null,
@@ -478925,7 +478925,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionC_Rank0_VE_1AsteroidBase_Criminals_EliminateSpecific",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "C",
         "category": null,
@@ -478973,7 +478973,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionC_VE_1AsteroidBase_Criminals_EliminateSpecific",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "C",
         "category": null,
@@ -479021,7 +479021,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionD_Rank0_VE_1AsteroidBase_Criminals_EliminateSpecific",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "D",
         "category": null,
@@ -479069,7 +479069,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionD_VE_1AsteroidBase_Criminals_EliminateSpecific",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "D",
         "category": null,
@@ -479117,7 +479117,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionD_CFPOutposts_ChainEliminateSpecific",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "D",
         "category": null,
@@ -479165,7 +479165,7 @@
         "faction": "Headhunters",
         "factionKey": "unlawful_headhunters",
         "debugName": "HH_Pyro_RegionC_CFPOutposts_ChainEliminateSpecific",
-        "isLawful": false,
+        "isLawful": true,
         "system": "Pyro",
         "region": "C",
         "category": null,

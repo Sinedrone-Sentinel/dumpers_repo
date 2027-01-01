@@ -470,6 +470,30 @@ check(
   'an id the site does not know falls back to potential blueprints'
 )
 
+// Verified / Unverified is the contract's own switch, never the faction's
+const verifiedMod = await import(pathToFileURL(path.join(root, 'scripts/lib/contractVerified.mjs')).href)
+const illegalParam = (value) => ({ boolParamOverrides: [{ param: 'Illegal', value }] })
+const templateSays = (illegal) => () => ({ _RecordValue_: { contractDisplayInfo: { illegal } } })
+check(
+  verifiedMod.contractIsIllegal({ paramOverrides: illegalParam(false), template: 't' }, { contractParams: illegalParam(true) }, templateSays(true)) === false &&
+    verifiedMod.contractIsIllegal({ template: 't' }, { contractParams: illegalParam(true) }, templateSays(false)) === true &&
+    verifiedMod.contractIsIllegal({ template: 't' }, {}, templateSays(true)) === true &&
+    verifiedMod.contractIsIllegal({ template: null }, {}, () => null) === null,
+  'contract beats generator, generator beats template, and nothing set is unknown'
+)
+const xenoTrash = missionCatalog.allContracts.find((c) => c.displayTitle === 'Taking out some XenoThreat trash')
+check(xenoTrash.faction === 'Headhunters' && xenoTrash.isLawful === true, 'Taking out some XenoThreat trash is Verified')
+const pyroHeadhunters = missionCatalog.allContracts.filter((c) => c.faction === 'Headhunters' && c.system === 'Pyro' && !c.notForRelease)
+check(
+  pyroHeadhunters.some((c) => c.isLawful) && pyroHeadhunters.some((c) => !c.isLawful),
+  'Headhunters in Pyro offers both Verified and Unverified contracts'
+)
+check(
+  live.computeLiveTrackerView([liveRow('Taking out some XenoThreat trash', xenoTrash.id)], {}).missions[0].isLawful === true &&
+    live.computeLiveTrackerView([liveRow('Wanted: Zed Nine')], {}).missions[0].isLawful === null,
+  'live tracker uses the contract, and does not pick a side for a name offered as both'
+)
+
 const refuelView = live.computeLiveTrackerView(
   [
     {

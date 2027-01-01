@@ -3,7 +3,6 @@ import { isAcceptedTitle, parseLiveMissionLabel } from './liveMissionLabel'
 import { formatMissionDisplayTitle, isValidBrowseMissionTitle } from './missionDisplay'
 import type { MissionFrequency } from './missionFrequency'
 import { rewardSplitForContract, type RewardSplit } from './missionSplits'
-import { resolveMissionIsLawful } from './missionLawfulStatus'
 import { isMissionUnavailable } from './missionEvents'
 
 export { formatMissionDisplayTitle, isValidBrowseMissionTitle } from './missionDisplay'
@@ -123,6 +122,8 @@ export type ContractEntry = {
   descriptionKey?: string | null
   faction: string
   factionKey?: string
+  /** Verified (true) or Unverified (false), from the game's own switch on the contract. */
+  isLawful: boolean
   /** Other titles the game can give the same contract. */
   altTitles?: string[]
   system: string
@@ -240,11 +241,7 @@ function buildBlueprintRewardIndex(): Map<string, BlueprintRewardMission[]> {
           faction: contract.faction,
           factionKey: contract.factionKey,
           debugName: contract.debugName,
-          isLawful: resolveMissionIsLawful({
-            factionKey: contract.factionKey,
-            factionName: contract.faction,
-            debugName: contract.debugName,
-          }),
+          isLawful: contract.isLawful,
           title: contractDisplayTitle(contract),
           titleKey: contract.titleKey,
         }
@@ -271,6 +268,7 @@ function rewardGroupKey(reward: BlueprintRewardMission): string {
     reward.region ?? 'null',
     reward.poolKey || 'null',
     reward.locality?.key ?? 'null',
+    reward.isLawful ? 'verified' : 'unverified',
   ].join('|')
 }
 
@@ -599,11 +597,7 @@ function buildContractBrowseCatalog(): ContractMissionBrowseEntry[] {
       factionKey: contract.factionKey,
       debugName: contract.debugName,
       titleKey: contract.titleKey,
-      isLawful: resolveMissionIsLawful({
-        factionKey: contract.factionKey,
-        factionName: contract.faction,
-        debugName: contract.debugName,
-      }),
+      isLawful: contract.isLawful,
       altTitles: contract.altTitles ?? [],
       system: contract.system || null,
       systems: contract.systems ?? (contract.system && contract.system !== 'Unknown' ? [contract.system] : []),

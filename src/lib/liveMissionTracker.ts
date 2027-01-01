@@ -11,7 +11,6 @@ import {
   isAcceptedTitle,
   parseLiveMissionLabel,
 } from './liveMissionLabel'
-import { resolveMissionIsLawful } from './missionLawfulStatus'
 import {
   formatScenarioPointsRequirement,
 } from './missionAcquisition'
@@ -46,7 +45,8 @@ export interface LiveMissionRow {
   title: string
   faction: string | null
   rewardText: string | null
-  isLawful: boolean
+  /** Null while it is not known which mission this is and the possible ones differ. */
+  isLawful: boolean | null
   category: string | null
   regions: Region[]
   subRegion: string | null
@@ -222,14 +222,7 @@ function resolveLiveMissionDisplay(
     title,
     faction,
     rewardText,
-    isLawful:
-      agreed(contracts, (contract) =>
-        resolveMissionIsLawful({
-          factionKey: contract.factionKey,
-          factionName: contract.faction,
-          debugName: contract.debugName,
-        })
-      ) ?? true,
+    isLawful: agreed(contracts, (contract) => contract.isLawful),
     category: agreed(contracts, (contract) => contract.category),
     regions: categorizeRegions(system ? [system] : []),
     subRegion: agreed(contracts, (contract) => contract.region),
