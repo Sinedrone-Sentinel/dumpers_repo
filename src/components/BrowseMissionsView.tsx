@@ -695,7 +695,6 @@ export default function BrowseMissionsView({
         frequency={mission.frequency}
         rewardSplit={mission.rewardSplit}
         notForRelease={mission.notForRelease}
-        inactive={mission.inactive}
         eventId={mission.eventId}
         guildHall={mission.guildHall}
         guildHallGuild={mission.guildHallGuild}
@@ -880,7 +879,7 @@ export default function BrowseMissionsView({
   }
 
   const renderShowInactiveToggle = () => (
-    <SiteTooltip content="Also list contracts you cannot get in game right now: Not For Release, and factions that are switched off."><label
+    <SiteTooltip content="Also list contracts the game files mark Not For Release. They are not offered in game."><label
       className="inline-flex items-center gap-2 cursor-pointer select-none"
     >
       <input
@@ -1339,7 +1338,7 @@ export default function BrowseMissionsView({
                 </>
               ) : (
                 <p className="text-sm text-slate-400 mt-3">
-                  This contract awards reputation and no blueprint.
+                  This contract does not award a blueprint.
                 </p>
               )}
             </div>

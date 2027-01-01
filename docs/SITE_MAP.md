@@ -62,7 +62,7 @@ History: migration `227_purchased_quality_zero.sql` moved Purchased stock from 5
 | Contract rank gates | `minStanding` is the rank a contract needs, and every blueprint in its pool unlocks there. `maxStanding` is the last rank that still sees the contract, flagged `topRank` when it tops every scope ladder it sits on (`scripts/lib/reputationTopRanks.mjs`). `formatStandingRange` in `src/lib/missionAcquisition.ts` hides a top-rank max. `scripts/lib/contractStandingAudit.mjs` (run by `audit-blueprint-missions.mjs`) checks every blueprint contract against the game files. |
 | Guild Hall missions | Contracts from Nyx I Guild Hall terminals (`guildHall` on `game-blueprint-missions.json`). Mission Tracker shows a Guild Hall icon. Parse marks them in `scripts/lib/guildHallMissions.mjs`. |
 | Browse Missions catalog | `contracts` in `game-blueprint-missions.json` are blueprint-reward contracts. `allContracts` is every parsed contract, including rep-only jobs. Browse Missions shows `contracts` until **Show ALL Missions** is checked. |
-| Mission availability | `scripts/lib/missionAvailability.mjs` sets location, faction name, Not For Release (contract or generator), `inactive`, and `eventId`. `src/lib/missionEvents.ts` checks event dates in the browser. Browse Missions hides both unless **Show Inactive** or **Show Out of Season** is on. Rule: `.cursor/rules/mission-availability.mdc` |
+| Mission availability | `scripts/lib/missionAvailability.mjs` sets location, faction name, Not For Release (contract or generator), and `eventId`. `src/lib/missionEvents.ts` checks event dates in the browser. Browse Missions hides both unless **Show Inactive** or **Show Out of Season** is on. Rule: `.cursor/rules/mission-availability.mdc` |
 | Theme tokens | `src/index.css` (`.site-*`), `src/lib/siteTheme.ts` |
 | Tooltips | `src/components/SiteTooltip.tsx` |
 | Analytics | Super-admin `/analytics` reads Supabase usage through `supabase-usage`: plan, disk, accounts, signed-in Auth activity, and API traffic. No client pings. |
@@ -120,7 +120,7 @@ Prerendered for crawlers at build (`scripts/prerender-seo.mjs`): every path in `
 |---|---|---|
 | `game-blueprints.json`, `blueprint-name-lookup.json` | `npm run parse-game-data` | Blueprints, crafting, BP Dumper lookup |
 | `game-blueprint-missions.json`, `game-mission-rewards.json`, `game-mission-enemies.json`, `game-mission-splits.json`, `game-reputation.json` | parse | Mission Tracker, standings |
-| `mission-events.json` | hand-kept (dates looked up online) | Event windows and switched-off factions for Mission Tracker |
+| `mission-events.json` | hand-kept (dates looked up online) | Event windows for Mission Tracker |
 | `game-onyx-facilities.json` | parse | ASD Finder (Stanton Onyx facilities and Pyro I Lazarus complexes) |
 | `game-components.json`, `game-ordnance.json`, `game-fps-weapons.json`, `game-ship-item-stats.json`, `game-ships.json`, `game-manufacturers.json`, `ship-weapon-regen.json`, `component-metadata.json` | parse | Archive, Fuzy's Ship Shop (ships and ground vehicles), DFP metadata |
 | `game-mining.json`, `game-mining-spawns.json`, `game-mining-locations.json`, `game-mining-vessels.json`, `mining-ore-aliases.json`, `mining-preferred-builds.json`, `game-caves.json` | parse (+ hand-kept builds and aliases) | Mining Tracker, Smart Cracker |

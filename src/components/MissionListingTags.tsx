@@ -102,8 +102,6 @@ export interface MissionListingTagsProps {
   rewardSplit?: RewardSplit | null
   /** CIG notForRelease — show NFR chip with tooltip. */
   notForRelease?: boolean
-  /** Faction is not offering contracts in game right now. */
-  inactive?: boolean
   /** Event the contract belongs to — show its name and dates. */
   eventId?: string | null
   /** Guild Hall terminal contract — show the Guild Hall icon. */
@@ -146,7 +144,6 @@ export default function MissionListingTags({
   frequency,
   rewardSplit,
   notForRelease = false,
-  inactive = false,
   eventId = null,
   guildHall = false,
   guildHallGuild = null,
@@ -255,11 +252,6 @@ export default function MissionListingTags({
         {/* Extras */}
         {guildHall ? <GuildHallTag guild={guildHallGuild} faction={missionFaction} /> : null}
         {notForRelease ? <NotForReleaseTag /> : null}
-        {inactive && !notForRelease ? (
-          <SiteTooltip side="top" content="This faction is not offering contracts in game right now.">
-            <span className="site-badge-slate text-[10px] px-1.5 py-0.5">Inactive</span>
-          </SiteTooltip>
-        ) : null}
         {event ? (
           <SiteTooltip side="top" content={missionEventDates(event.id)}>
             <span className="text-[10px] px-1.5 py-0.5 bg-pink-950/50 text-pink-300 border border-pink-500/40 rounded">

@@ -79,7 +79,7 @@ export const PAGE_GUIDES: ArchivePageGuide[] = [
       'Show ALL Missions, next to the faction filters, is off by default. Turn it on to also list contracts that award reputation and no blueprint, so you can see the rep those jobs pay on the way to a blueprint contract',
       'Guild Hall, next to the faction filters, lists only factions that have Guild Hall contracts in the current list, and inside a faction shows only those board contracts',
       'Inside a faction, tag chips appear beside System (Verified, contract type, career path, standing, NFR, event, etc. — not system or refresh-time tags) and filter the mission list',
-      'Show Inactive, next to the faction filters, is off by default. Turn it on to also list contracts you cannot get in game right now: ones marked Not For Release, and factions that are switched off',
+      'Show Inactive, next to the faction filters, is off by default. Turn it on to also list contracts the game files mark Not For Release, which are not offered in game',
       'Show Out of Season is off by default. Event contracts (Luminalia, Invictus Launch Week, RSI Discovery Month, and others) appear on their own while the event is running. Turn it on to see them the rest of the year. A pink tag names the event, and hovering it shows the dates',
       'Some contracts use a different title each time they are offered. Open one to see the other titles. Search finds all of them',
       'Hide Completed leaves out contracts where you already have every blueprint reward. Unchecked, the current list stays visible and the count turns green once you have them all. Contracts with no blueprint stay listed',

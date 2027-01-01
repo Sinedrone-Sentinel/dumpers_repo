@@ -134,7 +134,7 @@ for (const contract of allContracts) {
   if (contract.guildHall && contract.system !== 'Nyx') {
     issues.push(`Guild Hall contract not on Nyx [${contract.faction}] ${name} → ${contract.system}`)
   }
-  if (!contract.notForRelease && !contract.inactive) {
+  if (!contract.notForRelease) {
     if (contract.system === 'Unknown') issues.push(`Unknown location [${contract.faction}] ${name}`)
     if (title.includes('~mission')) issues.push(`Raw title [${contract.faction}] ${name} → "${title}"`)
   }

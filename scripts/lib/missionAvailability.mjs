@@ -102,10 +102,6 @@ export function unknownScenarios(config, contract, generator) {
   )
 }
 
-export function isInactiveFaction(config, faction) {
-  return config.inactiveFactions.some((row) => row.faction === faction)
-}
-
 const COMPANY_SUFFIX_RE = /\b(?:incorporated|inc|corporation|corp|company|co|ltd|llc)\b\.?/gi
 
 function factionMatchKey(name) {
@@ -135,6 +131,32 @@ export function isRunTogetherName(name) {
   return String(name || '')
     .split(/[\s/-]+/)
     .some((word) => word.length > 16)
+}
+
+/**
+ * Title the offering organization supplies for `~mission(Contractor|OpenBountyTitle)`.
+ * The token is a tag name, and the organization record lists one string per tag.
+ */
+export function organizationTitle(title, { contract, generator, localization, tagNames, readRecord }) {
+  const token = String(title || '').trim().match(/^~mission\s*\(contractor\|([^)|]+)\)$/i)?.[1]
+  if (!token) return null
+  const overrides = [
+    ...(contract?.paramOverrides?.propertyOverrides || []),
+    ...(generator?.contractParams?.propertyOverrides || []),
+  ]
+  const organizations = overrides
+    .filter((row) => /^contractor$/i.test(String(row?.extendedTextToken || '')))
+    .flatMap((row) => row.value?.matchConditions || [])
+    .flatMap((condition) => condition.organizations || [])
+  for (const ref of organizations) {
+    for (const variant of readRecord(ref)?._RecordValue_?.stringVariants?.variants || []) {
+      if (String(tagNames.get(variant.tag?._RecordId_) || '').toLowerCase() !== token.toLowerCase()) continue
+      const key = String(variant.string || '').replace(/^@/, '')
+      const text = localization[key] || localization[`${key},P`]
+      if (text && !/PLACEHOLDER|UNINITIALIZED/.test(text)) return { key: `@${key}`, text: text.trim() }
+    }
+  }
+  return null
 }
 
 /** Real titles behind a `~mission(Title)` blank. The game picks one each time it offers the contract. */

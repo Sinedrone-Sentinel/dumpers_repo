@@ -2473,7 +2473,15 @@ check(obtainable.every((c) => !String(c.displayTitle).includes('~mission')), 'mi
 const factionList = [...new Set(parsedMissions.allContracts.map((c) => c.faction))]
 check(!factionList.includes('Rayari Inc.') && factionList.includes('Rayari Incorporated'), 'mission factions: Rayari is listed once')
 check(factionList.includes('Imperial Cartography Center') && !factionList.some(availability.isRunTogetherName), 'mission factions: no run-together names')
-check(!obtainable.some((c) => c.faction === 'Civilian Defense Force'), 'mission availability: Civilian Defense Force is inactive')
+const cdfObtainable = obtainable.filter((c) => c.faction === 'Civilian Defense Force')
+check(
+  cdfObtainable.length === 1 && cdfObtainable[0].displayTitle === 'A Call to Arms',
+  'mission availability: A Call to Arms is the one released Civilian Defense Force contract',
+)
+check(
+  obtainable.every((c) => !/^~mission\s*\(contractor\|/i.test(c.title || '')),
+  'mission titles: organization titles come from the organization record',
+)
 check(
   availability.isContractUnreleased({ notForRelease: false }, { notForRelease: true }),
   'mission availability: a Not For Release generator covers its contracts',

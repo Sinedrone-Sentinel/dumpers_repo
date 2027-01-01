@@ -53,9 +53,9 @@ export function missionEventDates(eventId: string | null | undefined, now: Date 
   return ''
 }
 
-/** Not offered in game: Not For Release, or a faction that is switched off. */
-export function isMissionUnavailable(mission: { notForRelease?: boolean; inactive?: boolean }): boolean {
-  return mission.notForRelease === true || mission.inactive === true
+/** Not For Release in the game files. */
+export function isMissionUnavailable(mission: { notForRelease?: boolean }): boolean {
+  return mission.notForRelease === true
 }
 
 /** Tied to an event that is not running today. */

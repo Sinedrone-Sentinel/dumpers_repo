@@ -58,12 +58,5 @@
       "match": ["2025content\\.json \\w+_oos"]
     }
   ],
-  "alwaysOnScenarios": ["rcd_exclusive_scenario", "rcd_contested_scenario", "contentunblocker_scenario"],
-  "inactiveFactions": [
-    {
-      "faction": "Civilian Defense Force",
-      "checked": "2026-12-31",
-      "note": "Not offered in game in 5.0.0. The game files do not flag every contract."
-    }
-  ]
+  "alwaysOnScenarios": ["rcd_exclusive_scenario", "rcd_contested_scenario", "contentunblocker_scenario"]
 }

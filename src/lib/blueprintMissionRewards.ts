@@ -90,8 +90,6 @@ export interface BlueprintRewardMission {
   rewardSplit?: RewardSplit | null
   /** CIG notForRelease flag — listed with an NFR tag when true. */
   notForRelease?: boolean
-  /** Faction is not offering contracts in game right now. */
-  inactive?: boolean
   /** Event that has to be running for this contract to appear. */
   eventId?: string | null
   /** Offered only on a Guild Hall terminal on Nyx I. */
@@ -143,7 +141,6 @@ type ContractEntry = {
   locality?: MissionLocality | null
   frequency?: MissionFrequency | null
   notForRelease?: boolean
-  inactive?: boolean
   eventId?: string | null
   guildHall?: boolean
   /** Guild board that lists it (Mercenary Guild, United Resource Workers, …). */
@@ -226,7 +223,6 @@ function buildBlueprintRewardIndex(): Map<string, BlueprintRewardMission[]> {
           frequency: contract.frequency ?? null,
           rewardSplit: rewardSplitForContract(contract.id),
           notForRelease: contract.notForRelease === true,
-          inactive: contract.inactive === true,
           eventId: contract.eventId ?? null,
           guildHall: contract.guildHall === true,
           guildHallGuild: contract.guildHallGuild ?? null,
@@ -586,7 +582,6 @@ export interface ContractMissionBrowseEntry {
   frequency: MissionFrequency | null
   rewardSplit?: RewardSplit | null
   notForRelease?: boolean
-  inactive?: boolean
   eventId?: string | null
   guildHall?: boolean
   /** Guild board that lists it (Mercenary Guild, United Resource Workers, …). */
@@ -673,7 +668,6 @@ function buildContractBrowseCatalog(): ContractMissionBrowseEntry[] {
       frequency: contract.frequency ?? null,
       rewardSplit: rewardSplitForContract(contract.id),
       notForRelease: contract.notForRelease === true,
-      inactive: contract.inactive === true,
       eventId: contract.eventId ?? null,
       guildHall: contract.guildHall === true,
       guildHallGuild: contract.guildHallGuild ?? null,

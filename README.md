@@ -102,7 +102,7 @@ Header (signed-in): **?** Help, **Friends**, **Request Services** (RSI verified)
 - **Browse Missions** — pick a faction, browse mission pools with location/rep/category tags and X/X progress per location. A title with several locations starts collapsed; expand it to see the rows. **Show ALL Missions** is off by default and, when on, also lists contracts that award reputation and no blueprint. My Tracker checklist groups by faction and starts collapsed
 - **In-game titles** — `~mission(...)` title blanks are filled from contract properties (rank, cargo grade, objects) or shown as `[Location]` / `[Ship]` / `[Target]` stand-ins (`scripts/lib/missionTitleTemplate.mjs`); search matches a pasted in-game title against them
 - **ASD Finder** — every Onyx facility (unmarked in game) by moon, with search and a route from a starting location. Shares the Caves routing in `src/lib/caveNav.ts`; data from `game-onyx-facilities.json`
-- **Show Inactive / Show Out of Season** — both off by default. Contracts that are Not For Release or switched off, and event contracts outside their dates (`src/data/mission-events.json`), stay hidden until checked
+- **Show Inactive / Show Out of Season** — both off by default. Not For Release contracts, and event contracts outside their dates (`src/data/mission-events.json`), stay hidden until checked
 - **System filter** — narrow Browse Missions to Stanton / Pyro / Nyx (faction cards + mission lists follow the filter); every blueprint-reward contract stays visible even after all its blueprints are collected
 - **Rep effect tags** — completion gains plus any cross-faction losses per mission (from game contract data)
 - **🔒 Prerequisite chips** — gated contracts link to the intro/starter missions that unlock them

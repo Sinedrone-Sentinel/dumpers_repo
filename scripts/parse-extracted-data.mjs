@@ -107,9 +107,9 @@ import {
   buildTagNameIndex,
   inferContractSystems,
   isContractUnreleased,
-  isInactiveFaction,
   isRunTogetherName,
   missionEventId,
+  organizationTitle,
   titleOptions,
   unknownScenarios,
 } from './lib/missionAvailability.mjs'
@@ -1985,6 +1985,17 @@ function parseContractGenerators(localization, reputationCaches = {}) {
           }
         }
         const hasGameTitle = Boolean(title) && title !== debugName && title !== 'Unknown Mission'
+        const orgTitle = organizationTitle(title, {
+          contract,
+          generator,
+          localization,
+          tagNames,
+          readRecord: readFoundryRef,
+        })
+        if (orgTitle) {
+          titleKey = orgTitle.key
+          title = cleanContractTitle(orgTitle.text)
+        }
         // "~mission(Title)": the game picks one of several titles per offer.
         let altTitles = []
         if (/^~mission\s*\(title\)$/i.test(title.trim())) {
@@ -2092,7 +2103,6 @@ function parseContractGenerators(localization, reputationCaches = {}) {
         const canonical = canonicalFaction(contractFactionName, contractFactionKey)
         contractFactionName = canonical.name
         contractFactionKey = canonical.key
-        const inactive = isInactiveFaction(missionEvents, contractFactionName)
         const eventId = missionEventId(missionEvents, { contract, generator, file, debugName })
         for (const name of unknownScenarios(missionEvents, contract, generator)) {
           newScenarios.set(name, debugName)
@@ -2291,7 +2301,6 @@ function parseContractGenerators(localization, reputationCaches = {}) {
           ...(systems.length > 1 ? { systems } : {}),
           /** true = the contract or its generator is Not For Release. Hidden unless asked for. */
           notForRelease: unreleased,
-          ...(inactive ? { inactive: true } : {}),
           ...(eventId ? { eventId } : {}),
           /** True = offered only on a Guild Hall terminal (Nyx I career / notice board). */
           guildHall,
