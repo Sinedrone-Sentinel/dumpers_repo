@@ -1,6 +1,6 @@
 {
   "_source": "Star Citizen Game Files (extracted)",
-  "_extracted": "2027-01-01T02:20:42.164Z",
+  "_extracted": "2027-01-01T05:02:12.353Z",
   "version": "5.0.x",
   "blueprints": [
     {
@@ -6303,25 +6303,6 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "InterSec Defense Solutions: Vanduul-Tech Smugglers",
-          "chance": 0.07142857142857142,
-          "poolChance": 1,
-          "poolKey": "ids_recoverencrypteddata",
-          "locations": [
-            "Nyx"
-          ],
-          "system": "Nyx",
-          "region": null,
-          "category": "Investigation",
-          "repPoints": 100,
-          "minReputation": 350,
-          "maxReputation": 21150,
-          "standingName": "Jr. Contractor",
-          "maxStandingName": null,
-          "repCareerLabel": "Standing",
-          "repScopeKey": "FactionReputationScope"
-        },
-        {
           "mission": "Rayari Incorporated: Need Resource for Research",
           "chance": 0.027777777777777776,
           "poolChance": 0.25,
@@ -6538,25 +6519,6 @@
         },
         {
           "mission": "InterSec Defense Solutions: Retrieve Additional Smuggler Intel",
-          "chance": 0.07142857142857142,
-          "poolChance": 1,
-          "poolKey": "ids_recoverencrypteddata",
-          "locations": [
-            "Nyx"
-          ],
-          "system": "Nyx",
-          "region": null,
-          "category": "Investigation",
-          "repPoints": 100,
-          "minReputation": 350,
-          "maxReputation": 21150,
-          "standingName": "Jr. Contractor",
-          "maxStandingName": null,
-          "repCareerLabel": "Standing",
-          "repScopeKey": "FactionReputationScope"
-        },
-        {
-          "mission": "InterSec Defense Solutions: Vanduul-Tech Smugglers",
           "chance": 0.07142857142857142,
           "poolChance": 1,
           "poolKey": "ids_recoverencrypteddata",
@@ -8889,25 +8851,6 @@
       "isReward": true,
       "rewardMissions": [
         {
-          "mission": "Northrock Service Group: Orison Platforms Under Attack",
-          "chance": 0.3333333333333333,
-          "poolChance": 1,
-          "poolKey": "superheavy",
-          "locations": [
-            "Stanton"
-          ],
-          "system": "Stanton",
-          "region": null,
-          "category": "Mercenary",
-          "repPoints": 0,
-          "minReputation": null,
-          "maxReputation": null,
-          "standingName": null,
-          "maxStandingName": null,
-          "repCareerLabel": null,
-          "repScopeKey": null
-        },
-        {
           "mission": "Northrock Service Group: Retake Platforms From Nine Tails",
           "chance": 0.3333333333333333,
           "poolChance": 1,
@@ -9098,25 +9041,6 @@
       },
       "isReward": true,
       "rewardMissions": [
-        {
-          "mission": "Northrock Service Group: Orison Platforms Under Attack",
-          "chance": 0.3333333333333333,
-          "poolChance": 1,
-          "poolKey": "superheavy",
-          "locations": [
-            "Stanton"
-          ],
-          "system": "Stanton",
-          "region": null,
-          "category": "Mercenary",
-          "repPoints": 0,
-          "minReputation": null,
-          "maxReputation": null,
-          "standingName": null,
-          "maxStandingName": null,
-          "repCareerLabel": null,
-          "repScopeKey": null
-        },
         {
           "mission": "Northrock Service Group: Retake Platforms From Nine Tails",
           "chance": 0.3333333333333333,
@@ -9351,25 +9275,6 @@
       },
       "isReward": true,
       "rewardMissions": [
-        {
-          "mission": "Northrock Service Group: Orison Platforms Under Attack",
-          "chance": 0.3333333333333333,
-          "poolChance": 1,
-          "poolKey": "superheavy",
-          "locations": [
-            "Stanton"
-          ],
-          "system": "Stanton",
-          "region": null,
-          "category": "Mercenary",
-          "repPoints": 0,
-          "minReputation": null,
-          "maxReputation": null,
-          "standingName": null,
-          "maxStandingName": null,
-          "repCareerLabel": null,
-          "repScopeKey": null
-        },
         {
           "mission": "Northrock Service Group: Retake Platforms From Nine Tails",
           "chance": 0.3333333333333333,
@@ -59149,25 +59054,6 @@
           "maxStandingName": null,
           "repCareerLabel": "Standing",
           "repScopeKey": "FactionReputationScope"
-        },
-        {
-          "mission": "InterSec Defense Solutions: Vanduul-Tech Smugglers",
-          "chance": 0.07142857142857142,
-          "poolChance": 1,
-          "poolKey": "ids_recoverencrypteddata",
-          "locations": [
-            "Nyx"
-          ],
-          "system": "Nyx",
-          "region": null,
-          "category": "Investigation",
-          "repPoints": 100,
-          "minReputation": 350,
-          "maxReputation": 21150,
-          "standingName": "Jr. Contractor",
-          "maxStandingName": null,
-          "repCareerLabel": "Standing",
-          "repScopeKey": "FactionReputationScope"
         }
       ],
       "missionPools": [
@@ -60060,25 +59946,6 @@
           "maxStandingName": null,
           "repCareerLabel": "Standing",
           "repScopeKey": "FactionReputationScope"
-        },
-        {
-          "mission": "InterSec Defense Solutions: Vanduul-Tech Smugglers",
-          "chance": 0.07142857142857142,
-          "poolChance": 1,
-          "poolKey": "ids_recoverencrypteddata",
-          "locations": [
-            "Nyx"
-          ],
-          "system": "Nyx",
-          "region": null,
-          "category": "Investigation",
-          "repPoints": 100,
-          "minReputation": 350,
-          "maxReputation": 21150,
-          "standingName": "Jr. Contractor",
-          "maxStandingName": null,
-          "repCareerLabel": "Standing",
-          "repScopeKey": "FactionReputationScope"
         }
       ],
       "missionPools": [
@@ -60128,25 +59995,6 @@
       "rewardMissions": [
         {
           "mission": "InterSec Defense Solutions: Retrieve Additional Smuggler Intel",
-          "chance": 0.07142857142857142,
-          "poolChance": 1,
-          "poolKey": "ids_recoverencrypteddata",
-          "locations": [
-            "Nyx"
-          ],
-          "system": "Nyx",
-          "region": null,
-          "category": "Investigation",
-          "repPoints": 100,
-          "minReputation": 350,
-          "maxReputation": 21150,
-          "standingName": "Jr. Contractor",
-          "maxStandingName": null,
-          "repCareerLabel": "Standing",
-          "repScopeKey": "FactionReputationScope"
-        },
-        {
-          "mission": "InterSec Defense Solutions: Vanduul-Tech Smugglers",
           "chance": 0.07142857142857142,
           "poolChance": 1,
           "poolKey": "ids_recoverencrypteddata",
@@ -60779,25 +60627,6 @@
       "rewardMissions": [
         {
           "mission": "InterSec Defense Solutions: Retrieve Additional Smuggler Intel",
-          "chance": 0.07142857142857142,
-          "poolChance": 1,
-          "poolKey": "ids_recoverencrypteddata",
-          "locations": [
-            "Nyx"
-          ],
-          "system": "Nyx",
-          "region": null,
-          "category": "Investigation",
-          "repPoints": 100,
-          "minReputation": 350,
-          "maxReputation": 21150,
-          "standingName": "Jr. Contractor",
-          "maxStandingName": null,
-          "repCareerLabel": "Standing",
-          "repScopeKey": "FactionReputationScope"
-        },
-        {
-          "mission": "InterSec Defense Solutions: Vanduul-Tech Smugglers",
           "chance": 0.07142857142857142,
           "poolChance": 1,
           "poolKey": "ids_recoverencrypteddata",
@@ -61706,25 +61535,6 @@
           "maxStandingName": null,
           "repCareerLabel": "Standing",
           "repScopeKey": "FactionReputationScope"
-        },
-        {
-          "mission": "InterSec Defense Solutions: Vanduul-Tech Smugglers",
-          "chance": 0.07142857142857142,
-          "poolChance": 1,
-          "poolKey": "ids_recoverencrypteddata",
-          "locations": [
-            "Nyx"
-          ],
-          "system": "Nyx",
-          "region": null,
-          "category": "Investigation",
-          "repPoints": 100,
-          "minReputation": 350,
-          "maxReputation": 21150,
-          "standingName": "Jr. Contractor",
-          "maxStandingName": null,
-          "repCareerLabel": "Standing",
-          "repScopeKey": "FactionReputationScope"
         }
       ],
       "missionPools": [
@@ -61826,25 +61636,6 @@
       "rewardMissions": [
         {
           "mission": "InterSec Defense Solutions: Retrieve Additional Smuggler Intel",
-          "chance": 0.07142857142857142,
-          "poolChance": 1,
-          "poolKey": "ids_recoverencrypteddata",
-          "locations": [
-            "Nyx"
-          ],
-          "system": "Nyx",
-          "region": null,
-          "category": "Investigation",
-          "repPoints": 100,
-          "minReputation": 350,
-          "maxReputation": 21150,
-          "standingName": "Jr. Contractor",
-          "maxStandingName": null,
-          "repCareerLabel": "Standing",
-          "repScopeKey": "FactionReputationScope"
-        },
-        {
-          "mission": "InterSec Defense Solutions: Vanduul-Tech Smugglers",
           "chance": 0.07142857142857142,
           "poolChance": 1,
           "poolKey": "ids_recoverencrypteddata",
@@ -62753,25 +62544,6 @@
           "maxStandingName": null,
           "repCareerLabel": "Standing",
           "repScopeKey": "FactionReputationScope"
-        },
-        {
-          "mission": "InterSec Defense Solutions: Vanduul-Tech Smugglers",
-          "chance": 0.07142857142857142,
-          "poolChance": 1,
-          "poolKey": "ids_recoverencrypteddata",
-          "locations": [
-            "Nyx"
-          ],
-          "system": "Nyx",
-          "region": null,
-          "category": "Investigation",
-          "repPoints": 100,
-          "minReputation": 350,
-          "maxReputation": 21150,
-          "standingName": "Jr. Contractor",
-          "maxStandingName": null,
-          "repCareerLabel": "Standing",
-          "repScopeKey": "FactionReputationScope"
         }
       ],
       "missionPools": [
@@ -62873,25 +62645,6 @@
       "rewardMissions": [
         {
           "mission": "InterSec Defense Solutions: Retrieve Additional Smuggler Intel",
-          "chance": 0.07142857142857142,
-          "poolChance": 1,
-          "poolKey": "ids_recoverencrypteddata",
-          "locations": [
-            "Nyx"
-          ],
-          "system": "Nyx",
-          "region": null,
-          "category": "Investigation",
-          "repPoints": 100,
-          "minReputation": 350,
-          "maxReputation": 21150,
-          "standingName": "Jr. Contractor",
-          "maxStandingName": null,
-          "repCareerLabel": "Standing",
-          "repScopeKey": "FactionReputationScope"
-        },
-        {
-          "mission": "InterSec Defense Solutions: Vanduul-Tech Smugglers",
           "chance": 0.07142857142857142,
           "poolChance": 1,
           "poolKey": "ids_recoverencrypteddata",
@@ -63784,25 +63537,6 @@
       "rewardMissions": [
         {
           "mission": "InterSec Defense Solutions: Retrieve Additional Smuggler Intel",
-          "chance": 0.07142857142857142,
-          "poolChance": 1,
-          "poolKey": "ids_recoverencrypteddata",
-          "locations": [
-            "Nyx"
-          ],
-          "system": "Nyx",
-          "region": null,
-          "category": "Investigation",
-          "repPoints": 100,
-          "minReputation": 350,
-          "maxReputation": 21150,
-          "standingName": "Jr. Contractor",
-          "maxStandingName": null,
-          "repCareerLabel": "Standing",
-          "repScopeKey": "FactionReputationScope"
-        },
-        {
-          "mission": "InterSec Defense Solutions: Vanduul-Tech Smugglers",
           "chance": 0.07142857142857142,
           "poolChance": 1,
           "poolKey": "ids_recoverencrypteddata",
@@ -139805,25 +139539,6 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "InterSec Defense Solutions: Vanduul-Tech Smugglers",
-          "chance": 0.07142857142857142,
-          "poolChance": 1,
-          "poolKey": "ids_recoverencrypteddata",
-          "locations": [
-            "Nyx"
-          ],
-          "system": "Nyx",
-          "region": null,
-          "category": "Investigation",
-          "repPoints": 100,
-          "minReputation": 350,
-          "maxReputation": 21150,
-          "standingName": "Jr. Contractor",
-          "maxStandingName": null,
-          "repCareerLabel": "Standing",
-          "repScopeKey": "FactionReputationScope"
-        },
-        {
           "mission": "Rayari Incorporated: Need Resource for Research",
           "chance": 0.027777777777777776,
           "poolChance": 0.25,
@@ -156751,25 +156466,6 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "InterSec Defense Solutions: Vanduul-Tech Smugglers",
-          "chance": 0.07142857142857142,
-          "poolChance": 1,
-          "poolKey": "ids_recoverencrypteddata",
-          "locations": [
-            "Nyx"
-          ],
-          "system": "Nyx",
-          "region": null,
-          "category": "Investigation",
-          "repPoints": 100,
-          "minReputation": 350,
-          "maxReputation": 21150,
-          "standingName": "Jr. Contractor",
-          "maxStandingName": null,
-          "repCareerLabel": "Standing",
-          "repScopeKey": "FactionReputationScope"
-        },
-        {
           "mission": "Rayari Incorporated: Need Resource for Research",
           "chance": 0.027777777777777776,
           "poolChance": 0.25,
@@ -157198,25 +156894,6 @@
       "rewardMissions": [
         {
           "mission": "InterSec Defense Solutions: Retrieve Additional Smuggler Intel",
-          "chance": 0.07142857142857142,
-          "poolChance": 1,
-          "poolKey": "ids_recoverencrypteddata",
-          "locations": [
-            "Nyx"
-          ],
-          "system": "Nyx",
-          "region": null,
-          "category": "Investigation",
-          "repPoints": 100,
-          "minReputation": 350,
-          "maxReputation": 21150,
-          "standingName": "Jr. Contractor",
-          "maxStandingName": null,
-          "repCareerLabel": "Standing",
-          "repScopeKey": "FactionReputationScope"
-        },
-        {
-          "mission": "InterSec Defense Solutions: Vanduul-Tech Smugglers",
           "chance": 0.07142857142857142,
           "poolChance": 1,
           "poolKey": "ids_recoverencrypteddata",
@@ -193914,86 +193591,8 @@
         "Coolant_Dynamic": 1,
         "Coolant_PowerDraw": 16
       },
-      "isReward": true,
-      "rewardMissions": [
-        {
-          "mission": "Red Wind Linehaul: Red Wind Easy Cargo Recovery",
-          "chance": 0.16666666666666666,
-          "poolChance": 1,
-          "poolKey": "redwind",
-          "locations": [
-            "Nyx"
-          ],
-          "system": "Nyx",
-          "region": null,
-          "category": "Hauling",
-          "repPoints": 100,
-          "minReputation": 0,
-          "maxReputation": 16600,
-          "standingName": "Trainee",
-          "maxStandingName": "Master",
-          "repCareerLabel": null,
-          "repScopeKey": null
-        },
-        {
-          "mission": "Red Wind Linehaul: Red Wind Guild Hall Hauling",
-          "chance": 0.16666666666666666,
-          "poolChance": 1,
-          "poolKey": "redwind",
-          "locations": [
-            "Nyx"
-          ],
-          "system": "Nyx",
-          "region": null,
-          "category": "Hauling",
-          "repPoints": 0,
-          "minReputation": null,
-          "maxReputation": null,
-          "standingName": null,
-          "maxStandingName": null,
-          "repCareerLabel": null,
-          "repScopeKey": null
-        },
-        {
-          "mission": "Red Wind Linehaul: Red Wind Package Recovery",
-          "chance": 0.16666666666666666,
-          "poolChance": 1,
-          "poolKey": "redwind",
-          "locations": [
-            "Stanton"
-          ],
-          "system": "Stanton",
-          "region": null,
-          "category": "Hauling",
-          "repPoints": 100,
-          "minReputation": 0,
-          "maxReputation": 21150,
-          "standingName": "Applicant",
-          "maxStandingName": "Elite Contractor",
-          "repCareerLabel": null,
-          "repScopeKey": null
-        },
-        {
-          "mission": "Red Wind Linehaul: Red Wind Interstellar Hauling",
-          "chance": 0.16666666666666666,
-          "poolChance": 1,
-          "poolKey": "redwind",
-          "locations": [
-            "Stanton"
-          ],
-          "system": "Stanton",
-          "region": null,
-          "category": "Hauling Interstellar",
-          "repPoints": 200,
-          "minReputation": 200,
-          "maxReputation": 16600,
-          "standingName": "Rookie",
-          "maxStandingName": "Master",
-          "repCareerLabel": null,
-          "repScopeKey": null
-        }
-      ],
-      "missionPools": []
+      "isReward": false,
+      "rewardMissions": []
     },
     {
       "id": "bf79619f-f10b-4f57-bd79-59f308e85e0f",
@@ -194879,86 +194478,8 @@
         "Coolant_Dynamic": 1,
         "Coolant_PowerDraw": 20
       },
-      "isReward": true,
-      "rewardMissions": [
-        {
-          "mission": "Red Wind Linehaul: Red Wind Easy Cargo Recovery",
-          "chance": 0.16666666666666666,
-          "poolChance": 1,
-          "poolKey": "redwind",
-          "locations": [
-            "Nyx"
-          ],
-          "system": "Nyx",
-          "region": null,
-          "category": "Hauling",
-          "repPoints": 100,
-          "minReputation": 0,
-          "maxReputation": 16600,
-          "standingName": "Trainee",
-          "maxStandingName": "Master",
-          "repCareerLabel": null,
-          "repScopeKey": null
-        },
-        {
-          "mission": "Red Wind Linehaul: Red Wind Guild Hall Hauling",
-          "chance": 0.16666666666666666,
-          "poolChance": 1,
-          "poolKey": "redwind",
-          "locations": [
-            "Nyx"
-          ],
-          "system": "Nyx",
-          "region": null,
-          "category": "Hauling",
-          "repPoints": 0,
-          "minReputation": null,
-          "maxReputation": null,
-          "standingName": null,
-          "maxStandingName": null,
-          "repCareerLabel": null,
-          "repScopeKey": null
-        },
-        {
-          "mission": "Red Wind Linehaul: Red Wind Package Recovery",
-          "chance": 0.16666666666666666,
-          "poolChance": 1,
-          "poolKey": "redwind",
-          "locations": [
-            "Stanton"
-          ],
-          "system": "Stanton",
-          "region": null,
-          "category": "Hauling",
-          "repPoints": 100,
-          "minReputation": 0,
-          "maxReputation": 21150,
-          "standingName": "Applicant",
-          "maxStandingName": "Elite Contractor",
-          "repCareerLabel": null,
-          "repScopeKey": null
-        },
-        {
-          "mission": "Red Wind Linehaul: Red Wind Interstellar Hauling",
-          "chance": 0.16666666666666666,
-          "poolChance": 1,
-          "poolKey": "redwind",
-          "locations": [
-            "Stanton"
-          ],
-          "system": "Stanton",
-          "region": null,
-          "category": "Hauling Interstellar",
-          "repPoints": 200,
-          "minReputation": 200,
-          "maxReputation": 16600,
-          "standingName": "Rookie",
-          "maxStandingName": "Master",
-          "repCareerLabel": null,
-          "repScopeKey": null
-        }
-      ],
-      "missionPools": []
+      "isReward": false,
+      "rewardMissions": []
     },
     {
       "id": "319ae36a-601c-47d5-b165-c71e9a624654",
@@ -195577,86 +195098,8 @@
         "Coolant_Dynamic": 1,
         "Coolant_PowerDraw": 24
       },
-      "isReward": true,
-      "rewardMissions": [
-        {
-          "mission": "Red Wind Linehaul: Red Wind Easy Cargo Recovery",
-          "chance": 0.16666666666666666,
-          "poolChance": 1,
-          "poolKey": "redwind",
-          "locations": [
-            "Nyx"
-          ],
-          "system": "Nyx",
-          "region": null,
-          "category": "Hauling",
-          "repPoints": 100,
-          "minReputation": 0,
-          "maxReputation": 16600,
-          "standingName": "Trainee",
-          "maxStandingName": "Master",
-          "repCareerLabel": null,
-          "repScopeKey": null
-        },
-        {
-          "mission": "Red Wind Linehaul: Red Wind Guild Hall Hauling",
-          "chance": 0.16666666666666666,
-          "poolChance": 1,
-          "poolKey": "redwind",
-          "locations": [
-            "Nyx"
-          ],
-          "system": "Nyx",
-          "region": null,
-          "category": "Hauling",
-          "repPoints": 0,
-          "minReputation": null,
-          "maxReputation": null,
-          "standingName": null,
-          "maxStandingName": null,
-          "repCareerLabel": null,
-          "repScopeKey": null
-        },
-        {
-          "mission": "Red Wind Linehaul: Red Wind Package Recovery",
-          "chance": 0.16666666666666666,
-          "poolChance": 1,
-          "poolKey": "redwind",
-          "locations": [
-            "Stanton"
-          ],
-          "system": "Stanton",
-          "region": null,
-          "category": "Hauling",
-          "repPoints": 100,
-          "minReputation": 0,
-          "maxReputation": 21150,
-          "standingName": "Applicant",
-          "maxStandingName": "Elite Contractor",
-          "repCareerLabel": null,
-          "repScopeKey": null
-        },
-        {
-          "mission": "Red Wind Linehaul: Red Wind Interstellar Hauling",
-          "chance": 0.16666666666666666,
-          "poolChance": 1,
-          "poolKey": "redwind",
-          "locations": [
-            "Stanton"
-          ],
-          "system": "Stanton",
-          "region": null,
-          "category": "Hauling Interstellar",
-          "repPoints": 200,
-          "minReputation": 200,
-          "maxReputation": 16600,
-          "standingName": "Rookie",
-          "maxStandingName": "Master",
-          "repCareerLabel": null,
-          "repScopeKey": null
-        }
-      ],
-      "missionPools": []
+      "isReward": false,
+      "rewardMissions": []
     },
     {
       "id": "d36bd842-af2e-4259-b16d-22e007eaa444",
@@ -242006,88 +241449,8 @@
         "Signature_Ir": 0,
         "Power_Segments": 1
       },
-      "isReward": true,
-      "rewardMissions": [
-        {
-          "mission": "Red Wind Linehaul: Red Wind Easy Cargo Recovery",
-          "chance": 0.16666666666666666,
-          "poolChance": 1,
-          "poolKey": "redwind",
-          "locations": [
-            "Nyx"
-          ],
-          "system": "Nyx",
-          "region": null,
-          "category": "Hauling",
-          "repPoints": 100,
-          "minReputation": 0,
-          "maxReputation": 16600,
-          "standingName": "Trainee",
-          "maxStandingName": "Master",
-          "repCareerLabel": null,
-          "repScopeKey": null
-        },
-        {
-          "mission": "Red Wind Linehaul: Red Wind Guild Hall Hauling",
-          "chance": 0.16666666666666666,
-          "poolChance": 1,
-          "poolKey": "redwind",
-          "locations": [
-            "Nyx"
-          ],
-          "system": "Nyx",
-          "region": null,
-          "category": "Hauling",
-          "repPoints": 0,
-          "minReputation": null,
-          "maxReputation": null,
-          "standingName": null,
-          "maxStandingName": null,
-          "repCareerLabel": null,
-          "repScopeKey": null
-        },
-        {
-          "mission": "Red Wind Linehaul: Red Wind Package Recovery",
-          "chance": 0.16666666666666666,
-          "poolChance": 1,
-          "poolKey": "redwind",
-          "locations": [
-            "Stanton"
-          ],
-          "system": "Stanton",
-          "region": null,
-          "category": "Hauling",
-          "repPoints": 100,
-          "minReputation": 0,
-          "maxReputation": 21150,
-          "standingName": "Applicant",
-          "maxStandingName": "Elite Contractor",
-          "repCareerLabel": null,
-          "repScopeKey": null
-        },
-        {
-          "mission": "Red Wind Linehaul: Red Wind Interstellar Hauling",
-          "chance": 0.16666666666666666,
-          "poolChance": 1,
-          "poolKey": "redwind",
-          "locations": [
-            "Stanton"
-          ],
-          "system": "Stanton",
-          "region": null,
-          "category": "Hauling Interstellar",
-          "repPoints": 200,
-          "minReputation": 200,
-          "maxReputation": 16600,
-          "standingName": "Rookie",
-          "maxStandingName": "Master",
-          "repCareerLabel": null,
-          "repScopeKey": null
-        }
-      ],
-      "missionPools": [
-        "redwind"
-      ]
+      "isReward": false,
+      "rewardMissions": []
     },
     {
       "id": "0b66cbe1-90ad-457f-a005-bbbe0e6d4a1f",
@@ -242485,88 +241848,8 @@
         "Signature_Ir": 0,
         "Power_Segments": 2
       },
-      "isReward": true,
-      "rewardMissions": [
-        {
-          "mission": "Red Wind Linehaul: Red Wind Easy Cargo Recovery",
-          "chance": 0.16666666666666666,
-          "poolChance": 1,
-          "poolKey": "redwind",
-          "locations": [
-            "Nyx"
-          ],
-          "system": "Nyx",
-          "region": null,
-          "category": "Hauling",
-          "repPoints": 100,
-          "minReputation": 0,
-          "maxReputation": 16600,
-          "standingName": "Trainee",
-          "maxStandingName": "Master",
-          "repCareerLabel": null,
-          "repScopeKey": null
-        },
-        {
-          "mission": "Red Wind Linehaul: Red Wind Guild Hall Hauling",
-          "chance": 0.16666666666666666,
-          "poolChance": 1,
-          "poolKey": "redwind",
-          "locations": [
-            "Nyx"
-          ],
-          "system": "Nyx",
-          "region": null,
-          "category": "Hauling",
-          "repPoints": 0,
-          "minReputation": null,
-          "maxReputation": null,
-          "standingName": null,
-          "maxStandingName": null,
-          "repCareerLabel": null,
-          "repScopeKey": null
-        },
-        {
-          "mission": "Red Wind Linehaul: Red Wind Package Recovery",
-          "chance": 0.16666666666666666,
-          "poolChance": 1,
-          "poolKey": "redwind",
-          "locations": [
-            "Stanton"
-          ],
-          "system": "Stanton",
-          "region": null,
-          "category": "Hauling",
-          "repPoints": 100,
-          "minReputation": 0,
-          "maxReputation": 21150,
-          "standingName": "Applicant",
-          "maxStandingName": "Elite Contractor",
-          "repCareerLabel": null,
-          "repScopeKey": null
-        },
-        {
-          "mission": "Red Wind Linehaul: Red Wind Interstellar Hauling",
-          "chance": 0.16666666666666666,
-          "poolChance": 1,
-          "poolKey": "redwind",
-          "locations": [
-            "Stanton"
-          ],
-          "system": "Stanton",
-          "region": null,
-          "category": "Hauling Interstellar",
-          "repPoints": 200,
-          "minReputation": 200,
-          "maxReputation": 16600,
-          "standingName": "Rookie",
-          "maxStandingName": "Master",
-          "repCareerLabel": null,
-          "repScopeKey": null
-        }
-      ],
-      "missionPools": [
-        "redwind"
-      ]
+      "isReward": false,
+      "rewardMissions": []
     },
     {
       "id": "a5874efc-ac6d-4832-9359-edaa39d224dd",
@@ -242964,88 +242247,8 @@
         "Signature_Ir": 0,
         "Power_Segments": 3
       },
-      "isReward": true,
-      "rewardMissions": [
-        {
-          "mission": "Red Wind Linehaul: Red Wind Easy Cargo Recovery",
-          "chance": 0.16666666666666666,
-          "poolChance": 1,
-          "poolKey": "redwind",
-          "locations": [
-            "Nyx"
-          ],
-          "system": "Nyx",
-          "region": null,
-          "category": "Hauling",
-          "repPoints": 100,
-          "minReputation": 0,
-          "maxReputation": 16600,
-          "standingName": "Trainee",
-          "maxStandingName": "Master",
-          "repCareerLabel": null,
-          "repScopeKey": null
-        },
-        {
-          "mission": "Red Wind Linehaul: Red Wind Guild Hall Hauling",
-          "chance": 0.16666666666666666,
-          "poolChance": 1,
-          "poolKey": "redwind",
-          "locations": [
-            "Nyx"
-          ],
-          "system": "Nyx",
-          "region": null,
-          "category": "Hauling",
-          "repPoints": 0,
-          "minReputation": null,
-          "maxReputation": null,
-          "standingName": null,
-          "maxStandingName": null,
-          "repCareerLabel": null,
-          "repScopeKey": null
-        },
-        {
-          "mission": "Red Wind Linehaul: Red Wind Package Recovery",
-          "chance": 0.16666666666666666,
-          "poolChance": 1,
-          "poolKey": "redwind",
-          "locations": [
-            "Stanton"
-          ],
-          "system": "Stanton",
-          "region": null,
-          "category": "Hauling",
-          "repPoints": 100,
-          "minReputation": 0,
-          "maxReputation": 21150,
-          "standingName": "Applicant",
-          "maxStandingName": "Elite Contractor",
-          "repCareerLabel": null,
-          "repScopeKey": null
-        },
-        {
-          "mission": "Red Wind Linehaul: Red Wind Interstellar Hauling",
-          "chance": 0.16666666666666666,
-          "poolChance": 1,
-          "poolKey": "redwind",
-          "locations": [
-            "Stanton"
-          ],
-          "system": "Stanton",
-          "region": null,
-          "category": "Hauling Interstellar",
-          "repPoints": 200,
-          "minReputation": 200,
-          "maxReputation": 16600,
-          "standingName": "Rookie",
-          "maxStandingName": "Master",
-          "repCareerLabel": null,
-          "repScopeKey": null
-        }
-      ],
-      "missionPools": [
-        "redwind"
-      ]
+      "isReward": false,
+      "rewardMissions": []
     },
     {
       "id": "9a1c4693-322a-4f64-9a34-88ab9140f63a",
@@ -258903,25 +258106,6 @@
           "maxStandingName": null,
           "repCareerLabel": "Standing",
           "repScopeKey": "FactionReputationScope"
-        },
-        {
-          "mission": "InterSec Defense Solutions: Vanduul-Tech Smugglers",
-          "chance": 0.3333333333333333,
-          "poolChance": 1,
-          "poolKey": "idsrecoverencrypteddatavgear",
-          "locations": [
-            "Nyx"
-          ],
-          "system": "Nyx",
-          "region": null,
-          "category": "Investigation",
-          "repPoints": 100,
-          "minReputation": 350,
-          "maxReputation": 21150,
-          "standingName": "Jr. Contractor",
-          "maxStandingName": null,
-          "repCareerLabel": "Standing",
-          "repScopeKey": "FactionReputationScope"
         }
       ],
       "missionPools": [
@@ -259055,25 +258239,6 @@
           "maxStandingName": null,
           "repCareerLabel": "Standing",
           "repScopeKey": "FactionReputationScope"
-        },
-        {
-          "mission": "InterSec Defense Solutions: Vanduul-Tech Smugglers",
-          "chance": 0.3333333333333333,
-          "poolChance": 1,
-          "poolKey": "idsrecoverencrypteddatavgear",
-          "locations": [
-            "Nyx"
-          ],
-          "system": "Nyx",
-          "region": null,
-          "category": "Investigation",
-          "repPoints": 100,
-          "minReputation": 350,
-          "maxReputation": 21150,
-          "standingName": "Jr. Contractor",
-          "maxStandingName": null,
-          "repCareerLabel": "Standing",
-          "repScopeKey": "FactionReputationScope"
         }
       ],
       "missionPools": [
@@ -259191,25 +258356,6 @@
       "rewardMissions": [
         {
           "mission": "InterSec Defense Solutions: Retrieve Additional Smuggler Intel",
-          "chance": 0.3333333333333333,
-          "poolChance": 1,
-          "poolKey": "idsrecoverencrypteddatavgear",
-          "locations": [
-            "Nyx"
-          ],
-          "system": "Nyx",
-          "region": null,
-          "category": "Investigation",
-          "repPoints": 100,
-          "minReputation": 350,
-          "maxReputation": 21150,
-          "standingName": "Jr. Contractor",
-          "maxStandingName": null,
-          "repCareerLabel": "Standing",
-          "repScopeKey": "FactionReputationScope"
-        },
-        {
-          "mission": "InterSec Defense Solutions: Vanduul-Tech Smugglers",
           "chance": 0.3333333333333333,
           "poolChance": 1,
           "poolKey": "idsrecoverencrypteddatavgear",
@@ -263048,7 +262194,7 @@
   "summary": {
     "totalBlueprints": 1721,
     "defaultBlueprints": 8,
-    "blueprintsWithRewards": 831,
+    "blueprintsWithRewards": 825,
     "rewardBlueprintsNeedingLocalization": 0,
     "nonRewardBlueprintsWithFallback": 0
   }

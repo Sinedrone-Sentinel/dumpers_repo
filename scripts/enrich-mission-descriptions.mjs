@@ -151,7 +151,6 @@ for (const contract of contracts) {
     title: contract.displayTitle || contract.title,
     titleKey: contract.titleKey,
     debugName: contract.debugName,
-    preferShared: String(contract.id || '').startsWith('bridged_'),
   })
   if (fallback) {
     apply(contract, fallback)

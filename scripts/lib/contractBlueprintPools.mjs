@@ -1,16 +1,9 @@
 /**
- * Blueprint pools on contract records, plus same-activity sibling inheritance.
+ * Blueprint pools a contract links in the game files.
  *
- * Some CIG contracts are first-offer / variant copies of the same activity
- * (e.g. Orison Platforms Under Attack vs Retake Platforms From Nine Tails).
- * The variant often has empty contractResults while the sibling lists
- * BlueprintRewards. Live tracker must still map the variant to that pool.
- *
- * Pairing is exact: the empty contract's debugName or template stem must match
- * a sibling that already has pools. Mixed generators (Foxwell, etc.) are not
- * unioned. This is not the generator introContracts invite list.
+ * Only a BlueprintRewards result on the contract itself counts. Never copy a pool from
+ * another contract because the names, activity or faction match: the game does not.
  */
-
 export function extractContractBlueprintPools(contract) {
   const blueprintPools = []
   const results = contract?.contractResults?.contractResults
@@ -35,48 +28,18 @@ export function extractContractBlueprintPools(contract) {
   return blueprintPools
 }
 
-export function templateBasename(templatePath) {
-  const match = String(templatePath || '').match(/([^/]+)\.json$/i)
-  return match ? match[1].toLowerCase() : ''
-}
-
-/** Stem used to pair a first-offer variant with its pooled sibling (SOO2_Intro -> SOO2). */
-export function activityVariantStem(name) {
-  const raw = String(name || '').trim()
-  if (!raw) return ''
-  const stripped = raw.replace(/_?intro$/i, '')
-  return stripped === raw ? '' : stripped
-}
-
-export function buildSiblingPoolIndexes(generatorContracts) {
-  const byDebugName = new Map()
-  const byTemplate = new Map()
-  for (const contract of generatorContracts || []) {
-    const pools = extractContractBlueprintPools(contract)
-    if (!pools.length) continue
-    const debugKey = String(contract.debugName || '').toLowerCase()
-    if (debugKey) byDebugName.set(debugKey, pools)
-    const tmpl = templateBasename(contract.template)
-    if (tmpl) byTemplate.set(tmpl, pools)
+/** Contracts on a generator outside the lists the catalog reads (legacy lists, for example). */
+export function unreadContracts(generator, readContracts) {
+  const read = new Set(readContracts)
+  const found = []
+  const visit = (node) => {
+    if (!node || typeof node !== 'object' || read.has(node)) return
+    if (!Array.isArray(node) && node.id && 'contractResults' in node) {
+      found.push(node)
+      return
+    }
+    for (const value of Object.values(node)) visit(value)
   }
-  return { byDebugName, byTemplate }
-}
-
-export function inheritSiblingBlueprintPools(contract, indexes) {
-  const own = extractContractBlueprintPools(contract)
-  if (own.length) return own
-  const { byDebugName, byTemplate } = indexes || {}
-
-  const debugStem = activityVariantStem(contract.debugName)
-  if (debugStem && byDebugName?.has(debugStem.toLowerCase())) {
-    return byDebugName.get(debugStem.toLowerCase())
-  }
-
-  const tmpl = templateBasename(contract.template)
-  const tmplStem = activityVariantStem(tmpl)
-  if (tmplStem && byTemplate?.has(tmplStem)) {
-    return byTemplate.get(tmplStem)
-  }
-
-  return own
+  visit(generator)
+  return found
 }

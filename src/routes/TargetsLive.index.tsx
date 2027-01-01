@@ -171,11 +171,18 @@ export default function TargetsLiveRoute() {
                             ))}
                           </p>
                         )}
-                        {mission.hasBlueprintPool && (
+                        {mission.hasBlueprintPool && (mission.remainingCount > 0 || mission.potentialCount === 0) && (
                           <p className="text-xs mt-1.5 text-slate-500">
                             {mission.remainingCount} blueprint{mission.remainingCount === 1 ? '' : 's'}{' '}
                             remaining in pool
                           </p>
+                        )}
+                        {mission.potentialCount > 0 && (
+                          <SiteTooltip content="Several missions share this name. This list updates when the game shows which one you have.">
+                            <span className="mt-1.5 block text-xs text-red-400">
+                              Up to {mission.potentialCount} potential blueprint{mission.potentialCount === 1 ? '' : 's'}
+                            </span>
+                          </SiteTooltip>
                         )}
                       </li>
                     ))
@@ -200,8 +207,14 @@ export default function TargetsLiveRoute() {
                     </li>
                   ) : (
                     remaining.map((bp) => (
-                      <li key={bp.internalName} className="px-4 py-3 text-sm text-slate-200">
-                        <p className="font-medium">{bp.blueprintName}</p>
+                      <li
+                        key={bp.internalName}
+                        className={`px-4 py-3 text-sm ${bp.potential ? 'text-red-400' : 'text-slate-200'}`}
+                      >
+                        <p className="flex flex-wrap items-center gap-2 font-medium">
+                          {bp.blueprintName}
+                          {bp.potential && <span className="site-badge-red">Potential</span>}
+                        </p>
                         {bp.categoryName && (
                           <p className="text-xs mt-0.5 text-slate-500">{bp.categoryName}</p>
                         )}

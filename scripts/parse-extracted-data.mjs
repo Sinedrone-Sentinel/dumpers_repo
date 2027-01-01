@@ -68,7 +68,6 @@ import {
 import {
   BLUEPRINT_MISSION_TRACKING_EXCLUSIONS,
   REWARD_POOL_TRACKING_EXCLUSIONS,
-  REDWIND_BRIDGE,
 } from './lib/orphanPoolBridges.mjs'
 import {
   buildTitleIndex,
@@ -76,10 +75,7 @@ import {
   resolveMissionDescription,
   scenarioJournalDescription,
 } from './lib/missionDescriptionResolve.mjs'
-import {
-  buildSiblingPoolIndexes,
-  inheritSiblingBlueprintPools,
-} from './lib/contractBlueprintPools.mjs'
+import { extractContractBlueprintPools, unreadContracts } from './lib/contractBlueprintPools.mjs'
 import { buildReputationStandingCache } from './lib/reputationCache.mjs'
 import {
   buildContractRepRewardAmounts,
@@ -1665,14 +1661,14 @@ function parseContractGenerators(localization, reputationCaches = {}) {
   }
   if (contractFiles.length === 0) {
     validationIssues.push('No contract generator files found')
-    return { contracts: [], allContracts: [], missionsByPool: {}, poolsByBlueprint: {}, factionNames: {}, standingDefs: {}, repRewardAmounts: {}, missionRewards: { byId: {}, aliases: {} } }
+    return { contracts: [], allContracts: [], missionsByPool: {}, poolsByBlueprint: {}, factionNames: {}, standingDefs: {}, repRewardAmounts: {}, missionRewards: { byId: {}, aliases: {}, noBlueprints: [] } }
   }
   
   console.log(`  Found ${contractFiles.length} contract generator files`)
 
   // Live Mission Tracker: rewards for every contract, keyed by contract id.
   // Sub-contract ids (what the game log reports for some spawns) alias their parent.
-  const missionRewards = { byId: {}, aliases: {} }
+  const missionRewards = { byId: {}, aliases: {}, noBlueprints: [] }
   const resolveScenarioPoints = createScenarioPointsResolver({
     recordsRoot: join(EXTRACTED_DATA, 'libs/foundry/records'),
     localization,
@@ -1870,6 +1866,18 @@ function parseContractGenerators(localization, reputationCaches = {}) {
         ...(generator.introContracts ?? []),
         ...(generator.contracts ?? []),
       ]
+      // Legacy lists are not in the catalog. Keep their ids so the Live Tracker knows the
+      // mission gives no blueprints instead of matching it by title.
+      for (const contract of unreadContracts(generator, generatorContracts)) {
+        if (extractContractBlueprintPools(contract).length > 0) {
+          validationIssues.push(`Contract outside the catalog gives blueprints: ${contract.debugName || contract.id}`)
+          continue
+        }
+        missionRewards.noBlueprints.push(contract.id)
+        for (const sub of contract.subContracts || []) {
+          if (sub?.id && sub.id !== contract.id) missionRewards.noBlueprints.push(sub.id)
+        }
+      }
       if (generatorContracts.length === 0) continue
       const introContractSet = new Set(generator.introContracts ?? [])
       // Generator-wide availability gates apply to every contract it offers
@@ -1902,8 +1910,6 @@ function parseContractGenerators(localization, reputationCaches = {}) {
         }
       }
       
-      const siblingPoolIndexes = buildSiblingPoolIndexes(generatorContracts)
-
       for (const contract of generatorContracts) {
         totalContracts++
         
@@ -1990,10 +1996,9 @@ function parseContractGenerators(localization, reputationCaches = {}) {
         const descriptionKey = body?.descriptionKey || ''
         const titleTokenValues = collectTitleTokenValues(contract, generator, localization)
         
-        // Extract blueprint pools from contractResults. Empty-result variants of
-        // the same activity inherit the sibling's pool (Orison Platforms Under
-        // Attack → Retake Platforms From Nine Tails / superheavy).
-        const blueprintPools = inheritSiblingBlueprintPools(contract, siblingPoolIndexes)
+        // Only the pools this contract links itself. An empty contract gives no blueprints,
+        // even when another contract for the same activity does.
+        const blueprintPools = extractContractBlueprintPools(contract)
 
         // Per contract: later contracts on the same generator must not inherit
         // the previous contract's contractor or reputation faction.
@@ -2083,7 +2088,7 @@ function parseContractGenerators(localization, reputationCaches = {}) {
             })
           : null
         if (rewardEntry) missionRewards.byId[rewardKey] = rewardEntry
-        if (rewardKey && (rewardEntry || blueprintPools.length > 0)) {
+        if (rewardKey) {
           for (const sub of contract.subContracts || []) {
             if (sub?.id && sub.id !== rewardKey) missionRewards.aliases[sub.id] = rewardKey
           }
@@ -2876,146 +2881,8 @@ function parseContractScenarios(localization, factionNames) {
   return contracts
 }
 
-/**
- * Red Wind blueprint pool is defined in game data but not attached to hauling contracts.
- */
-function parseRedWindBridgedContracts(localization, factionNames, standingDefs, repRewardAmounts) {
-  console.log('\n[RED WIND BRIDGE] Attaching redwind pool to Red Wind Linehaul generators...')
-  const titleIndex = buildTitleIndex(localization)
-  const templateCache = new Map()
-  const readFoundryRef = (ref) => {
-    const parts = foundryRefParts(ref)
-    if (!parts) return null
-    return readJson(join(EXTRACTED_DATA, ...parts))
-  }
-  const bridgePath = join(EXTRACTED_DATA, 'libs/foundry/records', REDWIND_BRIDGE.generatorSubpath)
-  if (!existsSync(bridgePath)) {
-    console.log('  Red Wind generator path not found')
-    return []
-  }
-
-  const files = readdirSync(bridgePath).filter((name) => name.endsWith('.json'))
-  const factionKey = 'lawful_redwindlinehaul'
-  const factionName =
-    factionNames[`factionreputation_${factionKey}`]
-    || factionNames[factionKey]
-    || 'Red Wind Linehaul'
-
-  const contracts = []
-
-  const REDWIND_GENERATOR_TITLES = {
-    redwind_hauling: 'Red Wind Interstellar Hauling',
-    redwind_recovercargo: 'Red Wind Cargo Recovery',
-    redwind_recoveritem: 'Red Wind Package Recovery',
-    redwind_careerboard: 'Red Wind Guild Hall Hauling',
-  }
-
-  for (const fileName of files) {
-    const file = join(bridgePath, fileName)
-    const json = readJson(file)
-    const generator = json?._RecordValue_?.generators?.[0]
-    if (!generator) continue
-
-    const fileStem = basename(fileName, '.json')
-    const sampleContract = generator.contracts?.[0]
-    let title = REDWIND_GENERATOR_TITLES[fileStem] || generator.debugName || fileStem
-    let titleKey = ''
-    if (sampleContract?.paramOverrides?.stringParamOverrides) {
-      const titleParam = sampleContract.paramOverrides.stringParamOverrides.find((p) => p.param === 'Title')
-      if (titleParam?.value) {
-        titleKey = titleParam.value
-        const localized = titleKey.startsWith('@')
-          ? localization[titleKey.slice(1)] || titleKey
-          : titleParam.value
-        if (localized && !localized.includes('~mission') && !isUnresolvedDisplayName(localized)) {
-          title = localized
-        }
-      }
-    }
-
-    const body = resolveMissionDescription({
-      contract: sampleContract,
-      generator,
-      localization,
-      titleIndex,
-      templateCache,
-      readTemplate: readFoundryRef,
-      title,
-      titleKey,
-      debugName: sampleContract?.debugName || generator.debugName,
-      preferShared: true,
-    })
-
-    const debugName = `bridged_${basename(fileName, '.json')}`
-    const nameBlob = `${generator.debugName || ''} ${sampleContract?.debugName || ''} ${title}`.toLowerCase()
-    let system = 'Stanton'
-    if (nameBlob.includes('nyx')) system = 'Nyx'
-    else if (nameBlob.includes('pyro')) system = 'Pyro'
-    const guildHall = isGuildHallBoard(file, generator)
-    if (guildHall) system = 'Nyx'
-
-    let category = 'Hauling'
-    const missionTypeFile = generator.contractParams?.missionTypeOverride
-      || sampleContract?.paramOverrides?.missionTypeOverride
-    if (missionTypeFile) {
-      const catMatch = missionTypeFile.match(/missiontype\/pu\/([^/\\]+)\.json$/i)
-      if (catMatch) {
-        category = catMatch[1].replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
-      }
-    }
-
-    const minStanding = sampleContract ? resolveStandingFromPath(sampleContract.minStanding, standingDefs, localization) : null
-    const maxStanding = sampleContract ? resolveStandingFromPath(sampleContract.maxStanding, standingDefs, localization) : null
-    const { repPoints, repEffects } = sampleContract
-      ? extractContractRepEffects(sampleContract, repRewardAmounts, factionNames, factionKey)
-      : { repPoints: 0, repEffects: [] }
-
-    contracts.push({
-      id: debugName,
-      debugName,
-      title,
-      displayTitle: resolveContractDisplayTitle({
-        title,
-        titleKey,
-        debugName,
-        localization,
-        category,
-        system,
-      }),
-      titleKey,
-      description: body?.description || '',
-      descriptionKey: body?.descriptionKey || null,
-      faction: factionName,
-      factionKey,
-      system,
-      region: null,
-      category,
-      blueprintPools: [{
-        key: REDWIND_BRIDGE.poolKey,
-        chance: 1,
-        path: 'bridged:redwind',
-      }],
-      minStanding,
-      maxStanding,
-      repPoints,
-      repEffects,
-      isLawful: true,
-      guildHall,
-      ...(guildHall && guildHallGuildName(file, localization)
-        ? { guildHallGuild: guildHallGuildName(file, localization) }
-        : {}),
-      source: 'orphanPoolBridge',
-    })
-  }
-
-  console.log(`  Added ${contracts.length} bridged Red Wind contract(s)`)
-  return contracts
-}
-
-function mergeSupplementalContracts(contractData, localization, factionNames, standingDefs, repRewardAmounts) {
-  const scenarioContracts = parseContractScenarios(localization, factionNames)
-  const redwindContracts = parseRedWindBridgedContracts(localization, factionNames, standingDefs, repRewardAmounts)
-  const supplemental = [...scenarioContracts, ...redwindContracts]
+function mergeSupplementalContracts(contractData, localization, factionNames) {
+  const supplemental = parseContractScenarios(localization, factionNames)
 
   for (const contract of supplemental) {
     contractData.contracts.push(contract)
@@ -3024,7 +2891,7 @@ function mergeSupplementalContracts(contractData, localization, factionNames, st
   }
 
   if (supplemental.length > 0) {
-    console.log(`  Total contracts after scenario/bridge merge: ${contractData.contracts.length}`)
+    console.log(`  Total contracts after scenario merge: ${contractData.contracts.length}`)
   }
 
   return contractData
@@ -5626,6 +5493,8 @@ async function main() {
     gameBuild: gameBuildInfo?.launcherVersion || gameBuildInfo?.version || null,
     byId: contractData.missionRewards?.byId ?? {},
     aliases: contractData.missionRewards?.aliases ?? {},
+    /** Game contracts the catalog leaves out. None of them give blueprints. */
+    noBlueprints: contractData.missionRewards?.noBlueprints ?? [],
   })
 
   // Wikelo Emporium trades (barter contracts at TheCollector)

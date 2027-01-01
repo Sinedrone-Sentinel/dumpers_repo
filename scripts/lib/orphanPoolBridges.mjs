@@ -1,6 +1,6 @@
 /**
- * Blueprint reward pools that are not linked via contractgenerator BlueprintRewards.
- * Parsed from contract scenarios or bridged to generator groups at build time.
+ * Blueprint reward pools that no contract links.
+ * They list no mission. Do not attach one by name or faction; drop the entry once the game files link it.
  */
 
 /** Blueprint internal names excluded from mission tracking (non-craft mission props). */
@@ -35,6 +35,13 @@ export const BLUEPRINT_MISSION_TRACKING_EXCLUSIONS = [
   'carryable_2h_cy_collectormaterial_005',
   'carryable_2h_cy_collectormaterial_007',
   'carryable_2h_cy_collectormaterial_008',
+  /** Red Wind pool: in the files, used by no contract. Re-check each patch. */
+  'powr_just_s01_breton',
+  'powr_just_s02_genoa',
+  'powr_just_s03_durango',
+  'wep_tractorbeam_s1_utility_1',
+  'wep_tractorbeam_s2_utility_1',
+  'wep_tractorbeam_s3_utility_1',
 ]
 
 /** Reward pool keys excluded from mission tracking (mirrors exclusions above). */
@@ -88,15 +95,9 @@ export const REWARD_POOL_TRACKING_EXCLUSIONS = [
   'bp_reward_collectormaterial_005',
   'bp_reward_collectormaterial_007',
   'bp_reward_collectormaterial_008',
+  /** Red Wind pool: in the files, used by no contract. Re-check each patch. */
+  'redwind',
 ]
-
-/** Red Wind pool exists in game data but has no BlueprintRewards on hauling contracts. */
-export const REDWIND_BRIDGE = {
-  poolKey: 'redwind',
-  generatorSubpath: 'contracts/contractgenerator/interstellartransport_guild/redwind',
-  /** One synthetic contract per generator file (Hauling, Recover Cargo, Recover Item). */
-  oneContractPerGeneratorFile: true,
-}
 
 /** Scenario progress files with tiered blueprintPool arrays (XenoThreat Clear Air). */
 export const SCENARIO_PROGRESS_PATHS = ['contracts/contractscenarios']

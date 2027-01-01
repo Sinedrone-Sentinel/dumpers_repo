@@ -53,6 +53,7 @@ export default function BlueprintRewardMissionsModal({
         <ul className="space-y-1">
           {listed.map((mission) => {
             const canNavigate = findBrowseMissionEntry(mission.mission, {
+              contractId: mission.contractId,
               faction: mission.faction,
               system: mission.system,
               region: mission.region,
