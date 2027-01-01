@@ -25,7 +25,8 @@ export default function BlueprintRewardMissionsModal({
   onClose,
   onSelectMission,
 }: BlueprintRewardMissionsModalProps) {
-  const listed = missions.filter((mission) => !isMissionUnavailable(mission))
+  const listed = missions
+  const noneInGame = listed.length > 0 && listed.every(isMissionUnavailable)
   const prereqs = collectUniquePrereqs(listed.map((mission) => mission.prereqMissions))
 
   return (
@@ -46,6 +47,11 @@ export default function BlueprintRewardMissionsModal({
           </p>
           <MissionPrereqList prereqs={prereqs} />
         </div>
+      )}
+      {noneInGame && (
+        <p className="mb-4 site-banner-warn">
+          None of these missions are in the game right now, so this blueprint can't be earned from a mission.
+        </p>
       )}
       {listed.length === 0 ? (
         <p className="text-sm text-slate-500">No reward missions found for this blueprint.</p>

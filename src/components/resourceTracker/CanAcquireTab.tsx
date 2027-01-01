@@ -33,7 +33,7 @@ import {
   canAddBlueprintToTargetList,
   resolveIsOrderable,
 } from '../../lib/blueprintOrderable'
-import { getRewardMissionsForBlueprint } from '../../lib/blueprintMissionRewards'
+import { getMissionsListForBlueprint } from '../../lib/blueprintMissionRewards'
 import { stashBrowseMissionFromReward } from '../../lib/missionTrackerUiState'
 import {
   FPS_GUN_TYPE_OPTIONS,
@@ -603,7 +603,7 @@ export default function CanAcquireTab({
 
   const rewardMissionsModalList = React.useMemo(() => {
     if (!rewardMissionsModal) return []
-    return getRewardMissionsForBlueprint(rewardMissionsModal.id)
+    return getMissionsListForBlueprint(rewardMissionsModal.id)
   }, [rewardMissionsModal])
 
   const handleSelectRewardMission = React.useCallback(
@@ -629,7 +629,7 @@ export default function CanAcquireTab({
         canAddBlueprintToTargetList(bp, overridesMap)
       const canShowMissions =
         (isApproved || isGuest) &&
-        getRewardMissionsForBlueprint(bp.internalName).length > 0
+        getMissionsListForBlueprint(bp.internalName).length > 0
 
       return (
         <BlueprintCard

@@ -8,6 +8,7 @@ import { formatBlueprintSpecLine } from '../lib/blueprintSpec'
 import type { Region } from '../lib/missions'
 import {
   getContractMissionBrowseCatalog,
+  getMissionsListForBlueprint,
   getRewardMissionsForBlueprint,
   type BlueprintRewardMission,
   type ContractMissionBrowseEntry,
@@ -631,7 +632,7 @@ export default function BrowseMissionsView({
 
   const missionsModalList = useMemo(() => {
     if (!missionsModalBlueprint) return []
-    return getRewardMissionsForBlueprint(missionsModalBlueprint.id)
+    return getMissionsListForBlueprint(missionsModalBlueprint.id)
   }, [missionsModalBlueprint])
 
   const navigateToRewardMission = (reward: BlueprintRewardMission) => {
@@ -1390,9 +1391,9 @@ export default function BrowseMissionsView({
                   </div>
                   {!bp.isAcquired && bp.fullBlueprint && (
                     <div className="flex flex-col items-end gap-1 shrink-0">
-                      {getRewardMissionsForBlueprint(bp.fullBlueprint.internalName).length > 0 && (
+                      {getMissionsListForBlueprint(bp.fullBlueprint.internalName).length > 0 && (
                         <div className="flex items-center gap-1">
-                          {!bp.isTracked && (
+                          {!bp.isTracked && getRewardMissionsForBlueprint(bp.fullBlueprint.internalName).length > 0 && (
                             <button
                               type="button"
                               onClick={() => onAddToTracker(bp.fullBlueprint!.internalName)}

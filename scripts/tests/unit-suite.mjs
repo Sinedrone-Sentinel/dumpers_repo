@@ -17,6 +17,7 @@ const modules = [
   'src/lib/blueprintSeoSlug.ts',
   'src/lib/listingType.ts',
   'src/lib/liveMissionTracker.ts',
+  'src/lib/blueprintMissionRewards.ts',
   'src/lib/blueprintTaxonomy.ts',
   'src/lib/blueprintCategoryTags.ts',
   'src/lib/qualityModifiers.ts',
@@ -492,6 +493,38 @@ check(
   live.computeLiveTrackerView([liveRow('Taking out some XenoThreat trash', xenoTrash.id)], {}).missions[0].isLawful === true &&
     live.computeLiveTrackerView([liveRow('Wanted: Zed Nine')], {}).missions[0].isLawful === null,
   'live tracker uses the contract, and does not pick a side for a name offered as both'
+)
+
+// Every reward blueprint keeps its Missions button, and the list is honest about what is in the game
+const rewardsMod = await import(pathToFileURL(path.join(outDir, 'blueprintMissionRewards.mjs')).href)
+const shownBlueprints = JSON.parse(readFileSync(path.join(root, 'src/data/game-blueprints.json'), 'utf8')).blueprints.filter((bp) => bp.entityClass)
+const givers = new Map()
+for (const contract of missionCatalog.allContracts) {
+  for (const name of poolNames(contract)) givers.set(name, [...(givers.get(name) ?? []), contract])
+}
+const buttonProblems = shownBlueprints.filter((bp) => {
+  const all = givers.get(bp.internalName.toLowerCase()) ?? []
+  const inGame = all.filter((contract) => !contract.notForRelease)
+  const list = rewardsMod.getMissionsListForBlueprint(bp.internalName)
+  const live = rewardsMod.getRewardMissionsForBlueprint(bp.internalName)
+  return (
+    (bp.isReward === true) !== list.length > 0 ||
+    (all.length > 0) !== list.length > 0 ||
+    (inGame.length > 0) !== live.length > 0 ||
+    list.some((mission) => mission.notForRelease !== (inGame.length === 0)) ||
+    // Every mission title that gives it is on the list
+    (inGame.length ? inGame : all).some((contract) => !list.some((mission) => mission.faction === contract.faction && mission.poolKey && contract.blueprintPools.some((pool) => pool.key === mission.poolKey)))
+  )
+})
+check(
+  buttonProblems.length === 0,
+  `every reward blueprint has a Missions button with the right missions (${buttonProblems.slice(0, 5).map((bp) => bp.blueprintName).join(', ')})`
+)
+check(
+  rewardsMod.getMissionsListForBlueprint('shld_asas_s01_mirage').every((mission) => mission.notForRelease) &&
+    rewardsMod.getMissionsListForBlueprint('shld_asas_s01_mirage').length > 0 &&
+    rewardsMod.getRewardMissionsForBlueprint('shld_asas_s01_mirage').length === 0,
+  'Mirage lists its missions as not in the game, and the tracker still leaves them out'
 )
 
 const refuelView = live.computeLiveTrackerView(
