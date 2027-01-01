@@ -1,6 +1,6 @@
 {
   "_source": "Star Citizen Game Files (contract generators)",
-  "_extracted": "2026-12-24T01:43:21.503Z",
+  "_extracted": "2027-01-01T02:20:44.043Z",
   "gameBuild": "5.0.0-live.13486822",
   "byId": {
     "e870c6b4-9632-4ff9-ab2e-bb8ba72a25aa": {
@@ -9,7 +9,8 @@
           "faction": "Highpoint Wilderness Specialists",
           "amount": 100
         }
-      ]
+      ],
+      "nfr": true
     },
     "bbaf1fe7-09f5-4404-a7cf-56f4b381fbb7": {
       "rep": [
@@ -17,7 +18,8 @@
           "faction": "Highpoint Wilderness Specialists",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "457bc4cf-f92d-4356-8502-f5e11861f3da": {
       "rep": [
@@ -25,7 +27,8 @@
           "faction": "Highpoint Wilderness Specialists",
           "amount": 200
         }
-      ]
+      ],
+      "nfr": true
     },
     "294cdd89-f3db-47ac-9163-9a2d69333275": {
       "rep": [
@@ -33,7 +36,8 @@
           "faction": "Highpoint Wilderness Specialists",
           "amount": 100
         }
-      ]
+      ],
+      "nfr": true
     },
     "c282e0a1-b472-4a68-bd67-5455716055bb": {
       "rep": [
@@ -41,7 +45,8 @@
           "faction": "Highpoint Wilderness Specialists",
           "amount": 100
         }
-      ]
+      ],
+      "nfr": true
     },
     "24dda332-16b2-44d7-ae25-7787287b61e8": {
       "rep": [
@@ -49,7 +54,8 @@
           "faction": "Highpoint Wilderness Specialists",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "cdcb713c-701e-4a62-afdd-067774d62085": {
       "rep": [
@@ -57,7 +63,8 @@
           "faction": "Highpoint Wilderness Specialists",
           "amount": 300
         }
-      ]
+      ],
+      "nfr": true
     },
     "67a43a4e-3da9-4a30-80d8-b39e597cef79": {
       "rep": [
@@ -73,7 +80,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 175
         }
-      ]
+      ],
+      "nfr": true
     },
     "8fb184a3-a67b-4b49-afb5-d896443fe127": {
       "rep": [
@@ -81,7 +89,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 175
         }
-      ]
+      ],
+      "nfr": true
     },
     "061e5420-b600-4635-9c19-ff010e11b36f": {
       "rep": [
@@ -89,7 +98,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 250
         }
-      ]
+      ],
+      "nfr": true
     },
     "9dadbe9e-2369-4d0d-b6c3-fb40c2e3c7d3": {
       "rep": [
@@ -97,7 +107,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 75
         }
-      ]
+      ],
+      "nfr": true
     },
     "a4706b7a-99dc-486a-857b-9ecb7476e3fa": {
       "rep": [
@@ -105,7 +116,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 400
         }
-      ]
+      ],
+      "nfr": true
     },
     "51739c24-0d4d-401d-8888-54c42fda79c9": {
       "rep": [
@@ -113,7 +125,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 175
         }
-      ]
+      ],
+      "nfr": true
     },
     "c97cbd8c-98a1-4749-a4db-80ac7c27fca9": {
       "rep": [
@@ -121,7 +134,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 250
         }
-      ]
+      ],
+      "nfr": true
     },
     "f128a86a-5667-4c7b-aab0-c6d982037eb1": {
       "rep": [
@@ -4038,7 +4052,8 @@
           "faction": "Red Wind Linehaul",
           "amount": 100
         }
-      ]
+      ],
+      "nfr": true
     },
     "3f8f7703-c923-4fd1-895d-bfbb8c88e8df": {
       "rep": [
@@ -4763,7 +4778,8 @@
           "faction": "Mercenary Guild",
           "amount": 50
         }
-      ]
+      ],
+      "nfr": true
     },
     "e263e414-5c3c-4118-bca6-7ec7bb303177": {
       "rep": [
@@ -4775,7 +4791,8 @@
           "faction": "Mercenary Guild",
           "amount": 100
         }
-      ]
+      ],
+      "nfr": true
     },
     "8713e2ff-7d35-4831-80bf-96472f4efb7a": {
       "rep": [
@@ -4787,7 +4804,8 @@
           "faction": "Mercenary Guild",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "c31c63d8-7b1a-4fbc-9866-aeb1655846b4": {
       "rep": [
@@ -4799,7 +4817,8 @@
           "faction": "Mercenary Guild",
           "amount": 200
         }
-      ]
+      ],
+      "nfr": true
     },
     "7f7eac8f-6107-4f37-bdd3-c36fdb3871fd": {
       "rep": [
@@ -4811,7 +4830,8 @@
           "faction": "Mercenary Guild",
           "amount": 250
         }
-      ]
+      ],
+      "nfr": true
     },
     "ad0607fd-d690-4f2e-bfb7-fda4219c2016": {
       "rep": [
@@ -4823,7 +4843,8 @@
           "faction": "Mercenary Guild",
           "amount": 300
         }
-      ]
+      ],
+      "nfr": true
     },
     "614030d1-a28e-49dd-987f-88e42c79f531": {
       "rep": [
@@ -6821,7 +6842,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 25
         }
-      ]
+      ],
+      "nfr": true
     },
     "f879dca9-5d29-4444-8dfe-450560506129": {
       "rep": [
@@ -6829,7 +6851,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 25
         }
-      ]
+      ],
+      "nfr": true
     },
     "2f18dee4-eab1-471e-9606-da0c8f6b86c1": {
       "rep": [
@@ -6837,7 +6860,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 25
         }
-      ]
+      ],
+      "nfr": true
     },
     "e7a66f23-183a-4cc4-b6c1-5210648a9cfa": {
       "rep": [
@@ -6845,7 +6869,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 25
         }
-      ]
+      ],
+      "nfr": true
     },
     "94d7515c-7614-412b-a2b9-f8f3106a0df5": {
       "rep": [
@@ -6853,7 +6878,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 25
         }
-      ]
+      ],
+      "nfr": true
     },
     "3c43d1f0-dd99-4ba5-a678-edad000dda14": {
       "rep": [
@@ -6861,7 +6887,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 25
         }
-      ]
+      ],
+      "nfr": true
     },
     "b8008a71-508e-4436-95c7-4135982242c2": {
       "rep": [
@@ -6869,7 +6896,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 25
         }
-      ]
+      ],
+      "nfr": true
     },
     "43daf820-4836-49a8-b1fb-afbef2f410c2": {
       "rep": [
@@ -6877,7 +6905,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 25
         }
-      ]
+      ],
+      "nfr": true
     },
     "9857de83-e260-4eab-ab1d-4490318131f5": {
       "rep": [
@@ -6885,7 +6914,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 25
         }
-      ]
+      ],
+      "nfr": true
     },
     "2613cf30-eadf-4467-af5e-56fd39575509": {
       "rep": [
@@ -6893,7 +6923,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 25
         }
-      ]
+      ],
+      "nfr": true
     },
     "3f514b4e-abe2-454a-8d57-d683340f4c06": {
       "rep": [
@@ -6901,7 +6932,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 25
         }
-      ]
+      ],
+      "nfr": true
     },
     "5d0d0508-0a59-474f-b231-96a5d5f84266": {
       "rep": [
@@ -7345,7 +7377,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "09ec4fe0-83f8-420e-9215-9481f524d89e": {
       "rep": [
@@ -7353,7 +7386,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "d22ea031-a870-4f97-b4c7-451aa434d4de": {
       "rep": [
@@ -7361,7 +7395,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "95d3afc8-1bfc-4379-a7cb-1a4429b3cd91": {
       "rep": [
@@ -7369,7 +7404,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "42a03e8b-2acd-4202-89ef-810febb0955c": {
       "rep": [
@@ -7377,7 +7413,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "c12d09e3-4306-4cd5-9ada-2454b28f5b9d": {
       "rep": [
@@ -7385,7 +7422,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "6c5d5c68-9d90-4e9a-b2b6-36e23160c011": {
       "rep": [
@@ -7393,7 +7431,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 75
         }
-      ]
+      ],
+      "nfr": true
     },
     "818441e6-c5b2-4d37-bfc0-06927255e771": {
       "rep": [
@@ -7401,7 +7440,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 75
         }
-      ]
+      ],
+      "nfr": true
     },
     "17c6867a-5c04-4f4f-8e50-9b8e54f5434f": {
       "rep": [
@@ -7409,7 +7449,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "c81a81d5-e235-49ab-98ea-62ca584cd562": {
       "rep": [
@@ -7417,7 +7458,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 125
         }
-      ]
+      ],
+      "nfr": true
     },
     "013888a8-6308-465a-9ab0-b722577ee1c5": {
       "rep": [
@@ -7425,7 +7467,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 75
         }
-      ]
+      ],
+      "nfr": true
     },
     "c73f4d00-8e62-4dae-892e-bda6956f5956": {
       "rep": [
@@ -7433,7 +7476,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "aee41e23-aca2-4d03-a40b-19a0fa3b3bb2": {
       "rep": [
@@ -7441,7 +7485,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 75
         }
-      ]
+      ],
+      "nfr": true
     },
     "37deab92-b674-402c-a1f0-02a9d561b03f": {
       "rep": [
@@ -7449,7 +7494,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 75
         }
-      ]
+      ],
+      "nfr": true
     },
     "6e877d0e-a8ef-4c56-a742-c09cd6d54751": {
       "rep": [
@@ -7457,7 +7503,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "be0a87fb-2082-41f9-a9a3-1f2b5e7a3879": {
       "rep": [
@@ -7465,7 +7512,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "bbb53b89-b1ad-4545-8075-38feca838893": {
       "rep": [
@@ -7491,7 +7539,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "c4c4eab6-0436-4115-8a8e-d96983fc54d7": {
       "rep": [
@@ -7499,7 +7548,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 75
         }
-      ]
+      ],
+      "nfr": true
     },
     "f6a215be-13db-4fe9-ab12-eac172806a01": {
       "rep": [
@@ -7507,7 +7557,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 250
         }
-      ]
+      ],
+      "nfr": true
     },
     "06468c5a-97d1-49ad-af31-25c9c0a0d1d2": {
       "rep": [
@@ -7515,7 +7566,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 75
         }
-      ]
+      ],
+      "nfr": true
     },
     "721e70b4-ba9b-4ed9-b257-1f0100f8bb5d": {
       "rep": [
@@ -7523,7 +7575,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 75
         }
-      ]
+      ],
+      "nfr": true
     },
     "374beae0-ac32-43b2-bd7f-1baa37b48991": {
       "rep": [
@@ -7531,7 +7584,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "8a287872-6198-4228-bbf6-bf494ccd32b5": {
       "rep": [
@@ -7539,7 +7593,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 75
         }
-      ]
+      ],
+      "nfr": true
     },
     "b73b9dc7-13aa-49b5-a4af-737e4cf7abae": {
       "rep": [
@@ -7547,7 +7602,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 75
         }
-      ]
+      ],
+      "nfr": true
     },
     "3ec4b4bc-5946-4549-9e2a-b8fd1eb0619c": {
       "rep": [
@@ -7555,7 +7611,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "c1da6c08-d5a9-4ddc-9d28-8a87c39c219e": {
       "rep": [
@@ -7563,7 +7620,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 200
         }
-      ]
+      ],
+      "nfr": true
     },
     "bdafb732-08f4-4f41-bbe7-d18cd585ab0d": {
       "rep": [
@@ -7580,7 +7638,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "dbbeb6b1-41a2-439c-9450-4945b18649f9": {
       "rep": [
@@ -7597,7 +7656,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "8d8a4a92-c9c1-4666-ba44-f38c31aee84a": {
       "rep": [
@@ -7605,7 +7665,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "c04254f7-4032-40e6-8ed1-3623fe413164": {
       "rep": [
@@ -7613,7 +7674,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 75
         }
-      ]
+      ],
+      "nfr": true
     },
     "7d6c8f42-cffb-42ac-a273-626760317f42": {
       "rep": [
@@ -7621,7 +7683,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "c0001aa1-cadf-4ffa-948e-5c5998d19b12": {
       "rep": [
@@ -7629,7 +7692,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 75
         }
-      ]
+      ],
+      "nfr": true
     },
     "ac2ada1d-4dcc-418a-b407-b56499347aae": {
       "rep": [
@@ -7637,7 +7701,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 75
         }
-      ]
+      ],
+      "nfr": true
     },
     "8a38d967-2881-4659-b6bb-39e0d847eff2": {
       "rep": [
@@ -7645,7 +7710,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "17bbea84-b746-49a1-9c3f-ef7ba7516af0": {
       "rep": [
@@ -7653,7 +7719,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "300f025e-2605-47bf-b5f0-d5ce0758b7a5": {
       "rep": [
@@ -7661,7 +7728,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "426e7158-e5c3-4bf1-8a77-7023a2289f99": {
       "rep": [
@@ -7669,7 +7737,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "55493ceb-66c2-420f-9955-542e8bea9f7f": {
       "rep": [
@@ -7677,7 +7746,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 75
         }
-      ]
+      ],
+      "nfr": true
     },
     "be4a13be-82dd-40d0-ba27-151fa0a88e35": {
       "rep": [
@@ -7685,7 +7755,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 75
         }
-      ]
+      ],
+      "nfr": true
     },
     "44d784ae-891f-4281-90c2-ea9cace4c1f0": {
       "rep": [
@@ -7693,7 +7764,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "fb4b256c-133f-4986-928a-81d1236cbab2": {
       "rep": [
@@ -7701,7 +7773,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "609e24a2-7269-46c5-951f-14d52b3bf1d6": {
       "rep": [
@@ -7718,7 +7791,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 450
         }
-      ]
+      ],
+      "nfr": true
     },
     "9170c600-cefc-41c4-a673-9fe2631f1ef5": {
       "rep": [
@@ -7726,7 +7800,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 450
         }
-      ]
+      ],
+      "nfr": true
     },
     "95d34e25-0395-48b7-af84-b27614ce0501": {
       "rep": [
@@ -7734,7 +7809,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 3250
         }
-      ]
+      ],
+      "nfr": true
     },
     "d09de303-9332-468c-8c78-2c9031afe5d3": {
       "rep": [
@@ -7742,7 +7818,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 3250
         }
-      ]
+      ],
+      "nfr": true
     },
     "e6693cd4-2c21-4735-881c-c4f960b8aa07": {
       "rep": [
@@ -7750,7 +7827,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 3250
         }
-      ]
+      ],
+      "nfr": true
     },
     "01210060-a9e0-4f69-a7c5-c0273a8314d0": {
       "rep": [
@@ -7758,7 +7836,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 3250
         }
-      ]
+      ],
+      "nfr": true
     },
     "4918e6fd-176b-413f-a63a-8dc5506bf0cf": {
       "rep": [
@@ -7766,7 +7845,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 1550
         }
-      ]
+      ],
+      "nfr": true
     },
     "039a350b-20b8-4eaf-9c7c-fbf8993d1f9b": {
       "rep": [
@@ -7774,7 +7854,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 1550
         }
-      ]
+      ],
+      "nfr": true
     },
     "774a1356-d614-4863-a675-4aa28071d050": {
       "rep": [
@@ -7782,7 +7863,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 1550
         }
-      ]
+      ],
+      "nfr": true
     },
     "552ddac6-8308-4f90-b5c9-5c70142da902": {
       "rep": [
@@ -7790,7 +7872,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 1550
         }
-      ]
+      ],
+      "nfr": true
     },
     "046f1dbc-2983-4150-91c1-b739012abbfd": {
       "rep": [
@@ -7816,7 +7899,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 850
         }
-      ]
+      ],
+      "nfr": true
     },
     "4bb4c31b-c007-439c-a11b-22499bcab1c6": {
       "rep": [
@@ -7824,7 +7908,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 850
         }
-      ]
+      ],
+      "nfr": true
     },
     "8d0793a1-ed39-4351-bc29-a7fc97184b0f": {
       "rep": [
@@ -7832,7 +7917,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 1550
         }
-      ]
+      ],
+      "nfr": true
     },
     "3e7eb7bf-b525-4404-bfdd-570d1eb1d5b0": {
       "rep": [
@@ -7840,7 +7926,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 1550
         }
-      ]
+      ],
+      "nfr": true
     },
     "f7612788-8039-47c9-8fa1-20f3410d75b4": {
       "rep": [
@@ -7848,7 +7935,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 1550
         }
-      ]
+      ],
+      "nfr": true
     },
     "0e17a48c-506f-4666-b283-51b146419e0f": {
       "rep": [
@@ -7856,7 +7944,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 1600
         }
-      ]
+      ],
+      "nfr": true
     },
     "3e41dd86-88d1-4f15-9c71-7cd1ed215bd7": {
       "rep": [
@@ -7864,7 +7953,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 900
         }
-      ]
+      ],
+      "nfr": true
     },
     "94b71901-aafe-4240-b212-27203a194823": {
       "rep": [
@@ -7872,7 +7962,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 900
         }
-      ]
+      ],
+      "nfr": true
     },
     "4666e978-1e37-4dac-a462-7ff5d50be2bb": {
       "rep": [
@@ -7880,7 +7971,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 1300
         }
-      ]
+      ],
+      "nfr": true
     },
     "afd558cf-d92d-4d85-b3af-1d957583587a": {
       "rep": [
@@ -7888,7 +7980,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 1700
         }
-      ]
+      ],
+      "nfr": true
     },
     "3b3a70a7-ac8f-4418-9b76-a36381c10822": {
       "rep": [
@@ -7896,7 +7989,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 1550
         }
-      ]
+      ],
+      "nfr": true
     },
     "b9fead11-75df-40c7-b8f3-41be8265d2a8": {
       "rep": [
@@ -7904,7 +7998,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 1700
         }
-      ]
+      ],
+      "nfr": true
     },
     "748adf79-c142-4c2a-aea2-64a0fa1ba9c4": {
       "rep": [
@@ -7912,7 +8007,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "1aee2124-e3a3-40a1-952f-73b2c2fdad11": {
       "rep": [
@@ -7920,7 +8016,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "66d27c44-140a-494e-a198-31d76c985c84": {
       "rep": [
@@ -7928,7 +8025,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "e14cbb80-3540-4713-8873-139e11afbe17": {
       "rep": [
@@ -7936,7 +8034,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "5942d118-e1ed-4473-9a75-91279cead770": {
       "rep": [
@@ -7944,7 +8043,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 250
         }
-      ]
+      ],
+      "nfr": true
     },
     "0293e9f5-15ed-4d02-b00b-f937c5996bae": {
       "rep": [
@@ -7952,7 +8052,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 250
         }
-      ]
+      ],
+      "nfr": true
     },
     "f12d03c7-637e-4c89-9ae8-6ba783d6ae5b": {
       "rep": [
@@ -7960,7 +8061,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 250
         }
-      ]
+      ],
+      "nfr": true
     },
     "92a06c5e-9a4b-4617-9b37-66b4ced056da": {
       "rep": [
@@ -7968,7 +8070,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 250
         }
-      ]
+      ],
+      "nfr": true
     },
     "f136efce-5aab-4761-b49d-14e6ca0d40b1": {
       "rep": [
@@ -7976,7 +8079,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 450
         }
-      ]
+      ],
+      "nfr": true
     },
     "2231e41a-9a43-48f5-93e1-633562385324": {
       "rep": [
@@ -7984,7 +8088,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 450
         }
-      ]
+      ],
+      "nfr": true
     },
     "ec2d7e14-fdc0-43d9-8dab-de31404c2d42": {
       "rep": [
@@ -7992,7 +8097,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 450
         }
-      ]
+      ],
+      "nfr": true
     },
     "78ec361c-3907-4f5a-b768-cf84958fae62": {
       "rep": [
@@ -8000,7 +8106,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 450
         }
-      ]
+      ],
+      "nfr": true
     },
     "ef629d5d-7439-4d6a-b373-aad9629117ee": {
       "rep": [
@@ -8152,7 +8259,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 125
         }
-      ]
+      ],
+      "nfr": true
     },
     "28eea72d-20a3-482a-9ce1-63d14126a87a": {
       "rep": [
@@ -8160,7 +8268,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 125
         }
-      ]
+      ],
+      "nfr": true
     },
     "863651dd-2722-40b8-9c11-5622251a2561": {
       "rep": [
@@ -8168,7 +8277,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 125
         }
-      ]
+      ],
+      "nfr": true
     },
     "16dcc891-5def-40b2-b8d1-1bbf8be719ac": {
       "rep": [
@@ -8176,7 +8286,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 125
         }
-      ]
+      ],
+      "nfr": true
     },
     "6e19b1b9-8126-4e42-8b4f-609c74331ce6": {
       "rep": [
@@ -8184,7 +8295,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 250
         }
-      ]
+      ],
+      "nfr": true
     },
     "80e09701-186d-4382-b5fc-a77400447600": {
       "rep": [
@@ -8192,7 +8304,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 250
         }
-      ]
+      ],
+      "nfr": true
     },
     "74db8697-1c6c-41e9-a076-b8552e7b8829": {
       "rep": [
@@ -8200,7 +8313,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 250
         }
-      ]
+      ],
+      "nfr": true
     },
     "1504da8f-ef02-4f77-9207-0a1bbeb970fa": {
       "rep": [
@@ -8208,7 +8322,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 250
         }
-      ]
+      ],
+      "nfr": true
     },
     "7e556223-f7b8-4da2-ab3a-2a469da686c3": {
       "rep": [
@@ -8216,7 +8331,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "c1a20c0f-0dd1-4fce-b9f3-cf25395fd11b": {
       "rep": [
@@ -8224,7 +8340,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "93482674-f8b8-43a6-a595-cc3d68b15813": {
       "rep": [
@@ -8232,7 +8349,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 250
         }
-      ]
+      ],
+      "nfr": true
     },
     "72effcf5-7f52-4150-bb41-90ea25270453": {
       "rep": [
@@ -8240,7 +8358,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 250
         }
-      ]
+      ],
+      "nfr": true
     },
     "217c3f97-06d5-4465-abd8-5c5a87591e29": {
       "rep": [
@@ -8248,7 +8367,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 125
         }
-      ]
+      ],
+      "nfr": true
     },
     "8ea21e89-7a6e-4ad1-aae6-745dd7f0154b": {
       "rep": [
@@ -8256,7 +8376,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 125
         }
-      ]
+      ],
+      "nfr": true
     },
     "6ebac917-ff84-465d-b58c-131710910d0b": {
       "rep": [
@@ -8264,7 +8385,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 125
         }
-      ]
+      ],
+      "nfr": true
     },
     "97a4a761-c752-42ea-b39b-a0f2411601bf": {
       "rep": [
@@ -8272,7 +8394,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 125
         }
-      ]
+      ],
+      "nfr": true
     },
     "172d0d28-be49-4c12-ad85-c17e057e9d87": {
       "rep": [
@@ -8280,7 +8403,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 125
         }
-      ]
+      ],
+      "nfr": true
     },
     "563e1882-208b-4fba-859b-096de07fea25": {
       "rep": [
@@ -8288,7 +8412,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 125
         }
-      ]
+      ],
+      "nfr": true
     },
     "6b57aaa3-8d09-4943-a702-08975b65ef01": {
       "rep": [
@@ -8296,7 +8421,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 125
         }
-      ]
+      ],
+      "nfr": true
     },
     "448eaf4f-5d60-459f-8421-2d3d56a28fcc": {
       "rep": [
@@ -8304,7 +8430,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 125
         }
-      ]
+      ],
+      "nfr": true
     },
     "9e255f40-f765-4243-b09b-2645ad888bec": {
       "rep": [
@@ -8312,7 +8439,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 1300
         }
-      ]
+      ],
+      "nfr": true
     },
     "4eab2140-d6de-4a4e-a83e-874943b41590": {
       "rep": [
@@ -8320,7 +8448,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 1300
         }
-      ]
+      ],
+      "nfr": true
     },
     "630e99f8-f296-4a65-aa77-795ab819372a": {
       "rep": [
@@ -8328,7 +8457,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 1300
         }
-      ]
+      ],
+      "nfr": true
     },
     "fa2a5fe0-3365-476c-b852-7b0b62bf5333": {
       "rep": [
@@ -8336,7 +8466,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 1300
         }
-      ]
+      ],
+      "nfr": true
     },
     "498b6288-a3eb-4a48-8f45-535b277329fb": {
       "rep": [
@@ -8344,7 +8475,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 2500
         }
-      ]
+      ],
+      "nfr": true
     },
     "e853bc9f-851f-4f33-bfd6-c147e585c20e": {
       "rep": [
@@ -8352,7 +8484,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 2500
         }
-      ]
+      ],
+      "nfr": true
     },
     "2152aed2-cf36-4477-b220-62c80d39179d": {
       "rep": [
@@ -8360,7 +8493,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 2500
         }
-      ]
+      ],
+      "nfr": true
     },
     "7a9e8fa3-e288-41b0-a6f0-b85a3c9c280f": {
       "rep": [
@@ -8368,7 +8502,8 @@
           "faction": "Citizens For Prosperity",
           "amount": 2500
         }
-      ]
+      ],
+      "nfr": true
     },
     "ce7ba584-44ad-482d-9fd9-7418b52938fd": {
       "rep": [
@@ -8748,7 +8883,8 @@
           "faction": "Eckhart Security",
           "amount": 100
         }
-      ]
+      ],
+      "nfr": true
     },
     "e9e78a81-40cb-4b48-a248-adc9edae977e": {
       "rep": [
@@ -8756,7 +8892,8 @@
           "faction": "Eckhart Security",
           "amount": 100
         }
-      ]
+      ],
+      "nfr": true
     },
     "80d87b95-635f-426e-87fd-02038f115e61": {
       "rep": [
@@ -8764,7 +8901,8 @@
           "faction": "Eckhart Security",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "740afbe2-c8a2-442e-b9dc-3261c33f0851": {
       "rep": [
@@ -8772,7 +8910,8 @@
           "faction": "Eckhart Security",
           "amount": 200
         }
-      ]
+      ],
+      "nfr": true
     },
     "67d23e1e-b328-42b9-9d90-685a1f78ba39": {
       "rep": [
@@ -8780,7 +8919,8 @@
           "faction": "Eckhart Security",
           "amount": 250
         }
-      ]
+      ],
+      "nfr": true
     },
     "511b35e2-8dd8-46d7-9ee3-3bb173db4bb3": {
       "rep": [
@@ -8788,7 +8928,8 @@
           "faction": "Eckhart Security",
           "amount": 300
         }
-      ]
+      ],
+      "nfr": true
     },
     "f2b7dbf6-3ff2-45cf-bf18-6765ef443c5e": {
       "rep": [
@@ -9259,7 +9400,8 @@
           "faction": "Eckhart Security",
           "amount": 100
         }
-      ]
+      ],
+      "nfr": true
     },
     "0e5f4731-ef9b-4344-bffe-4aecd7ff8184": {
       "rep": [
@@ -9803,7 +9945,8 @@
           "faction": "Foxwell Enforcement",
           "amount": 100
         }
-      ]
+      ],
+      "nfr": true
     },
     "868d5596-1b23-499e-8afb-88800d6e3f5e": {
       "rep": [
@@ -9811,7 +9954,8 @@
           "faction": "Foxwell Enforcement",
           "amount": 100
         }
-      ]
+      ],
+      "nfr": true
     },
     "e3cfd26a-39e5-4af4-8c18-635d19a9c740": {
       "rep": [
@@ -9819,7 +9963,8 @@
           "faction": "Foxwell Enforcement",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "76508013-bcb6-4bb1-9869-00c3ba42c30b": {
       "rep": [
@@ -9827,7 +9972,8 @@
           "faction": "Foxwell Enforcement",
           "amount": 200
         }
-      ]
+      ],
+      "nfr": true
     },
     "d9529d19-9752-4893-a812-e266cf5ef9c9": {
       "rep": [
@@ -9835,7 +9981,8 @@
           "faction": "Foxwell Enforcement",
           "amount": 250
         }
-      ]
+      ],
+      "nfr": true
     },
     "b2745a15-5b6b-422e-a382-9dd8c952ba1c": {
       "rep": [
@@ -9843,7 +9990,8 @@
           "faction": "Foxwell Enforcement",
           "amount": 16000
         }
-      ]
+      ],
+      "nfr": true
     },
     "dd355331-ebe4-4fa2-8f8c-84f9df18839b": {
       "rep": [
@@ -9851,7 +9999,8 @@
           "faction": "Foxwell Enforcement",
           "amount": 100
         }
-      ]
+      ],
+      "nfr": true
     },
     "adb32bca-f7d2-4182-a697-d36cc5467183": {
       "rep": [
@@ -9859,7 +10008,8 @@
           "faction": "Foxwell Enforcement",
           "amount": 100
         }
-      ]
+      ],
+      "nfr": true
     },
     "d198028e-178b-4f77-b76f-28a35664d90b": {
       "rep": [
@@ -9867,7 +10017,8 @@
           "faction": "Foxwell Enforcement",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "301b7033-5331-4bd0-b545-39970c02dfd4": {
       "rep": [
@@ -9875,7 +10026,8 @@
           "faction": "Foxwell Enforcement",
           "amount": 200
         }
-      ]
+      ],
+      "nfr": true
     },
     "8445139c-9b30-4789-8003-39f32fc5ebd5": {
       "rep": [
@@ -9883,7 +10035,8 @@
           "faction": "Foxwell Enforcement",
           "amount": 250
         }
-      ]
+      ],
+      "nfr": true
     },
     "0cc98d1f-3173-4386-b574-73c37e81cf0d": {
       "rep": [
@@ -9891,7 +10044,8 @@
           "faction": "Foxwell Enforcement",
           "amount": 300
         }
-      ]
+      ],
+      "nfr": true
     },
     "ae1596ff-c1ba-4b80-8265-b06e7864a3d5": {
       "rep": [
@@ -10767,7 +10921,8 @@
           "faction": "InterSec Defense Solutions",
           "amount": 200
         }
-      ]
+      ],
+      "nfr": true
     },
     "af4ffb08-954a-4f75-9493-e3cd102af48d": {
       "rep": [
@@ -11236,7 +11391,8 @@
           "faction": "Recco Battaglia",
           "amount": 200
         }
-      ]
+      ],
+      "nfr": true
     },
     "230aa1eb-2dd3-43e6-85e3-7775efabb143": {
       "rep": [
@@ -11244,7 +11400,8 @@
           "faction": "Recco Battaglia",
           "amount": 200
         }
-      ]
+      ],
+      "nfr": true
     },
     "ee2b9d1a-09ff-429b-a28f-195431011ad0": {
       "rep": [
@@ -11252,7 +11409,8 @@
           "faction": "Recco Battaglia",
           "amount": 220
         }
-      ]
+      ],
+      "nfr": true
     },
     "297465df-5f08-41ff-bced-e5ccb017ff87": {
       "rep": [
@@ -11260,7 +11418,8 @@
           "faction": "Recco Battaglia",
           "amount": 260
         }
-      ]
+      ],
+      "nfr": true
     },
     "86289d0e-f0f5-482a-b20d-0d3364cbfe3a": {
       "rep": [
@@ -11268,7 +11427,8 @@
           "faction": "Recco Battaglia",
           "amount": 300
         }
-      ]
+      ],
+      "nfr": true
     },
     "80751516-7556-46af-bd77-b6839fa3f876": {
       "rep": [
@@ -11276,7 +11436,8 @@
           "faction": "Recco Battaglia",
           "amount": 400
         }
-      ]
+      ],
+      "nfr": true
     },
     "6eceb64c-44fc-4846-8666-8471e346bd8f": {
       "rep": [
@@ -11284,7 +11445,8 @@
           "faction": "Recco Battaglia",
           "amount": 600
         }
-      ]
+      ],
+      "nfr": true
     },
     "57f5021a-167a-466a-bee3-8c068c12d146": {
       "rep": [
@@ -11492,7 +11654,8 @@
           "faction": "Tecia \"Twitch\" Pacheco",
           "amount": 100
         }
-      ]
+      ],
+      "nfr": true
     },
     "4296fd18-1430-4a23-79b8-062c2fa19bb8": {
       "rep": [
@@ -11500,7 +11663,8 @@
           "faction": "Tecia \"Twitch\" Pacheco",
           "amount": 100
         }
-      ]
+      ],
+      "nfr": true
     },
     "471d5f37-dad5-5ad1-fb25-20f8fbf2c883": {
       "rep": [
@@ -11508,7 +11672,8 @@
           "faction": "Tecia \"Twitch\" Pacheco",
           "amount": 100
         }
-      ]
+      ],
+      "nfr": true
     },
     "4dc98542-6b8b-6186-35d5-8266ce883c84": {
       "rep": [
@@ -11516,7 +11681,8 @@
           "faction": "Ruto",
           "amount": 1100
         }
-      ]
+      ],
+      "nfr": true
     },
     "47195082-d808-99ff-13a3-f8ce612707ad": {
       "rep": [
@@ -11524,7 +11690,8 @@
           "faction": "Ruto",
           "amount": 2100
         }
-      ]
+      ],
+      "nfr": true
     },
     "4f38a5fe-cd87-716a-eea3-4b5def10b6b3": {
       "rep": [
@@ -11532,7 +11699,8 @@
           "faction": "Ruto",
           "amount": 4100
         }
-      ]
+      ],
+      "nfr": true
     },
     "467ad4ca-e9a3-bcaa-5709-4b85ec6efa82": {
       "rep": [
@@ -11540,7 +11708,8 @@
           "faction": "Ruto",
           "amount": 1100
         }
-      ]
+      ],
+      "nfr": true
     },
     "417db062-b1e4-7e50-ffbb-ac13f66f148f": {
       "rep": [
@@ -11548,7 +11717,8 @@
           "faction": "Ruto",
           "amount": 1100
         }
-      ]
+      ],
+      "nfr": true
     },
     "25835538-7a43-48fc-be0d-75c5035e6b0a": {
       "rep": [
@@ -11556,7 +11726,8 @@
           "faction": "Ruto",
           "amount": 2100
         }
-      ]
+      ],
+      "nfr": true
     },
     "046c3699-cf27-4533-941d-04cda65c97e7": {
       "rep": [
@@ -11564,7 +11735,8 @@
           "faction": "Ruto",
           "amount": 100
         }
-      ]
+      ],
+      "nfr": true
     },
     "81b573fd-f0d0-4248-afe5-aee024adc05f": {
       "rep": [
@@ -11572,7 +11744,8 @@
           "faction": "Ruto",
           "amount": 100
         }
-      ]
+      ],
+      "nfr": true
     },
     "4ca7910d-8411-7d4e-629d-bf63acdb38b2": {
       "rep": [
@@ -11580,7 +11753,8 @@
           "faction": "Ruto",
           "amount": 100
         }
-      ]
+      ],
+      "nfr": true
     },
     "49266a94-733a-2171-b180-359af516339e": {
       "rep": [
@@ -11588,7 +11762,8 @@
           "faction": "Wallace Klim",
           "amount": 1500
         }
-      ]
+      ],
+      "nfr": true
     },
     "47d2417c-04ad-2f2e-2012-4062b5478196": {
       "rep": [
@@ -13733,7 +13908,8 @@
           "faction": "Headhunters",
           "amount": 100
         }
-      ]
+      ],
+      "nfr": true
     },
     "eadcd6bc-1c7b-4782-b7f6-4cad4fb39bcc": {
       "rep": [
@@ -13741,7 +13917,8 @@
           "faction": "Headhunters",
           "amount": 100
         }
-      ]
+      ],
+      "nfr": true
     },
     "bc8b5616-d602-439b-ae3a-1025bb809ae2": {
       "rep": [
@@ -13749,7 +13926,8 @@
           "faction": "Headhunters",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "8e4a00bf-ea92-4e96-a67d-363cd1c1f867": {
       "rep": [
@@ -13757,7 +13935,8 @@
           "faction": "Headhunters",
           "amount": 200
         }
-      ]
+      ],
+      "nfr": true
     },
     "d0198bf9-bafe-47c9-87ba-a7e625c0a240": {
       "rep": [
@@ -13765,7 +13944,8 @@
           "faction": "Headhunters",
           "amount": 250
         }
-      ]
+      ],
+      "nfr": true
     },
     "5b1b82d9-fa2f-4a7a-8d5d-fa21e4908493": {
       "rep": [
@@ -13773,7 +13953,8 @@
           "faction": "Headhunters",
           "amount": 300
         }
-      ]
+      ],
+      "nfr": true
     },
     "bcf3840e-9b2b-4477-9993-fbb8ed5b7a92": {
       "rep": [
@@ -13781,7 +13962,8 @@
           "faction": "Headhunters",
           "amount": 100
         }
-      ]
+      ],
+      "nfr": true
     },
     "5aefc427-5c02-4940-a2f0-c93dab00383b": {
       "rep": [
@@ -13789,7 +13971,8 @@
           "faction": "Headhunters",
           "amount": 100
         }
-      ]
+      ],
+      "nfr": true
     },
     "2d54b476-7ed3-462a-b046-8ee4cf0b8249": {
       "rep": [
@@ -13797,7 +13980,8 @@
           "faction": "Headhunters",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "7d05343c-d629-439b-befb-de86cf38715b": {
       "rep": [
@@ -13805,7 +13989,8 @@
           "faction": "Headhunters",
           "amount": 200
         }
-      ]
+      ],
+      "nfr": true
     },
     "0952be21-c29f-4e37-bcd8-6132d2f77646": {
       "rep": [
@@ -13813,7 +13998,8 @@
           "faction": "Headhunters",
           "amount": 250
         }
-      ]
+      ],
+      "nfr": true
     },
     "63c181b7-462b-45bf-8ca6-0a6eadf0bc25": {
       "rep": [
@@ -13821,7 +14007,8 @@
           "faction": "Headhunters",
           "amount": 300
         }
-      ]
+      ],
+      "nfr": true
     },
     "3f3e5f1b-2fce-41f6-a56a-27b03214cf89": {
       "rep": [
@@ -13829,7 +14016,8 @@
           "faction": "Headhunters",
           "amount": 100
         }
-      ]
+      ],
+      "nfr": true
     },
     "63deca2e-dc75-4d78-a729-8dbd74456c2c": {
       "rep": [
@@ -13837,7 +14025,8 @@
           "faction": "Headhunters",
           "amount": 100
         }
-      ]
+      ],
+      "nfr": true
     },
     "ba7d8f86-151a-48f1-9023-eb94501d4ade": {
       "rep": [
@@ -13845,7 +14034,8 @@
           "faction": "Headhunters",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "afac9eea-809a-4af1-84cf-25e2af550b14": {
       "rep": [
@@ -13853,7 +14043,8 @@
           "faction": "Headhunters",
           "amount": 200
         }
-      ]
+      ],
+      "nfr": true
     },
     "88e2b07c-a3e2-40d1-b219-13e06aff1784": {
       "rep": [
@@ -13861,7 +14052,8 @@
           "faction": "Headhunters",
           "amount": 250
         }
-      ]
+      ],
+      "nfr": true
     },
     "e474df93-fce1-488c-aa04-8754e8f7e62e": {
       "rep": [
@@ -13869,7 +14061,8 @@
           "faction": "Headhunters",
           "amount": 300
         }
-      ]
+      ],
+      "nfr": true
     },
     "857464b8-d35f-46ef-9c25-409395dfaf28": {
       "rep": [
@@ -13933,7 +14126,8 @@
           "faction": "Headhunters",
           "amount": 25
         }
-      ]
+      ],
+      "nfr": true
     },
     "17116f0b-0212-4db0-823d-3de0278bc4bb": {
       "rep": [
@@ -13941,7 +14135,8 @@
           "faction": "Headhunters",
           "amount": 25
         }
-      ]
+      ],
+      "nfr": true
     },
     "88b87280-7308-4854-8600-57157b17f588": {
       "rep": [
@@ -13949,7 +14144,8 @@
           "faction": "Headhunters",
           "amount": 25
         }
-      ]
+      ],
+      "nfr": true
     },
     "810e4e60-dd83-4e8e-85bf-37c6fb0e0387": {
       "rep": [
@@ -13957,7 +14153,8 @@
           "faction": "Headhunters",
           "amount": 25
         }
-      ]
+      ],
+      "nfr": true
     },
     "d2b6a3b2-6bcd-4c41-bd78-5a4b5ec191f0": {
       "rep": [
@@ -13965,7 +14162,8 @@
           "faction": "Headhunters",
           "amount": 25
         }
-      ]
+      ],
+      "nfr": true
     },
     "bede506f-e67c-41e4-9553-c85d891d326f": {
       "rep": [
@@ -13973,7 +14171,8 @@
           "faction": "Headhunters",
           "amount": 25
         }
-      ]
+      ],
+      "nfr": true
     },
     "a2160158-c881-4135-940e-412f8e9efddc": {
       "rep": [
@@ -13981,7 +14180,8 @@
           "faction": "Headhunters",
           "amount": 25
         }
-      ]
+      ],
+      "nfr": true
     },
     "0e39a78a-aad5-42f3-9abf-62638145e0c1": {
       "rep": [
@@ -13989,7 +14189,8 @@
           "faction": "Headhunters",
           "amount": 25
         }
-      ]
+      ],
+      "nfr": true
     },
     "4847e65c-2f93-4369-9112-32c1e3946934": {
       "rep": [
@@ -13997,7 +14198,8 @@
           "faction": "Headhunters",
           "amount": 25
         }
-      ]
+      ],
+      "nfr": true
     },
     "0bfcef12-cfad-435d-b3ec-d5c0f3254f1c": {
       "rep": [
@@ -14005,7 +14207,8 @@
           "faction": "Headhunters",
           "amount": 25
         }
-      ]
+      ],
+      "nfr": true
     },
     "679b688e-9231-456c-8a3d-38526cc1e70a": {
       "rep": [
@@ -14013,7 +14216,8 @@
           "faction": "Headhunters",
           "amount": 25
         }
-      ]
+      ],
+      "nfr": true
     },
     "8b4ba768-e20c-48cd-a40d-b698223ba854": {
       "rep": [
@@ -14021,7 +14225,8 @@
           "faction": "Headhunters",
           "amount": 25
         }
-      ]
+      ],
+      "nfr": true
     },
     "e1290eca-8b07-42ce-b633-d8133b11bc58": {
       "rep": [
@@ -14029,7 +14234,8 @@
           "faction": "Headhunters",
           "amount": 25
         }
-      ]
+      ],
+      "nfr": true
     },
     "1fe0825f-4bcf-4757-8229-1e5cb9e1385e": {
       "rep": [
@@ -14037,7 +14243,8 @@
           "faction": "Headhunters",
           "amount": 25
         }
-      ]
+      ],
+      "nfr": true
     },
     "d1843f36-f50d-49c1-9a63-f6db86d2a1d6": {
       "rep": [
@@ -14079,7 +14286,8 @@
           "faction": "Headhunters",
           "amount": 500
         }
-      ]
+      ],
+      "nfr": true
     },
     "47bc5b11-8968-013d-8e8d-024e76d48ea1": {
       "rep": [
@@ -14290,7 +14498,8 @@
           "faction": "Headhunters",
           "amount": 25
         }
-      ]
+      ],
+      "nfr": true
     },
     "3a018ecc-86b2-4b32-b122-6b1ee4bf7a22": {
       "rep": [
@@ -14298,7 +14507,8 @@
           "faction": "Headhunters",
           "amount": 200
         }
-      ]
+      ],
+      "nfr": true
     },
     "1d1a3a61-cc7d-41e8-a648-b628f12c5ff8": {
       "rep": [
@@ -14306,7 +14516,8 @@
           "faction": "Headhunters",
           "amount": 25
         }
-      ]
+      ],
+      "nfr": true
     },
     "6244a59e-8788-4533-a0b4-75f6f5e86c6e": {
       "rep": [
@@ -14314,7 +14525,8 @@
           "faction": "Headhunters",
           "amount": 50
         }
-      ]
+      ],
+      "nfr": true
     },
     "d551622a-a626-4a91-b178-42da98547c17": {
       "rep": [
@@ -14322,7 +14534,8 @@
           "faction": "Headhunters",
           "amount": 200
         }
-      ]
+      ],
+      "nfr": true
     },
     "c2da968c-d2c9-4b98-b370-d02121e1aa0b": {
       "rep": [
@@ -14330,7 +14543,8 @@
           "faction": "Headhunters",
           "amount": 50
         }
-      ]
+      ],
+      "nfr": true
     },
     "7fc29035-c4f6-4c19-aa56-8958c46ee04c": {
       "rep": [
@@ -14338,7 +14552,8 @@
           "faction": "Headhunters",
           "amount": 50
         }
-      ]
+      ],
+      "nfr": true
     },
     "78683fc0-2b8f-4038-9206-d85774ee811a": {
       "rep": [
@@ -14346,7 +14561,8 @@
           "faction": "Headhunters",
           "amount": 200
         }
-      ]
+      ],
+      "nfr": true
     },
     "bec92d02-3188-47c8-93e6-2128ad81bf0f": {
       "rep": [
@@ -14354,7 +14570,8 @@
           "faction": "Headhunters",
           "amount": 50
         }
-      ]
+      ],
+      "nfr": true
     },
     "c6b993e0-829c-4e91-921d-41d42e88f33b": {
       "rep": [
@@ -14362,7 +14579,8 @@
           "faction": "Headhunters",
           "amount": 200
         }
-      ]
+      ],
+      "nfr": true
     },
     "ad2a4b17-104b-4476-8483-6aa4baf4acfc": {
       "rep": [
@@ -14370,7 +14588,8 @@
           "faction": "Headhunters",
           "amount": 50
         }
-      ]
+      ],
+      "nfr": true
     },
     "f8562915-612d-4a11-ae1e-7329896b939f": {
       "rep": [
@@ -14378,7 +14597,8 @@
           "faction": "Headhunters",
           "amount": 50
         }
-      ]
+      ],
+      "nfr": true
     },
     "ae685356-d5dd-4213-a9b8-de21bc8fba55": {
       "rep": [
@@ -14386,7 +14606,8 @@
           "faction": "Headhunters",
           "amount": 200
         }
-      ]
+      ],
+      "nfr": true
     },
     "e8aa9be8-1fe2-4eb5-a31c-2058225c7f72": {
       "rep": [
@@ -14394,7 +14615,8 @@
           "faction": "Headhunters",
           "amount": 50
         }
-      ]
+      ],
+      "nfr": true
     },
     "cc675160-e5bc-427b-9a5c-8aa9492b8812": {
       "rep": [
@@ -14402,7 +14624,8 @@
           "faction": "Headhunters",
           "amount": 50
         }
-      ]
+      ],
+      "nfr": true
     },
     "bde9f829-db88-4cf4-826f-0f8889050060": {
       "rep": [
@@ -14410,7 +14633,8 @@
           "faction": "Headhunters",
           "amount": 200
         }
-      ]
+      ],
+      "nfr": true
     },
     "03a74749-f472-44f9-9c63-9dcaa47900c4": {
       "rep": [
@@ -14427,7 +14651,8 @@
           "faction": "Headhunters",
           "amount": 200
         }
-      ]
+      ],
+      "nfr": true
     },
     "56521313-11fc-47e5-ab76-e26373c34087": {
       "rep": [
@@ -14435,7 +14660,8 @@
           "faction": "Headhunters",
           "amount": 50
         }
-      ]
+      ],
+      "nfr": true
     },
     "81dcc9d1-17ca-4ae9-a807-7e98c1be02de": {
       "rep": [
@@ -14443,7 +14669,8 @@
           "faction": "Headhunters",
           "amount": 50
         }
-      ]
+      ],
+      "nfr": true
     },
     "95e08b18-d6a5-4425-b84e-a5f246ff8c21": {
       "rep": [
@@ -14451,7 +14678,8 @@
           "faction": "Headhunters",
           "amount": 200
         }
-      ]
+      ],
+      "nfr": true
     },
     "59aaae0c-794c-4a7b-85f2-b52de79736c8": {
       "rep": [
@@ -14459,7 +14687,8 @@
           "faction": "Headhunters",
           "amount": 50
         }
-      ]
+      ],
+      "nfr": true
     },
     "04c4645e-5f5c-4793-a056-52dcd184a315": {
       "rep": [
@@ -14467,7 +14696,8 @@
           "faction": "Headhunters",
           "amount": 200
         }
-      ]
+      ],
+      "nfr": true
     },
     "352e7d1d-7583-4a01-9c7b-90b58287da63": {
       "rep": [
@@ -14475,7 +14705,8 @@
           "faction": "Headhunters",
           "amount": 50
         }
-      ]
+      ],
+      "nfr": true
     },
     "fe232d53-ba5d-466b-8ce7-4026ac0db9be": {
       "rep": [
@@ -14483,7 +14714,8 @@
           "faction": "Headhunters",
           "amount": 50
         }
-      ]
+      ],
+      "nfr": true
     },
     "544965f2-46b9-4cba-9a55-f5779d1264d3": {
       "rep": [
@@ -14491,7 +14723,8 @@
           "faction": "Headhunters",
           "amount": 200
         }
-      ]
+      ],
+      "nfr": true
     },
     "429fa6a1-b489-47d1-a8e3-fdb820ade0d0": {
       "rep": [
@@ -14499,7 +14732,8 @@
           "faction": "Headhunters",
           "amount": 50
         }
-      ]
+      ],
+      "nfr": true
     },
     "6fc9146b-09a3-423f-a8a9-c1b4fba2336a": {
       "rep": [
@@ -14507,7 +14741,8 @@
           "faction": "Headhunters",
           "amount": 50
         }
-      ]
+      ],
+      "nfr": true
     },
     "f82092df-1d18-49df-be63-854021b9f47a": {
       "rep": [
@@ -14515,7 +14750,8 @@
           "faction": "Headhunters",
           "amount": 200
         }
-      ]
+      ],
+      "nfr": true
     },
     "4e2855af-c189-535e-b216-8b41248390ba": {
       "rep": [
@@ -14523,7 +14759,8 @@
           "faction": "Headhunters",
           "amount": 50
         }
-      ]
+      ],
+      "nfr": true
     },
     "42b08c9a-d448-d9b0-5c2f-e083ff062283": {
       "rep": [
@@ -14531,7 +14768,8 @@
           "faction": "Headhunters",
           "amount": 50
         }
-      ]
+      ],
+      "nfr": true
     },
     "41d33a96-8c9c-ee82-79f3-6dcf4256ad86": {
       "rep": [
@@ -14539,7 +14777,8 @@
           "faction": "Headhunters",
           "amount": 50
         }
-      ]
+      ],
+      "nfr": true
     },
     "4664d504-70e1-34e6-36ec-c68a34b5dea5": {
       "rep": [
@@ -14547,7 +14786,8 @@
           "faction": "Headhunters",
           "amount": 50
         }
-      ]
+      ],
+      "nfr": true
     },
     "432711e6-c6df-491a-d794-ed1b4515d6a2": {
       "rep": [
@@ -14555,7 +14795,8 @@
           "faction": "Headhunters",
           "amount": 200
         }
-      ]
+      ],
+      "nfr": true
     },
     "4e46cbb2-d899-fb1a-ca26-d5e66641778e": {
       "rep": [
@@ -14563,7 +14804,8 @@
           "faction": "Headhunters",
           "amount": 200
         }
-      ]
+      ],
+      "nfr": true
     },
     "489b0a04-ff7b-b964-4d4e-625751c74684": {
       "rep": [
@@ -14571,7 +14813,8 @@
           "faction": "Headhunters",
           "amount": 200
         }
-      ]
+      ],
+      "nfr": true
     },
     "4e687607-3d73-3d57-ff5b-6ccf1ce628b5": {
       "rep": [
@@ -14579,7 +14822,8 @@
           "faction": "Headhunters",
           "amount": 200
         }
-      ]
+      ],
+      "nfr": true
     },
     "4e2b36c5-a560-e813-718e-0d909369f7b2": {
       "rep": [
@@ -14587,7 +14831,8 @@
           "faction": "Headhunters",
           "amount": 400
         }
-      ]
+      ],
+      "nfr": true
     },
     "4d7cc297-44a8-9ec7-baa0-c30d20c8d58b": {
       "rep": [
@@ -14595,7 +14840,8 @@
           "faction": "Headhunters",
           "amount": 400
         }
-      ]
+      ],
+      "nfr": true
     },
     "475ac5bf-921d-1377-ec3c-9c857d227b81": {
       "rep": [
@@ -14603,7 +14849,8 @@
           "faction": "Headhunters",
           "amount": 400
         }
-      ]
+      ],
+      "nfr": true
     },
     "4b36486f-192e-7f80-3f4e-210114b2b6a1": {
       "rep": [
@@ -14611,7 +14858,8 @@
           "faction": "Headhunters",
           "amount": 400
         }
-      ]
+      ],
+      "nfr": true
     },
     "452bf03e-69a2-acb4-9a06-c50cb3c2d697": {
       "rep": [
@@ -14619,7 +14867,8 @@
           "faction": "Headhunters",
           "amount": 800
         }
-      ]
+      ],
+      "nfr": true
     },
     "46187b34-6dfd-b804-abe2-b1ad58296a9b": {
       "rep": [
@@ -14627,7 +14876,8 @@
           "faction": "Headhunters",
           "amount": 400
         }
-      ]
+      ],
+      "nfr": true
     },
     "41ffcaeb-f550-dc5e-7231-1baaeb69f082": {
       "rep": [
@@ -14644,7 +14894,8 @@
           "faction": "Headhunters",
           "amount": 800
         }
-      ]
+      ],
+      "nfr": true
     },
     "465140ac-5326-814d-9267-fa724326fdad": {
       "rep": [
@@ -14652,7 +14903,8 @@
           "faction": "Headhunters",
           "amount": 600
         }
-      ]
+      ],
+      "nfr": true
     },
     "4da8a94a-6b77-eb80-e5b4-ed476c8b88aa": {
       "rep": [
@@ -14669,7 +14921,8 @@
           "faction": "Headhunters",
           "amount": 800
         }
-      ]
+      ],
+      "nfr": true
     },
     "4328fcbb-e62c-4c2a-bc0e-0afc6b594d4b": {
       "rep": [
@@ -14677,7 +14930,8 @@
           "faction": "Headhunters",
           "amount": 600
         }
-      ]
+      ],
+      "nfr": true
     },
     "a7f7a5b2-a486-420f-be7a-ad3068510ce1": {
       "rep": [
@@ -14685,7 +14939,8 @@
           "faction": "Headhunters",
           "amount": 800
         }
-      ]
+      ],
+      "nfr": true
     },
     "deed4624-ecbc-4db3-b097-dbf47b177a65": {
       "rep": [
@@ -14702,7 +14957,8 @@
           "faction": "Headhunters",
           "amount": 800
         }
-      ]
+      ],
+      "nfr": true
     },
     "53a3004e-e727-4191-90a2-869036e868dd": {
       "rep": [
@@ -14710,7 +14966,8 @@
           "faction": "Headhunters",
           "amount": 600
         }
-      ]
+      ],
+      "nfr": true
     },
     "49f39ed0-a3b8-4bc9-a484-5249ba603fcc": {
       "rep": [
@@ -14718,7 +14975,8 @@
           "faction": "Headhunters",
           "amount": 800
         }
-      ]
+      ],
+      "nfr": true
     },
     "12c62593-9d8e-46b9-8ccc-b5c557887048": {
       "rep": [
@@ -14726,7 +14984,8 @@
           "faction": "Headhunters",
           "amount": 600
         }
-      ]
+      ],
+      "nfr": true
     },
     "5916ef35-13d3-4223-8fe3-c399a02290ce": {
       "rep": [
@@ -16221,7 +16480,8 @@
           "faction": "Headhunters",
           "amount": 25
         }
-      ]
+      ],
+      "nfr": true
     },
     "db87b1d1-3bcb-4971-a4dc-eb9204513611": {
       "rep": [
@@ -16229,7 +16489,8 @@
           "faction": "Headhunters",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "bead0adf-81c3-4943-8a8e-e7fbeb5cde40": {
       "rep": [
@@ -16237,7 +16498,8 @@
           "faction": "Headhunters",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "d0df33fc-612e-4ef0-ae46-3f0a6d84800f": {
       "rep": [
@@ -16245,7 +16507,8 @@
           "faction": "Headhunters",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "8e33d856-7278-425f-814a-5d1b9f7bf3e2": {
       "rep": [
@@ -16253,7 +16516,8 @@
           "faction": "Headhunters",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "79ce0257-605a-4269-8d17-1dae738455f2": {
       "rep": [
@@ -16261,7 +16525,8 @@
           "faction": "Headhunters",
           "amount": 25
         }
-      ]
+      ],
+      "nfr": true
     },
     "97b0a98a-5cfc-487d-9948-2bbd7a1b27cc": {
       "rep": [
@@ -16269,7 +16534,8 @@
           "faction": "Headhunters",
           "amount": 25
         }
-      ]
+      ],
+      "nfr": true
     },
     "c3e9fa52-5e48-4b43-a4e8-028cd827efa8": {
       "rep": [
@@ -16277,7 +16543,8 @@
           "faction": "Headhunters",
           "amount": 25
         }
-      ]
+      ],
+      "nfr": true
     },
     "d367ae14-3711-4f86-ab49-b5964cb645ff": {
       "rep": [
@@ -16285,7 +16552,8 @@
           "faction": "Headhunters",
           "amount": 25
         }
-      ]
+      ],
+      "nfr": true
     },
     "74a18910-7c25-4c98-b698-fd2621a252ce": {
       "rep": [
@@ -16293,7 +16561,8 @@
           "faction": "Headhunters",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "e1b11777-6a6c-4777-9635-2c47cdcecbf1": {
       "rep": [
@@ -16301,7 +16570,8 @@
           "faction": "Headhunters",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "b882318b-00b6-410c-a1d7-876d675215e2": {
       "rep": [
@@ -16309,7 +16579,8 @@
           "faction": "Headhunters",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "8adff7db-28a8-4c97-80d8-4234644c33fc": {
       "rep": [
@@ -16317,7 +16588,8 @@
           "faction": "Headhunters",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "153a4bee-a6d5-41cb-976e-26543e16c29a": {
       "rep": [
@@ -16325,7 +16597,8 @@
           "faction": "Headhunters",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "7f3cff91-7093-4b1b-af76-7e9f57789c32": {
       "rep": [
@@ -16333,7 +16606,8 @@
           "faction": "Headhunters",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "1d91aaa7-fb1f-470b-826e-d47d3cdc220b": {
       "rep": [
@@ -16341,7 +16615,8 @@
           "faction": "Headhunters",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "03f8e46a-9d50-42d7-98a7-1d21767b9b2b": {
       "rep": [
@@ -16349,7 +16624,8 @@
           "faction": "Headhunters",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "cde3142e-10a7-4464-9415-fffa9fdeb462": {
       "rep": [
@@ -16357,7 +16633,8 @@
           "faction": "Headhunters",
           "amount": 1200
         }
-      ]
+      ],
+      "nfr": true
     },
     "fbfce2b5-4434-4d5d-bbbb-b7c23af68cb6": {
       "rep": [
@@ -16365,7 +16642,8 @@
           "faction": "Headhunters",
           "amount": 1200
         }
-      ]
+      ],
+      "nfr": true
     },
     "89c1b204-3e40-4816-a628-ba8c1ee6e781": {
       "rep": [
@@ -16373,7 +16651,8 @@
           "faction": "Headhunters",
           "amount": 1200
         }
-      ]
+      ],
+      "nfr": true
     },
     "d08ed454-4a55-4280-bfc5-d2e102df31b4": {
       "rep": [
@@ -16381,7 +16660,8 @@
           "faction": "Headhunters",
           "amount": 1200
         }
-      ]
+      ],
+      "nfr": true
     },
     "b85d43c0-6221-4c09-ab41-b532070f8a92": {
       "rep": [
@@ -16389,7 +16669,8 @@
           "faction": "Headhunters",
           "amount": 2400
         }
-      ]
+      ],
+      "nfr": true
     },
     "799b3e79-27e9-4f30-8585-e38ae090ef09": {
       "rep": [
@@ -16397,7 +16678,8 @@
           "faction": "Headhunters",
           "amount": 2400
         }
-      ]
+      ],
+      "nfr": true
     },
     "de435247-eb8a-40af-987a-c858fa806a58": {
       "rep": [
@@ -16405,7 +16687,8 @@
           "faction": "Headhunters",
           "amount": 2400
         }
-      ]
+      ],
+      "nfr": true
     },
     "6c67ea3b-92d8-47d8-a86d-f199085e390c": {
       "rep": [
@@ -16413,7 +16696,8 @@
           "faction": "Headhunters",
           "amount": 2400
         }
-      ]
+      ],
+      "nfr": true
     },
     "0aae9359-4b9f-4d9b-af72-1b513594ccc8": {
       "rep": [
@@ -18325,7 +18609,8 @@
           "faction": "Adagio Holdings",
           "amount": 100
         }
-      ]
+      ],
+      "nfr": true
     },
     "8413c1dc-0ad5-4268-97d5-6acb2d55d184": {
       "rep": [
@@ -18333,7 +18618,8 @@
           "faction": "Adagio Holdings",
           "amount": 100
         }
-      ]
+      ],
+      "nfr": true
     },
     "d0bf740e-a4a4-401f-95a9-97920b0154f1": {
       "rep": [
@@ -18341,7 +18627,8 @@
           "faction": "Adagio Holdings",
           "amount": 100
         }
-      ]
+      ],
+      "nfr": true
     },
     "a8969701-285f-4f4c-88a9-22c75ff1722b": {
       "rep": [
@@ -18349,7 +18636,8 @@
           "faction": "Adagio Holdings",
           "amount": 100
         }
-      ]
+      ],
+      "nfr": true
     },
     "9530af4b-508d-4629-b2a5-edf28513bad4": {
       "rep": [
@@ -18357,7 +18645,8 @@
           "faction": "Adagio Holdings",
           "amount": 100
         }
-      ]
+      ],
+      "nfr": true
     },
     "e053316c-eeac-4e76-a97f-b2fa57c511c7": {
       "rep": [
@@ -18365,7 +18654,8 @@
           "faction": "Adagio Holdings",
           "amount": 100
         }
-      ]
+      ],
+      "nfr": true
     },
     "1d4ce073-e4cb-446e-a68f-76044ee32def": {
       "rep": [
@@ -18373,7 +18663,8 @@
           "faction": "Adagio Holdings",
           "amount": 100
         }
-      ]
+      ],
+      "nfr": true
     },
     "814a3e55-7836-4019-8699-b987eefdebee": {
       "rep": [
@@ -18381,7 +18672,8 @@
           "faction": "Adagio Holdings",
           "amount": 100
         }
-      ]
+      ],
+      "nfr": true
     },
     "2e7d4387-dc53-4968-84a1-e9d64510668c": {
       "rep": [
@@ -18389,7 +18681,8 @@
           "faction": "Adagio Holdings",
           "amount": 100
         }
-      ]
+      ],
+      "nfr": true
     },
     "4aa7b26e-701d-410e-a128-e9e2864568e0": {
       "rep": [
@@ -20878,7 +21171,8 @@
           "faction": "Shubin Interstellar",
           "amount": 250
         }
-      ]
+      ],
+      "nfr": true
     },
     "0cce83dc-a48a-415d-816d-a1236c4aca0c": {
       "rep": [
@@ -20886,7 +21180,8 @@
           "faction": "Shubin Interstellar",
           "amount": 250
         }
-      ]
+      ],
+      "nfr": true
     },
     "c16cab54-c718-4d76-a38c-7fec03dbe3e5": {
       "rep": [
@@ -20894,7 +21189,8 @@
           "faction": "Shubin Interstellar",
           "amount": 250
         }
-      ]
+      ],
+      "nfr": true
     },
     "af485b29-fe0d-4718-a9d8-f8d47cd5d3f0": {
       "rep": [
@@ -20902,7 +21198,8 @@
           "faction": "Shubin Interstellar",
           "amount": 250
         }
-      ]
+      ],
+      "nfr": true
     },
     "82644bce-cc8b-4e7e-9b29-c8d69429674d": {
       "rep": [
@@ -20910,7 +21207,8 @@
           "faction": "Shubin Interstellar",
           "amount": 250
         }
-      ]
+      ],
+      "nfr": true
     },
     "1a3dea01-d9a4-463a-b4c1-58193bd23f41": {
       "rep": [
@@ -20918,7 +21216,8 @@
           "faction": "Shubin Interstellar",
           "amount": 250
         }
-      ]
+      ],
+      "nfr": true
     },
     "18c5bedd-65a1-4046-9f6d-79e34ecd93d0": {
       "rep": [
@@ -20926,7 +21225,8 @@
           "faction": "Shubin Interstellar",
           "amount": 250
         }
-      ]
+      ],
+      "nfr": true
     },
     "66f31bca-1961-47f7-a4af-f7392271b15c": {
       "rep": [
@@ -20958,7 +21258,8 @@
           "faction": "United Wayfarers Club",
           "amount": 200
         }
-      ]
+      ],
+      "nfr": true
     },
     "40c66c12-9f62-4fdd-a2fc-afff1ca9e406": {
       "rep": [
@@ -20966,7 +21267,8 @@
           "faction": "United Wayfarers Club",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "85d17b53-5f6c-4c8b-876b-5032d998642c": {
       "rep": [
@@ -20974,7 +21276,8 @@
           "faction": "United Wayfarers Club",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "1f2d664c-2c64-4469-85ee-037febaa382b": {
       "rep": [
@@ -20982,7 +21285,8 @@
           "faction": "United Wayfarers Club",
           "amount": 200
         }
-      ]
+      ],
+      "nfr": true
     },
     "14910f0b-9b69-41ae-bd78-d072725b074a": {
       "rep": [
@@ -20990,7 +21294,8 @@
           "faction": "United Wayfarers Club",
           "amount": 250
         }
-      ]
+      ],
+      "nfr": true
     },
     "33944d03-1b31-4457-8717-75b36a6f0ad6": {
       "rep": [
@@ -20998,7 +21303,8 @@
           "faction": "United Wayfarers Club",
           "amount": 250
         }
-      ]
+      ],
+      "nfr": true
     },
     "90da5507-58fa-45a6-8388-f2bb84d4b814": {
       "rep": [
@@ -21006,7 +21312,8 @@
           "faction": "United Wayfarers Club",
           "amount": 100
         }
-      ]
+      ],
+      "nfr": true
     },
     "fcd7e623-2711-465f-89c2-903716b97244": {
       "rep": [
@@ -21041,7 +21348,8 @@
           "faction": "United Wayfarers Club",
           "amount": 200
         }
-      ]
+      ],
+      "nfr": true
     },
     "16cb5fd9-18c9-4ff7-a4b1-e4433c13e7ad": {
       "rep": [
@@ -21049,7 +21357,8 @@
           "faction": "United Wayfarers Club",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "0d66c038-2136-4c36-8e77-e449eba8e493": {
       "rep": [
@@ -21057,7 +21366,8 @@
           "faction": "United Wayfarers Club",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "5a3fb744-787c-460c-aecb-3ae0422d744d": {
       "rep": [
@@ -21065,7 +21375,8 @@
           "faction": "United Wayfarers Club",
           "amount": 200
         }
-      ]
+      ],
+      "nfr": true
     },
     "b95ac811-ec6b-4027-9294-3e1f8d9107f5": {
       "rep": [
@@ -21073,7 +21384,8 @@
           "faction": "United Wayfarers Club",
           "amount": 250
         }
-      ]
+      ],
+      "nfr": true
     },
     "321e27a8-40ea-4b30-8811-153833aead14": {
       "rep": [
@@ -21081,7 +21393,8 @@
           "faction": "United Wayfarers Club",
           "amount": 250
         }
-      ]
+      ],
+      "nfr": true
     },
     "9bbba062-857d-4d81-bc71-773eb8d2db41": {
       "rep": [
@@ -21089,7 +21402,8 @@
           "faction": "United Wayfarers Club",
           "amount": 200
         }
-      ]
+      ],
+      "nfr": true
     },
     "b8e75d60-5b51-43cb-b1ac-07cbe383031a": {
       "rep": [
@@ -21097,7 +21411,8 @@
           "faction": "United Wayfarers Club",
           "amount": 200
         }
-      ]
+      ],
+      "nfr": true
     },
     "145a74cc-fda4-4bb9-b274-c6938b32fa71": {
       "rep": [
@@ -21105,7 +21420,8 @@
           "faction": "United Wayfarers Club",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "bed4ea01-87f4-444a-a50a-cb9f60c55bcf": {
       "rep": [
@@ -21113,7 +21429,8 @@
           "faction": "United Wayfarers Club",
           "amount": 150
         }
-      ]
+      ],
+      "nfr": true
     },
     "1080d9fc-d511-4bda-a567-161797dac491": {
       "rep": [
@@ -21121,7 +21438,8 @@
           "faction": "United Wayfarers Club",
           "amount": 200
         }
-      ]
+      ],
+      "nfr": true
     },
     "82e38ec9-3066-4aac-9363-608a4d67383c": {
       "rep": [
@@ -21129,7 +21447,8 @@
           "faction": "United Wayfarers Club",
           "amount": 250
         }
-      ]
+      ],
+      "nfr": true
     },
     "e690d82b-d309-4ff2-a76b-0a1a4d920c77": {
       "rep": [
@@ -21137,7 +21456,8 @@
           "faction": "United Wayfarers Club",
           "amount": 250
         }
-      ]
+      ],
+      "nfr": true
     },
     "02f841ac-ebed-47b6-89e6-8973b37398be": {
       "rep": [
@@ -21145,7 +21465,8 @@
           "faction": "United Wayfarers Club",
           "amount": 100
         }
-      ]
+      ],
+      "nfr": true
     },
     "0485507c-e88b-4a9d-aeec-4a528087921c": {
       "rep": [
@@ -21660,7 +21981,8 @@
           "faction": "Headhunters",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "86258d36-6b58-478a-bb54-51a3b95a556f": {
       "rep": [
@@ -21672,7 +21994,8 @@
           "faction": "Headhunters",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "c89da8e1-37ee-40dd-897d-05631afd8098": {
       "rep": [
@@ -21684,7 +22007,8 @@
           "faction": "Headhunters",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "b27d1e79-674d-4d00-b638-ef348b71fa1c": {
       "rep": [
@@ -21696,7 +22020,8 @@
           "faction": "Headhunters",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "fba9bfc8-a8c8-4bc8-b3e5-de9ea35edd80": {
       "rep": [
@@ -21708,7 +22033,8 @@
           "faction": "Headhunters",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "cae6967c-54df-4b53-9692-d6de842f242f": {
       "rep": [
@@ -21720,7 +22046,8 @@
           "faction": "Headhunters",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "b94f1482-90d5-4456-9994-f3812cd535ae": {
       "rep": [
@@ -21732,7 +22059,8 @@
           "faction": "Headhunters",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "a2a534c2-96e9-499f-8898-420a37a848fc": {
       "rep": [
@@ -21744,7 +22072,8 @@
           "faction": "Headhunters",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "80198c10-13c3-4fe1-83cf-49e95a89eb66": {
       "rep": [
@@ -21756,7 +22085,8 @@
           "faction": "Headhunters",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "5bfcab13-fe56-4a6c-aa06-e74e4f594e11": {
       "rep": [
@@ -21768,7 +22098,8 @@
           "faction": "Headhunters",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "18f889be-9096-487b-9810-6b49dd2fe60f": {
       "rep": [
@@ -21780,7 +22111,8 @@
           "faction": "Headhunters",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "60f221a0-05cc-443a-b2ea-6e31854f7115": {
       "rep": [
@@ -21792,7 +22124,8 @@
           "faction": "Headhunters",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "7959fa9d-512a-463c-99db-8b3d507723a2": {
       "rep": [
@@ -21804,7 +22137,8 @@
           "faction": "Headhunters",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "29a76ac6-8e1d-4073-af59-d861e5f9270e": {
       "rep": [
@@ -21816,7 +22150,8 @@
           "faction": "Headhunters",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "f2950657-7d71-4443-8403-c0d87e7c66ce": {
       "rep": [
@@ -21828,7 +22163,8 @@
           "faction": "Headhunters",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "120e3180-6b12-4d41-bf58-0e4f90fdc22e": {
       "rep": [
@@ -21840,7 +22176,8 @@
           "faction": "Headhunters",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "f8bec22e-ad6e-482f-88c4-8dad178f8efe": {
       "rep": [
@@ -21852,7 +22189,8 @@
           "faction": "Headhunters",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "d4f2c3de-1711-439a-a3ea-844ab5b8c30d": {
       "rep": [
@@ -21864,7 +22202,8 @@
           "faction": "Headhunters",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "ffefae83-bbc1-454e-9d3b-f4ed3fae8d4d": {
       "rep": [
@@ -21876,7 +22215,8 @@
           "faction": "Headhunters",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "14802ee9-c757-4f2d-a464-eb7d236e2638": {
       "rep": [
@@ -21888,7 +22228,8 @@
           "faction": "Headhunters",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "56333c2c-b349-4ab0-a17b-ad1ad1eac5b8": {
       "rep": [
@@ -21900,7 +22241,8 @@
           "faction": "Headhunters",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "1c507918-5650-4bc1-a907-394e86a7c850": {
       "rep": [
@@ -21912,7 +22254,8 @@
           "faction": "Headhunters",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "5a4ab243-5672-4f67-aabd-a99edc5deb35": {
       "rep": [
@@ -21924,7 +22267,8 @@
           "faction": "Headhunters",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "3022b6b9-03be-475a-bd99-57fddb9a1e1a": {
       "rep": [
@@ -21936,7 +22280,8 @@
           "faction": "Headhunters",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "811b51c8-47a9-4919-9997-7b439efcf7cd": {
       "rep": [
@@ -21948,7 +22293,8 @@
           "faction": "Citizens For Prosperity",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "57102224-4614-41aa-89e5-51113c998f67": {
       "rep": [
@@ -21960,7 +22306,8 @@
           "faction": "Citizens For Prosperity",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "4f2754bb-3933-4ca7-9a9f-e299a499ef82": {
       "rep": [
@@ -21972,7 +22319,8 @@
           "faction": "Citizens For Prosperity",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "02405766-7c2f-4d1d-9382-208ab0931396": {
       "rep": [
@@ -21984,7 +22332,8 @@
           "faction": "Citizens For Prosperity",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "a47c695c-605e-432f-b972-4365cd02d0f5": {
       "rep": [
@@ -21996,7 +22345,8 @@
           "faction": "Citizens For Prosperity",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "1faeebfc-27d7-43ce-a49e-d2a11e25f0c2": {
       "rep": [
@@ -22008,7 +22358,8 @@
           "faction": "Citizens For Prosperity",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "c8464e41-bde9-4ff9-a75c-a1758a26c67c": {
       "rep": [
@@ -22020,7 +22371,8 @@
           "faction": "Citizens For Prosperity",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "022cc281-43b0-44b9-846b-c423bdde811e": {
       "rep": [
@@ -22032,7 +22384,8 @@
           "faction": "Citizens For Prosperity",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "1c40bd50-9b14-4d2a-9f2a-2e83ef9a221b": {
       "rep": [
@@ -22044,7 +22397,8 @@
           "faction": "Citizens For Prosperity",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "8691f5e2-d894-4154-a94e-c79d9a2b5f42": {
       "rep": [
@@ -22056,7 +22410,8 @@
           "faction": "Citizens For Prosperity",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "b266c986-b1ca-411e-bb21-1b474374dcdb": {
       "rep": [
@@ -22068,7 +22423,8 @@
           "faction": "Citizens For Prosperity",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "f8231d57-46fc-4345-94c4-c151991a7462": {
       "rep": [
@@ -22080,7 +22436,8 @@
           "faction": "Citizens For Prosperity",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "06e7c7a6-6d26-47b2-91f3-0fe9aad9260d": {
       "rep": [
@@ -22092,7 +22449,8 @@
           "faction": "Citizens For Prosperity",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "034c16ae-6bb4-43f7-b8b5-3b73000878aa": {
       "rep": [
@@ -22104,7 +22462,8 @@
           "faction": "Citizens For Prosperity",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "ce9aacc4-41da-47bc-a770-0448144eaa2c": {
       "rep": [
@@ -22116,7 +22475,8 @@
           "faction": "Citizens For Prosperity",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "c2503f41-c663-4097-aa95-763109c87f85": {
       "rep": [
@@ -22128,7 +22488,8 @@
           "faction": "Citizens For Prosperity",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "ad2726e6-9781-48db-87c9-a84760bcc0da": {
       "rep": [
@@ -22140,7 +22501,8 @@
           "faction": "Citizens For Prosperity",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "b2add933-8722-49a0-8f06-85657233d2ae": {
       "rep": [
@@ -22152,7 +22514,8 @@
           "faction": "Citizens For Prosperity",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "a1fb9ef3-7973-41e8-9a56-ab8d953303a9": {
       "rep": [
@@ -22164,7 +22527,8 @@
           "faction": "Citizens For Prosperity",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "48ce510b-e508-4ab7-89b0-2ecc03108560": {
       "rep": [
@@ -22176,7 +22540,8 @@
           "faction": "Citizens For Prosperity",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "171732f8-0c86-4e53-a039-3f31e197d062": {
       "rep": [
@@ -22188,7 +22553,8 @@
           "faction": "Citizens For Prosperity",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "3cf9e18c-de1d-44d5-b00e-49553412fd97": {
       "rep": [
@@ -22200,7 +22566,8 @@
           "faction": "Citizens For Prosperity",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "06d9be53-b687-4b9a-970d-fba5ff2d8060": {
       "rep": [
@@ -22212,7 +22579,8 @@
           "faction": "Citizens For Prosperity",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "12ee96a3-7b40-4b09-865c-1b72915d513b": {
       "rep": [
@@ -22224,7 +22592,8 @@
           "faction": "Citizens For Prosperity",
           "amount": -190500
         }
-      ]
+      ],
+      "nfr": true
     },
     "d240de56-6036-4161-a5c5-5b19184bd866": {
       "scenario": [

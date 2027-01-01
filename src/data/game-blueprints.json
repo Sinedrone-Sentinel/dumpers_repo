@@ -1,6 +1,6 @@
 {
   "_source": "Star Citizen Game Files (extracted)",
-  "_extracted": "2026-12-31T18:14:31.016Z",
+  "_extracted": "2027-01-01T02:20:42.164Z",
   "version": "5.0.x",
   "blueprints": [
     {
@@ -5492,7 +5492,7 @@
       "isReward": true,
       "rewardMissions": [
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleIntro)",
+          "mission": "Bit Zeros: Data Transfer",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -5512,7 +5512,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleVeryEasy)",
+          "mission": "Bit Zeros: Pick Up, Put Down",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -5532,27 +5532,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleEasy)",
-          "chance": 0.08333333333333333,
-          "poolChance": 1,
-          "poolKey": "bitzeros_blackboxrecovery",
-          "locations": [
-            "Stanton",
-            "Nyx"
-          ],
-          "system": "Stanton",
-          "region": null,
-          "category": null,
-          "repPoints": 100,
-          "minReputation": 350,
-          "maxReputation": 21150,
-          "standingName": "Jr. Contractor",
-          "maxStandingName": null,
-          "repCareerLabel": "Standing",
-          "repScopeKey": "FactionReputationScope"
-        },
-        {
-          "mission": "Bit Zeros: ~mission(Contractor|RecoverItemTitle)",
+          "mission": "Bit Zeros: Bleeding Edge Tech",
           "chance": 0.1111111111111111,
           "poolChance": 1,
           "poolKey": "bitzeros_recoveritem_stanton",
@@ -5571,7 +5551,27 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleMedium)",
+          "mission": "Bit Zeros: Getting To the Bottom of It",
+          "chance": 0.08333333333333333,
+          "poolChance": 1,
+          "poolKey": "bitzeros_blackboxrecovery",
+          "locations": [
+            "Stanton",
+            "Nyx"
+          ],
+          "system": "Stanton",
+          "region": null,
+          "category": null,
+          "repPoints": 100,
+          "minReputation": 350,
+          "maxReputation": 21150,
+          "standingName": "Jr. Contractor",
+          "maxStandingName": null,
+          "repCareerLabel": "Standing",
+          "repScopeKey": "FactionReputationScope"
+        },
+        {
+          "mission": "Bit Zeros: Too Smart For Our Own Good",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -5591,7 +5591,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleHard)",
+          "mission": "Bit Zeros: Legendary Info?",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -5611,7 +5611,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleVeryHard)",
+          "mission": "Bit Zeros: Our Version of The Truth",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -5631,7 +5631,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleSuper)",
+          "mission": "Bit Zeros: Bad at Goodbyes",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -5712,7 +5712,7 @@
       "isReward": true,
       "rewardMissions": [
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleIntro)",
+          "mission": "Bit Zeros: Data Transfer",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -5732,7 +5732,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleVeryEasy)",
+          "mission": "Bit Zeros: Pick Up, Put Down",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -5752,7 +5752,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleEasy)",
+          "mission": "Bit Zeros: Getting To the Bottom of It",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -5772,7 +5772,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleMedium)",
+          "mission": "Bit Zeros: Too Smart For Our Own Good",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -5792,7 +5792,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleHard)",
+          "mission": "Bit Zeros: Legendary Info?",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -5812,7 +5812,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleVeryHard)",
+          "mission": "Bit Zeros: Our Version of The Truth",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -5832,7 +5832,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleSuper)",
+          "mission": "Bit Zeros: Bad at Goodbyes",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -5991,7 +5991,7 @@
       "isReward": true,
       "rewardMissions": [
         {
-          "mission": "Bit Zeros: ~mission(Contractor|RecoverItemTitle)",
+          "mission": "Bit Zeros: Bleeding Edge Tech",
           "chance": 0.125,
           "poolChance": 1,
           "poolKey": "bitzeros_recoveritem_pyronyx",
@@ -8081,7 +8081,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|RecoverItemTitle)",
+          "mission": "Bit Zeros: Bleeding Edge Tech",
           "chance": 0.09090909090909091,
           "poolChance": 1,
           "poolKey": "rdc_exclusive",
@@ -8119,7 +8119,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Dead Saints: ~mission(Contractor|RecoverItemTitle)",
+          "mission": "Dead Saints: Getting Our Gear Back",
           "chance": 0.09090909090909091,
           "poolChance": 1,
           "poolKey": "rdc_exclusive",
@@ -21268,7 +21268,7 @@
       "isReward": true,
       "rewardMissions": [
         {
-          "mission": "Bit Zeros: ~mission(Contractor|RecoverItemTitle)",
+          "mission": "Bit Zeros: Bleeding Edge Tech",
           "chance": 0.09090909090909091,
           "poolChance": 1,
           "poolKey": "rdc_exclusive",
@@ -21287,7 +21287,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Dead Saints: ~mission(Contractor|RecoverItemTitle)",
+          "mission": "Dead Saints: Getting Our Gear Back",
           "chance": 0.09090909090909091,
           "poolChance": 1,
           "poolKey": "rdc_exclusive",
@@ -21714,7 +21714,7 @@
       "isReward": true,
       "rewardMissions": [
         {
-          "mission": "Bit Zeros: ~mission(Contractor|RecoverItemTitle)",
+          "mission": "Bit Zeros: Bleeding Edge Tech",
           "chance": 0.09090909090909091,
           "poolChance": 1,
           "poolKey": "rdc_exclusive",
@@ -21733,7 +21733,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Dead Saints: ~mission(Contractor|RecoverItemTitle)",
+          "mission": "Dead Saints: Getting Our Gear Back",
           "chance": 0.09090909090909091,
           "poolChance": 1,
           "poolKey": "rdc_exclusive",
@@ -23431,7 +23431,7 @@
       "isReward": true,
       "rewardMissions": [
         {
-          "mission": "Bit Zeros: ~mission(Contractor|RecoverItemTitle)",
+          "mission": "Bit Zeros: Bleeding Edge Tech",
           "chance": 0.09090909090909091,
           "poolChance": 1,
           "poolKey": "rdc_exclusive",
@@ -23450,7 +23450,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Dead Saints: ~mission(Contractor|RecoverItemTitle)",
+          "mission": "Dead Saints: Getting Our Gear Back",
           "chance": 0.09090909090909091,
           "poolChance": 1,
           "poolKey": "rdc_exclusive",
@@ -23877,7 +23877,7 @@
       "isReward": true,
       "rewardMissions": [
         {
-          "mission": "Bit Zeros: ~mission(Contractor|RecoverItemTitle)",
+          "mission": "Bit Zeros: Bleeding Edge Tech",
           "chance": 0.09090909090909091,
           "poolChance": 1,
           "poolKey": "rdc_exclusive",
@@ -23896,7 +23896,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Dead Saints: ~mission(Contractor|RecoverItemTitle)",
+          "mission": "Dead Saints: Getting Our Gear Back",
           "chance": 0.09090909090909091,
           "poolChance": 1,
           "poolKey": "rdc_exclusive",
@@ -25370,7 +25370,7 @@
       "isReward": true,
       "rewardMissions": [
         {
-          "mission": "Bit Zeros: ~mission(Contractor|RecoverItemTitle)",
+          "mission": "Bit Zeros: Bleeding Edge Tech",
           "chance": 0.09090909090909091,
           "poolChance": 1,
           "poolKey": "rdc_exclusive",
@@ -25389,7 +25389,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Dead Saints: ~mission(Contractor|RecoverItemTitle)",
+          "mission": "Dead Saints: Getting Our Gear Back",
           "chance": 0.09090909090909091,
           "poolChance": 1,
           "poolKey": "rdc_exclusive",
@@ -25816,7 +25816,7 @@
       "isReward": true,
       "rewardMissions": [
         {
-          "mission": "Bit Zeros: ~mission(Contractor|RecoverItemTitle)",
+          "mission": "Bit Zeros: Bleeding Edge Tech",
           "chance": 0.09090909090909091,
           "poolChance": 1,
           "poolKey": "rdc_exclusive",
@@ -25835,7 +25835,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Dead Saints: ~mission(Contractor|RecoverItemTitle)",
+          "mission": "Dead Saints: Getting Our Gear Back",
           "chance": 0.09090909090909091,
           "poolChance": 1,
           "poolKey": "rdc_exclusive",
@@ -27426,7 +27426,7 @@
       "isReward": true,
       "rewardMissions": [
         {
-          "mission": "Bit Zeros: ~mission(Contractor|RecoverItemTitle)",
+          "mission": "Bit Zeros: Bleeding Edge Tech",
           "chance": 0.09090909090909091,
           "poolChance": 1,
           "poolKey": "rdc_exclusive",
@@ -27445,7 +27445,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Dead Saints: ~mission(Contractor|RecoverItemTitle)",
+          "mission": "Dead Saints: Getting Our Gear Back",
           "chance": 0.09090909090909091,
           "poolChance": 1,
           "poolKey": "rdc_exclusive",
@@ -27872,7 +27872,7 @@
       "isReward": true,
       "rewardMissions": [
         {
-          "mission": "Bit Zeros: ~mission(Contractor|RecoverItemTitle)",
+          "mission": "Bit Zeros: Bleeding Edge Tech",
           "chance": 0.09090909090909091,
           "poolChance": 1,
           "poolKey": "rdc_exclusive",
@@ -27891,7 +27891,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Dead Saints: ~mission(Contractor|RecoverItemTitle)",
+          "mission": "Dead Saints: Getting Our Gear Back",
           "chance": 0.09090909090909091,
           "poolChance": 1,
           "poolKey": "rdc_exclusive",
@@ -45172,7 +45172,7 @@
       "isReward": true,
       "rewardMissions": [
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleIntro)",
+          "mission": "Bit Zeros: Data Transfer",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -45192,7 +45192,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleVeryEasy)",
+          "mission": "Bit Zeros: Pick Up, Put Down",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -45212,7 +45212,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleEasy)",
+          "mission": "Bit Zeros: Getting To the Bottom of It",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -45232,7 +45232,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleMedium)",
+          "mission": "Bit Zeros: Too Smart For Our Own Good",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -45252,7 +45252,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleHard)",
+          "mission": "Bit Zeros: Legendary Info?",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -45272,7 +45272,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleVeryHard)",
+          "mission": "Bit Zeros: Our Version of The Truth",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -45292,7 +45292,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleSuper)",
+          "mission": "Bit Zeros: Bad at Goodbyes",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -45410,7 +45410,7 @@
       "isReward": true,
       "rewardMissions": [
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleIntro)",
+          "mission": "Bit Zeros: Data Transfer",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -45430,7 +45430,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleVeryEasy)",
+          "mission": "Bit Zeros: Pick Up, Put Down",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -45450,7 +45450,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleEasy)",
+          "mission": "Bit Zeros: Getting To the Bottom of It",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -45470,7 +45470,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleMedium)",
+          "mission": "Bit Zeros: Too Smart For Our Own Good",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -45490,7 +45490,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleHard)",
+          "mission": "Bit Zeros: Legendary Info?",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -45510,7 +45510,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleVeryHard)",
+          "mission": "Bit Zeros: Our Version of The Truth",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -45530,7 +45530,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleSuper)",
+          "mission": "Bit Zeros: Bad at Goodbyes",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -45742,7 +45742,7 @@
       "isReward": true,
       "rewardMissions": [
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleIntro)",
+          "mission": "Bit Zeros: Data Transfer",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -45762,7 +45762,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleVeryEasy)",
+          "mission": "Bit Zeros: Pick Up, Put Down",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -45782,7 +45782,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleEasy)",
+          "mission": "Bit Zeros: Getting To the Bottom of It",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -45802,7 +45802,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleMedium)",
+          "mission": "Bit Zeros: Too Smart For Our Own Good",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -45822,7 +45822,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleHard)",
+          "mission": "Bit Zeros: Legendary Info?",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -45842,7 +45842,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleVeryHard)",
+          "mission": "Bit Zeros: Our Version of The Truth",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -45862,7 +45862,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleSuper)",
+          "mission": "Bit Zeros: Bad at Goodbyes",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -45980,7 +45980,7 @@
       "isReward": true,
       "rewardMissions": [
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleIntro)",
+          "mission": "Bit Zeros: Data Transfer",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -46000,7 +46000,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleVeryEasy)",
+          "mission": "Bit Zeros: Pick Up, Put Down",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -46020,7 +46020,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleEasy)",
+          "mission": "Bit Zeros: Getting To the Bottom of It",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -46040,7 +46040,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleMedium)",
+          "mission": "Bit Zeros: Too Smart For Our Own Good",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -46060,7 +46060,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleHard)",
+          "mission": "Bit Zeros: Legendary Info?",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -46080,7 +46080,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleVeryHard)",
+          "mission": "Bit Zeros: Our Version of The Truth",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -46100,7 +46100,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleSuper)",
+          "mission": "Bit Zeros: Bad at Goodbyes",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -46312,7 +46312,7 @@
       "isReward": true,
       "rewardMissions": [
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleIntro)",
+          "mission": "Bit Zeros: Data Transfer",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -46332,7 +46332,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleVeryEasy)",
+          "mission": "Bit Zeros: Pick Up, Put Down",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -46352,7 +46352,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleEasy)",
+          "mission": "Bit Zeros: Getting To the Bottom of It",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -46372,7 +46372,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleMedium)",
+          "mission": "Bit Zeros: Too Smart For Our Own Good",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -46392,7 +46392,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleHard)",
+          "mission": "Bit Zeros: Legendary Info?",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -46412,7 +46412,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleVeryHard)",
+          "mission": "Bit Zeros: Our Version of The Truth",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -46432,7 +46432,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleSuper)",
+          "mission": "Bit Zeros: Bad at Goodbyes",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -46550,7 +46550,7 @@
       "isReward": true,
       "rewardMissions": [
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleIntro)",
+          "mission": "Bit Zeros: Data Transfer",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -46570,7 +46570,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleVeryEasy)",
+          "mission": "Bit Zeros: Pick Up, Put Down",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -46590,7 +46590,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleEasy)",
+          "mission": "Bit Zeros: Getting To the Bottom of It",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -46610,7 +46610,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleMedium)",
+          "mission": "Bit Zeros: Too Smart For Our Own Good",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -46630,7 +46630,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleHard)",
+          "mission": "Bit Zeros: Legendary Info?",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -46650,7 +46650,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleVeryHard)",
+          "mission": "Bit Zeros: Our Version of The Truth",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -46670,7 +46670,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleSuper)",
+          "mission": "Bit Zeros: Bad at Goodbyes",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -46882,7 +46882,7 @@
       "isReward": true,
       "rewardMissions": [
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleIntro)",
+          "mission": "Bit Zeros: Data Transfer",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -46902,7 +46902,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleVeryEasy)",
+          "mission": "Bit Zeros: Pick Up, Put Down",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -46922,7 +46922,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleEasy)",
+          "mission": "Bit Zeros: Getting To the Bottom of It",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -46942,7 +46942,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleMedium)",
+          "mission": "Bit Zeros: Too Smart For Our Own Good",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -46962,7 +46962,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleHard)",
+          "mission": "Bit Zeros: Legendary Info?",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -46982,7 +46982,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleVeryHard)",
+          "mission": "Bit Zeros: Our Version of The Truth",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -47002,7 +47002,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleSuper)",
+          "mission": "Bit Zeros: Bad at Goodbyes",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -47120,7 +47120,7 @@
       "isReward": true,
       "rewardMissions": [
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleIntro)",
+          "mission": "Bit Zeros: Data Transfer",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -47140,7 +47140,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleVeryEasy)",
+          "mission": "Bit Zeros: Pick Up, Put Down",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -47160,7 +47160,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleEasy)",
+          "mission": "Bit Zeros: Getting To the Bottom of It",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -47180,7 +47180,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleMedium)",
+          "mission": "Bit Zeros: Too Smart For Our Own Good",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -47200,7 +47200,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleHard)",
+          "mission": "Bit Zeros: Legendary Info?",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -47220,7 +47220,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleVeryHard)",
+          "mission": "Bit Zeros: Our Version of The Truth",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -47240,7 +47240,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleSuper)",
+          "mission": "Bit Zeros: Bad at Goodbyes",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -86486,7 +86486,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Foxwell Enforcement: ~mission(Contractor|DestroyProbeTitle)",
+          "mission": "Foxwell Enforcement: Orange Level Contract: Handle Security Threat",
           "chance": 0.125,
           "poolChance": 1,
           "poolKey": "foxwellenforcement_generator",
@@ -87394,7 +87394,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Foxwell Enforcement: ~mission(Contractor|DestroyProbeTitle)",
+          "mission": "Foxwell Enforcement: Orange Level Contract: Handle Security Threat",
           "chance": 0.125,
           "poolChance": 1,
           "poolKey": "foxwellenforcement_generator",
@@ -88884,7 +88884,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Foxwell Enforcement: ~mission(Contractor|DestroyProbeTitle)",
+          "mission": "Foxwell Enforcement: Orange Level Contract: Handle Security Threat",
           "chance": 0.125,
           "poolChance": 1,
           "poolKey": "foxwellenforcement_generator",
@@ -89792,7 +89792,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Foxwell Enforcement: ~mission(Contractor|DestroyProbeTitle)",
+          "mission": "Foxwell Enforcement: Orange Level Contract: Handle Security Threat",
           "chance": 0.125,
           "poolChance": 1,
           "poolKey": "foxwellenforcement_generator",
@@ -91282,7 +91282,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Foxwell Enforcement: ~mission(Contractor|DestroyProbeTitle)",
+          "mission": "Foxwell Enforcement: Orange Level Contract: Handle Security Threat",
           "chance": 0.125,
           "poolChance": 1,
           "poolKey": "foxwellenforcement_generator",
@@ -92190,7 +92190,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Foxwell Enforcement: ~mission(Contractor|DestroyProbeTitle)",
+          "mission": "Foxwell Enforcement: Orange Level Contract: Handle Security Threat",
           "chance": 0.125,
           "poolChance": 1,
           "poolKey": "foxwellenforcement_generator",
@@ -93680,7 +93680,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Foxwell Enforcement: ~mission(Contractor|DestroyProbeTitle)",
+          "mission": "Foxwell Enforcement: Orange Level Contract: Handle Security Threat",
           "chance": 0.125,
           "poolChance": 1,
           "poolKey": "foxwellenforcement_generator",
@@ -94588,7 +94588,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Foxwell Enforcement: ~mission(Contractor|DestroyProbeTitle)",
+          "mission": "Foxwell Enforcement: Orange Level Contract: Handle Security Threat",
           "chance": 0.125,
           "poolChance": 1,
           "poolKey": "foxwellenforcement_generator",
@@ -99628,7 +99628,7 @@
       "isReward": true,
       "rewardMissions": [
         {
-          "mission": "Bit Zeros: ~mission(Contractor|RecoverItemTitle)",
+          "mission": "Bit Zeros: Bleeding Edge Tech",
           "chance": 0.125,
           "poolChance": 1,
           "poolKey": "bitzeros_recoveritem_pyronyx",
@@ -99732,7 +99732,7 @@
       "isReward": true,
       "rewardMissions": [
         {
-          "mission": "Bit Zeros: ~mission(Contractor|RecoverItemTitle)",
+          "mission": "Bit Zeros: Bleeding Edge Tech",
           "chance": 0.125,
           "poolChance": 1,
           "poolKey": "bitzeros_recoveritem_pyronyx",
@@ -99836,7 +99836,7 @@
       "isReward": true,
       "rewardMissions": [
         {
-          "mission": "Bit Zeros: ~mission(Contractor|RecoverItemTitle)",
+          "mission": "Bit Zeros: Bleeding Edge Tech",
           "chance": 0.125,
           "poolChance": 1,
           "poolKey": "bitzeros_recoveritem_pyronyx",
@@ -99940,7 +99940,7 @@
       "isReward": true,
       "rewardMissions": [
         {
-          "mission": "Bit Zeros: ~mission(Contractor|RecoverItemTitle)",
+          "mission": "Bit Zeros: Bleeding Edge Tech",
           "chance": 0.125,
           "poolChance": 1,
           "poolKey": "bitzeros_recoveritem_pyronyx",
@@ -100997,7 +100997,7 @@
       "isReward": true,
       "rewardMissions": [
         {
-          "mission": "Bit Zeros: ~mission(Contractor|RecoverItemTitle)",
+          "mission": "Bit Zeros: Bleeding Edge Tech",
           "chance": 0.1111111111111111,
           "poolChance": 1,
           "poolKey": "bitzeros_recoveritem_stanton",
@@ -101114,7 +101114,7 @@
       "isReward": true,
       "rewardMissions": [
         {
-          "mission": "Bit Zeros: ~mission(Contractor|RecoverItemTitle)",
+          "mission": "Bit Zeros: Bleeding Edge Tech",
           "chance": 0.1111111111111111,
           "poolChance": 1,
           "poolKey": "bitzeros_recoveritem_stanton",
@@ -102923,7 +102923,7 @@
       "isReward": true,
       "rewardMissions": [
         {
-          "mission": "Bit Zeros: ~mission(Contractor|RecoverItemTitle)",
+          "mission": "Bit Zeros: Bleeding Edge Tech",
           "chance": 0.1111111111111111,
           "poolChance": 1,
           "poolKey": "bitzeros_recoveritem_stanton",
@@ -103040,7 +103040,7 @@
       "isReward": true,
       "rewardMissions": [
         {
-          "mission": "Bit Zeros: ~mission(Contractor|RecoverItemTitle)",
+          "mission": "Bit Zeros: Bleeding Edge Tech",
           "chance": 0.1111111111111111,
           "poolChance": 1,
           "poolKey": "bitzeros_recoveritem_stanton",
@@ -104943,7 +104943,7 @@
       "isReward": true,
       "rewardMissions": [
         {
-          "mission": "Bit Zeros: ~mission(Contractor|RecoverItemTitle)",
+          "mission": "Bit Zeros: Bleeding Edge Tech",
           "chance": 0.1111111111111111,
           "poolChance": 1,
           "poolKey": "bitzeros_recoveritem_stanton",
@@ -105060,7 +105060,7 @@
       "isReward": true,
       "rewardMissions": [
         {
-          "mission": "Bit Zeros: ~mission(Contractor|RecoverItemTitle)",
+          "mission": "Bit Zeros: Bleeding Edge Tech",
           "chance": 0.1111111111111111,
           "poolChance": 1,
           "poolKey": "bitzeros_recoveritem_stanton",
@@ -106010,7 +106010,7 @@
       "isReward": true,
       "rewardMissions": [
         {
-          "mission": "Bit Zeros: ~mission(Contractor|RecoverItemTitle)",
+          "mission": "Bit Zeros: Bleeding Edge Tech",
           "chance": 0.1111111111111111,
           "poolChance": 1,
           "poolKey": "bitzeros_recoveritem_stanton",
@@ -149713,7 +149713,7 @@
       "isReward": true,
       "rewardMissions": [
         {
-          "mission": "Bit Zeros: ~mission(Contractor|RecoverItemTitle)",
+          "mission": "Bit Zeros: Bleeding Edge Tech",
           "chance": 0.09090909090909091,
           "poolChance": 1,
           "poolKey": "rdc_exclusive",
@@ -149732,7 +149732,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Dead Saints: ~mission(Contractor|RecoverItemTitle)",
+          "mission": "Dead Saints: Getting Our Gear Back",
           "chance": 0.09090909090909091,
           "poolChance": 1,
           "poolKey": "rdc_exclusive",
@@ -149932,7 +149932,7 @@
       "isReward": true,
       "rewardMissions": [
         {
-          "mission": "Bit Zeros: ~mission(Contractor|RecoverItemTitle)",
+          "mission": "Bit Zeros: Bleeding Edge Tech",
           "chance": 0.09090909090909091,
           "poolChance": 1,
           "poolKey": "rdc_exclusive",
@@ -149951,7 +149951,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Dead Saints: ~mission(Contractor|RecoverItemTitle)",
+          "mission": "Dead Saints: Getting Our Gear Back",
           "chance": 0.09090909090909091,
           "poolChance": 1,
           "poolKey": "rdc_exclusive",
@@ -154730,7 +154730,7 @@
       "isReward": true,
       "rewardMissions": [
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleIntro)",
+          "mission": "Bit Zeros: Data Transfer",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -154750,7 +154750,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleVeryEasy)",
+          "mission": "Bit Zeros: Pick Up, Put Down",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -154770,27 +154770,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleEasy)",
-          "chance": 0.08333333333333333,
-          "poolChance": 1,
-          "poolKey": "bitzeros_blackboxrecovery",
-          "locations": [
-            "Stanton",
-            "Nyx"
-          ],
-          "system": "Stanton",
-          "region": null,
-          "category": null,
-          "repPoints": 100,
-          "minReputation": 350,
-          "maxReputation": 21150,
-          "standingName": "Jr. Contractor",
-          "maxStandingName": null,
-          "repCareerLabel": "Standing",
-          "repScopeKey": "FactionReputationScope"
-        },
-        {
-          "mission": "Bit Zeros: ~mission(Contractor|RecoverItemTitle)",
+          "mission": "Bit Zeros: Bleeding Edge Tech",
           "chance": 0.1111111111111111,
           "poolChance": 1,
           "poolKey": "bitzeros_recoveritem_stanton",
@@ -154809,7 +154789,27 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleMedium)",
+          "mission": "Bit Zeros: Getting To the Bottom of It",
+          "chance": 0.08333333333333333,
+          "poolChance": 1,
+          "poolKey": "bitzeros_blackboxrecovery",
+          "locations": [
+            "Stanton",
+            "Nyx"
+          ],
+          "system": "Stanton",
+          "region": null,
+          "category": null,
+          "repPoints": 100,
+          "minReputation": 350,
+          "maxReputation": 21150,
+          "standingName": "Jr. Contractor",
+          "maxStandingName": null,
+          "repCareerLabel": "Standing",
+          "repScopeKey": "FactionReputationScope"
+        },
+        {
+          "mission": "Bit Zeros: Too Smart For Our Own Good",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -154829,7 +154829,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleHard)",
+          "mission": "Bit Zeros: Legendary Info?",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -154849,7 +154849,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleVeryHard)",
+          "mission": "Bit Zeros: Our Version of The Truth",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -154869,7 +154869,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleSuper)",
+          "mission": "Bit Zeros: Bad at Goodbyes",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -155269,7 +155269,7 @@
       "isReward": true,
       "rewardMissions": [
         {
-          "mission": "Bit Zeros: ~mission(Contractor|RecoverItemTitle)",
+          "mission": "Bit Zeros: Bleeding Edge Tech",
           "chance": 0.125,
           "poolChance": 1,
           "poolKey": "bitzeros_recoveritem_pyronyx",
@@ -155417,7 +155417,7 @@
       "isReward": true,
       "rewardMissions": [
         {
-          "mission": "Bit Zeros: ~mission(Contractor|RecoverItemTitle)",
+          "mission": "Bit Zeros: Bleeding Edge Tech",
           "chance": 0.125,
           "poolChance": 1,
           "poolKey": "bitzeros_recoveritem_pyronyx",
@@ -155815,7 +155815,7 @@
       "isReward": true,
       "rewardMissions": [
         {
-          "mission": "Bit Zeros: ~mission(Contractor|RecoverItemTitle)",
+          "mission": "Bit Zeros: Bleeding Edge Tech",
           "chance": 0.125,
           "poolChance": 1,
           "poolKey": "bitzeros_recoveritem_pyronyx",
@@ -159434,7 +159434,7 @@
       "isReward": true,
       "rewardMissions": [
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleIntro)",
+          "mission": "Bit Zeros: Data Transfer",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -159454,7 +159454,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleVeryEasy)",
+          "mission": "Bit Zeros: Pick Up, Put Down",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -159474,7 +159474,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleEasy)",
+          "mission": "Bit Zeros: Getting To the Bottom of It",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -159494,7 +159494,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleMedium)",
+          "mission": "Bit Zeros: Too Smart For Our Own Good",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -159514,7 +159514,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleHard)",
+          "mission": "Bit Zeros: Legendary Info?",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -159534,7 +159534,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleVeryHard)",
+          "mission": "Bit Zeros: Our Version of The Truth",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -159554,7 +159554,7 @@
           "repScopeKey": "FactionReputationScope"
         },
         {
-          "mission": "Bit Zeros: ~mission(Contractor|BlackBoxRecoverTitleSuper)",
+          "mission": "Bit Zeros: Bad at Goodbyes",
           "chance": 0.08333333333333333,
           "poolChance": 1,
           "poolKey": "bitzeros_blackboxrecovery",
@@ -193936,6 +193936,25 @@
           "repScopeKey": null
         },
         {
+          "mission": "Red Wind Linehaul: Red Wind Guild Hall Hauling",
+          "chance": 0.16666666666666666,
+          "poolChance": 1,
+          "poolKey": "redwind",
+          "locations": [
+            "Nyx"
+          ],
+          "system": "Nyx",
+          "region": null,
+          "category": "Hauling",
+          "repPoints": 0,
+          "minReputation": null,
+          "maxReputation": null,
+          "standingName": null,
+          "maxStandingName": null,
+          "repCareerLabel": null,
+          "repScopeKey": null
+        },
+        {
           "mission": "Red Wind Linehaul: Red Wind Package Recovery",
           "chance": 0.16666666666666666,
           "poolChance": 1,
@@ -193951,25 +193970,6 @@
           "maxReputation": 21150,
           "standingName": "Applicant",
           "maxStandingName": "Elite Contractor",
-          "repCareerLabel": null,
-          "repScopeKey": null
-        },
-        {
-          "mission": "Red Wind Linehaul: Redwind_CareerBoard_Global",
-          "chance": 0.16666666666666666,
-          "poolChance": 1,
-          "poolKey": "redwind",
-          "locations": [
-            "Stanton"
-          ],
-          "system": "Stanton",
-          "region": null,
-          "category": "Hauling",
-          "repPoints": 0,
-          "minReputation": null,
-          "maxReputation": null,
-          "standingName": null,
-          "maxStandingName": null,
           "repCareerLabel": null,
           "repScopeKey": null
         },
@@ -194901,6 +194901,25 @@
           "repScopeKey": null
         },
         {
+          "mission": "Red Wind Linehaul: Red Wind Guild Hall Hauling",
+          "chance": 0.16666666666666666,
+          "poolChance": 1,
+          "poolKey": "redwind",
+          "locations": [
+            "Nyx"
+          ],
+          "system": "Nyx",
+          "region": null,
+          "category": "Hauling",
+          "repPoints": 0,
+          "minReputation": null,
+          "maxReputation": null,
+          "standingName": null,
+          "maxStandingName": null,
+          "repCareerLabel": null,
+          "repScopeKey": null
+        },
+        {
           "mission": "Red Wind Linehaul: Red Wind Package Recovery",
           "chance": 0.16666666666666666,
           "poolChance": 1,
@@ -194916,25 +194935,6 @@
           "maxReputation": 21150,
           "standingName": "Applicant",
           "maxStandingName": "Elite Contractor",
-          "repCareerLabel": null,
-          "repScopeKey": null
-        },
-        {
-          "mission": "Red Wind Linehaul: Redwind_CareerBoard_Global",
-          "chance": 0.16666666666666666,
-          "poolChance": 1,
-          "poolKey": "redwind",
-          "locations": [
-            "Stanton"
-          ],
-          "system": "Stanton",
-          "region": null,
-          "category": "Hauling",
-          "repPoints": 0,
-          "minReputation": null,
-          "maxReputation": null,
-          "standingName": null,
-          "maxStandingName": null,
           "repCareerLabel": null,
           "repScopeKey": null
         },
@@ -195599,6 +195599,25 @@
           "repScopeKey": null
         },
         {
+          "mission": "Red Wind Linehaul: Red Wind Guild Hall Hauling",
+          "chance": 0.16666666666666666,
+          "poolChance": 1,
+          "poolKey": "redwind",
+          "locations": [
+            "Nyx"
+          ],
+          "system": "Nyx",
+          "region": null,
+          "category": "Hauling",
+          "repPoints": 0,
+          "minReputation": null,
+          "maxReputation": null,
+          "standingName": null,
+          "maxStandingName": null,
+          "repCareerLabel": null,
+          "repScopeKey": null
+        },
+        {
           "mission": "Red Wind Linehaul: Red Wind Package Recovery",
           "chance": 0.16666666666666666,
           "poolChance": 1,
@@ -195614,25 +195633,6 @@
           "maxReputation": 21150,
           "standingName": "Applicant",
           "maxStandingName": "Elite Contractor",
-          "repCareerLabel": null,
-          "repScopeKey": null
-        },
-        {
-          "mission": "Red Wind Linehaul: Redwind_CareerBoard_Global",
-          "chance": 0.16666666666666666,
-          "poolChance": 1,
-          "poolKey": "redwind",
-          "locations": [
-            "Stanton"
-          ],
-          "system": "Stanton",
-          "region": null,
-          "category": "Hauling",
-          "repPoints": 0,
-          "minReputation": null,
-          "maxReputation": null,
-          "standingName": null,
-          "maxStandingName": null,
           "repCareerLabel": null,
           "repScopeKey": null
         },
@@ -242028,6 +242028,25 @@
           "repScopeKey": null
         },
         {
+          "mission": "Red Wind Linehaul: Red Wind Guild Hall Hauling",
+          "chance": 0.16666666666666666,
+          "poolChance": 1,
+          "poolKey": "redwind",
+          "locations": [
+            "Nyx"
+          ],
+          "system": "Nyx",
+          "region": null,
+          "category": "Hauling",
+          "repPoints": 0,
+          "minReputation": null,
+          "maxReputation": null,
+          "standingName": null,
+          "maxStandingName": null,
+          "repCareerLabel": null,
+          "repScopeKey": null
+        },
+        {
           "mission": "Red Wind Linehaul: Red Wind Package Recovery",
           "chance": 0.16666666666666666,
           "poolChance": 1,
@@ -242043,25 +242062,6 @@
           "maxReputation": 21150,
           "standingName": "Applicant",
           "maxStandingName": "Elite Contractor",
-          "repCareerLabel": null,
-          "repScopeKey": null
-        },
-        {
-          "mission": "Red Wind Linehaul: Redwind_CareerBoard_Global",
-          "chance": 0.16666666666666666,
-          "poolChance": 1,
-          "poolKey": "redwind",
-          "locations": [
-            "Stanton"
-          ],
-          "system": "Stanton",
-          "region": null,
-          "category": "Hauling",
-          "repPoints": 0,
-          "minReputation": null,
-          "maxReputation": null,
-          "standingName": null,
-          "maxStandingName": null,
           "repCareerLabel": null,
           "repScopeKey": null
         },
@@ -242507,6 +242507,25 @@
           "repScopeKey": null
         },
         {
+          "mission": "Red Wind Linehaul: Red Wind Guild Hall Hauling",
+          "chance": 0.16666666666666666,
+          "poolChance": 1,
+          "poolKey": "redwind",
+          "locations": [
+            "Nyx"
+          ],
+          "system": "Nyx",
+          "region": null,
+          "category": "Hauling",
+          "repPoints": 0,
+          "minReputation": null,
+          "maxReputation": null,
+          "standingName": null,
+          "maxStandingName": null,
+          "repCareerLabel": null,
+          "repScopeKey": null
+        },
+        {
           "mission": "Red Wind Linehaul: Red Wind Package Recovery",
           "chance": 0.16666666666666666,
           "poolChance": 1,
@@ -242522,25 +242541,6 @@
           "maxReputation": 21150,
           "standingName": "Applicant",
           "maxStandingName": "Elite Contractor",
-          "repCareerLabel": null,
-          "repScopeKey": null
-        },
-        {
-          "mission": "Red Wind Linehaul: Redwind_CareerBoard_Global",
-          "chance": 0.16666666666666666,
-          "poolChance": 1,
-          "poolKey": "redwind",
-          "locations": [
-            "Stanton"
-          ],
-          "system": "Stanton",
-          "region": null,
-          "category": "Hauling",
-          "repPoints": 0,
-          "minReputation": null,
-          "maxReputation": null,
-          "standingName": null,
-          "maxStandingName": null,
           "repCareerLabel": null,
           "repScopeKey": null
         },
@@ -242986,6 +242986,25 @@
           "repScopeKey": null
         },
         {
+          "mission": "Red Wind Linehaul: Red Wind Guild Hall Hauling",
+          "chance": 0.16666666666666666,
+          "poolChance": 1,
+          "poolKey": "redwind",
+          "locations": [
+            "Nyx"
+          ],
+          "system": "Nyx",
+          "region": null,
+          "category": "Hauling",
+          "repPoints": 0,
+          "minReputation": null,
+          "maxReputation": null,
+          "standingName": null,
+          "maxStandingName": null,
+          "repCareerLabel": null,
+          "repScopeKey": null
+        },
+        {
           "mission": "Red Wind Linehaul: Red Wind Package Recovery",
           "chance": 0.16666666666666666,
           "poolChance": 1,
@@ -243001,25 +243020,6 @@
           "maxReputation": 21150,
           "standingName": "Applicant",
           "maxStandingName": "Elite Contractor",
-          "repCareerLabel": null,
-          "repScopeKey": null
-        },
-        {
-          "mission": "Red Wind Linehaul: Redwind_CareerBoard_Global",
-          "chance": 0.16666666666666666,
-          "poolChance": 1,
-          "poolKey": "redwind",
-          "locations": [
-            "Stanton"
-          ],
-          "system": "Stanton",
-          "region": null,
-          "category": "Hauling",
-          "repPoints": 0,
-          "minReputation": null,
-          "maxReputation": null,
-          "standingName": null,
-          "maxStandingName": null,
           "repCareerLabel": null,
           "repScopeKey": null
         },

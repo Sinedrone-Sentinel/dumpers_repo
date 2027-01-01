@@ -1,0 +1,62 @@
+{
+  "_source": "Hand-kept. Dates from RSI pages and the Star Citizen Wiki. See .cursor/rules/mission-availability.mdc",
+  "events": [
+    {
+      "id": "luminalia",
+      "label": "Luminalia",
+      "annual": { "start": "12-10", "end": "01-11" },
+      "source": "https://robertsspaceindustries.com/community-hub/events",
+      "scenarios": ["luminalia_scnario"],
+      "match": ["event_luminalia\\.json"]
+    },
+    {
+      "id": "invictus",
+      "label": "Invictus Launch Week",
+      "annual": { "start": "05-14", "end": "05-27" },
+      "source": "https://www.citadelsc.com/en/events",
+      "scenarios": [],
+      "match": ["fleetweek"]
+    },
+    {
+      "id": "rsi-discovery-month",
+      "label": "RSI Discovery Month",
+      "annual": { "start": "10-09", "end": "10-20" },
+      "source": "https://everark-sc.com/en/news/faq-rsi-discovery-month-21350",
+      "scenarios": ["iasi_scenario"],
+      "match": ["visitingiasi\\.json", "\\biasi_"]
+    },
+    {
+      "id": "alliance-aid",
+      "label": "Alliance Aid",
+      "lastRun": { "start": "2026-01-28", "end": "2026-03-17" },
+      "source": "https://api.star-citizen.wiki/comm-links/18359",
+      "scenarios": ["cleanair_scenario"],
+      "match": ["cleanair"]
+    },
+    {
+      "id": "return-of-xenothreat",
+      "label": "Return of XenoThreat",
+      "lastRun": { "start": "2026-07-02", "end": "2026-07-15" },
+      "source": "https://starcitizen.tools/Return_of_Xenothreat",
+      "scenarios": ["rox_missionscenario"],
+      "match": ["\\brox_"]
+    },
+    {
+      "id": "orison-relief",
+      "label": "Orison Relief",
+      "lastRun": { "start": "2026-09-16", "end": "2026-10-07" },
+      "source": "https://starcitizen.tools/Orison_Relief_Support",
+      "scenarios": ["ors_missionscenario"],
+      "match": ["\\bors_"]
+    },
+    {
+      "id": "supply-or-die",
+      "label": "Supply or Die",
+      "lastRun": { "start": "2025-02-28", "end": "2025-03-27" },
+      "source": "https://www.citadelsc.com/en/events",
+      "scenarios": [],
+      "match": ["2025content\\.json \\w+_oos"]
+    }
+  ],
+  "alwaysOnScenarios": ["rcd_exclusive_scenario", "rcd_contested_scenario", "contentunblocker_scenario"]
+}

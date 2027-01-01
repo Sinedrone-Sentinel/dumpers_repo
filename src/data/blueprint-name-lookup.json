@@ -1,11 +1,11 @@
 {
   "_source": "Generated from game-blueprints.json + contract data",
-  "_extracted": "2026-12-25T21:31:21.886Z",
+  "_extracted": "2027-01-01T02:20:42.245Z",
   "stats": {
     "internalNames": 1721,
     "displayNames": 1711,
     "ambiguousDisplayNames": 10,
-    "contractDefinitions": 2129
+    "contractDefinitions": 2127
   },
   "byInternalName": {
     "behr_lmg_ballistic_01_mag": {
@@ -4066,27 +4066,27 @@
     },
     "mining_gadget_grin_optimax": {
       "blueprintName": "OptiMax",
-      "categoryName": "Utility"
+      "categoryName": "Ind. Comp."
     },
     "mining_gadget_grin_waveshift": {
       "blueprintName": "Waveshift",
-      "categoryName": "Utility"
+      "categoryName": "Ind. Comp."
     },
     "mining_gadget_shin_okunis": {
       "blueprintName": "Okunis",
-      "categoryName": "Utility"
+      "categoryName": "Ind. Comp."
     },
     "mining_gadget_shin_sabir": {
       "blueprintName": "Sabir",
-      "categoryName": "Utility"
+      "categoryName": "Ind. Comp."
     },
     "mining_gadget_thcn_boremax": {
       "blueprintName": "BoreMax",
-      "categoryName": "Utility"
+      "categoryName": "Ind. Comp."
     },
     "mining_gadget_thcn_stalwart": {
       "blueprintName": "Stalwart",
-      "categoryName": "Utility"
+      "categoryName": "Ind. Comp."
     },
     "apar_hmg_ballistic_01": {
       "blueprintName": "Vendetta HMG",
@@ -20177,17 +20177,7 @@
       "qrt_specialist_heavy_core_01_02_16",
       "qrt_specialist_heavy_legs_01_02_16"
     ],
-    "destroy probe": [
-      "qrt_specialist_heavy_arms_01_01_13",
-      "qrt_specialist_heavy_core_01_01_13",
-      "qrt_specialist_heavy_legs_01_01_13",
-      "qrt_specialist_heavy_helmet_01_01_13",
-      "qrt_specialist_heavy_helmet_01_02_16",
-      "qrt_specialist_heavy_arms_01_02_16",
-      "qrt_specialist_heavy_core_01_02_16",
-      "qrt_specialist_heavy_legs_01_02_16"
-    ],
-    "~mission(contractor|destroyprobetitle)": [
+    "orange level contract: handle security threat": [
       "qrt_specialist_heavy_arms_01_01_13",
       "qrt_specialist_heavy_core_01_01_13",
       "qrt_specialist_heavy_legs_01_01_13",
@@ -24966,21 +24956,7 @@
       "klwe_smg_energy_01_mag",
       "klwe_sniper_energy_01_mag"
     ],
-    "black box recover": [
-      "klwe_smg_energy_01",
-      "klwe_sniper_energy_01",
-      "ccc_medium_armor_arms_01_01_01",
-      "ccc_medium_armor_core_01_01_01",
-      "ccc_medium_armor_legs_01_01_01",
-      "ccc_medium_armor_helmet_01_01_01",
-      "ccc_medium_armor_core_01_01_shrike",
-      "ccc_medium_armor_arms_01_01_shrike",
-      "ccc_medium_armor_legs_01_01_shrike",
-      "ccc_medium_armor_helmet_01_01_shrike",
-      "klwe_smg_energy_01_mag",
-      "klwe_sniper_energy_01_mag"
-    ],
-    "~mission(contractor|blackboxrecovertitleintro)": [
+    "data transfer": [
       "klwe_smg_energy_01",
       "klwe_sniper_energy_01",
       "ccc_medium_armor_arms_01_01_01",
@@ -25022,7 +24998,7 @@
       "klwe_smg_energy_01_mag",
       "klwe_sniper_energy_01_mag"
     ],
-    "~mission(contractor|blackboxrecovertitleveryeasy)": [
+    "pick up, put down": [
       "klwe_smg_energy_01",
       "klwe_sniper_energy_01",
       "ccc_medium_armor_arms_01_01_01",
@@ -25064,7 +25040,7 @@
       "klwe_smg_energy_01_mag",
       "klwe_sniper_energy_01_mag"
     ],
-    "~mission(contractor|blackboxrecovertitleeasy)": [
+    "getting to the bottom of it": [
       "klwe_smg_energy_01",
       "klwe_sniper_energy_01",
       "ccc_medium_armor_arms_01_01_01",
@@ -25106,7 +25082,7 @@
       "klwe_smg_energy_01_mag",
       "klwe_sniper_energy_01_mag"
     ],
-    "~mission(contractor|blackboxrecovertitlemedium)": [
+    "too smart for our own good": [
       "klwe_smg_energy_01",
       "klwe_sniper_energy_01",
       "ccc_medium_armor_arms_01_01_01",
@@ -25148,7 +25124,7 @@
       "klwe_smg_energy_01_mag",
       "klwe_sniper_energy_01_mag"
     ],
-    "~mission(contractor|blackboxrecovertitlehard)": [
+    "legendary info?": [
       "klwe_smg_energy_01",
       "klwe_sniper_energy_01",
       "ccc_medium_armor_arms_01_01_01",
@@ -25190,7 +25166,7 @@
       "klwe_smg_energy_01_mag",
       "klwe_sniper_energy_01_mag"
     ],
-    "~mission(contractor|blackboxrecovertitleveryhard)": [
+    "our version of the truth": [
       "klwe_smg_energy_01",
       "klwe_sniper_energy_01",
       "ccc_medium_armor_arms_01_01_01",
@@ -25232,7 +25208,7 @@
       "klwe_smg_energy_01_mag",
       "klwe_sniper_energy_01_mag"
     ],
-    "~mission(contractor|blackboxrecovertitlesuper)": [
+    "bad at goodbyes": [
       "klwe_smg_energy_01",
       "klwe_sniper_energy_01",
       "ccc_medium_armor_arms_01_01_01",
@@ -25632,6 +25608,17 @@
       "outlaw_legacy_armor_medium_legs_01_01_11",
       "klwe_smg_energy_01_mag"
     ],
+    "bleeding edge tech": [
+      "klwe_smg_energy_01",
+      "outlaw_legacy_armor_medium_core_01_01_12",
+      "outlaw_legacy_armor_medium_arms_01_01_12",
+      "outlaw_legacy_armor_medium_legs_01_01_12",
+      "outlaw_legacy_medium_armor_helmet_01_02_01",
+      "outlaw_legacy_armor_medium_core_01_01_11",
+      "outlaw_legacy_armor_medium_arms_01_01_11",
+      "outlaw_legacy_armor_medium_legs_01_01_11",
+      "klwe_smg_energy_01_mag"
+    ],
     "3a5746d9-8691-4c79-8143-40686750c2d7": [
       "klwe_smg_energy_01",
       "outlaw_legacy_armor_medium_core_01_01_12",
@@ -25724,6 +25711,19 @@
       "kap_combat_heavy_arms_02_04_01",
       "gmni_shotgun_ballistic_01_mag"
     ],
+    "getting our gear back": [
+      "gmni_shotgun_ballistic_01_pink_red01",
+      "gmni_shotgun_ballistic_01_red_black01",
+      "kap_combat_heavy_arms_02_07_01",
+      "kap_combat_heavy_legs_02_07_01",
+      "kap_combat_heavy_core_02_07_01",
+      "kap_combat_heavy_helmet_02_07_01",
+      "kap_combat_heavy_helmet_02_04_01",
+      "kap_combat_heavy_legs_02_04_01",
+      "kap_combat_heavy_core_02_04_01",
+      "kap_combat_heavy_arms_02_04_01",
+      "gmni_shotgun_ballistic_01_mag"
+    ],
     "aeea7abc-8f44-4986-9524-fbb922142260": [
       "gmni_shotgun_ballistic_01_pink_red01",
       "gmni_shotgun_ballistic_01_red_black01",
@@ -25738,32 +25738,6 @@
       "gmni_shotgun_ballistic_01_mag"
     ],
     "deadsaints_recoveritem_nyx_widow_1box": [
-      "gmni_shotgun_ballistic_01_pink_red01",
-      "gmni_shotgun_ballistic_01_red_black01",
-      "kap_combat_heavy_arms_02_07_01",
-      "kap_combat_heavy_legs_02_07_01",
-      "kap_combat_heavy_core_02_07_01",
-      "kap_combat_heavy_helmet_02_07_01",
-      "kap_combat_heavy_helmet_02_04_01",
-      "kap_combat_heavy_legs_02_04_01",
-      "kap_combat_heavy_core_02_04_01",
-      "kap_combat_heavy_arms_02_04_01",
-      "gmni_shotgun_ballistic_01_mag"
-    ],
-    "recover item": [
-      "gmni_shotgun_ballistic_01_pink_red01",
-      "gmni_shotgun_ballistic_01_red_black01",
-      "kap_combat_heavy_arms_02_07_01",
-      "kap_combat_heavy_legs_02_07_01",
-      "kap_combat_heavy_core_02_07_01",
-      "kap_combat_heavy_helmet_02_07_01",
-      "kap_combat_heavy_helmet_02_04_01",
-      "kap_combat_heavy_legs_02_04_01",
-      "kap_combat_heavy_core_02_04_01",
-      "kap_combat_heavy_arms_02_04_01",
-      "gmni_shotgun_ballistic_01_mag"
-    ],
-    "~mission(contractor|recoveritemtitle)": [
       "gmni_shotgun_ballistic_01_pink_red01",
       "gmni_shotgun_ballistic_01_red_black01",
       "kap_combat_heavy_arms_02_07_01",
@@ -39185,7 +39159,7 @@
       "powr_just_s02_genoa",
       "powr_just_s03_durango"
     ],
-    "redwind_careerboard_global": [
+    "red wind guild hall hauling": [
       "wep_tractorbeam_s1_utility_1",
       "wep_tractorbeam_s2_utility_1",
       "wep_tractorbeam_s3_utility_1",

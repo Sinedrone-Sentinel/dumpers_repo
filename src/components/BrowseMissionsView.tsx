@@ -25,6 +25,7 @@ import {
 } from '../lib/missionTrackerUiState'
 import { MissionDescriptionText } from '../lib/missionDescriptionFormat'
 import { missionTitleMatchesSearch } from '../lib/missionDisplay'
+import { getMissionEvent, isMissionOutOfSeason, isMissionUnavailable } from '../lib/missionEvents'
 import SiteTooltip from './SiteTooltip'
 import GuildHallTag from './GuildHallTag'
 
@@ -40,11 +41,12 @@ type MissionDisplay = ContractMissionBrowseEntry & {
 }
 
 function missionMatchesSearch(
-  mission: Pick<ContractMissionBrowseEntry, 'title' | 'mission' | 'category'>,
+  mission: Pick<ContractMissionBrowseEntry, 'title' | 'mission' | 'category' | 'altTitles'>,
   term: string
 ): boolean {
   if (missionTitleMatchesSearch(mission.title, term)) return true
   if (missionTitleMatchesSearch(mission.mission, term)) return true
+  if (mission.altTitles.some((title) => missionTitleMatchesSearch(title, term))) return true
   if (mission.category?.toLowerCase().includes(term)) return true
   return false
 }
@@ -75,6 +77,7 @@ type BrowseTagKind =
   | 'standing'
   | 'prereq'
   | 'nfr'
+  | 'event'
   | 'guildHall'
   | 'poolRoll'
 
@@ -92,6 +95,7 @@ const TAG_KIND_ORDER: BrowseTagKind[] = [
   'standing',
   'prereq',
   'nfr',
+  'event',
   'guildHall',
   'poolRoll',
 ]
@@ -103,6 +107,7 @@ const TAG_CHIP_CLASS: Record<BrowseTagKind, string> = {
   standing: 'bg-cyan-950/50 text-cyan-300 border-cyan-500/40',
   prereq: 'bg-purple-950/50 text-purple-300 border-purple-500/40',
   nfr: 'bg-rose-950/50 text-rose-300 border-rose-500/45',
+  event: 'bg-pink-950/50 text-pink-300 border-pink-500/40',
   guildHall: 'bg-teal-950/55 text-teal-200 border-teal-400/45',
   poolRoll: 'bg-amber-950/40 text-amber-400/90 border-amber-500/30',
 }
@@ -174,6 +179,16 @@ function collectMissionBrowseTags(mission: MissionDisplay): BrowseTagFilter[] {
       kind: 'nfr',
       label: 'NFR',
       className: TAG_CHIP_CLASS.nfr,
+    })
+  }
+
+  const event = getMissionEvent(mission.eventId)
+  if (event) {
+    tags.push({
+      id: `event:${event.id}`,
+      kind: 'event',
+      label: event.label,
+      className: TAG_CHIP_CLASS.event,
     })
   }
 
@@ -252,9 +267,10 @@ interface BrowseMissionsViewProps {
 }
 
 function getMissionBrowseSystems(
-  mission: Pick<MissionDisplay, 'poolKeys' | 'system' | 'region' | 'locality'>
+  mission: Pick<MissionDisplay, 'poolKeys' | 'system' | 'systems' | 'region' | 'locality'>
 ): BrowseSystem[] {
   return getBrowseSystemsForMission({
+    regions: mission.systems.map((system) => system.toLowerCase() as Region),
     poolKey: mission.poolKeys[0] ?? '',
     system: mission.system,
     subRegion: mission.region,
@@ -270,9 +286,11 @@ function missionMatchesSystem(mission: MissionDisplay, systemFilter: SystemFilte
 function missionVisibleInBrowse(
   mission: MissionDisplay,
   systemFilter: SystemFilter,
-  hideNfr: boolean,
+  showInactive: boolean,
+  showOutOfSeason: boolean,
 ): boolean {
-  if (hideNfr && mission.notForRelease) return false
+  if (!showInactive && isMissionUnavailable(mission)) return false
+  if (!showOutOfSeason && isMissionOutOfSeason(mission)) return false
   return missionMatchesSystem(mission, systemFilter)
 }
 
@@ -334,7 +352,12 @@ export default function BrowseMissionsView({
     () => readMissionTrackerUiState().browse.selectedMissionKey
   )
   const [searchTerm, setSearchTerm] = useState(() => readMissionTrackerUiState().browse.searchTerm)
-  const [hideNfr, setHideNfr] = useState(() => readMissionTrackerUiState().browse.hideNfr)
+  const [showInactive, setShowInactive] = useState(
+    () => readMissionTrackerUiState().browse.showInactive
+  )
+  const [showOutOfSeason, setShowOutOfSeason] = useState(
+    () => readMissionTrackerUiState().browse.showOutOfSeason
+  )
   const [hideCompleted, setHideCompleted] = useState(
     () => readMissionTrackerUiState().browse.hideCompleted
   )
@@ -392,14 +415,14 @@ export default function BrowseMissionsView({
 
   const visibleInBrowse = useCallback(
     (mission: MissionDisplay, system: SystemFilter): boolean => {
-      if (!missionVisibleInBrowse(mission, system, hideNfr)) return false
+      if (!missionVisibleInBrowse(mission, system, showInactive, showOutOfSeason)) return false
       if (!showAllMissions && mission.blueprints.length === 0) return false
       if (guildHallOnly && !mission.guildHall) return false
       if (!hideCompleted) return true
       const { acquiredCount, total } = getMissionBlueprintStats(mission)
       return total === 0 || acquiredCount < total
     },
-    [hideNfr, hideCompleted, guildHallOnly, showAllMissions, getMissionBlueprintStats]
+    [showInactive, showOutOfSeason, hideCompleted, guildHallOnly, showAllMissions, getMissionBlueprintStats]
   )
 
   const missionsByFaction = useMemo(() => {
@@ -452,14 +475,15 @@ export default function BrowseMissionsView({
         selectedFaction,
         selectedMissionKey,
         searchTerm,
-        hideNfr,
+        showInactive,
+        showOutOfSeason,
         hideCompleted,
         guildHallOnly,
         showAllMissions,
         sortMode,
       },
     })
-  }, [selectedFaction, selectedMissionKey, searchTerm, hideNfr, hideCompleted, guildHallOnly, showAllMissions, sortMode])
+  }, [selectedFaction, selectedMissionKey, searchTerm, showInactive, showOutOfSeason, hideCompleted, guildHallOnly, showAllMissions, sortMode])
 
   useEffect(() => {
     setSelectedTagIds([])
@@ -647,11 +671,7 @@ export default function BrowseMissionsView({
   }, [selectedFaction, selectedMission])
 
   const renderMissionTags = (mission: MissionDisplay) => {
-    const systemRegion = mission.system?.toLowerCase()
-    const regions: Region[] =
-      systemRegion === 'stanton' || systemRegion === 'pyro' || systemRegion === 'nyx'
-        ? [systemRegion]
-        : []
+    const regions = mission.systems.map((system) => system.toLowerCase() as Region)
 
     return (
       <MissionListingTags
@@ -675,6 +695,7 @@ export default function BrowseMissionsView({
         frequency={mission.frequency}
         rewardSplit={mission.rewardSplit}
         notForRelease={mission.notForRelease}
+        eventId={mission.eventId}
         guildHall={mission.guildHall}
         guildHallGuild={mission.guildHallGuild}
       />
@@ -857,17 +878,31 @@ export default function BrowseMissionsView({
     )
   }
 
-  const renderHideNfrToggle = () => (
-    <SiteTooltip content="Hide contracts marked Not For Release"><label
+  const renderShowInactiveToggle = () => (
+    <SiteTooltip content="Also list contracts the game files mark Not For Release. They are not offered in game."><label
       className="inline-flex items-center gap-2 cursor-pointer select-none"
     >
       <input
         type="checkbox"
         className="site-checkbox"
-        checked={hideNfr}
-        onChange={(event) => setHideNfr(event.target.checked)}
+        checked={showInactive}
+        onChange={(event) => setShowInactive(event.target.checked)}
       />
-      <span className="text-xs text-slate-300">Hide NFR</span>
+      <span className="text-xs text-slate-300">Show Inactive</span>
+    </label></SiteTooltip>
+  )
+
+  const renderShowOutOfSeasonToggle = () => (
+    <SiteTooltip content="Also list event contracts, such as Luminalia or RSI Discovery Month, when their event is not running."><label
+      className="inline-flex items-center gap-2 cursor-pointer select-none"
+    >
+      <input
+        type="checkbox"
+        className="site-checkbox"
+        checked={showOutOfSeason}
+        onChange={(event) => setShowOutOfSeason(event.target.checked)}
+      />
+      <span className="text-xs text-slate-300">Show Out of Season</span>
     </label></SiteTooltip>
   )
 
@@ -940,9 +975,13 @@ export default function BrowseMissionsView({
     )
   }
 
-  const hiddenFiltersSuffix = [hideNfr ? 'NFR' : null, hideCompleted ? 'completed' : null]
+  const hiddenFiltersSuffix = [
+    showInactive ? null : 'inactive',
+    showOutOfSeason ? null : 'out of season',
+    hideCompleted ? 'completed' : null,
+  ]
     .filter(Boolean)
-    .join(' and ')
+    .join(', ')
 
   const renderSystemFilter = () => {
     if (availableSystems.length <= 1) return null
@@ -1068,7 +1107,8 @@ export default function BrowseMissionsView({
             {renderSystemFilter()}
             {renderShowAllMissionsToggle()}
             {renderGuildHallToggle()}
-            {renderHideNfrToggle()}
+            {renderShowInactiveToggle()}
+            {renderShowOutOfSeasonToggle()}
             {renderHideCompletedToggle()}
           </div>
 
@@ -1191,7 +1231,8 @@ export default function BrowseMissionsView({
             {renderSortToggle()}
             {renderShowAllMissionsToggle()}
             {renderGuildHallToggle()}
-            {renderHideNfrToggle()}
+            {renderShowInactiveToggle()}
+            {renderShowOutOfSeasonToggle()}
             {renderHideCompletedToggle()}
             {renderFactionTagFilters()}
           </div>
@@ -1222,6 +1263,11 @@ export default function BrowseMissionsView({
               <h3 className={`text-base font-semibold ${selectedMission.isLawful ? 'text-green-300' : 'text-red-400'}`}>
                 {selectedMission.title}
               </h3>
+              {selectedMission.altTitles.length > 0 ? (
+                <p className="mt-1 text-xs text-slate-400">
+                  Also offered as: {selectedMission.altTitles.join(', ')}
+                </p>
+              ) : null}
               <div className="mt-2">
                 {renderMissionTags(selectedMission)}
               </div>
@@ -1292,7 +1338,7 @@ export default function BrowseMissionsView({
                 </>
               ) : (
                 <p className="text-sm text-slate-400 mt-3">
-                  This contract awards reputation and no blueprint.
+                  This contract does not award a blueprint.
                 </p>
               )}
             </div>

@@ -1,6 +1,7 @@
 import AppModal from './layout/AppModal'
 import type { BlueprintRewardMission } from '../lib/blueprintMissionRewards'
 import { findBrowseMissionEntry } from '../lib/blueprintMissionRewards'
+import { isMissionUnavailable } from '../lib/missionEvents'
 import type { Region } from '../lib/missions'
 import { collectUniquePrereqs, MissionPrereqList } from './MissionPrereqInfo'
 import MissionListingTags from './MissionListingTags'
@@ -24,7 +25,7 @@ export default function BlueprintRewardMissionsModal({
   onClose,
   onSelectMission,
 }: BlueprintRewardMissionsModalProps) {
-  const listed = missions.filter((mission) => mission.notForRelease !== true)
+  const listed = missions.filter((mission) => !isMissionUnavailable(mission))
   const prereqs = collectUniquePrereqs(listed.map((mission) => mission.prereqMissions))
 
   return (
@@ -115,6 +116,7 @@ export default function BlueprintRewardMissionsModal({
                     frequency={mission.frequency}
                     rewardSplit={mission.rewardSplit}
                     notForRelease={mission.notForRelease}
+                    eventId={mission.eventId}
                     guildHall={mission.guildHall}
                     guildHallGuild={mission.guildHallGuild}
                   />

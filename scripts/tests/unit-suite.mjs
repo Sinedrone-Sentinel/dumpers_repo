@@ -59,6 +59,7 @@ const modules = [
   'src/lib/flightProfile/parseProfile.ts',
   'src/lib/lootBlueprintLookup.ts',
   'src/lib/wikeloTurnInFilter.ts',
+  'src/lib/missionEvents.ts',
   'src/lib/starMap.ts',
   'src/lib/starMapHighlight.ts',
   'src/lib/starMapLocationInfo.ts',
@@ -2393,7 +2394,7 @@ check(
   'parsed missions: no displayTitle keeps a raw ~mission token',
 )
 const guildHallBp = parsedMissions.contracts.filter((c) => c.guildHall === true)
-check(guildHallBp.length === 35, 'guild hall: 35 blueprint career-board contracts are marked')
+check(guildHallBp.length === 36, 'guild hall: 36 blueprint career-board contracts are marked')
 check(
   guildHallBp.every((c) => (c.blueprintPools || []).length > 0),
   'guild hall: marked contracts all drop blueprints',
@@ -2456,6 +2457,34 @@ check(
 check(
   !parsedMissions.contracts.some((contract) => contract.faction === 'lawfulsecurity_foxwell'),
   'scenario progress: Foxwell does not appear as a second internal faction name',
+)
+const missionEvents = await import(pathToFileURL(path.join(outDir, 'missionEvents.mjs')).href)
+const availability = await import(pathToFileURL(path.join(root, 'scripts/lib/missionAvailability.mjs')).href)
+const onDay = (id, day) => missionEvents.isMissionEventActive(id, new Date(`${day}T12:00:00Z`))
+check(onDay('luminalia', '2026-12-10') && onDay('luminalia', '2027-01-11'), 'mission events: Luminalia runs across New Year')
+check(!onDay('luminalia', '2026-12-09') && !onDay('luminalia', '2027-01-12'), 'mission events: Luminalia closes outside its dates')
+check(onDay('invictus', '2027-05-20') && !onDay('invictus', '2027-06-01'), 'mission events: Invictus only in May')
+check(!onDay('orison-relief', '2026-12-31') && onDay('orison-relief', '2026-09-20'), 'mission events: a one-time event stays ended')
+check(!missionEvents.isMissionOutOfSeason({}), 'mission events: a normal contract is never out of season')
+const obtainable = parsedMissions.allContracts.filter((c) => !missionEvents.isMissionUnavailable(c))
+check(obtainable.every((c) => c.system !== 'Unknown'), 'mission location: nothing a member can take says Unknown')
+check(parsedMissions.allContracts.every((c) => !c.guildHall || c.system === 'Nyx'), 'mission location: Guild Halls are only on Nyx I')
+check(obtainable.every((c) => !String(c.displayTitle).includes('~mission')), 'mission titles: no raw title blanks')
+const factionList = [...new Set(parsedMissions.allContracts.map((c) => c.faction))]
+check(!factionList.includes('Rayari Inc.') && factionList.includes('Rayari Incorporated'), 'mission factions: Rayari is listed once')
+check(factionList.includes('Imperial Cartography Center') && !factionList.some(availability.isRunTogetherName), 'mission factions: no run-together names')
+const cdfObtainable = obtainable.filter((c) => c.faction === 'Civilian Defense Force')
+check(
+  cdfObtainable.length === 1 && cdfObtainable[0].displayTitle === 'A Call to Arms',
+  'mission availability: A Call to Arms is the one released Civilian Defense Force contract',
+)
+check(
+  obtainable.every((c) => !/^~mission\s*\(contractor\|/i.test(c.title || '')),
+  'mission titles: organization titles come from the organization record',
+)
+check(
+  availability.isContractUnreleased({ notForRelease: false }, { notForRelease: true }),
+  'mission availability: a Not For Release generator covers its contracts',
 )
 check(
   parsedMissions.contracts.filter((c) => c.maxStanding?.topRank).length > 500,

@@ -26,6 +26,7 @@ import MissionPrereqTag from './MissionPrereqInfo'
 import MissionRepEffectTags from './MissionRepEffectTags'
 import NotForReleaseTag from './NotForReleaseTag'
 import GuildHallTag from './GuildHallTag'
+import { getMissionEvent, missionEventDates } from '../lib/missionEvents'
 
 /** Muted yellow/brown — board refresh / offer cadence ("Time"). */
 const TIME_TAG_CLASS =
@@ -101,6 +102,8 @@ export interface MissionListingTagsProps {
   rewardSplit?: RewardSplit | null
   /** CIG notForRelease — show NFR chip with tooltip. */
   notForRelease?: boolean
+  /** Event the contract belongs to — show its name and dates. */
+  eventId?: string | null
   /** Guild Hall terminal contract — show the Guild Hall icon. */
   guildHall?: boolean
   /** Guild board on the Guild Hall terminal (Mercenary Guild, …). */
@@ -141,11 +144,13 @@ export default function MissionListingTags({
   frequency,
   rewardSplit,
   notForRelease = false,
+  eventId = null,
   guildHall = false,
   guildHallGuild = null,
   className = 'flex flex-col gap-1',
 }: MissionListingTagsProps) {
   const isOverview = layout === 'overview'
+  const event = getMissionEvent(eventId)
   const careerLabel = repCareerLabel?.trim() || null
   const standingLabel =
     formatStandingRange(minStanding, maxStanding) ||
@@ -247,6 +252,13 @@ export default function MissionListingTags({
         {/* Extras */}
         {guildHall ? <GuildHallTag guild={guildHallGuild} faction={missionFaction} /> : null}
         {notForRelease ? <NotForReleaseTag /> : null}
+        {event ? (
+          <SiteTooltip side="top" content={missionEventDates(event.id)}>
+            <span className="text-[10px] px-1.5 py-0.5 bg-pink-950/50 text-pink-300 border border-pink-500/40 rounded">
+              {event.label}
+            </span>
+          </SiteTooltip>
+        ) : null}
         <MissionPrereqTag prereqMissions={prereqMissions} missionTitle={missionTitle} />
         {poolRollText ? <span className="text-[10px] text-amber-400/80">{poolRollText}</span> : null}
         {dropText ? <span className="text-[10px] text-amber-400/80">{dropText}</span> : null}

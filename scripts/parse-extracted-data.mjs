@@ -102,6 +102,17 @@ import {
 import { writeMissionEnemies } from './lib/parseMissionEnemies.mjs'
 import { writeMissionSplits } from './lib/parseMissionSplits.mjs'
 import { guildHallGuildName, isGuildHallBoard } from './lib/guildHallMissions.mjs'
+import {
+  buildFactionCanonicalizer,
+  buildTagNameIndex,
+  inferContractSystems,
+  isContractUnreleased,
+  isRunTogetherName,
+  missionEventId,
+  organizationTitle,
+  titleOptions,
+  unknownScenarios,
+} from './lib/missionAvailability.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const PROJECT_ROOT = join(__dirname, '..')
@@ -266,6 +277,8 @@ const FACTION_NAME_OVERRIDES = {
   highpoint: 'Highpoint Wilderness Specialists',
   battaglia: 'Recco Battaglia',
   reccobattaglia: 'Recco Battaglia',
+  // CIG left this faction record's name as a placeholder. Its boards and comms use this name.
+  interstellarcartographycentre: 'Imperial Cartography Center',
 }
 
 function isUnresolvedDisplayName(name) {
@@ -1738,6 +1751,12 @@ function parseContractGenerators(localization, reputationCaches = {}) {
     }
   }
   console.log(`  Cached ${Object.keys(factionNames).length} faction names`)
+  const canonicalFaction = buildFactionCanonicalizer(factionNames)
+  const missionEvents = readJson(join(OUTPUT_DIR, 'mission-events.json'))
+  const tagNames = buildTagNameIndex(
+    readJson(join(EXTRACTED_DATA, 'libs/foundry/records/tagdatabase/tagdatabase.tagdatabase.json'))
+  )
+  const newScenarios = new Map()
 
   // Locality gates: which system/planet you must be near for the mission to appear
   const missionLocalityCatalog = buildMissionLocalityCatalog(localization)
@@ -1965,6 +1984,31 @@ function parseContractGenerators(localization, reputationCaches = {}) {
             title = localizedTitle
           }
         }
+        const hasGameTitle = Boolean(title) && title !== debugName && title !== 'Unknown Mission'
+        const orgTitle = organizationTitle(title, {
+          contract,
+          generator,
+          localization,
+          tagNames,
+          readRecord: readFoundryRef,
+        })
+        if (orgTitle) {
+          titleKey = orgTitle.key
+          title = cleanContractTitle(orgTitle.text)
+        }
+        // "~mission(Title)": the game picks one of several titles per offer.
+        let altTitles = []
+        if (/^~mission\s*\(title\)$/i.test(title.trim())) {
+          const options = titleOptions(contract, generator, localization)
+          if (options.length) {
+            titleKey = options[0].key
+            title = cleanContractTitle(options[0].text)
+            altTitles = options
+              .slice(1)
+              .map((option) => cleanContractTitle(fillMissionTitleTemplate(option.text) ?? option.text))
+          }
+        }
+        const unreleased = isContractUnreleased(contract, generator) || !hasGameTitle
         const body = resolveMissionDescription({
           contract,
           generator,
@@ -2056,13 +2100,20 @@ function parseContractGenerators(localization, reputationCaches = {}) {
             contractFactionKey = board.key
           }
         }
+        const canonical = canonicalFaction(contractFactionName, contractFactionKey)
+        contractFactionName = canonical.name
+        contractFactionKey = canonical.key
+        const eventId = missionEventId(missionEvents, { contract, generator, file, debugName })
+        for (const name of unknownScenarios(missionEvents, contract, generator)) {
+          newScenarios.set(name, debugName)
+        }
 
         const rewardKey = contract.id || contract.debugName
         const rewardEntry = rewardKey
           ? buildMissionRewardEntry({
               repEffects,
               scenarioPoints: resolveScenarioPoints(contract),
-              notForRelease: contract.notForRelease === true,
+              notForRelease: unreleased,
             })
           : null
         if (rewardEntry) missionRewards.byId[rewardKey] = rewardEntry
@@ -2133,6 +2184,16 @@ function parseContractGenerators(localization, reputationCaches = {}) {
           !locality.systems.some((entry) => String(entry).toLowerCase() === String(system).toLowerCase())
         ) {
           system = locality.systems[0]
+        }
+
+        // Guild Halls exist only on Nyx I, so every board contract is picked up there.
+        const guildHall = isGuildHallBoard(file, generator)
+        let systems = []
+        if (guildHall) {
+          system = 'Nyx'
+        } else if (system === 'Unknown') {
+          systems = inferContractSystems({ contract, generator, file, tagNames })
+          if (systems.length) system = systems[0]
         }
 
         // Extract region from debugName (e.g., RegionA, RegionB, RegionC, RegionD)
@@ -2220,6 +2281,7 @@ function parseContractGenerators(localization, reputationCaches = {}) {
           debugName: contract.debugName,
           title,
           displayTitle,
+          ...(altTitles.length ? { altTitles } : {}),
           titleKey,
           description,
           descriptionKey: descriptionKey || null,
@@ -2235,11 +2297,14 @@ function parseContractGenerators(localization, reputationCaches = {}) {
           repEffects,
           locality,
           frequency,
-          /** true = CIG marked notForRelease — still listed; UI shows an NFR tag. */
-          notForRelease: contract.notForRelease === true,
+          /** Offered in more than one system; `system` holds the first. */
+          ...(systems.length > 1 ? { systems } : {}),
+          /** true = the contract or its generator is Not For Release. Hidden unless asked for. */
+          notForRelease: unreleased,
+          ...(eventId ? { eventId } : {}),
           /** True = offered only on a Guild Hall terminal (Nyx I career / notice board). */
-          guildHall: isGuildHallBoard(file, generator),
-          ...(isGuildHallBoard(file, generator) && guildHallGuildName(file, localization)
+          guildHall,
+          ...(guildHall && guildHallGuildName(file, localization)
             ? { guildHallGuild: guildHallGuildName(file, localization) }
             : {}),
           isLawful: resolveContractIsLawful(contractFactionKey, contract.debugName),
@@ -2323,6 +2388,15 @@ function parseContractGenerators(localization, reputationCaches = {}) {
     if (unresolvedFaction.length > 20) {
       validationIssues.push(`... and ${unresolvedFaction.length - 20} more unresolved mission factions`)
     }
+  }
+
+  for (const [name, example] of newScenarios) {
+    validationIssues.push(
+      `New mission scenario "${name}" [${example}] → add it to src/data/mission-events.json with its dates`
+    )
+  }
+  for (const name of new Set(allContracts.map((c) => c.faction))) {
+    if (isRunTogetherName(name)) validationIssues.push(`Run-together faction name "${name}"`)
   }
 
   console.log(
@@ -2769,6 +2843,7 @@ function parseContractScenarios(localization, factionNames) {
   }
 
   const contracts = []
+  const missionEvents = readJson(join(OUTPUT_DIR, 'mission-events.json'))
   let tierCount = 0
 
   for (const file of scenarioFiles) {
@@ -2822,6 +2897,7 @@ function parseContractScenarios(localization, factionNames) {
             repPoints: 0,
             repEffects: [],
             isLawful: resolveContractIsLawful(factionKey, debugName),
+            eventId: missionEventId(missionEvents, { file, debugName }),
             source: 'contractScenario',
           })
           tierCount++
@@ -2865,6 +2941,7 @@ function parseRedWindBridgedContracts(localization, factionNames, standingDefs, 
     redwind_hauling: 'Red Wind Interstellar Hauling',
     redwind_recovercargo: 'Red Wind Cargo Recovery',
     redwind_recoveritem: 'Red Wind Package Recovery',
+    redwind_careerboard: 'Red Wind Guild Hall Hauling',
   }
 
   for (const fileName of files) {
@@ -2908,6 +2985,8 @@ function parseRedWindBridgedContracts(localization, factionNames, standingDefs, 
     let system = 'Stanton'
     if (nameBlob.includes('nyx')) system = 'Nyx'
     else if (nameBlob.includes('pyro')) system = 'Pyro'
+    const guildHall = isGuildHallBoard(file, generator)
+    if (guildHall) system = 'Nyx'
 
     let category = 'Hauling'
     const missionTypeFile = generator.contractParams?.missionTypeOverride
@@ -2955,6 +3034,10 @@ function parseRedWindBridgedContracts(localization, factionNames, standingDefs, 
       repPoints,
       repEffects,
       isLawful: true,
+      guildHall,
+      ...(guildHall && guildHallGuildName(file, localization)
+        ? { guildHallGuild: guildHallGuildName(file, localization) }
+        : {}),
       source: 'orphanPoolBridge',
     })
   }
@@ -5772,8 +5855,11 @@ async function main() {
     expectedPaths: EXPECTED_PATHS
   })
   
-  // What's New: append pending JSONL → push to Supabase (version-scoped dedupe) → wipe on success
-  try {
+  // What's New: append pending JSONL → push to Supabase (version-scoped dedupe) → wipe on success.
+  // --no-digest: parser fixes on an already released patch must not repost the live ticker.
+  if (process.argv.includes('--no-digest')) {
+    console.log("\n○ What's New: skipped (--no-digest)")
+  } else try {
     const digest = await writeWhatsNewDigest({
       projectRoot: PROJECT_ROOT,
       dataDir: OUTPUT_DIR,
