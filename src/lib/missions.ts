@@ -176,6 +176,7 @@ export function buildMissionList(
           region: reward.region,
           category: reward.category,
           faction: reward.faction,
+          isLawful: reward.isLawful,
         })
         missionMap.set(key, entry)
       } else {

@@ -76,6 +76,7 @@ import {
   scenarioJournalDescription,
 } from './lib/missionDescriptionResolve.mjs'
 import { extractContractBlueprintPools, unreadContracts } from './lib/contractBlueprintPools.mjs'
+import { contractIsIllegal } from './lib/contractVerified.mjs'
 import { buildReputationStandingCache } from './lib/reputationCache.mjs'
 import {
   buildContractRepRewardAmounts,
@@ -1577,16 +1578,6 @@ function buildBlueprintRewardMissionsFromContracts(internalName, missionBlueprin
  * - aUEC rewards
  * - Rep points awarded
  */
-/** Verified (true) vs Unverified (false) — contractor factionReputation key. */
-function resolveContractIsLawful(factionKey, _debugName) {
-  const key = String(factionKey || '').toLowerCase()
-
-  if (key.startsWith('unlawful_')) return false
-  if (key.startsWith('lawful_')) return true
-
-  return true
-}
-
 /** Template basename → canBeShared (from ActiveContractSettings). */
 let contractTemplateShareCache = null
 
@@ -1658,6 +1649,11 @@ function parseContractGenerators(localization, reputationCaches = {}) {
     const parts = foundryRefParts(ref)
     if (!parts) return null
     return readJson(join(EXTRACTED_DATA, ...parts))
+  }
+  const verifiedTemplates = new Map()
+  const readVerifiedTemplate = (ref) => {
+    if (!verifiedTemplates.has(ref)) verifiedTemplates.set(ref, readFoundryRef(ref))
+    return verifiedTemplates.get(ref)
   }
   if (contractFiles.length === 0) {
     validationIssues.push('No contract generator files found')
@@ -2202,6 +2198,13 @@ function parseContractGenerators(localization, reputationCaches = {}) {
         // Register completion tags this contract emits on success (prereq chain sources).
         // Intro / starter missions often have NO blueprint pools but still unlock later
         // BP missions — always index them here; do not gate on blueprintPools.length.
+        // Verified / Unverified comes from the game's own Illegal switch, never the faction.
+        const illegal = contractIsIllegal(contract, generator, readVerifiedTemplate)
+        if (illegal === null && !unreleased) {
+          validationIssues.push(`Released contract with no Verified / Unverified setting: ${debugName}`)
+        }
+        const isLawful = illegal !== true
+
         const emittedTagIds = extractContractCompletionTagIds(contract)
         if (emittedTagIds.length > 0) {
           let emitterTitle = resolveContractDisplayTitle({
@@ -2226,7 +2229,7 @@ function parseContractGenerators(localization, reputationCaches = {}) {
             region,
             category,
             locality,
-            isLawful: resolveContractIsLawful(contractFactionKey, contract.debugName),
+            isLawful,
             hasBlueprints: blueprintPools.length > 0,
             isIntro: introContractSet.has(contract),
             frequency,
@@ -2278,7 +2281,7 @@ function parseContractGenerators(localization, reputationCaches = {}) {
           ...(guildHall && guildHallGuildName(file, localization)
             ? { guildHallGuild: guildHallGuildName(file, localization) }
             : {}),
-          isLawful: resolveContractIsLawful(contractFactionKey, contract.debugName),
+          isLawful,
           __minStandingPath: repPrereq?.minStandingPath ?? null,
           __maxStandingPath: repPrereq?.maxStandingPath ?? null,
           __repScopePath: repPrereq?.scopePath ?? null,
@@ -2867,7 +2870,8 @@ function parseContractScenarios(localization, factionNames) {
             scenarioProgressLabel: eventLabel,
             repPoints: 0,
             repEffects: [],
-            isLawful: resolveContractIsLawful(factionKey, debugName),
+            // An event milestone is not a contract, so it has no Illegal switch.
+            isLawful: true,
             eventId: missionEventId(missionEvents, { file, debugName }),
             source: 'contractScenario',
           })

@@ -236,6 +236,8 @@ function missionMatchesBrowseTags(
 }
 
 interface MissionGroup {
+  /** Title plus Verified or Unverified: one title can be offered as both. */
+  key: string
   title: string
   isLawful: boolean
   category: string | null
@@ -302,12 +304,13 @@ function groupMissionsByTitle(missions: MissionDisplay[], sortMode: BrowseSortMo
   const map = new Map<string, MissionGroup>()
 
   for (const mission of missions) {
-    const existing = map.get(mission.title)
+    const key = `${mission.isLawful ? 'verified' : 'unverified'}|${mission.title}`
+    const existing = map.get(key)
     if (existing) {
       existing.variants.push(mission)
-      existing.isLawful = existing.isLawful && mission.isLawful
     } else {
-      map.set(mission.title, {
+      map.set(key, {
+        key,
         title: mission.title,
         isLawful: mission.isLawful,
         category: mission.category,
@@ -776,7 +779,7 @@ export default function BrowseMissionsView({
     }
 
     const searchOpen = searchTerm.trim().length > 0
-    const expanded = searchOpen || expandedGroupTitles.has(group.title)
+    const expanded = searchOpen || expandedGroupTitles.has(group.key)
     const splitKinds = collectRewardSplitKinds(group.variants.map((mission) => mission.rewardSplit))
     const headerTone = group.isLawful
       ? 'border-green-500/10 bg-green-950/10'
@@ -785,7 +788,7 @@ export default function BrowseMissionsView({
 
     return (
       <div
-        key={group.title}
+        key={group.key}
         className={`rounded-lg border overflow-hidden ${
           group.isLawful ? 'border-green-500/20' : 'border-red-500/20'
         }`}
@@ -797,8 +800,8 @@ export default function BrowseMissionsView({
             if (searchOpen) return
             setExpandedGroupTitles((prev) => {
               const next = new Set(prev)
-              if (next.has(group.title)) next.delete(group.title)
-              else next.add(group.title)
+              if (next.has(group.key)) next.delete(group.key)
+              else next.add(group.key)
               return next
             })
           }}

@@ -154,7 +154,7 @@ export default function TargetsLiveRoute() {
                       >
                         <p
                           className={`font-medium leading-snug ${
-                            mission.isLawful ? 'text-green-300' : 'text-red-400'
+                            mission.isLawful == null ? 'text-slate-200' : mission.isLawful ? 'text-green-300' : 'text-red-400'
                           } ${mission.hasZeroRemaining ? '!text-red-400' : ''}`}
                         >
                           {mission.displayLabel}

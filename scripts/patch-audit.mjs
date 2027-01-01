@@ -37,6 +37,7 @@ const STEPS = [
 
   // Raw-extract cross-checks (need extracted-data/ from extract-game-data.ps1)
   { script: 'audit-blueprint-links.mjs', label: 'Blueprint links vs game files', needsExtract: true },
+  { script: 'audit-mission-verified.mjs', label: 'Verified / Unverified vs game files', needsExtract: true },
   { script: 'audit-hpp-mining-locations.mjs', label: 'HPP mining locations', needsExtract: true },
   { script: 'audit-alias-tables.mjs', label: 'Alias tables vs localization', needsExtract: true },
   { script: 'audit-ore-location-coverage.mjs', label: 'Ore location coverage', needsExtract: true },
