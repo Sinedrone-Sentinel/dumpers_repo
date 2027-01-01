@@ -44,7 +44,8 @@ import BlueprintSlotQualityCard from './BlueprintSlotQualityCard'
 import BlueprintRewardMissionsModal from './BlueprintRewardMissionsModal'
 import BrandRevealModalShell from './layout/BrandRevealModalShell'
 import FriendBlueprintOwners from './FriendBlueprintOwners'
-import { getRewardMissionsForBlueprint } from '../lib/blueprintMissionRewards'
+import { getMissionsListForBlueprint } from '../lib/blueprintMissionRewards'
+import { isMissionUnavailable } from '../lib/missionEvents'
 import { stashBrowseMissionFromReward } from '../lib/missionTrackerUiState'
 import { isDefaultBlueprint } from '../lib/defaultBlueprints'
 import { snapshotWishlistRecipe } from '../lib/bpWishlist'
@@ -168,10 +169,11 @@ export default function BlueprintDetailsModal({
 
   const blueprintWithSlots = blueprint as BlueprintWithSlots
   const rewardMissions = useMemo(
-    () => getRewardMissionsForBlueprint(blueprint.internalName ?? blueprint.file ?? ''),
+    () => getMissionsListForBlueprint(blueprint.internalName ?? blueprint.file ?? ''),
     [blueprint.internalName, blueprint.file]
   )
   const hasRewardMissions = rewardMissions.length > 0
+  const noMissionInGame = hasRewardMissions && rewardMissions.every(isMissionUnavailable)
   const canBrowseMissions = isApproved || isGuest
   const isStarterBlueprint = isDefaultBlueprint(blueprint.internalName || blueprint.file)
   const showTargetControl =
@@ -516,6 +518,10 @@ export default function BlueprintDetailsModal({
               <p className="text-sm text-slate-400">
                 After your account is approved, add this blueprint to your Mission Tracker to track which
                 missions reward it.
+              </p>
+            ) : noMissionInGame ? (
+              <p className="text-sm text-slate-400">
+                None of the missions that give this blueprint are in the game right now.
               </p>
             ) : isAcquired ? (
               <p className="text-sm text-slate-400">

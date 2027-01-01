@@ -272,12 +272,27 @@ function rewardGroupKey(reward: BlueprintRewardMission): string {
   ].join('|')
 }
 
-/** One row per mission variant (region/pool/locality), sorted for the reward modal. */
+/** Missions in the game now that give this blueprint. Not For Release ones are left out. */
 export function getRewardMissionsForBlueprint(blueprintId: string): BlueprintRewardMission[] {
-  const internalName = resolveBlueprintInternalName(blueprintId)
-  if (!internalName) return []
+  return groupRewardMissions(rewardsForBlueprint(blueprintId).filter((reward) => !isMissionUnavailable(reward)))
+}
 
-  const raw = blueprintRewardIndex.get(internalName) ?? []
+/**
+ * Missions for the Missions button. When every mission that gives the blueprint is Not For
+ * Release, those are listed with their tag, so a reward blueprint never loses its button.
+ */
+export function getMissionsListForBlueprint(blueprintId: string): BlueprintRewardMission[] {
+  const live = getRewardMissionsForBlueprint(blueprintId)
+  return live.length > 0 ? live : groupRewardMissions(rewardsForBlueprint(blueprintId))
+}
+
+function rewardsForBlueprint(blueprintId: string): BlueprintRewardMission[] {
+  const internalName = resolveBlueprintInternalName(blueprintId)
+  return internalName ? (blueprintRewardIndex.get(internalName) ?? []) : []
+}
+
+/** One row per mission variant (region/pool/locality), sorted for the reward modal. */
+function groupRewardMissions(raw: BlueprintRewardMission[]): BlueprintRewardMission[] {
   const grouped = new Map<string, BlueprintRewardMission>()
 
   for (const reward of raw) {
@@ -299,7 +314,6 @@ export function getRewardMissionsForBlueprint(blueprintId: string): BlueprintRew
   }
 
   return [...grouped.values()]
-    .filter((reward) => !isMissionUnavailable(reward))
     .sort((a, b) => {
     const repDiff = (a.minReputation ?? 0) - (b.minReputation ?? 0)
     if (repDiff !== 0) return repDiff
