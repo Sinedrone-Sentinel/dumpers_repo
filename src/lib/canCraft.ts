@@ -143,12 +143,20 @@ export function canCraftBlueprint(
 }
 
 /**
- * "Close, no cigar" — not fully craftable, but nearly there:
- * 1. Every required material is at least 70% on hand, or
- * 2. (2+ materials) Every required material is fully stocked except exactly one
+ * "Close, no cigar" from have÷need ratios. Blueprints and Wikelo trades share it:
+ * 1. Everything required is at least 70% on hand, or
+ * 2. (2+ requirements) Everything is fully stocked except exactly one
  *    (that one may be any amount, including 0%).
- * Single-material recipes must satisfy rule 1 only.
+ * A single requirement must satisfy rule 1.
  */
+export function isNearlyStocked(ratios: number[]): boolean {
+  if (ratios.length === 0) return false
+  if (Math.min(...ratios) >= NEARLY_CRAFTABLE_MIN_RATIO - 1e-9) return true
+  if (ratios.length === 1) return false
+  return ratios.filter((ratio) => ratio < 1 - 1e-9).length === 1
+}
+
+/** Not fully craftable, but nearly there. See isNearlyStocked. */
 export function isNearlyCraftableBlueprint(
   blueprint: BlueprintWithSlots,
   quantityByKey: Record<string, number>,
@@ -166,15 +174,7 @@ export function isNearlyCraftableBlueprint(
     ratios.push(stockRatio(resourceKey, need, have))
   }
 
-  if (ratios.length === 0) return false
-
-  const minRatio = Math.min(...ratios)
-  if (minRatio >= NEARLY_CRAFTABLE_MIN_RATIO - 1e-9) return true
-
-  if (ratios.length === 1) return false
-
-  const belowFullCount = ratios.filter((ratio) => ratio < 1 - 1e-9).length
-  return belowFullCount === 1
+  return isNearlyStocked(ratios)
 }
 
 export function matchesCanCraftTabBlueprint(

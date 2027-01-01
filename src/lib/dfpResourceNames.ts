@@ -30,7 +30,7 @@ for (const entry of Object.values(resources ?? {})) {
   catalogByUex.set(entry.uexName, identity)
 }
 
-/** Look up Resource Tracker Q0 identity (internal / display / UEX names). */
+/** Look up Inventory Tracker Q0 identity (internal / display / UEX names). */
 export function lookupDfpResourceIdentity(
   nameOrKey: string | undefined
 ): DfpResourceIdentity | undefined {

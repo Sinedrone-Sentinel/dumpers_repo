@@ -68,7 +68,7 @@ const TIPS: { title: string; content: string }[] = [
   },
   {
     title: 'Resource Tracking',
-    content: 'Use the Resource Tracker to keep inventory of your mined and refined materials. Dumper\'s Fair-Value Price (DFP) calculates fair market values based on quality tiers.',
+    content: 'Use the Inventory Tracker to keep inventory of your mined and refined materials. Dumper\'s Fair-Value Price (DFP) calculates fair market values based on quality tiers.',
   },
   {
     title: 'Quality Tiers',

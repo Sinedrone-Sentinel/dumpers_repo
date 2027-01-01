@@ -5,6 +5,7 @@ import { useOrderDraft } from '../contexts/OrderDraftContext'
 import { wikeloRewardResourceKey } from '../config/wikeloItems'
 import type { WikeloTrade } from '../routes/wikelo'
 import NotForReleaseTag from './NotForReleaseTag'
+import { formatHandInProgress, type WikeloTradeProgress } from '../lib/wikeloAcquire'
 import SiteTooltip from './SiteTooltip'
 
 const PAPER_PANEL = 'blueprint-paper-panel p-2.5'
@@ -18,6 +19,12 @@ function wikeloTradeUsesBlueprintPaper(trade: WikeloTrade): boolean {
 /** Hand-in chips — light glass over panel backgrounds. */
 const HAND_IN_CHIP_CLASS =
   'inline-flex items-center max-w-full px-1.5 py-0.5 rounded text-xs border break-words bg-slate-950/35 text-sky-100/90 border-sky-400/30 backdrop-blur-[2px]'
+
+/** Same chip when the card compares hand-ins with tracked stock. */
+const HAND_IN_ENOUGH_CLASS =
+  'inline-flex items-center max-w-full px-1.5 py-0.5 rounded text-xs border break-words bg-green-950/50 text-green-200 border-green-500/40'
+const HAND_IN_SHORT_CLASS =
+  'inline-flex items-center max-w-full px-1.5 py-0.5 rounded text-xs border break-words bg-red-950/50 text-red-200 border-red-500/40'
 
 /** True if the reward name looks like ammo (magazines, batteries). */
 function isAmmoReward(name: string): boolean {
@@ -93,6 +100,8 @@ interface WikeloTradeCardProps {
   trade: WikeloTrade
   onClick: (trade: WikeloTrade, e: React.MouseEvent<HTMLDivElement>) => void
   onOpenMission: (trade: WikeloTrade) => void
+  /** Have and need per hand-in, from tracked stock. */
+  progress?: WikeloTradeProgress
   dfpDisplayEnabled?: boolean
   canAddToOrder?: boolean
 }
@@ -101,6 +110,7 @@ export default function WikeloTradeCard({
   trade,
   onClick,
   onOpenMission,
+  progress,
   dfpDisplayEnabled = true,
   canAddToOrder = false,
 }: WikeloTradeCardProps) {
@@ -171,15 +181,25 @@ export default function WikeloTradeCard({
               Hand in
             </p>
             <div className="flex flex-wrap gap-1">
-              {trade.costs.slice(0, 6).map((cost, idx) => (
-                <span
-                  key={idx}
-                  className={HAND_IN_CHIP_CLASS}
-                >
-                  <span className="text-amber-300/90 mr-1 tabular-nums">{formatWikeloCostAmount(cost)}</span>
-                  {cost.name}
-                </span>
-              ))}
+              {progress
+                ? progress.lines.slice(0, 6).map((line) => (
+                    <span
+                      key={line.resourceKey}
+                      className={line.enough ? HAND_IN_ENOUGH_CLASS : HAND_IN_SHORT_CLASS}
+                    >
+                      <span className="mr-1 tabular-nums font-medium">{formatHandInProgress(line)}</span>
+                      {line.name}
+                    </span>
+                  ))
+                : trade.costs.slice(0, 6).map((cost, idx) => (
+                    <span
+                      key={idx}
+                      className={HAND_IN_CHIP_CLASS}
+                    >
+                      <span className="text-amber-300/90 mr-1 tabular-nums">{formatWikeloCostAmount(cost)}</span>
+                      {cost.name}
+                    </span>
+                  ))}
               {trade.costs.length > 6 && (
                 <span className="text-sky-200/70 text-xs">+{trade.costs.length - 6} more</span>
               )}
@@ -212,9 +232,17 @@ export default function WikeloTradeCard({
             {trade.notForRelease ? <NotForReleaseTag /> : null}
           </div>
           <div className="flex items-center justify-between gap-2 min-h-[1.375rem]">
-            <span className="text-xs text-slate-500">
-              {trade.isVehicleReward ? '🚀 Game-bound reward' : '🤝 Barter trade'}
-            </span>
+            {progress ? (
+              <span className={`text-xs font-medium ${progress.ready ? 'text-green-300' : 'text-amber-300'}`}>
+                {progress.ready
+                  ? 'Ready to trade'
+                  : `${progress.enoughCount}/${progress.lines.length} hand-ins ready`}
+              </span>
+            ) : (
+              <span className="text-xs text-slate-500">
+                {trade.isVehicleReward ? '🚀 Game-bound reward' : '🤝 Barter trade'}
+              </span>
+            )}
             <div className="flex items-center gap-1">
               {canAddToOrder && canAdd && (
                 <SiteTooltip content="Add this trade's reward items to your listing cart"><button

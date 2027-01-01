@@ -47,7 +47,7 @@ Full developer map (every route, tab, analytics id, data file, table, RPC, Edge 
 | `/wikelo` | Wikelo | Offline + members |
 | `/targets` | Mission Tracker | Offline + members |
 | `/targets/live` | Live Mission Tracker | Members (BP Dumper watch mode) |
-| `/resources` | Resource Tracker | Offline + members |
+| `/resources` | Inventory Tracker | Offline + members |
 | `/mining-tracker` | Mining Tracker | Offline + members |
 | `/commodity-lookup` | UEX Lookup | Offline + members |
 | `/shop-cart` | Shopping Cart | Offline + everyone |
@@ -81,7 +81,7 @@ Header (signed-in): **?** Help, **Friends**, **Request Services** (RSI verified)
 - Mark blueprints **acquired**; starter defaults may reappear on refresh until marked
 - **Members** dropdown (when you have friends) — filter the grid by Mine or a friend’s acquired collection; checkboxes still update only yours
 - Blueprint detail modal: crafting materials, components, stats, **Dumper's Fair-Value Price (DFP)** at selectable quality bands
-- Signed in: the open quality dropdown shows My Resources stock per band as `X.XXXscu` (Purchased (Q0) not counted); also in the Can Craft modal, scoped to the location chip
+- Signed in: the open quality dropdown shows My Resources stock per band as `X.XXXscu` (Purchased (Q0) not counted); also in the Can Acquire modal, scoped to the location chip
 - **Missions** on each blueprint lists every contract that rewards it and opens Mission Tracker browse
 - Add blueprints to a session **order draft** (continues on My Listings) or **target list** (Mission Tracker)
 - Optional **Display** setting: group FPS weapon and armor variants into expandable family cards (off by default)
@@ -120,17 +120,18 @@ Header (signed-in): **?** Help, **Friends**, **Request Services** (RSI verified)
 - Uses Supabase Realtime on `dumper_active_missions`; clears when watch mode stops
 - Two or more drop-offs show a Route button. If every one is supply cargo from the Game.log deliver line and none of them also have a pickup, the route buys exact crate sizes (1, 2, 4, 8, 16, 24, 32) and names those crates at each drop-off. Otherwise it stays a jump-order route
 
-### Resource Tracker (`/resources`)
+### Inventory Tracker (`/resources`)
 
 - Log personal stock by resource and **quality band** (SCU); optional per-row notes (e.g. hangar / ship location)
 - **Cards** view (edit quantities) and **List** view (read-only overview)
 - Location filter chips appear automatically from stock notes (case/punctuation-insensitive; refresh when cards change)
 - **WTS / WTB** on My Resources cards (signed-in, RSI verified): Finish posts that resource + quality at exact DFP, prefilling SCU on hand; an existing line is **set** to that qty (not added). WTS enables deduct-from-Tracked-Resources on ready
 - Mined/refined ore uses the game's quality bands; salvage, harvest and trade goods use a single fixed Q0 tier
-- **Dismantled: Q500** sits at the top of every refined-material quality picker for materials returned by dismantling a standard item (saved as exactly `500`; Purchased is saved as `0` since migration `227`). **Purchased (Q0)** is valued like Q500 for DFP and listings but never counts for crafting: Can Craft, Craft, craft pickers, wishlist coverage, Got it, RS Track Missing and blueprint stock deductions all skip it
+- **Dismantled: Q500** sits at the top of every refined-material quality picker for materials returned by dismantling a standard item (saved as exactly `500`; Purchased is saved as `0` since migration `227`). **Purchased (Q0)** is valued like Q500 for DFP and listings but never counts for crafting: Can Acquire, Craft, craft pickers, wishlist coverage, Got it, RS Track Missing and blueprint stock deductions all skip it
 - **Friends Resources** tab (when you have friends) — read-only list of a friend’s My Resources stock
-- **Can Craft** tab lists acquired blueprints you can make from tracked stock (with optional *Close, no Cigar*); note chips plus **ALL** scope craftability and Craft deductions to one location; ready recipes get a **Craft** button in the blueprint modal that deducts materials at the quality tiers you pick (only owned tiers shown), with a short anti-double-click cooldown; never uses friend stock
-- **Crafting Wishlist** (signed in) sits after Can Craft: up to 10 named lists, 20 unique recipes each. **Add to Crafting Wishlist** on a blueprint saves that blueprint with the material qualities selected and a quantity. The aUEC shown is the Dumper's Fair-Value Price of those resources, the cost to buy them. Each list shows an overview tag per resource and quality (red/green against My Resources when **Use My Tracked Resources** is on). **Got it** lowers one; with **Use My Tracked Resources** it also deducts one craft from My Resources at those exact qualities. **RS Track ALL** / **RS Track Missing** (list header and per blueprint) add those ores to Mining Tracker → RS Tracker; Missing only adds ores My Resources can't cover
+- **Can Acquire** tab lists acquired blueprints you can make from tracked stock (with optional *Close, no Cigar*); note chips plus **ALL** scope craftability and Craft deductions to one location; ready recipes get a **Craft** button in the blueprint modal that deducts materials at the quality tiers you pick (only owned tiers shown), with a short anti-double-click cooldown; never uses friend stock
+- **Wikelo Trades** list in Can Acquire: released trades covered by tracked stock, with have/need per hand-in (`src/lib/wikeloAcquire.ts`). Same *Close, no Cigar* rule as blueprints; any quality counts. Hand-ins come from `game-wikelo-trades.json` (`WIKELO_TURN_IN_RESOURCES`), count in whole units, and are track-only (no WTS/WTB) where DFP has no stock price
+- **Crafting Wishlist** (signed in) sits after Can Acquire: up to 10 named lists, 20 unique recipes each. **Add to Crafting Wishlist** on a blueprint saves that blueprint with the material qualities selected and a quantity. The aUEC shown is the Dumper's Fair-Value Price of those resources, the cost to buy them. Each list shows an overview tag per resource and quality (red/green against My Resources when **Use My Tracked Resources** is on). **Got it** lowers one; with **Use My Tracked Resources** it also deducts one craft from My Resources at those exact qualities. **RS Track ALL** / **RS Track Missing** (list header and per blueprint) add those ores to Mining Tracker → RS Tracker; Missing only adds ores My Resources can't cover
 - **Site Total** rollup (officers and super-admins only) — org-wide inventory aggregate
 - Resource catalog = blueprint materials + `extraResources.ts` (UEX list) + every other in-game cargo commodity from `game-commodities.json` (Ship Ammunition, countermeasures, trade goods; unrefined ore excluded). After a patch parse, a super-admin runs **DB Actions → Sync** to push new rows to `blueprint_resources`
 
@@ -221,7 +222,7 @@ Find every shop that sells a gun, ammo, armor piece, clothing, ship, commodity, 
 - A blueprint card shows **$$$** and the cart mark when the item is sold in a shop
 - Commodity rows show the live UEX status (1–7 with its meaning), SCU, and report date from the `smart-hauler-availability` Edge Function, for guests and members. Only reports from the last 7 days are shown; if the check fails the row says so and the baked prices stay
 - Commodity terminals, per-SCU prices, and box sizes are baked by `npm run fetch-shop-data`. Guns, armor, clothing, food, and drinks are baked by `npm run fetch-shop-item-index` (required every patch, with the loot table and the ship-shop bake, so Where to buy, cart, and the gold chest stay together). Ships and ship weapons come from the ship-shop bake
-- The same lookup is available as a **UEX** chip popup on Mining Tracker (ore cards, ore detail, ledger rows) and Resource Tracker (cards + list). The chip stays hidden when the name is not a commodity
+- The same lookup is available as a **UEX** chip popup on Mining Tracker (ore cards, ore detail, ledger rows) and Inventory Tracker (cards + list). The chip stays hidden when the name is not a commodity
 
 ### Shopping Cart (`/shop-cart`)
 
@@ -364,7 +365,7 @@ The production build regenerates [`public/archive-guide.html`](public/archive-gu
 | **Offline** | Browse core tools, Fuzy's Ship Shop, Loot Finder, Executive Timer, and Archive; local storage; Bazaar listing-count teaser |
 | **pending** | Signed in, awaiting officer approval; no marketplace or notifications |
 | **member** | Full marketplace, BP Dumper, mining ledgers (with RSI verification), Discord webhooks |
-| **officer** | Admin Panel, Support Dashboard, Site Total on Resource Tracker |
+| **officer** | Admin Panel, Support Dashboard, Site Total on Inventory Tracker |
 | **super-admin** | DB Actions, Analytics, Discord admin, Questionnaires, Updates Ticker, site settings, org logo |
 
 **Sign-in:** Google or Discord OAuth. Enable **Manual Linking** in Supabase Auth settings so members can connect both providers from Settings.
@@ -377,7 +378,7 @@ The production build regenerates [`public/archive-guide.html`](public/archive-gu
 
 Signed-out visitors land on the public home page first. Choose **Browse tools offline** (or **Continue in Offline Mode**). That choice is remembered in this browser, so a bookmark to a tool opens that tool instead of the sign-in page.
 
-- Blueprints (acquired marks), Wikelo, Mission Tracker, Resource Tracker, Mining Tracker (RS + Guide + Caves), UEX Lookup, Shopping Cart, Fuzy's Ship Shop, Loot Finder, Executive Timer, Archive, Bazaar listing-count teaser, Dumper Apps (StarOrg-Strings + RSI+ + SC Deck; BP Dumper tab locked)
+- Blueprints (acquired marks), Wikelo, Mission Tracker, Inventory Tracker, Mining Tracker (RS + Guide + Caves), UEX Lookup, Shopping Cart, Fuzy's Ship Shop, Loot Finder, Executive Timer, Archive, Bazaar listing-count teaser, Dumper Apps (StarOrg-Strings + RSI+ + SC Deck; BP Dumper tab locked)
 
 Requires a free member account:
 
@@ -448,7 +449,7 @@ cp .env.example .env   # VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY
 ```
 
 1. Database — [docs/SUPABASE_SETUP.md](docs/SUPABASE_SETUP.md)  
-   Apply migrations in numeric order through **`251_drop_site_analytics.sql`** (see full table in `SUPABASE_SETUP.md`)
+   Apply migrations in numeric order through **`254_wikelo_turn_in_items.sql`** (see full table in `SUPABASE_SETUP.md`)
 2. Edge Functions — deploy all functions listed in `SUPABASE_SETUP.md` (including `log-watcher-webhook --no-verify-jwt` and `send-discord --no-verify-jwt`)
 3. Enable **pg_cron** + **pg_net** if using automated Discord queue drain; set `app_config.supabase_service_key` to the **Secret API key** (`sb_secret_…`) from Settings → API Keys → **Publishable and secret API keys**
 4. Promote your first super-admin (SQL in `SUPABASE_SETUP.md`)
@@ -554,7 +555,7 @@ Full patch-day runbook (including how to verify removals vs CIG moving records a
 | `game-reputation.json` | Faction standings and mission brokers |
 | `game-quality-bands.json` | Crafting quality curves |
 | `game-lore.json` | Archive resource/item lore |
-| `game-commodities.json` | Cargo commodities from `resourcetypedatabase` not already tracked (Resource Tracker catalog + Q0 DFP base fetch) |
+| `game-commodities.json` | Cargo commodities from `resourcetypedatabase` not already tracked (Inventory Tracker catalog + Q0 DFP base fetch) |
 | `dfp-commodity-bases.json` | UEX-backed Q0 bases |
 | `shop-commodity-index.json` | UEX-backed commodity buy/sell locations, per-SCU prices, and box sizes (UEX Lookup) |
 | `shop-item-index.json` | UEX buy locations for personal guns, armor, clothing, medpens, food, drinks, and plushies (UEX Lookup, Loot Finder, blueprint cards) |

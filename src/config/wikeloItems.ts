@@ -17,8 +17,16 @@ interface WikeloTradeRewardRow {
   kind: string
 }
 
+interface WikeloTradeCostRow {
+  entityClass?: string
+  resourceName?: string
+  name: string
+  scu?: number
+}
+
 interface WikeloTradeRow {
   rewards?: WikeloTradeRewardRow[]
+  costs?: WikeloTradeCostRow[]
 }
 
 function slugifyItemName(name: string): string {
@@ -35,6 +43,39 @@ const CURRENCY_ENTITY_TO_RESOURCE_KEY: Record<string, string> = {
   carryable_1h_cy_physical_currency_scrip_council_1: 'council_scrip',
   carryable_1h_cy_physical_currency_scrip_merc_1: 'mg_scrip',
 }
+
+/** Trade spelling → key the same material already uses in stock. */
+const TURN_IN_KEY_ALIASES: Record<string, string> = {
+  quantainium: 'quantanium',
+}
+
+/** Stock key for a hand-in, so a member's cards count toward the trade. */
+export function wikeloTurnInResourceKey(cost: Pick<WikeloTradeCostRow, 'entityClass' | 'name'>): string {
+  const currencyKey = cost.entityClass ? CURRENCY_ENTITY_TO_RESOURCE_KEY[cost.entityClass] : undefined
+  if (currencyKey) return currencyKey
+  const key = slugifyItemName(cost.name)
+  return TURN_IN_KEY_ALIASES[key] ?? key
+}
+
+const turnInsByKey = new Map<string, ExtractedBlueprintResource>()
+const turnInUnitKeys = new Set<string>()
+
+for (const trade of (gameWikeloTrades as { trades: WikeloTradeRow[] }).trades) {
+  for (const cost of trade.costs ?? []) {
+    const resourceKey = wikeloTurnInResourceKey(cost)
+    if (!resourceKey) continue
+    if (!turnInsByKey.has(resourceKey)) turnInsByKey.set(resourceKey, { resourceKey, label: cost.name })
+    if (cost.scu == null) turnInUnitKeys.add(resourceKey)
+  }
+}
+
+/** Everything Wikelo asks for, trackable as stock. */
+export const WIKELO_TURN_IN_RESOURCES: ExtractedBlueprintResource[] = [...turnInsByKey.values()].sort(
+  (a, b) => a.label.localeCompare(b.label)
+)
+
+/** Hand-ins counted in pieces. The rest are SCU cargo. */
+export const WIKELO_TURN_IN_UNIT_KEYS: ReadonlySet<string> = turnInUnitKeys
 
 const itemsByKey = new Map<string, ExtractedBlueprintResource>()
 const resourceKeyByEntityClass = new Map<string, string>()

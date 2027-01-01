@@ -1,13 +1,14 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import PersonalStockAddPanel from '../components/PersonalStockAddPanel'
 import ResourceStockListView from '../components/ResourceStockListView'
-import CanCraftTab from '../components/resourceTracker/CanCraftTab'
+import CanAcquireTab from '../components/resourceTracker/CanAcquireTab'
 import BpWishlistTab from '../components/resourceTracker/BpWishlistTab'
 import SiteTooltip from '../components/SiteTooltip'
 import FeaturePageLayout from '../components/layout/FeaturePageLayout'
 import UexLookupButton from '../components/shop/UexLookupButton'
 import { DEFAULT_STOCK_QUALITY } from '../config/dfp'
 import {
+  isTrackOnlyResource,
   isWholeUnitResource,
   resourceLabelClassName,
   resourceQuantityUnitLabel,
@@ -53,7 +54,7 @@ import {
 } from '../lib/resourceQuantity'
 import type { CraftPlanReduction, CraftStockCardLite } from '../lib/craftFromStock'
 
-type ResourceTrackerTab = InventoryScope | 'can_craft' | 'friends' | 'wishlist'
+type ResourceTrackerTab = InventoryScope | 'can_acquire' | 'friends' | 'wishlist'
 
 type FriendStockCard = {
   resource_key: string
@@ -139,7 +140,7 @@ export default function ResourceTrackerRoute() {
 
   const inventoryContext = useMemo(() => {
     if (isGuest || !user?.id) return null
-    // Friends / Can Craft keep personal inventory warm for labels; UI does not show it.
+    // Friends / Can Acquire keep personal inventory warm for labels; UI does not show it.
     const scope: InventoryScope = activeTab === 'site' ? 'site' : 'personal'
     return {
       scope,
@@ -147,7 +148,7 @@ export default function ResourceTrackerRoute() {
     }
   }, [isGuest, user?.id, activeTab])
 
-  /** Can Craft always uses the signed-in member's My Resources — never Site Total / friends. */
+  /** Can Acquire always uses the signed-in member's My Resources — never Site Total / friends. */
   const personalInventoryContext = useMemo(() => {
     if (isGuest || !user?.id) return null
     return { scope: 'personal' as const, userId: user.id }
@@ -156,7 +157,7 @@ export default function ResourceTrackerRoute() {
   const readOnly = activeTab === 'site' || activeTab === 'friends'
   const isPersonalTab = activeTab === 'personal'
   const isFriendsTab = activeTab === 'friends'
-  const isCanCraftTab = activeTab === 'can_craft'
+  const isCanAcquireTab = activeTab === 'can_acquire'
   const showNotesAndLocations = isPersonalTab || isFriendsTab
 
   const {
@@ -506,7 +507,7 @@ export default function ResourceTrackerRoute() {
 
   // Deduct crafted materials from My Resources at the exact quality tiers chosen
   // in the blueprint modal. Runs against the signed-in member's stock (or the
-  // guest cache) and refreshes the Can Craft views so craftability re-validates.
+  // guest cache) and refreshes the Can Acquire views so craftability re-validates.
   const handleCraft = useCallback(
     async (reductions: CraftPlanReduction[]): Promise<{ error?: string }> => {
       if (reductions.length === 0) return {}
@@ -675,7 +676,7 @@ export default function ResourceTrackerRoute() {
                     </div>
                   ))}
                 </div>
-                {isPersonalTab && user?.id ? (
+                {isPersonalTab && user?.id && !isTrackOnlyResource(card.resource_key) ? (
                   <StockCardListingShortcut
                     userId={user.id}
                     resourceKey={card.resource_key}
@@ -813,17 +814,17 @@ export default function ResourceTrackerRoute() {
       ? 'My stock cards'
       : activeTab === 'friends'
         ? 'Friend stock cards'
-        : activeTab === 'can_craft'
-          ? 'Can craft'
+        : activeTab === 'can_acquire'
+          ? 'Can acquire'
           : 'Site Total'
   const listLoading = isFriendsTab ? friendLoading : loading
   const displayError = friendError ?? stockError ?? error
 
   return (
     <FeaturePageLayout
-      title="Resource Tracker"
-      subtitle="Star Citizen crafting materials stock tracker"
-      seoIntro="My Resources logs the cargo and materials you have in this browser, with notes and Dumper's Fair-Value Price (DFP). Can Craft shows blueprints you can make from that stock."
+      title="Inventory Tracker"
+      subtitle="Star Citizen materials and Wikelo item tracker"
+      seoIntro="My Resources logs the cargo, materials, and Wikelo turn-in items you have in this browser, with notes. Can Acquire shows the blueprints you can craft and the Wikelo trades you can make from that stock."
     >
       {isGuest && (
         <div className="mb-4 site-banner-warn">
@@ -867,12 +868,12 @@ export default function ResourceTrackerRoute() {
         )}
         <button
           type="button"
-          onClick={() => setActiveTab('can_craft')}
+          onClick={() => setActiveTab('can_acquire')}
           className={`px-4 py-2 text-sm font-medium rounded-lg site-btn-shimmer ${
-            activeTab === 'can_craft' ? 'site-filter-selected-orange' : 'site-filter-idle'
+            activeTab === 'can_acquire' ? 'site-filter-selected-orange' : 'site-filter-idle'
           }`}
         >
-          Can Craft
+          Can Acquire
         </button>
         {signedIn ? (
           <button
@@ -900,8 +901,8 @@ export default function ResourceTrackerRoute() {
         )}
       </div>
 
-      {isCanCraftTab ? (
-        <CanCraftTab
+      {isCanAcquireTab ? (
+        <CanAcquireTab
           hasTrackedStock={canCraftHasTrackedStock}
           stockCardsForCraft={craftStockCards}
           onCraft={handleCraft}
@@ -944,7 +945,7 @@ export default function ResourceTrackerRoute() {
           <div className="site-banner-info space-y-3">
             <p>
               Friends Resources is read-only — pick a friend to browse their My Resources
-              stock. Can Craft still uses only your own inventory.
+              stock. Can Acquire still uses only your own inventory.
             </p>
             <label className="block">
               <span className="site-label">Member</span>
@@ -1099,7 +1100,7 @@ export default function ResourceTrackerRoute() {
           <p>
             {isPersonalTab ? (
               <>
-                No stock cards yet. Use <span className="text-slate-300 font-medium">Add Material Stock</span> above to create your first Q-tier entry.{' '}
+                No stock cards yet. Use <span className="text-slate-300 font-medium">Add Stock</span> above to create your first Q-tier entry.{' '}
                 <a
                   href="/archive#page-guides"
                   target="_blank"

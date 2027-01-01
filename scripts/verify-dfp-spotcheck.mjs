@@ -95,7 +95,7 @@ for (const id of targets) {
   console.log(`${id} (${bp.blueprintName}) Band4-default total: ${result.total.toLocaleString()}`)
 }
 
-console.log('\n--- Resource Tracker Q0 commodity bases ---')
+console.log('\n--- Inventory Tracker Q0 commodity bases ---')
 
 const agSupply = commodityBases.resources.agricultural_supplies
 const agPrice = engine.calculateMaterialDfpPrice('Agricultural Supplies', 0, 100)

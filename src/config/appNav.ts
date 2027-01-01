@@ -53,7 +53,7 @@ export const APP_NAV_ITEMS: AppNavItem[] = [
   },
   {
     id: 'resource-tracker',
-    label: 'Resource Tracker',
+    label: 'Inventory Tracker',
     path: '/resources',
     icon: 'resources',
     featureId: 'resource_tracker',

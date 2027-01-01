@@ -59,6 +59,8 @@ const modules = [
   'src/lib/flightProfile/parseProfile.ts',
   'src/lib/lootBlueprintLookup.ts',
   'src/lib/wikeloTurnInFilter.ts',
+  'src/lib/wikeloAcquire.ts',
+  'src/config/wikeloItems.ts',
   'src/lib/missionEvents.ts',
   'src/lib/notificationCategories.ts',
   'src/lib/starMap.ts',
@@ -2459,6 +2461,52 @@ check(
   !parsedMissions.contracts.some((contract) => contract.faction === 'lawfulsecurity_foxwell'),
   'scenario progress: Foxwell does not appear as a second internal faction name',
 )
+const acquire = await import(pathToFileURL(path.join(outDir, 'wikeloAcquire.mjs')).href)
+const wikeloItems = await import(pathToFileURL(path.join(outDir, 'wikeloItems.mjs')).href)
+const resTypes = await import(pathToFileURL(path.join(outDir, 'resourceTypes.mjs')).href)
+const fullStock = (trade, factor = 1) =>
+  Object.fromEntries(trade.costs.map((c) => [wikeloItems.wikeloTurnInResourceKey(c), (c.scu ?? c.amount) * factor]))
+const releasedTrades = wikeloTrades.filter((t) => !t.notForRelease)
+check(
+  releasedTrades.every((t) => acquire.wikeloTradeProgress(t, fullStock(t)).ready),
+  'can acquire: stock that covers every hand-in makes each released trade ready',
+)
+check(
+  releasedTrades.every((t) => { const p = acquire.wikeloTradeProgress(t, {}); return !p.ready && !p.close }),
+  'can acquire: no stock is neither ready nor close',
+)
+const orangeLine = wikeloTrades.find((t) => t.title === 'ATLS Orange Line')
+check(
+  acquire.wikeloTradeProgress(orangeLine, { ...fullStock(orangeLine), quantanium: 36 }).lines.find((l) => l.name === 'Quantainium').enough,
+  'can acquire: Quantanium stock counts for a Quantainium hand-in',
+)
+const shortOne = { ...fullStock(orangeLine), argo_atls: 0 }
+check(acquire.wikeloTradeProgress(orangeLine, shortOne).close, 'can acquire: one missing hand-in is close')
+check(
+  !acquire.wikeloTradeProgress(orangeLine, { ...shortOne, copper: 1 }).close,
+  'can acquire: two short hand-ins are not close',
+)
+const singleTrade = { title: 'x', costs: [{ name: 'Vanduul Metal', amount: 10 }], rewards: [] }
+check(
+  acquire.wikeloTradeProgress(singleTrade, { vanduul_metal: 7 }).close && !acquire.wikeloTradeProgress(singleTrade, { vanduul_metal: 6 }).close,
+  'can acquire: a single hand-in needs 70% to be close',
+)
+check(
+  acquire.acquirableWikeloTrades([{ ...singleTrade, notForRelease: true }], { vanduul_metal: 10 }, true).length === 0,
+  'can acquire: Not For Release trades are left out',
+)
+const unitSql = readFileSync(path.join(root, 'supabase/migrations/254_wikelo_turn_in_items.sql'), 'utf8')
+const sqlUnits = new Set([...unitSql.split('ARRAY[')[1].split(']::text[]')[0].matchAll(/'([a-z0-9_]+)'/g)].map((m) => m[1]))
+check(
+  [...wikeloItems.WIKELO_TURN_IN_UNIT_KEYS, ...wikeloItems.WIKELO_ITEM_RESOURCE_KEYS].every((k) => sqlUnits.has(k)),
+  'whole units: SQL lists every Wikelo item the site counts in units',
+)
+check([...sqlUnits].every((k) => resTypes.isWholeUnitResource(k)), 'whole units: SQL lists nothing the site counts in SCU')
+check(
+  resTypes.isTrackOnlyResource('irradiated_valakkar_pearl_grade_aaa') && !resTypes.isTrackOnlyResource('wikelo_favor') && !resTypes.isTrackOnlyResource('carinite'),
+  'track only: unpriced hand-ins cannot be listed, priced ones can',
+)
+check(!resTypes.isWholeUnitResource('quantanium') && !resTypes.isWholeUnitResource('copper'), 'whole units: cargo hand-ins stay in SCU')
 const notify = await import(pathToFileURL(path.join(outDir, 'notificationCategories.mjs')).href)
 const notifyRow = { id: 'n1', type: 'mining_ledger_paid', title: 'Paid', payload: {} }
 const activeIds = (rows, showAll) =>
@@ -2648,7 +2696,7 @@ const lowOwned = craftStock.buildOwnedStockIndex(lowCards)
 const lowTotals = Object.fromEntries(clearcutKeys.map((key) => [key, 100]))
 check(
   !canCraftLib.canCraftBlueprint(clearcut, lowTotals, 1, lowOwned),
-  'min quality: Can Craft ignores stock under the floor',
+  'min quality: Can Acquire ignores stock under the floor',
 )
 check(
   craftStock.buildCraftSlotRequirements(clearcut, lowOwned).every((req) => req.availableQualities.length === 0),
@@ -2657,7 +2705,7 @@ check(
 const highOwned = craftStock.buildOwnedStockIndex(lowCards.map((card) => ({ ...card, quality: 900 })))
 check(
   canCraftLib.canCraftBlueprint(clearcut, lowTotals, 1, highOwned),
-  'min quality: Can Craft counts stock at or above the floor',
+  'min quality: Can Acquire counts stock at or above the floor',
 )
 check(
   craftStock.buildCraftSlotRequirements(clearcut, lowOwned).every((req) => !req.availableQualities.includes(500)),

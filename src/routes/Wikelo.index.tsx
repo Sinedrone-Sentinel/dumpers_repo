@@ -1,14 +1,13 @@
 import React from 'react'
 import { useNavigate } from '@tanstack/react-router'
-import { useWikeloTrades, WIKELO_FACTION_NAME, type WikeloTrade } from './wikelo'
+import { useWikeloTrades, type WikeloTrade } from './wikelo'
 import WikeloTradeCard from '../components/WikeloTradeCard'
 import WikeloTradeDetailsModal from '../components/WikeloTradeDetailsModal'
 import FeaturePageLayout from '../components/layout/FeaturePageLayout'
 import BlueprintMaterialFilter from '../components/BlueprintMaterialFilter'
 import SiteTooltip from '../components/SiteTooltip'
 import { useAuth } from '../contexts/AuthContext'
-import { findBrowseMissionEntry } from '../lib/blueprintMissionRewards'
-import { makeBrowseMissionKey, writeMissionTrackerUiState } from '../lib/missionTrackerUiState'
+import { stashWikeloMission } from '../lib/wikeloMission'
 import { collectWikeloTurnInItems, tradeUsesTurnInItem } from '../lib/wikeloTurnInFilter'
 
 /** Filter tag order on the page (id = trade subCategory). */
@@ -70,17 +69,7 @@ export default function WikeloRoute() {
 
   const handleOpenMission = React.useCallback(
     (trade: WikeloTrade) => {
-      // Trades that award blueprints exist in the browse catalog — jump straight
-      // to the mission; everything else lands on the Wikelo Emporium faction.
-      const entry = findBrowseMissionEntry(trade.title, { faction: WIKELO_FACTION_NAME })
-      writeMissionTrackerUiState({
-        topView: 'browse',
-        browse: {
-          selectedFaction: WIKELO_FACTION_NAME,
-          selectedMissionKey: entry ? makeBrowseMissionKey(entry) : null,
-          searchTerm: '',
-        },
-      })
+      stashWikeloMission(trade.title)
       setSelectedTrade(null)
       void navigate({ to: '/targets' })
     },

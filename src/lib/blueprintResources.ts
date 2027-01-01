@@ -57,6 +57,7 @@ export function craftMaterialLabel(option: BlueprintRequirementOption): string |
 const CRAFT_MATERIAL_KEY_ALIASES: Record<string, string> = {
   // Item options use displayName "Saldynium"; catalog / whole-unit key is saldynium_ore.
   saldynium: 'saldynium_ore',
+  carinitepure: 'carinite_pure',
 }
 
 export function craftMaterialResourceKey(option: BlueprintRequirementOption): string {

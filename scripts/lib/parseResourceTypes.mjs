@@ -1,7 +1,7 @@
 /**
  * Trackable cargo commodities from resourcetypedatabase.json.
  *
- * Feeds the Resource Tracker catalog (src/config/gameCommodities.ts) so every
+ * Feeds the Inventory Tracker catalog (src/config/gameCommodities.ts) so every
  * hauled good in the game can be logged, not only blueprint materials and the
  * hand-kept UEX list in src/config/extraResources.ts.
  */
@@ -13,7 +13,7 @@ import { ACCOUNT_BOUND_RECORD_NAMES, isAccountBoundResourceKey } from './account
 export const RESOURCE_TYPE_DATABASE_PATH =
   'libs/foundry/records/resourcetypedatabase/resourcetypedatabase.json'
 
-/** Game display-name slug -> existing Resource Tracker key. */
+/** Game display-name slug -> existing Inventory Tracker key. */
 export const RESOURCE_TYPE_KEY_ALIASES = {
   recycled_material_composite: 'rmc',
   construction_materials: 'construction_material',

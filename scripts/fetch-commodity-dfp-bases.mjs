@@ -1,5 +1,5 @@
 /**
- * Fetch UEX commodity base prices for Resource Tracker Q0 resources.
+ * Fetch UEX commodity base prices for Inventory Tracker Q0 resources.
  *
  * Output: src/data/dfp-commodity-bases.json
  * Each entry: internalName, displayName, uexName, basePerScu, anchor, category
@@ -124,7 +124,7 @@ function computeBasePerScu(internalName, row, category) {
 
 async function main() {
   const catalog = getResourceTrackerQ0Catalog(root)
-  console.log(`Resource Tracker Q0 catalog: ${catalog.length} resources`)
+  console.log(`Inventory Tracker Q0 catalog: ${catalog.length} resources`)
 
   const res = await fetch(UEX_COMMODITIES_URL, {
     headers: { Accept: 'application/json', 'User-Agent': 'DumpersRepo-DFP-Fetch' },
@@ -174,7 +174,7 @@ async function main() {
   const output = {
     generatedAt: new Date().toISOString().slice(0, 10),
     source: 'UEX /2.0/commodities',
-    catalogSource: 'Resource Tracker Q0 (extraResources.ts)',
+    catalogSource: 'Inventory Tracker Q0 (extraResources.ts)',
     resources,
     priceFallbacks,
     unmatched,

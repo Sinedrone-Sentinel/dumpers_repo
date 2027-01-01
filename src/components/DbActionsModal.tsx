@@ -52,7 +52,7 @@ const PATCH_DAY_STEPS: PatchDayStep[] = [
   {
     step: 6,
     title: 'UEX Q0 commodity bases',
-    description: "Refresh DFP Q0 bases for Resource Tracker commodities → dfp-commodity-bases.json. Run before DFP engine build when refreshing UEX prices",
+    description: "Refresh DFP Q0 bases for Inventory Tracker commodities → dfp-commodity-bases.json. Run before DFP engine build when refreshing UEX prices",
     commands: ['npm run fetch-commodity-bases'],
     optional: true,
   },
@@ -549,10 +549,10 @@ export default function DbActionsModal({ onClose }: { onClose: () => void }) {
           )}
         </div>
 
-        {/* Resource Tracker Wipe */}
+        {/* Inventory Tracker Wipe */}
         <div className="p-3 sm:p-4 rounded-xl border border-red-500/30 bg-red-950/20 space-y-3">
           <div>
-            <h3 className="text-white font-medium text-sm">Resource Tracker Wipe</h3>
+            <h3 className="text-white font-medium text-sm">Inventory Tracker Wipe</h3>
             <p className="text-sm text-slate-400 mt-1">
               Deletes all rows from personal resource inventory. Site Total will read empty until members
               re-enter stock. This cannot be undone.

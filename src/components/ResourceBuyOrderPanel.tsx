@@ -5,6 +5,7 @@ import BlueprintSlotQualityCard from './BlueprintSlotQualityCard'
 import { isSalvageResource, SALVAGE_ORDER_MIN_QUALITY } from '../config/extraResources'
 import {
   isHarvestResource,
+  isTrackOnlyResource,
   isWholeUnitResource,
   resourceLabelClassName,
   resourceQuantityUnitLabel,
@@ -304,7 +305,10 @@ export default function ResourceBuyOrderPanel({
   }, [editOrder, initialBlueprintLines, initialResourceLines, onDraftCleared])
 
   const activeCatalog = useMemo(
-    () => [...catalog].sort((a, b) => a.label.localeCompare(b.label)),
+    () =>
+      catalog
+        .filter((row) => !isTrackOnlyResource(row.resource_key))
+        .sort((a, b) => a.label.localeCompare(b.label)),
     [catalog]
   )
 

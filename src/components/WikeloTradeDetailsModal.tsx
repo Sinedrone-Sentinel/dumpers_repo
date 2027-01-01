@@ -10,12 +10,15 @@ import {
   wikeloSubCategoryChipClass,
 } from './WikeloTradeCard'
 import NotForReleaseTag from './NotForReleaseTag'
+import { formatHandInProgress, type WikeloTradeProgress } from '../lib/wikeloAcquire'
 import SiteTooltip from './SiteTooltip'
 
 interface WikeloTradeDetailsModalProps {
   trade: WikeloTrade
   onClose: () => void
   onOpenMission: (trade: WikeloTrade) => void
+  /** Have and need per hand-in, from tracked stock. */
+  progress?: WikeloTradeProgress
   dfpDisplayEnabled?: boolean
   canAddToOrder?: boolean
 }
@@ -24,6 +27,7 @@ export default function WikeloTradeDetailsModal({
   trade,
   onClose,
   onOpenMission,
+  progress,
   dfpDisplayEnabled = true,
   canAddToOrder = false,
 }: WikeloTradeDetailsModalProps) {
@@ -37,6 +41,8 @@ export default function WikeloTradeDetailsModal({
     for (const line of dfp.lines) map.set(line.name, line.lineTotal)
     return map
   }, [dfp])
+
+  const progressByName = new Map((progress?.lines ?? []).map((line) => [line.name, line]))
 
   const standingLabel = trade.minStanding
     ? trade.maxStanding && trade.maxStanding.name !== trade.minStanding.name
@@ -120,7 +126,9 @@ export default function WikeloTradeDetailsModal({
         <section>
           <h4 className="site-label mb-2">Hand in</h4>
           <ul className="space-y-1">
-            {trade.costs.map((cost, idx) => (
+            {trade.costs.map((cost, idx) => {
+              const held = progressByName.get(cost.name)
+              return (
               <li
                 key={idx}
                 className="flex items-center justify-between gap-3 px-2.5 py-1.5 rounded-lg site-surface text-sm"
@@ -128,6 +136,11 @@ export default function WikeloTradeDetailsModal({
                 <span className="min-w-0 text-slate-200">
                   <span className="text-amber-300/90 tabular-nums mr-1.5">{formatWikeloCostAmount(cost)}</span>
                   {cost.name}
+                  {held && (
+                    <span className={`ml-2 text-xs tabular-nums ${held.enough ? 'text-green-300' : 'text-red-300'}`}>
+                      {formatHandInProgress(held)} on hand
+                    </span>
+                  )}
                 </span>
                 {dfpDisplayEnabled && !dfp.isVehicleReward && (
                   <span className="shrink-0 text-xs text-amber-400/70 tabular-nums">
@@ -135,7 +148,8 @@ export default function WikeloTradeDetailsModal({
                   </span>
                 )}
               </li>
-            ))}
+              )
+            })}
           </ul>
           {dfpDisplayEnabled && dfp.unpricedItems.length > 0 && (
             <p className="text-[11px] text-slate-500 mt-1.5">

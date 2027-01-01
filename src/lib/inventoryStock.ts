@@ -20,7 +20,7 @@ export function normalizeLocationSearch(value: string | null | undefined): strin
 /** Stock cards with no usable note (Empty chip). */
 export const EMPTY_LOCATION_KEY = '__empty__'
 
-/** Can Craft / filters: no location restriction. */
+/** Can Acquire / filters: no location restriction. */
 export const ALL_LOCATION_KEY = 'all'
 
 export type LocationFilterOption = {

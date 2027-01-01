@@ -59,8 +59,11 @@ import {
   isDefaultBlueprintsCategory,
 } from '../../lib/defaultBlueprints'
 import { fetchBlueprintOwnerCounts, fetchFriendsBlueprintOwners } from '../../lib/operations'
+import { acquirableWikeloTrades } from '../../lib/wikeloAcquire'
 import { useBlueprintData } from '../../routes/blueprints'
+import { useWikeloTrades } from '../../routes/wikelo'
 import SiteTooltip from '../SiteTooltip'
+import WikeloAcquireView from './WikeloAcquireView'
 
 const getSubType = (bp: { categoryName?: string; subCategoryName?: string }) =>
   getBlueprintSubType(bp)
@@ -124,18 +127,18 @@ const STATIC_SUBTYPE_OPTIONS: Record<string, string[]> = {
 
 const formatSubType = formatSubtypeLabel
 
-type CanCraftTabProps = {
+type CanAcquireTabProps = {
   hasTrackedStock: boolean
   /** Per-(resource, quality, note) stock lines used to power craftability + CRAFT. */
   stockCardsForCraft: CraftStockCardLite[]
   onCraft: (reductions: CraftPlanReduction[]) => Promise<{ error?: string }>
 }
 
-export default function CanCraftTab({
+export default function CanAcquireTab({
   hasTrackedStock,
   stockCardsForCraft,
   onCraft,
-}: CanCraftTabProps) {
+}: CanAcquireTabProps) {
   const navigate = useNavigate()
   const {
     acquiredBlueprints: myAcquiredBlueprints,
@@ -165,6 +168,7 @@ export default function CanCraftTab({
   const [closeNoCigar, setCloseNoCigar] = React.useState(
     () => readResourceTrackerUiState(uiScope).closeNoCigar
   )
+  const [view, setView] = React.useState<'blueprints' | 'wikelo'>('blueprints')
   const [searchTerm, setSearchTerm] = React.useState('')
   const [selectedMaterial, setSelectedMaterial] = React.useState<string | null>(null)
   const [selectedMainCategory, setSelectedMainCategory] = React.useState<string | null>(null)
@@ -214,6 +218,12 @@ export default function CanCraftTab({
   const quantityByKey = React.useMemo(
     () => buildStockTotalsByResource(scopedStockCards, { craftableOnly: true }),
     [scopedStockCards]
+  )
+
+  const { data: wikeloTrades = [] } = useWikeloTrades()
+  const wikeloMatches = React.useMemo(
+    () => acquirableWikeloTrades(wikeloTrades, buildStockTotalsByResource(scopedStockCards), closeNoCigar),
+    [wikeloTrades, scopedStockCards, closeNoCigar]
   )
 
   const ownedStockIndex = React.useMemo(
@@ -746,9 +756,9 @@ export default function CanCraftTab({
     return (
       <div className="site-empty">
         <p>
-          No tracked materials yet. Add stock under{' '}
+          Nothing tracked yet. Add stock under{' '}
           <span className="text-slate-200 font-medium">My Resources</span>, then come back here
-          to see what you can craft.
+          to see what you can craft and which Wikelo trades you can make.
         </p>
       </div>
     )
@@ -821,10 +831,10 @@ export default function CanCraftTab({
   return (
     <>
       <p className="mb-4 text-sm text-slate-400 leading-relaxed">
-        Acquired blueprints you can craft right now from your tracked{' '}
-        <span className="text-slate-300">My Resources</span> stock (any quality tier at or above
-        the recipe minimum counts; Purchased (Q0) stock cannot be crafted with). Use a note chip below to limit craftability and deductions to one
-        location; <span className="text-slate-300">ALL</span> uses every stock card.
+        Blueprints you can craft and Wikelo trades you can make right now from your tracked{' '}
+        <span className="text-slate-300">My Resources</span> stock. Crafting needs the recipe&apos;s minimum
+        quality and cannot use Purchased (Q0) stock; Wikelo takes any quality. Use a note chip below to
+        limit it to one location; <span className="text-slate-300">ALL</span> uses every stock card.
       </p>
 
       {locationFilterOptions.length > 0 && (
@@ -869,12 +879,32 @@ export default function CanCraftTab({
         <span>
           <span className="font-medium text-slate-200">Close, no Cigar</span>
           <span className="block text-xs text-slate-500 mt-0.5 leading-relaxed">
-            Also show acquired blueprints where every required material is at least 70% on hand in
-            your My Resources. For recipes with two or more materials, also include those where
-            every material is fully stocked except one (that one may be missing entirely).
+            Also show acquired blueprints and Wikelo trades where everything required is at least 70%
+            on hand in your My Resources. When two or more things are required, also include those
+            fully stocked except one (that one may be missing entirely).
           </span>
         </span>
       </label>
+
+      <div className="site-chip-strip mb-4 w-fit max-w-full">
+        {(
+          [
+            ['blueprints', 'Blueprints', craftableBlueprints.length],
+            ['wikelo', 'Wikelo Trades', wikeloMatches.length],
+          ] as const
+        ).map(([id, label, count]) => (
+          <button
+            key={id}
+            type="button"
+            onClick={() => setView(id)}
+            className={`px-3 py-1.5 text-sm font-medium rounded-lg site-btn-shimmer ${
+              view === id ? 'site-filter-selected-orange' : 'site-filter-idle'
+            }`}
+          >
+            {label} <span className="opacity-70">({count})</span>
+          </button>
+        ))}
+      </div>
 
       {craftTrackerMessage && (
         <div className="mb-4 p-3 rounded-lg bg-purple-900/25 border border-purple-500/35 text-purple-100 text-sm flex items-start justify-between gap-3">
@@ -889,6 +919,10 @@ export default function CanCraftTab({
         </div>
       )}
 
+      {view === 'wikelo' ? (
+        <WikeloAcquireView matches={wikeloMatches} closeNoCigar={closeNoCigar} />
+      ) : (
+      <>
       <div className="space-y-3 mb-6 w-full min-w-0">
         <div className="flex flex-wrap gap-1.5 sm:gap-2">
           <input
@@ -1179,6 +1213,8 @@ export default function CanCraftTab({
           />
         )}
       </section>
+      </>
+      )}
 
       {selectedBlueprint && (
         <BlueprintDetailsModal

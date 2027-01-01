@@ -16,7 +16,7 @@ import { fromMilliScu, toMilliScu } from './resourceQuantity'
 /**
  * Craft-from-stock model
  * -----------------------
- * Powers the Can Craft "CRAFT" button. Every craftable blueprint slot maps to a
+ * Powers the Can Acquire "CRAFT" button. Every craftable blueprint slot maps to a
  * single tracked resource (verified: no slot in game-blueprints.json has >1
  * option). The member picks, per slot, one of the quality tiers they actually
  * hold; CRAFT consumes exactly the required amount at that tier.

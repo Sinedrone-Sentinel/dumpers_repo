@@ -12,7 +12,7 @@ export const ACCOUNT_BOUND_RECORD_NAMES = new Set([
   'HolidayLetter', // Year of the Rat Envelope
 ])
 
-/** Resource Tracker key / slug of the display name (game or UEX). */
+/** Inventory Tracker key / slug of the display name (game or UEX). */
 export const ACCOUNT_BOUND_RESOURCE_KEYS = new Set([
   'year_of_the_rat_envelope',
 ])

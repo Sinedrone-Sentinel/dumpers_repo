@@ -80,9 +80,9 @@ const pages: Record<string, SeoPageConfig> = {
     canonicalPath: '/targets/',
   },
   '/resources': {
-    title: "Star Citizen Resource Tracker — Crafting Materials Stock | Dumper's Repo",
+    title: "Star Citizen Inventory Tracker — Materials & Wikelo Items | Dumper's Repo",
     description:
-      'Track Star Citizen crafting resources in this browser. My Resources logs cargo and materials with notes and Dumper\'s Fair-Value Price (DFP). Can Craft shows blueprints you can make from that stock.',
+      'Track Star Citizen cargo, crafting materials, and Wikelo turn-in items in this browser. Can Acquire shows the blueprints you can craft and the Wikelo trades you can make from your stock.',
     canonicalPath: '/resources/',
   },
   '/star-map': {
@@ -255,7 +255,7 @@ export function buildJsonLdGraph(): Record<string, unknown> {
           'Blueprints',
           'Mission Tracker',
           'Wikelo',
-          'Resource Tracker',
+          'Inventory Tracker',
           'Smart Hauler',
           'Mining Tracker — ore guide, rock calculator, and cave routes',
           'Star Map',

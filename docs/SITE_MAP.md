@@ -14,7 +14,7 @@ Stock cards, wishlists, orders and ledgers all store one integer `quality` per m
 
 | Saved value | Member label | Value (DFP) | Crafting |
 |---|---|---|---|
-| `0` on a resource that has quality tiers | **Purchased (Q0)** | Priced like Q500 | **Never.** Not in Can Craft, CRAFT, craft pickers, wishlist coverage, Got it, RS Track Missing, or blueprint stock deductions |
+| `0` on a resource that has quality tiers | **Purchased (Q0)** | Priced like Q500 | **Never.** Not in Can Acquire, CRAFT, craft pickers, wishlist coverage, Got it, RS Track Missing, or blueprint stock deductions |
 | `500` | **Dismantled: Q500** | Q500 | Exactly Q500. Fills any slot whose minimum is 500 or lower, like any other material |
 | `1`–`1000` (game band values) | `Q###` / `Band N: Q###` | By quality | Fills slots whose minimum is at or below it |
 | `0` on salvage, harvest, Wikelo items and other single-tier resources | `Q0 (salvage)` / `Harvest` / `Wikelo item` / `Q0 (no quality)` | Fixed | Yes, Q0 is their only tier. SCU goods with no game bands (Widow, Elespo, RMC) stay in SCU and do not get a quality slider |
@@ -35,7 +35,7 @@ Stock cards, wishlists, orders and ledgers all store one integer `quality` per m
 |---|---|
 | My Resources add / edit stock (`ResourceQualitySelect`), WTS/WTB commodity lines (`ResourceBuyOrderPanel`) | Dismantled: Q500, Purchased (Q0), bands |
 | Blueprint slot picker, browse mode (`BlueprintSlotQualityCard`) | Dismantled: Q500 (when the slot minimum is 500 or lower) and bands at or above the minimum |
-| Blueprint slot picker, CRAFT mode / Can Craft | Only qualities you hold that meet the minimum. Never Purchased |
+| Blueprint slot picker, CRAFT mode / Can Acquire | Only qualities you hold that meet the minimum. Never Purchased |
 | Mining Ledger rows, Rock Calculator materials (`ResourceQualitySelect bandsOnly`, `RockCalculator`) | Game bands only. Saved 0 / 500 rows snap to a band |
 
 Matching rules:
@@ -55,8 +55,9 @@ History: migration `227_purchased_quality_zero.sql` moved Purchased stock from 5
 | Resource types (gem, salvage, harvest, whole-unit) | `src/config/resourceTypes.ts`, `src/config/extraResources.ts` |
 | Quantities (SCU, milli-SCU, whole units) | `src/lib/resourceQuantity.ts` |
 | Blueprint slots, materials, min quality | `src/lib/blueprintResources.ts`, `src/lib/blueprintQuality.ts` |
-| Listed blueprints | `isBlueprintListable` in `src/lib/defaultBlueprints.ts`. Hides null `entityClass` rows from Blueprints, Can Craft, and the public catalog. Mining gadgets (`mining_gadget_*`) list under Industrial Components as Gadgets |
+| Listed blueprints | `isBlueprintListable` in `src/lib/defaultBlueprints.ts`. Hides null `entityClass` rows from Blueprints, Can Acquire, and the public catalog. Mining gadgets (`mining_gadget_*`) list under Industrial Components as Gadgets |
 | Craft from stock | `src/lib/craftFromStock.ts`, `src/lib/canCraft.ts`, `src/lib/inventoryStock.ts` |
+| Wikelo hand-ins as stock | `src/config/wikeloItems.ts` (`WIKELO_TURN_IN_RESOURCES`, `wikeloTurnInResourceKey`), `src/lib/wikeloAcquire.ts`. Whole units, any quality. `isTrackOnlyResource` keeps unpriced ones out of WTS/WTB. `is_whole_unit_resource` in SQL must list the same keys (unit test checks it) |
 | Wishlist demand | `src/lib/bpWishlistDemand.ts` |
 | Display names only | `scripts/lib/tickerLanguage.mjs`, `src/lib/missionDisplay.ts`. Contract titles inherit the generator Title when the contract has none, then fill fixed blanks such as BHG Danger. |
 | Contract rank gates | `minStanding` is the rank a contract needs, and every blueprint in its pool unlocks there. `maxStanding` is the last rank that still sees the contract, flagged `topRank` when it tops every scope ladder it sits on (`scripts/lib/reputationTopRanks.mjs`). `formatStandingRange` in `src/lib/missionAcquisition.ts` hides a top-rank max. `scripts/lib/contractStandingAudit.mjs` (run by `audit-blueprint-missions.mjs`) checks every blueprint contract against the game files. |
@@ -84,7 +85,7 @@ Routes are registered in `src/routes/root.tsx`. Tab names below are the in-page 
 | `/wikelo` | `Wikelo.index.tsx` | `wikelo` | | Hand-in dropdown (`src/lib/wikeloTurnInFilter.ts`) lists turn-in items and filters trades that ask for the selected item |
 | `/targets` | `Targets.index.tsx` | `mission_tracker` | `my_tracker`, `browse_missions`, `asd_finder` | Mission Tracker |
 | `/targets/live` | `TargetsLive.index.tsx` | `mission_tracker` | `live_tracker` | BP Dumper live sync. `dumper_active_missions.dropoff` holds the current turn-in, including supply cargo read from the deliver line |
-| `/resources` | `ResourceTracker.index.tsx` | `resource_tracker` | `my_resources`, `friends_resources`, `can_craft`, `bp_wishlist`, `site_total` | Components in `components/resourceTracker/` |
+| `/resources` | `ResourceTracker.index.tsx` | `resource_tracker` | `my_resources`, `friends_resources`, `can_acquire`, `bp_wishlist`, `site_total` | Components in `components/resourceTracker/` |
 | `/smart-hauler` | `SmartHauler.index.tsx` | `smart_hauler` | | Runtime UEX availability via `smart-hauler-availability`. Sell what I have builds one route that sells every added commodity |
 | `/mining-tracker` | `MiningTracker.index.tsx` | `mining_tracker` | `rs_tracker`, `mining_guide`, `ledger`, `caves`, `smart_cracker`, `smart_cracker_advisor` | Rock Calculator, Smart Cracker, Ledgers in `components/mining/` |
 | `/commodity-lookup` | `CommodityLookup.index.tsx` | `commodity_lookup` | | UEX Lookup |

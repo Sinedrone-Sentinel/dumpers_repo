@@ -115,7 +115,7 @@ interface BlueprintDetailsModalProps {
   onAddToCraftTracker?: () => void
   craftTrackerPending?: boolean
   showCraftTrackerControl?: boolean
-  /** Present only from the Can Craft tab — enables the CRAFT-from-stock button. */
+  /** Present only from the Can Acquire tab — enables the CRAFT-from-stock button. */
   craftContext?: CraftContext
   /** Signed-in member's stock — quality dropdowns show how much is held per option. */
   ownedStock?: OwnedStockIndex | null
