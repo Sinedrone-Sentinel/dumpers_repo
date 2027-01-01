@@ -123,6 +123,8 @@ export const PAGE_GUIDES: ArchivePageGuide[] = [
       'Each mission shows the reputation it awards in blue (losses in red), whether or not it drops blueprints',
       'Event missions show their event points too — e.g. RSI Discovery Month refuels show Transport points plus the same points on your Personal total',
       'Right column: pool blueprints from those missions you have not acquired yet',
+      'Blueprints in white are confirmed for a mission you accepted. Some missions share a name but give different blueprints. Until the game shows which one you have, every blueprint it might give is listed in red with a **Potential** tag, below the confirmed ones',
+      'When the game shows which mission you have, the list updates on its own: the blueprints it gives turn white and the rest disappear. If the game never shows it, they stay Potential until the mission ends',
       'Updates instantly when you accept missions, finish them, or receive blueprints',
       'ReSync button (header, shown while connected) re-pulls your active missions if the page shows connected but a mission is missing',
       'Color-coded status bar: connected in the PU, quit to menu, game closed, crash recovery, or back online',

@@ -161,6 +161,7 @@ Located in `/scripts/`:
 | `fetch-ship-shop-shops.mjs` | Refresh UEX buy locations for ships and ship-shop parts → `ship-shop-shops.json` (`npm run fetch-ship-shop-shops`). Every patch, after parse |
 | `fetch-ship-rentals.mjs` | Refresh UEX ship rental counters and prices → `ship-rentals.json` (`npm run fetch-ship-rentals`). Every patch, after parse |
 | `validate-blueprints.mjs` | Sanity-check `game-blueprints.json` after parse |
+| `audit-blueprint-links.mjs` | Fail if any mission blueprint link differs from the raw game files, or the extract is not the installed build |
 | `audit-blueprint-missions.mjs` | Fail if any mission faction is Unknown / unresolved; also system + title checks |
 | `verify-dfp-spotcheck.mjs` | Spot-check DFP engine output against catalog |
 | `audit-blueprint-names.mjs` | Dev utility for catalog name audits |

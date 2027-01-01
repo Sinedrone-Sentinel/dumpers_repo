@@ -1,5 +1,5 @@
 import blueprintMissionData from '../data/game-blueprint-missions.json'
-import { liveMissionMatchTitle } from './liveMissionLabel'
+import { isAcceptedTitle, parseLiveMissionLabel } from './liveMissionLabel'
 import { formatMissionDisplayTitle, isValidBrowseMissionTitle } from './missionDisplay'
 import type { MissionFrequency } from './missionFrequency'
 import { rewardSplitForContract, type RewardSplit } from './missionSplits'
@@ -51,6 +51,8 @@ export interface MissionLocality {
 }
 
 export interface BlueprintRewardMission {
+  /** Game contract id. Opens the exact mission in Browse Missions. */
+  contractId?: string
   mission: string
   /** Effective per-completion probability this blueprint is selected from this contract's pools. */
   chance: number
@@ -110,7 +112,7 @@ type ContractBlueprintPool = {
   path?: string
 }
 
-type ContractEntry = {
+export type ContractEntry = {
   id?: string
   debugName?: string
   title: string
@@ -208,6 +210,7 @@ function buildBlueprintRewardIndex(): Map<string, BlueprintRewardMission[]> {
         const dropChance = totalWeight > 0 ? poolChance * (itemWeight / totalWeight) : 0
 
         const reward: BlueprintRewardMission = {
+          contractId: contract.id,
           mission: contractMissionLabel(contract),
           chance: dropChance,
           poolChance,
@@ -376,30 +379,6 @@ export function getContractsForMissionLabel(missionLabel: string): ContractEntry
   return contracts.filter((contract) => contractMissionLabel(contract) === trimmed)
 }
 
-const contractsById = new Map<string, ContractEntry>()
-const contractsByDebugName = new Map<string, ContractEntry>()
-const contractsByTitle = new Map<string, ContractEntry | null>()
-for (const contract of contracts) {
-  if (contract.id) contractsById.set(contract.id.toLowerCase(), contract)
-  if (contract.debugName) contractsByDebugName.set(contract.debugName.toLowerCase(), contract)
-  for (const title of [contract.displayTitle, contract.title]) {
-    const key = _normalizeMissionTitle(title || '').toLowerCase()
-    if (!key) continue
-    const existing = contractsByTitle.get(key)
-    if (existing && existing.id !== contract.id) {
-      contractsByTitle.set(key, null)
-    } else if (!existing) {
-      contractsByTitle.set(key, contract)
-    }
-  }
-}
-
-function lookupContractByTitle(title: string | null | undefined): ContractEntry | null {
-  const titleKey = _normalizeMissionTitle(title || '').toLowerCase()
-  if (!titleKey) return null
-  return contractsByTitle.get(titleKey) ?? null
-}
-
 /** Blueprint ids in one mission reward pool. */
 export function blueprintIdsInPool(poolKey: string | null | undefined): string[] {
   if (!poolKey) return []
@@ -425,126 +404,99 @@ export function getContractPoolInternalNames(contract: {
   return [...names]
 }
 
-/** Resolve a live dumper mission to catalog contract data (UUID, debugName, or accept title). */
-export function findContractForLiveMission(
+const liveContractsById = new Map<string, ContractEntry>()
+const liveContractsByDebugName = new Map<string, ContractEntry[]>()
+const liveContractsByTitle = new Map<string, ContractEntry[]>()
+const liveTitlePatterns: { pattern: RegExp; contracts: ContractEntry[] }[] = []
+
+/** Blanks the game fills per offer: `~mission(Location)` in the files, `[Location]` in our titles. */
+const TITLE_BLANK_RE = /~mission\s*\([^)]*\)|\[[^\]]+\]/gi
+
+function titlePattern(title: string): RegExp | null {
+  const parts = title.split(TITLE_BLANK_RE)
+  if (parts.length < 2) return null
+  // A title that is nearly all blank would match every mission.
+  if (parts.join('').replace(/[^a-z0-9]/gi, '').length < 4) return null
+  const literal = parts.map((part) =>
+    part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+')
+  )
+  return new RegExp(`^${literal.join('.+')}$`, 'i')
+}
+
+/** Every title the game can show for a contract, blanks included. */
+function offeredTitles(contract: ContractEntry): string[] {
+  const shown = contractDisplayTitle(contract)
+  const titles = [shown, ...(contract.altTitles ?? [])]
+  const raw = _normalizeMissionTitle(contract.title || '')
+  // The file title adds something only when ours is not just that title with its blanks filled.
+  if (raw && raw !== contract.debugName && !raw.startsWith('@') && !titlePattern(raw)?.test(shown)) {
+    titles.push(raw)
+  }
+  return [...new Set(titles.map((title) => _normalizeMissionTitle(title).toLowerCase()).filter(Boolean))]
+}
+
+function pushTo(map: Map<string, ContractEntry[]>, key: string, contract: ContractEntry) {
+  const list = map.get(key)
+  if (list) list.push(contract)
+  else map.set(key, [contract])
+}
+
+for (const contract of browseContracts) {
+  if (contract.id) liveContractsById.set(contract.id.toLowerCase(), contract)
+  if (contract.debugName) pushTo(liveContractsByDebugName, contract.debugName.toLowerCase(), contract)
+  // Event milestones are not contracts a member accepts.
+  if (contract.scenarioPointsRequired != null) continue
+  for (const title of offeredTitles(contract)) pushTo(liveContractsByTitle, title, contract)
+}
+for (const [title, list] of liveContractsByTitle) {
+  const pattern = titlePattern(title)
+  if (pattern) liveTitlePatterns.push({ pattern, contracts: list })
+}
+
+export interface LiveMissionMatch {
+  /** Every contract this mission could be. */
+  contracts: ContractEntry[]
+  /** True when the game logged the contract's own id, so there is exactly one. */
+  confirmed: boolean
+}
+
+/**
+ * Contracts an accepted mission could be. The game's contract id names exactly one. Without it,
+ * every contract that shares the logged title is returned: never pick one of them.
+ */
+export function matchLiveMission(
   contractDefinitionId: string | null | undefined,
   debugName: string | null | undefined
-): ContractEntry | null {
-  const idKey = contractDefinitionId?.trim().toLowerCase()
-  if (idKey) {
-    const byId = contractsById.get(idKey) ?? contractsByDebugName.get(idKey)
-    if (byId) return byId
+): LiveMissionMatch {
+  const byId = liveContractsById.get(contractDefinitionId?.trim().toLowerCase() ?? '')
+  if (byId) return { contracts: [byId], confirmed: true }
+
+  const raw = debugName?.trim() ?? ''
+  if (!raw) return { contracts: [], confirmed: false }
+  const byDebugName = liveContractsByDebugName.get(raw.toLowerCase())
+  if (byDebugName) return { contracts: byDebugName, confirmed: false }
+  if (!isAcceptedTitle(raw)) return { contracts: [], confirmed: false }
+
+  const title = _normalizeMissionTitle(parseLiveMissionLabel(raw).title).toLowerCase()
+  const found = new Set(liveContractsByTitle.get(title) ?? [])
+  for (const entry of liveTitlePatterns) {
+    if (entry.pattern.test(title)) entry.contracts.forEach((contract) => found.add(contract))
   }
-  const debugKey = debugName?.trim().toLowerCase()
-  if (debugKey) {
-    const byDebug = contractsByDebugName.get(debugKey)
-    if (byDebug) return byDebug
-  }
-  const byRawTitle = lookupContractByTitle(debugName)
-  if (byRawTitle) return byRawTitle
-  const matchTitle = liveMissionMatchTitle(debugName)
-  if (matchTitle) {
-    const bySanitized = lookupContractByTitle(matchTitle)
-    if (bySanitized) return bySanitized
-  }
-  return null
+  // A Not For Release contract is not offered, so it cannot be the one that was accepted.
+  const offered = [...found].filter((contract) => !contract.notForRelease)
+  return { contracts: offered.length > 0 ? offered : [...found], confirmed: false }
 }
 
-export function getContractMissionLabel(contract: ContractEntry): string {
-  return contractMissionLabel(contract)
+/** `final` is on every contract the mission could be. `potential` is on only some of them. */
+export function splitLiveMissionBlueprints(match: LiveMissionMatch): { final: string[]; potential: string[] } {
+  const rewards = match.contracts.map((contract) => new Set(getContractPoolInternalNames(contract)))
+  const all = [...new Set(rewards.flatMap((names) => [...names]))]
+  const final = all.filter((name) => rewards.every((names) => names.has(name)))
+  return { final, potential: all.filter((name) => !final.includes(name)) }
 }
 
-export type MissionCatalogHint = {
-  faction: string
-  factionKey?: string
-  category: string | null
-  system: string | null
-  region: string | null
-  isLawful: boolean
-}
-
-function buildMissionTitleHintIndex(): Map<string, MissionCatalogHint> {
-  const index = new Map<string, MissionCatalogHint>()
-
-  const register = (title: string | null | undefined, hint: MissionCatalogHint) => {
-    const key = _normalizeMissionTitle(title || '').toLowerCase()
-    if (!key || index.has(key)) return
-    index.set(key, hint)
-  }
-
-  const hintFrom = (source: {
-    faction: string
-    factionKey?: string
-    category?: string | null
-    system?: string | null
-    region?: string | null
-    isLawful?: boolean
-    debugName?: string
-  }): MissionCatalogHint => ({
-    faction: source.faction,
-    factionKey: source.factionKey,
-    category: source.category ?? null,
-    system: source.system ?? null,
-    region: source.region ?? null,
-    isLawful:
-      source.isLawful ??
-      resolveMissionIsLawful({
-        factionKey: source.factionKey,
-        factionName: source.faction,
-        debugName: source.debugName,
-      }),
-  })
-
-  for (const contract of contracts) {
-    const hint = hintFrom(contract)
-    register(contract.title, hint)
-    register(contractDisplayTitle(contract), hint)
-    for (const prereq of contract.prereqMissions ?? []) {
-      for (const mission of prereq.missions ?? []) {
-        register(mission.title, hintFrom(mission))
-      }
-    }
-  }
-
-  const missionsByPool = blueprintMissionData.missionsByPool as Record<
-    string,
-    Array<{
-      title: string
-      displayTitle?: string
-      faction: string
-      factionKey?: string
-      system?: string | null
-      region?: string | null
-      category?: string | null
-      isLawful?: boolean
-      debugName?: string
-    }>
-  >
-
-  for (const entries of Object.values(missionsByPool ?? {})) {
-    for (const mission of entries) {
-      register(mission.title, hintFrom(mission))
-      register(mission.displayTitle, hintFrom(mission))
-    }
-  }
-
-  return index
-}
-
-const missionTitleHintIndex = buildMissionTitleHintIndex()
-
-/** Resolve faction/location metadata for rep-only missions missing from the contracts catalog. */
-export function findMissionHintByTitle(title: string): MissionCatalogHint | null {
-  const key = _normalizeMissionTitle(title).toLowerCase()
-  if (key) {
-    const hit = missionTitleHintIndex.get(key)
-    if (hit) return hit
-  }
-  const matchKey = _normalizeMissionTitle(liveMissionMatchTitle(title)).toLowerCase()
-  if (matchKey && matchKey !== key) {
-    return missionTitleHintIndex.get(matchKey) ?? null
-  }
-  return null
+export function getContractTitle(contract: ContractEntry): string {
+  return contractDisplayTitle(contract)
 }
 
 export interface ContractBlueprintDrop {
@@ -690,6 +642,7 @@ export function getContractMissionBrowseCatalog(): ContractMissionBrowseEntry[] 
 export function findBrowseMissionEntry(
   missionLabel: string,
   options?: {
+    contractId?: string | null
     system?: string | null
     faction?: string | null
     region?: string | null
@@ -701,6 +654,11 @@ export function findBrowseMissionEntry(
   const catalog = getContractMissionBrowseCatalog()
   const trimmed = missionLabel.trim()
   if (!trimmed) return null
+
+  if (options?.contractId) {
+    const byId = catalog.find((entry) => entry.id === options.contractId)
+    if (byId) return byId
+  }
 
   // Prefer exact contract debugName when the reward row carries it.
   if (options?.debugName) {

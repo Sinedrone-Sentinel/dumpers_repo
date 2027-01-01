@@ -55,6 +55,8 @@ export interface BlueprintMissionSource {
 
 export interface MissionListEntry {
   missionKey: string
+  /** Game contract id, so the row opens the exact mission. */
+  contractId?: string
   mission: string
   /** Display title without faction prefix (matches Browse Missions). */
   title: string
@@ -148,6 +150,7 @@ export function buildMissionList(
       if (!entry) {
         entry = attachMissionRep({
           missionKey: key,
+          contractId: reward.contractId,
           mission,
           title: reward.title?.trim() || stripMissionGiverPrefix(mission, reward.faction),
           giver: parseMissionGiver(mission),

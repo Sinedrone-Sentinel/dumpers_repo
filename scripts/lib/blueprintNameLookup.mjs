@@ -51,39 +51,30 @@ export function buildBlueprintNameLookup(blueprints, contractData, missionBluepr
     }
   }
 
+  // A contract id is exact. An internal name or title counts only when every contract that
+  // uses it, including ones that give no blueprints, has the same rewards.
   const byContractDefinitionId = {}
-  const ambiguousTitles = new Set()
-  const contracts = contractData?.contracts || []
-  for (const contract of contracts) {
-    const internalNames = new Set()
-    for (const pool of contract.blueprintPools || []) {
-      const items = missionBlueprints[pool.key] || []
-      for (const item of items) {
-        const name = (item.name || '').toLowerCase()
-        if (name) internalNames.add(name)
-      }
+  const byName = new Map()
+  for (const contract of contractData?.allContracts || contractData?.contracts || []) {
+    const names = [
+      ...new Set(
+        (contract.blueprintPools || [])
+          .flatMap((pool) => missionBlueprints[pool.key] || [])
+          .map((item) => (item.name || '').toLowerCase())
+          .filter(Boolean)
+      ),
+    ]
+    const id = String(contract.id || '').trim().toLowerCase()
+    if (id && names.length) byContractDefinitionId[id] = names
+    for (const name of new Set([contract.debugName, contract.displayTitle, contract.title, ...(contract.altTitles || [])])) {
+      const key = String(name || '').trim().toLowerCase()
+      if (!key || key === id) continue
+      if (!byName.has(key)) byName.set(key, names)
+      else if (!sameNameSet(byName.get(key), names)) byName.set(key, null)
     }
-    if (internalNames.size === 0) continue
-    const names = [...internalNames]
-    const keys = [contract.id, contract.debugName, contract.displayTitle, contract.title]
-    for (const id of keys.filter(Boolean)) {
-      const key = String(id).trim().toLowerCase()
-      if (!key) continue
-      // Once two pools share a title, a third contract must not put it back.
-      if (ambiguousTitles.has(key) && id !== contract.id && id !== contract.debugName) continue
-      const existing = byContractDefinitionId[key]
-      if (existing && !sameNameSet(existing, names)) {
-        // Display-title collision with a different pool — drop the ambiguous title key.
-        if (id === contract.id || id === contract.debugName) {
-          byContractDefinitionId[key] = names
-        } else {
-          delete byContractDefinitionId[key]
-          ambiguousTitles.add(key)
-        }
-        continue
-      }
-      byContractDefinitionId[key] = names
-    }
+  }
+  for (const [key, names] of byName) {
+    if (names?.length && !byContractDefinitionId[key]) byContractDefinitionId[key] = names
   }
 
   const ambiguousCount = Object.values(byDisplayName).filter((e) => e.ambiguous).length

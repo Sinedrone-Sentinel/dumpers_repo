@@ -1,19 +1,18 @@
 import lookupData from '../data/blueprint-name-lookup.json'
 import missionRewardsData from '../data/game-mission-rewards.json'
 import {
-  findContractForLiveMission,
-  findMissionHintByTitle,
-  getContractMissionLabel,
-  getContractPoolInternalNames,
+  getContractTitle,
+  matchLiveMission,
+  splitLiveMissionBlueprints,
+  type ContractEntry,
+  type LiveMissionMatch,
 } from './blueprintMissionRewards'
 import {
   isAcceptedTitle,
-  liveMissionMatchTitle,
   parseLiveMissionLabel,
 } from './liveMissionLabel'
 import { resolveMissionIsLawful } from './missionLawfulStatus'
 import {
-  formatRepReward,
   formatScenarioPointsRequirement,
 } from './missionAcquisition'
 import { categorizeRegions, type Region } from './missions'
@@ -52,7 +51,10 @@ export interface LiveMissionRow {
   regions: Region[]
   subRegion: string | null
   system: string | null
+  /** Unacquired blueprints this mission is known to give. */
   remainingCount: number
+  /** Unacquired blueprints only some missions with this name give, until the game logs which one it is. */
+  potentialCount: number
   hasZeroRemaining: boolean
   hasBlueprintPool: boolean
   /** Rep and event-track points awarded on completion (empty when none). */
@@ -70,6 +72,8 @@ export interface RemainingBlueprintRow {
   internalName: string
   blueprintName: string
   categoryName: string | null
+  /** No active mission is confirmed to give it yet. */
+  potential: boolean
 }
 
 interface MissionRewardEntry {
@@ -79,6 +83,7 @@ interface MissionRewardEntry {
 
 const missionRewardsById = missionRewardsData.byId as Record<string, MissionRewardEntry>
 const missionRewardAliases = missionRewardsData.aliases as Record<string, string>
+const noBlueprintContractIds = new Set(missionRewardsData.noBlueprints as string[])
 
 /** The game log reports some spawns by sub-contract id; map those to the parent contract. */
 export function resolveLiveContractId(contractDefinitionId: string | null | undefined): string | null {
@@ -134,7 +139,6 @@ export function liveMissionRewards(
   return out
 }
 
-const byContractDefinitionId = lookupData.byContractDefinitionId as Record<string, string[]>
 const byInternalName = lookupData.byInternalName as Record<
   string,
   { blueprintName: string; categoryName: string | null }
@@ -151,34 +155,19 @@ function resolveBlueprintDisplayName(internalName: string): string {
     .join(' ')
 }
 
-function lookupPoolFallback(
-  contractDefinitionId: string | null | undefined,
-  debugName?: string | null
-): string[] {
-  const idKey = contractDefinitionId?.trim().toLowerCase()
-  if (idKey) {
-    const byId = byContractDefinitionId[idKey]
-    if (byId?.length) return byId
-  }
-  const matchKey = liveMissionMatchTitle(debugName).trim().toLowerCase()
-  if (matchKey) {
-    const byTitle = byContractDefinitionId[matchKey]
-    if (byTitle?.length) return byTitle
-  }
-  const debugKey = debugName?.trim().toLowerCase()
-  if (debugKey) return byContractDefinitionId[debugKey] ?? []
-  return []
+/** Contracts an active mission could be, and whether the game's own id settled it. */
+function matchActiveMission(mission: DumperActiveMission): LiveMissionMatch & { givesNone: boolean } {
+  const contractId = resolveLiveContractId(mission.contract_definition_id)
+  const givesNone = contractId != null && noBlueprintContractIds.has(contractId.toLowerCase())
+  return { ...matchLiveMission(contractId, mission.debug_name), givesNone }
 }
 
-/** Pool internal names for a live row — catalog contract first, lookup JSON only as fallback. */
-export function poolInternalNamesForContract(
-  contractDefinitionId: string | null | undefined,
-  debugName?: string | null
-): string[] {
-  const contractId = resolveLiveContractId(contractDefinitionId)
-  const contract = findContractForLiveMission(contractId, debugName)
-  if (contract) return getContractPoolInternalNames(contract)
-  return lookupPoolFallback(contractId, debugName)
+/** The value every possible contract agrees on, or null when they differ. */
+function agreed<T>(contracts: ContractEntry[], pick: (contract: ContractEntry) => T): T | null {
+  if (contracts.length === 0) return null
+  const first = pick(contracts[0])
+  const same = JSON.stringify(first)
+  return contracts.every((contract) => JSON.stringify(pick(contract)) === same) ? first : null
 }
 
 /**
@@ -190,73 +179,61 @@ function acceptedTitle(debugName: string): string | null {
   return isAcceptedTitle(debugName.trim()) && title !== 'Unknown mission' ? title : null
 }
 
-function resolveLiveMissionDisplay(mission: DumperActiveMission): Omit<
+function resolveLiveMissionDisplay(
+  mission: DumperActiveMission,
+  contracts: ContractEntry[]
+): Omit<
   LiveMissionRow,
-  'missionGuid' | 'remainingCount' | 'hasZeroRemaining' | 'hasBlueprintPool'
+  'missionGuid' | 'remainingCount' | 'potentialCount' | 'hasZeroRemaining' | 'hasBlueprintPool'
 > {
   const contractId = resolveLiveContractId(mission.contract_definition_id)
-  const contract = findContractForLiveMission(contractId, mission.debug_name)
-
-  if (contract) {
-    const logTitle = acceptedTitle(mission.debug_name)
-    const missionLabel = logTitle ? `${contract.faction}: ${logTitle}` : getContractMissionLabel(contract)
-    const rewards = liveMissionRewards(
-      [contractId, contract.id],
-      contract.repEffects?.length
-        ? contract.repEffects
-        : contract.repPoints
-          ? [{ faction: contract.faction ?? '', amount: contract.repPoints }]
-          : null,
-      contract.faction
-    )
-    const rewardText =
-      contract.scenarioPointsRequired != null
-        ? formatScenarioPointsRequirement(
-            contract.scenarioPointsRequired,
-            contract.scenarioProgressLabel
-          )
-        : rewards.length
-          ? null
-          : formatRepReward(contract.repPoints, contract.repPoints)
-    const displayLabel = rewardText ? `${missionLabel} · ${rewardText}` : missionLabel
-
-    return {
-      displayLabel,
-      title: missionLabel.includes(': ')
-        ? missionLabel.slice(missionLabel.indexOf(': ') + 2)
-        : missionLabel,
-      faction: contract.faction,
-      rewardText,
-      isLawful: resolveMissionIsLawful({
-        factionKey: contract.factionKey,
-        factionName: contract.faction,
-        debugName: contract.debugName,
-      }),
-      category: contract.category,
-      regions: categorizeRegions(contract.system ? [contract.system] : []),
-      subRegion: contract.region,
-      system: contract.system || null,
-      rewards,
-    }
-  }
-
   const parsed = parseLiveMissionLabel(mission.debug_name)
-  const hint = findMissionHintByTitle(parsed.title)
-  const missionLabel = hint ? `${hint.faction}: ${parsed.title}` : parsed.title
-  const rewards = liveMissionRewards([contractId], null, hint?.faction ?? null)
-  const showTitleRep = parsed.rewardText && !rewards.some((r) => r.key.startsWith('rep:'))
-  const displayLabel = showTitleRep ? `${missionLabel} · ${parsed.rewardText}` : missionLabel
+  const title = acceptedTitle(mission.debug_name) ?? agreed(contracts, getContractTitle) ?? parsed.title
+  const faction = agreed(contracts, (contract) => contract.faction)
+  const system = agreed(contracts, (contract) => contract.system || null)
 
+  const rewards = contracts.length
+    ? (agreed(contracts, (contract) =>
+        liveMissionRewards(
+          contracts.length === 1 ? [contractId, contract.id] : [contract.id],
+          contract.repEffects?.length
+            ? contract.repEffects
+            : contract.repPoints
+              ? [{ faction: contract.faction ?? '', amount: contract.repPoints }]
+              : null,
+          contract.faction
+        )
+      ) ?? [])
+    : liveMissionRewards([contractId])
+  const scenarioPoints = agreed(contracts, (contract) => contract.scenarioPointsRequired ?? null)
+  const rewardText =
+    scenarioPoints != null
+      ? formatScenarioPointsRequirement(
+          scenarioPoints,
+          agreed(contracts, (contract) => contract.scenarioProgressLabel ?? null)
+        )
+      : rewards.some((reward) => reward.key.startsWith('rep:'))
+        ? null
+        : parsed.rewardText
+
+  const missionLabel = faction ? `${faction}: ${title}` : title
   return {
-    displayLabel,
-    title: parsed.title,
-    faction: hint?.faction ?? null,
-    rewardText: parsed.rewardText,
-    isLawful: hint?.isLawful ?? true,
-    category: hint?.category ?? null,
-    regions: categorizeRegions(hint?.system ? [hint.system] : []),
-    subRegion: hint?.region ?? null,
-    system: hint?.system || null,
+    displayLabel: rewardText ? `${missionLabel} · ${rewardText}` : missionLabel,
+    title,
+    faction,
+    rewardText,
+    isLawful:
+      agreed(contracts, (contract) =>
+        resolveMissionIsLawful({
+          factionKey: contract.factionKey,
+          factionName: contract.faction,
+          debugName: contract.debugName,
+        })
+      ) ?? true,
+    category: agreed(contracts, (contract) => contract.category),
+    regions: categorizeRegions(system ? [system] : []),
+    subRegion: agreed(contracts, (contract) => contract.region),
+    system,
     rewards,
   }
 }
@@ -269,35 +246,43 @@ export function computeLiveTrackerView(
   const remainingByInternal = new Map<string, RemainingBlueprintRow>()
 
   const missionRows: LiveMissionRow[] = missions.map((mission) => {
-    const pool = poolInternalNamesForContract(
-      mission.contract_definition_id,
-      mission.debug_name
-    )
-    const hasBlueprintPool = pool.length > 0
-    const unacquired = pool.filter((internalName) => !acquiredSet[internalName])
-    const display = resolveLiveMissionDisplay(mission)
+    const match = matchActiveMission(mission)
+    const pool = match.givesNone ? { final: [], potential: [] } : splitLiveMissionBlueprints(match)
+    const unacquired = (names: string[]) => names.filter((internalName) => !acquiredSet[internalName])
+    const remainingFinal = unacquired(pool.final)
+    const remainingPotential = unacquired(pool.potential)
+    const hasBlueprintPool = pool.final.length + pool.potential.length > 0
 
-    for (const internalName of unacquired) {
-      if (remainingByInternal.has(internalName)) continue
+    const list = (internalName: string, potential: boolean) => {
+      const existing = remainingByInternal.get(internalName)
+      if (existing) {
+        // One mission that is known to give it settles it.
+        if (!potential) existing.potential = false
+        return
+      }
       const entry = byInternalName[internalName]
       remainingByInternal.set(internalName, {
         internalName,
         blueprintName: entry?.blueprintName ?? resolveBlueprintDisplayName(internalName),
         categoryName: entry?.categoryName ?? null,
+        potential,
       })
     }
+    remainingFinal.forEach((internalName) => list(internalName, false))
+    remainingPotential.forEach((internalName) => list(internalName, true))
 
     return {
       missionGuid: mission.mission_guid,
-      ...display,
-      remainingCount: unacquired.length,
-      hasZeroRemaining: hasBlueprintPool && unacquired.length === 0,
+      ...resolveLiveMissionDisplay(mission, match.contracts),
+      remainingCount: remainingFinal.length,
+      potentialCount: remainingPotential.length,
+      hasZeroRemaining: hasBlueprintPool && remainingFinal.length + remainingPotential.length === 0,
       hasBlueprintPool,
     }
   })
 
-  const remaining = Array.from(remainingByInternal.values()).sort((a, b) =>
-    a.blueprintName.localeCompare(b.blueprintName)
+  const remaining = Array.from(remainingByInternal.values()).sort(
+    (a, b) => Number(a.potential) - Number(b.potential) || a.blueprintName.localeCompare(b.blueprintName)
   )
 
   missionRows.sort((a, b) => a.displayLabel.localeCompare(b.displayLabel))

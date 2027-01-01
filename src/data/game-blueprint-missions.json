@@ -1,6 +1,6 @@
 {
   "_source": "Star Citizen Game Files (contract generators)",
-  "_extracted": "2027-01-01T04:20:32.096Z",
+  "_extracted": "2027-01-01T05:02:12.509Z",
   "missionBlueprints": {
     "adagioresourcegatheringshipsalvage": [
       {
@@ -1189,38 +1189,6 @@
         "name": "radr_grnp_s02_vb80112",
         "weight": 1,
         "path": "file://./../../../../../../libs/foundry/records/crafting/blueprints/crafting/vehiclegear/radar/bp_craft_radr_grnp_s02_vb80112.json"
-      }
-    ],
-    "redwind": [
-      {
-        "name": "wep_tractorbeam_s1_utility_1",
-        "weight": 1,
-        "path": "file://./../../../../../../libs/foundry/records/crafting/blueprints/crafting/vehiclegear/tractorbeam/bp_craft_wep_tractorbeam_s1_utility_1.json"
-      },
-      {
-        "name": "wep_tractorbeam_s2_utility_1",
-        "weight": 1,
-        "path": "file://./../../../../../../libs/foundry/records/crafting/blueprints/crafting/vehiclegear/tractorbeam/bp_craft_wep_tractorbeam_s2_utility_1.json"
-      },
-      {
-        "name": "wep_tractorbeam_s3_utility_1",
-        "weight": 1,
-        "path": "file://./../../../../../../libs/foundry/records/crafting/blueprints/crafting/vehiclegear/tractorbeam/bp_craft_wep_tractorbeam_s3_utility_1.json"
-      },
-      {
-        "name": "powr_just_s01_breton",
-        "weight": 1,
-        "path": "file://./../../../../../../libs/foundry/records/crafting/blueprints/crafting/vehiclegear/powerplant/bp_craft_powr_just_s01_breton_scitem.json"
-      },
-      {
-        "name": "powr_just_s02_genoa",
-        "weight": 1,
-        "path": "file://./../../../../../../libs/foundry/records/crafting/blueprints/crafting/vehiclegear/powerplant/bp_craft_powr_just_s02_genoa_scitem.json"
-      },
-      {
-        "name": "powr_just_s03_durango",
-        "weight": 1,
-        "path": "file://./../../../../../../libs/foundry/records/crafting/blueprints/crafting/vehiclegear/powerplant/bp_craft_powr_just_s03_durango_scitem.json"
       }
     ],
     "shubinrank0to1": [
@@ -5518,24 +5486,6 @@
     ],
     "radr_grnp_s02_vb80112": [
       "pyroheadhuntershard"
-    ],
-    "wep_tractorbeam_s1_utility_1": [
-      "redwind"
-    ],
-    "wep_tractorbeam_s2_utility_1": [
-      "redwind"
-    ],
-    "wep_tractorbeam_s3_utility_1": [
-      "redwind"
-    ],
-    "powr_just_s01_breton": [
-      "redwind"
-    ],
-    "powr_just_s02_genoa": [
-      "redwind"
-    ],
-    "powr_just_s03_durango": [
-      "redwind"
     ],
     "mining_laser_grin_arbor_s0": [
       "shubinrank0to1"
@@ -52670,7 +52620,7 @@
                 ]
               },
               "isLawful": true,
-              "hasBlueprints": true,
+              "hasBlueprints": false,
               "isIntro": false,
               "frequency": {
                 "maxInstances": -1,
@@ -52823,7 +52773,7 @@
                 ]
               },
               "isLawful": true,
-              "hasBlueprints": true,
+              "hasBlueprints": false,
               "isIntro": false,
               "frequency": {
                 "maxInstances": -1,
@@ -53448,7 +53398,7 @@
                 ]
               },
               "isLawful": true,
-              "hasBlueprints": true,
+              "hasBlueprints": false,
               "isIntro": false,
               "frequency": {
                 "maxInstances": -1,
@@ -53601,7 +53551,7 @@
                 ]
               },
               "isLawful": true,
-              "hasBlueprints": true,
+              "hasBlueprints": false,
               "isIntro": false,
               "frequency": {
                 "maxInstances": -1,
@@ -53962,78 +53912,6 @@
       "repCareerLabel": "Standing"
     },
     {
-      "id": "34f8d04a-8c43-4fb8-bfdb-997234ccea54",
-      "debugName": "IDS_RecoverEncryptedData_Intro",
-      "title": "Vanduul-Tech Smugglers",
-      "displayTitle": "Vanduul-Tech Smugglers",
-      "titleKey": "@Kaboos_Intro_Title",
-      "description": "MISSION SPECS\n\nArea of Operation: Nyx System\nHostile Forces: Unknown\nEquipment Specs: Combat-rated Ship, Personal Arms\nBriefing: InterSec has been enlisted by the UEE to gather intel on a group of <EM4>black marketeers dealing in Vanduul parts</EM4>, that have been linked to the illegal Vanduul experiments happening at ASD’s Onyx Facility. The UEE is eager to understand and put an end to their operations.\n\nBased on evidence extracted from the ASD facilities, we’ve potentially managed to track down the location of one of their storage sites.\n\nOnce accepted, head over to the old <EM4>QV Planet Services Logistics station</EM4> and we’ll be in touch.\n\n\nRespectfully, \n\nDeacon Tobin\nOperations Manager\nInterSec Defense Solutions\n\nThis communication consists of confidential information solely intended for the recipient. Please disregard if received in error and notify sender. All operations are conducted at the contractor’s own personal risk and must adhere to UEE and system law where applicable.",
-      "descriptionKey": "@Kaboos_Intro_Description",
-      "faction": "InterSec Defense Solutions",
-      "factionKey": "lawful_intersecdefensesolutions",
-      "system": "Nyx",
-      "region": null,
-      "category": "Investigation",
-      "blueprintPools": [
-        {
-          "key": "ids_recoverencrypteddata",
-          "chance": 1,
-          "path": "file://./../../../../../../../libs/foundry/records/crafting/blueprintrewards/blueprintmissionpools/bp_missionreward_ids_recoverencrypteddata.json"
-        },
-        {
-          "key": "idsrecoverencrypteddatavgear",
-          "chance": 1,
-          "path": "file://./../../../../../../../libs/foundry/records/crafting/blueprintrewards/48blueprints/bp_rewards_idsrecoverencrypteddatavgear.json"
-        }
-      ],
-      "minStanding": {
-        "name": "Jr. Contractor",
-        "minReputation": 350
-      },
-      "maxStanding": {
-        "name": "Elite Contractor",
-        "minReputation": 21150,
-        "topRank": true
-      },
-      "repPoints": 100,
-      "repEffects": [
-        {
-          "factionKey": "lawful_intersecdefensesolutions",
-          "faction": "InterSec Defense Solutions",
-          "amount": 100
-        }
-      ],
-      "locality": {
-        "key": "nyx",
-        "label": "Anywhere in Nyx",
-        "systems": [
-          "Nyx"
-        ]
-      },
-      "frequency": {
-        "maxInstances": -1,
-        "maxInstancesPerPlayer": 1,
-        "respawnTimeMinutes": 0,
-        "respawnTimeVariationMinutes": 0,
-        "instanceLifeTimeMinutes": null,
-        "instanceLifeTimeVariationMinutes": null,
-        "hasPersonalCooldown": false,
-        "personalCooldownSeconds": 1,
-        "personalCooldownVariationSeconds": 1,
-        "abandonedCooldownSeconds": 60,
-        "abandonedCooldownVariationSeconds": 1,
-        "onceOnly": false,
-        "canReacceptAfterAbandoning": true,
-        "canReacceptAfterFailing": false,
-        "canBeShared": true
-      },
-      "notForRelease": false,
-      "guildHall": false,
-      "isLawful": true,
-      "repScopeKey": "FactionReputationScope",
-      "repCareerLabel": "Standing"
-    },
-    {
       "id": "4f735fe1-caec-4c9d-acba-606d8e096ba6",
       "debugName": "IDS_RecoverEncryptedData",
       "title": "Retrieve Additional Smuggler Intel",
@@ -54122,7 +54000,7 @@
                 ]
               },
               "isLawful": true,
-              "hasBlueprints": true,
+              "hasBlueprints": false,
               "isIntro": false,
               "frequency": {
                 "maxInstances": -1,
@@ -54223,7 +54101,7 @@
                 ]
               },
               "isLawful": true,
-              "hasBlueprints": true,
+              "hasBlueprints": false,
               "isIntro": false,
               "frequency": {
                 "maxInstances": -1,
@@ -54322,7 +54200,7 @@
                 ]
               },
               "isLawful": true,
-              "hasBlueprints": true,
+              "hasBlueprints": false,
               "isIntro": false,
               "frequency": {
                 "maxInstances": -1,
@@ -55760,55 +55638,6 @@
         "canReacceptAfterAbandoning": true,
         "canReacceptAfterFailing": false,
         "canBeShared": true
-      },
-      "notForRelease": false,
-      "guildHall": false,
-      "isLawful": true,
-      "__minStandingPath": null,
-      "__maxStandingPath": null,
-      "__repScopePath": null
-    },
-    {
-      "id": "593a375f-1344-4eea-a8cb-caf3acbd9fb5",
-      "debugName": "SOO2_Intro",
-      "title": "Orison Platforms Under Attack",
-      "displayTitle": "Orison Platforms Under Attack",
-      "titleKey": "@northrock_SOO_intro_title_001",
-      "description": "Greetings,\n\nCrusader Security Forces have contacted us seeking our expertise in dealing with an urgent situation. Several platforms near Orison have been overtaken by members of the Nine Tails gang and Northrock is eager to staff an operation to remove them and return the platforms to Crusader.\n\nThe Nine Tails have put measures in place to block all air traffic in the area, so we've been granted access to a secure shuttle that will take you, and any other members of your assault team, to the first platform.\n\nFor full disclosure, I must warn that this is not a contract for the faint of heart. I am confident though that your combat skills, you and your selected team will be fully up to the challenge. \n\nOnce you've arrived at the shuttle I'll be in touch directly with more information.\n\nSpeak more soon,\nAdrienne Du-Buisson\nLogistics Officer - Stanton Branch\nNorthrock Service Group",
-      "descriptionKey": "@northrock_SOO_intro_desc_001",
-      "faction": "Northrock Service Group",
-      "factionKey": "lawful_northrockservicegroup",
-      "system": "Stanton",
-      "region": null,
-      "category": "Mercenary",
-      "blueprintPools": [
-        {
-          "key": "superheavy",
-          "chance": 1,
-          "path": "file://./../../../../../../../libs/foundry/records/crafting/blueprintrewards/blueprintmissionpools/bp_missionreward_superheavy.json"
-        }
-      ],
-      "minStanding": null,
-      "maxStanding": null,
-      "repPoints": 0,
-      "repEffects": [],
-      "locality": null,
-      "frequency": {
-        "maxInstances": -1,
-        "maxInstancesPerPlayer": 1,
-        "respawnTimeMinutes": 5,
-        "respawnTimeVariationMinutes": 2,
-        "instanceLifeTimeMinutes": null,
-        "instanceLifeTimeVariationMinutes": null,
-        "hasPersonalCooldown": false,
-        "personalCooldownSeconds": 1,
-        "personalCooldownVariationSeconds": 1,
-        "abandonedCooldownSeconds": 1,
-        "abandonedCooldownVariationSeconds": 1,
-        "onceOnly": false,
-        "canReacceptAfterAbandoning": true,
-        "canReacceptAfterFailing": false,
-        "canBeShared": null
       },
       "notForRelease": false,
       "guildHall": false,
@@ -105455,155 +105284,6 @@
       "isLawful": true,
       "eventId": "return-of-xenothreat",
       "source": "contractScenario"
-    },
-    {
-      "id": "bridged_redwind_careerboard",
-      "debugName": "bridged_redwind_careerboard",
-      "title": "Red Wind Guild Hall Hauling",
-      "displayTitle": "Red Wind Guild Hall Hauling",
-      "titleKey": "",
-      "description": "",
-      "descriptionKey": null,
-      "faction": "Red Wind Linehaul",
-      "factionKey": "lawful_redwindlinehaul",
-      "system": "Nyx",
-      "region": null,
-      "category": "Hauling",
-      "blueprintPools": [
-        {
-          "key": "redwind",
-          "chance": 1,
-          "path": "bridged:redwind"
-        }
-      ],
-      "minStanding": null,
-      "maxStanding": null,
-      "repPoints": 0,
-      "repEffects": [],
-      "isLawful": true,
-      "guildHall": true,
-      "guildHallGuild": "Interstellar Transport Guild",
-      "source": "orphanPoolBridge"
-    },
-    {
-      "id": "bridged_redwind_hauling",
-      "debugName": "bridged_redwind_hauling",
-      "title": "Red Wind Interstellar Hauling",
-      "displayTitle": "Red Wind Interstellar Hauling",
-      "titleKey": "@RedWind_HaulCargo_SingleToMulti_title_01",
-      "description": "RED WIND LINEHAUL\n'YOUR GOODS IN GOOD HANDS'\n----------------------------   \n\nOne of the folks over at <EM4>~mission(Location|Address)</EM4> just hit me up about a pile of cargo, <EM4>~mission(MissionMaxSCUSize)</EM4> or smaller, that needs to be hauled out to a few different spots.   \n\nDROP OFF LOCATIONS (ANY ORDER)  \n~mission(SingleToMultiToken)  \n\nI'm trusting you to set your own route here, so don't mess it up. And try to stay away from anywhere too dangerous. And don't forget to pack a <EM4>handheld tractor beam</EM4> to bring along.",
-      "descriptionKey": "@RedWind_HaulCargo_SingleToMulti_desc_01",
-      "faction": "Red Wind Linehaul",
-      "factionKey": "lawful_redwindlinehaul",
-      "system": "Stanton",
-      "region": null,
-      "category": "Hauling Interstellar",
-      "blueprintPools": [
-        {
-          "key": "redwind",
-          "chance": 1,
-          "path": "bridged:redwind"
-        }
-      ],
-      "minStanding": {
-        "name": "Rookie",
-        "minReputation": 200
-      },
-      "maxStanding": {
-        "name": "Master",
-        "minReputation": 16600
-      },
-      "repPoints": 200,
-      "repEffects": [
-        {
-          "factionKey": "lawful_redwindlinehaul",
-          "faction": "Red Wind Linehaul",
-          "amount": 200
-        }
-      ],
-      "isLawful": true,
-      "guildHall": false,
-      "source": "orphanPoolBridge"
-    },
-    {
-      "id": "bridged_redwind_recovercargo",
-      "debugName": "bridged_redwind_recovercargo",
-      "title": "Red Wind Easy Cargo Recovery",
-      "displayTitle": "Red Wind Easy Cargo Recovery",
-      "titleKey": "@RedWind_RecoverCargo_Easy_Title",
-      "description": "RED WIND LINEHAUL\n'YOUR GOODS IN GOOD HANDS'\n----------------------------\n\nOne of our haulers ran into some engine trouble whilst transporting some cargo for us and was forced to abandon their ship. Looking for a contractor who can recover the cargo and complete the delivery. You’ll need to bring your own <EM4>heavy-duty tractor beam</EM4> to transport the cargo to your ship. Details below.\n\nRECOVERY LOCATION\n     · <EM4>~mission(Location|Address)</EM4>\n\nDROP OFF LOCATION\n     · Freight elevator at <EM4>~mission(Destination|Address)</EM4>\n\nBe advised, the recovery location hasn’t been verified as safe. You might find an opportunistic outlaw trying to take the cargo for themselves, so be on alert.\n\nTAKE PRIDE IN YOUR WORK – Even as a contractor you are representing Red Wind Linehaul. Do not intentionally do anything to harm the company’s reputation.",
-      "descriptionKey": "@RedWind_RecoverCargo_Easy_Description",
-      "faction": "Red Wind Linehaul",
-      "factionKey": "lawful_redwindlinehaul",
-      "system": "Nyx",
-      "region": null,
-      "category": "Hauling",
-      "blueprintPools": [
-        {
-          "key": "redwind",
-          "chance": 1,
-          "path": "bridged:redwind"
-        }
-      ],
-      "minStanding": {
-        "name": "Trainee",
-        "minReputation": 0
-      },
-      "maxStanding": {
-        "name": "Master",
-        "minReputation": 16600
-      },
-      "repPoints": 100,
-      "repEffects": [
-        {
-          "factionKey": "lawful_redwindlinehaul",
-          "faction": "Red Wind Linehaul",
-          "amount": 100
-        }
-      ],
-      "isLawful": true,
-      "guildHall": false,
-      "source": "orphanPoolBridge"
-    },
-    {
-      "id": "bridged_redwind_recoveritem",
-      "debugName": "bridged_redwind_recoveritem",
-      "title": "Red Wind Package Recovery",
-      "displayTitle": "Red Wind Package Recovery",
-      "titleKey": "@spacecollect_cargo_title_intro_01",
-      "description": "RED WIND LINEHAUL\n'YOUR GOODS IN GOOD HANDS'\n----------------------------\n\nA contractor of ours has run into some trouble and abandoned their ship over at <EM4>~mission(Location|Address)</EM4>. We need someone to head to their ship, pick up the package they left there, and finish the job.\n\nPACKAGES TO RECOVER\n     · <EM4>1x ~mission(Item1)</EM4>\n\nDROP OFF LOCATION\n     · Deliver to <EM4>~mission(Destination|Target|Address)</EM4>\n\nWe’re currently uncertain as to why they failed to complete the contract, so be cautious when approaching the ship.\n\nTAKE PRIDE IN YOUR WORK – Even as a contractor you are representing Red Wind Linehaul. Do not intentionally do anything to harm the company’s reputation.",
-      "descriptionKey": "@RedWind_RecoverItem_VE_desc_001",
-      "faction": "Red Wind Linehaul",
-      "factionKey": "lawful_redwindlinehaul",
-      "system": "Stanton",
-      "region": null,
-      "category": "Hauling",
-      "blueprintPools": [
-        {
-          "key": "redwind",
-          "chance": 1,
-          "path": "bridged:redwind"
-        }
-      ],
-      "minStanding": {
-        "name": "Applicant",
-        "minReputation": 0
-      },
-      "maxStanding": {
-        "name": "Elite Contractor",
-        "minReputation": 21150
-      },
-      "repPoints": 100,
-      "repEffects": [
-        {
-          "factionKey": "lawful_redwindlinehaul",
-          "faction": "Red Wind Linehaul",
-          "amount": 100
-        }
-      ],
-      "isLawful": true,
-      "guildHall": false,
-      "source": "orphanPoolBridge"
     }
   ],
   "allContracts": [
@@ -292704,7 +292384,7 @@
                 ]
               },
               "isLawful": true,
-              "hasBlueprints": true,
+              "hasBlueprints": false,
               "isIntro": false,
               "frequency": {
                 "maxInstances": -1,
@@ -292857,7 +292537,7 @@
                 ]
               },
               "isLawful": true,
-              "hasBlueprints": true,
+              "hasBlueprints": false,
               "isIntro": false,
               "frequency": {
                 "maxInstances": -1,
@@ -293482,7 +293162,7 @@
                 ]
               },
               "isLawful": true,
-              "hasBlueprints": true,
+              "hasBlueprints": false,
               "isIntro": false,
               "frequency": {
                 "maxInstances": -1,
@@ -293635,7 +293315,7 @@
                 ]
               },
               "isLawful": true,
-              "hasBlueprints": true,
+              "hasBlueprints": false,
               "isIntro": false,
               "frequency": {
                 "maxInstances": -1,
@@ -294008,18 +293688,7 @@
       "system": "Nyx",
       "region": null,
       "category": "Investigation",
-      "blueprintPools": [
-        {
-          "key": "ids_recoverencrypteddata",
-          "chance": 1,
-          "path": "file://./../../../../../../../libs/foundry/records/crafting/blueprintrewards/blueprintmissionpools/bp_missionreward_ids_recoverencrypteddata.json"
-        },
-        {
-          "key": "idsrecoverencrypteddatavgear",
-          "chance": 1,
-          "path": "file://./../../../../../../../libs/foundry/records/crafting/blueprintrewards/48blueprints/bp_rewards_idsrecoverencrypteddatavgear.json"
-        }
-      ],
+      "blueprintPools": [],
       "minStanding": {
         "name": "Jr. Contractor",
         "minReputation": 350
@@ -294156,7 +293825,7 @@
                 ]
               },
               "isLawful": true,
-              "hasBlueprints": true,
+              "hasBlueprints": false,
               "isIntro": false,
               "frequency": {
                 "maxInstances": -1,
@@ -294257,7 +293926,7 @@
                 ]
               },
               "isLawful": true,
-              "hasBlueprints": true,
+              "hasBlueprints": false,
               "isIntro": false,
               "frequency": {
                 "maxInstances": -1,
@@ -294356,7 +294025,7 @@
                 ]
               },
               "isLawful": true,
-              "hasBlueprints": true,
+              "hasBlueprints": false,
               "isIntro": false,
               "frequency": {
                 "maxInstances": -1,
@@ -297085,13 +296754,7 @@
       "system": "Stanton",
       "region": null,
       "category": "Mercenary",
-      "blueprintPools": [
-        {
-          "key": "superheavy",
-          "chance": 1,
-          "path": "file://./../../../../../../../libs/foundry/records/crafting/blueprintrewards/blueprintmissionpools/bp_missionreward_superheavy.json"
-        }
-      ],
+      "blueprintPools": [],
       "minStanding": null,
       "maxStanding": null,
       "repPoints": 0,
@@ -450327,155 +449990,6 @@
       "isLawful": true,
       "eventId": "return-of-xenothreat",
       "source": "contractScenario"
-    },
-    {
-      "id": "bridged_redwind_careerboard",
-      "debugName": "bridged_redwind_careerboard",
-      "title": "Red Wind Guild Hall Hauling",
-      "displayTitle": "Red Wind Guild Hall Hauling",
-      "titleKey": "",
-      "description": "",
-      "descriptionKey": null,
-      "faction": "Red Wind Linehaul",
-      "factionKey": "lawful_redwindlinehaul",
-      "system": "Nyx",
-      "region": null,
-      "category": "Hauling",
-      "blueprintPools": [
-        {
-          "key": "redwind",
-          "chance": 1,
-          "path": "bridged:redwind"
-        }
-      ],
-      "minStanding": null,
-      "maxStanding": null,
-      "repPoints": 0,
-      "repEffects": [],
-      "isLawful": true,
-      "guildHall": true,
-      "guildHallGuild": "Interstellar Transport Guild",
-      "source": "orphanPoolBridge"
-    },
-    {
-      "id": "bridged_redwind_hauling",
-      "debugName": "bridged_redwind_hauling",
-      "title": "Red Wind Interstellar Hauling",
-      "displayTitle": "Red Wind Interstellar Hauling",
-      "titleKey": "@RedWind_HaulCargo_SingleToMulti_title_01",
-      "description": "RED WIND LINEHAUL\n'YOUR GOODS IN GOOD HANDS'\n----------------------------   \n\nOne of the folks over at <EM4>~mission(Location|Address)</EM4> just hit me up about a pile of cargo, <EM4>~mission(MissionMaxSCUSize)</EM4> or smaller, that needs to be hauled out to a few different spots.   \n\nDROP OFF LOCATIONS (ANY ORDER)  \n~mission(SingleToMultiToken)  \n\nI'm trusting you to set your own route here, so don't mess it up. And try to stay away from anywhere too dangerous. And don't forget to pack a <EM4>handheld tractor beam</EM4> to bring along.",
-      "descriptionKey": "@RedWind_HaulCargo_SingleToMulti_desc_01",
-      "faction": "Red Wind Linehaul",
-      "factionKey": "lawful_redwindlinehaul",
-      "system": "Stanton",
-      "region": null,
-      "category": "Hauling Interstellar",
-      "blueprintPools": [
-        {
-          "key": "redwind",
-          "chance": 1,
-          "path": "bridged:redwind"
-        }
-      ],
-      "minStanding": {
-        "name": "Rookie",
-        "minReputation": 200
-      },
-      "maxStanding": {
-        "name": "Master",
-        "minReputation": 16600
-      },
-      "repPoints": 200,
-      "repEffects": [
-        {
-          "factionKey": "lawful_redwindlinehaul",
-          "faction": "Red Wind Linehaul",
-          "amount": 200
-        }
-      ],
-      "isLawful": true,
-      "guildHall": false,
-      "source": "orphanPoolBridge"
-    },
-    {
-      "id": "bridged_redwind_recovercargo",
-      "debugName": "bridged_redwind_recovercargo",
-      "title": "Red Wind Easy Cargo Recovery",
-      "displayTitle": "Red Wind Easy Cargo Recovery",
-      "titleKey": "@RedWind_RecoverCargo_Easy_Title",
-      "description": "RED WIND LINEHAUL\n'YOUR GOODS IN GOOD HANDS'\n----------------------------\n\nOne of our haulers ran into some engine trouble whilst transporting some cargo for us and was forced to abandon their ship. Looking for a contractor who can recover the cargo and complete the delivery. You’ll need to bring your own <EM4>heavy-duty tractor beam</EM4> to transport the cargo to your ship. Details below.\n\nRECOVERY LOCATION\n     · <EM4>~mission(Location|Address)</EM4>\n\nDROP OFF LOCATION\n     · Freight elevator at <EM4>~mission(Destination|Address)</EM4>\n\nBe advised, the recovery location hasn’t been verified as safe. You might find an opportunistic outlaw trying to take the cargo for themselves, so be on alert.\n\nTAKE PRIDE IN YOUR WORK – Even as a contractor you are representing Red Wind Linehaul. Do not intentionally do anything to harm the company’s reputation.",
-      "descriptionKey": "@RedWind_RecoverCargo_Easy_Description",
-      "faction": "Red Wind Linehaul",
-      "factionKey": "lawful_redwindlinehaul",
-      "system": "Nyx",
-      "region": null,
-      "category": "Hauling",
-      "blueprintPools": [
-        {
-          "key": "redwind",
-          "chance": 1,
-          "path": "bridged:redwind"
-        }
-      ],
-      "minStanding": {
-        "name": "Trainee",
-        "minReputation": 0
-      },
-      "maxStanding": {
-        "name": "Master",
-        "minReputation": 16600
-      },
-      "repPoints": 100,
-      "repEffects": [
-        {
-          "factionKey": "lawful_redwindlinehaul",
-          "faction": "Red Wind Linehaul",
-          "amount": 100
-        }
-      ],
-      "isLawful": true,
-      "guildHall": false,
-      "source": "orphanPoolBridge"
-    },
-    {
-      "id": "bridged_redwind_recoveritem",
-      "debugName": "bridged_redwind_recoveritem",
-      "title": "Red Wind Package Recovery",
-      "displayTitle": "Red Wind Package Recovery",
-      "titleKey": "@spacecollect_cargo_title_intro_01",
-      "description": "RED WIND LINEHAUL\n'YOUR GOODS IN GOOD HANDS'\n----------------------------\n\nA contractor of ours has run into some trouble and abandoned their ship over at <EM4>~mission(Location|Address)</EM4>. We need someone to head to their ship, pick up the package they left there, and finish the job.\n\nPACKAGES TO RECOVER\n     · <EM4>1x ~mission(Item1)</EM4>\n\nDROP OFF LOCATION\n     · Deliver to <EM4>~mission(Destination|Target|Address)</EM4>\n\nWe’re currently uncertain as to why they failed to complete the contract, so be cautious when approaching the ship.\n\nTAKE PRIDE IN YOUR WORK – Even as a contractor you are representing Red Wind Linehaul. Do not intentionally do anything to harm the company’s reputation.",
-      "descriptionKey": "@RedWind_RecoverItem_VE_desc_001",
-      "faction": "Red Wind Linehaul",
-      "factionKey": "lawful_redwindlinehaul",
-      "system": "Stanton",
-      "region": null,
-      "category": "Hauling",
-      "blueprintPools": [
-        {
-          "key": "redwind",
-          "chance": 1,
-          "path": "bridged:redwind"
-        }
-      ],
-      "minStanding": {
-        "name": "Applicant",
-        "minReputation": 0
-      },
-      "maxStanding": {
-        "name": "Elite Contractor",
-        "minReputation": 21150
-      },
-      "repPoints": 100,
-      "repEffects": [
-        {
-          "factionKey": "lawful_redwindlinehaul",
-          "faction": "Red Wind Linehaul",
-          "amount": 100
-        }
-      ],
-      "isLawful": true,
-      "guildHall": false,
-      "source": "orphanPoolBridge"
     }
   ],
   "missionsByPool": {
@@ -468117,54 +467631,6 @@
     ],
     "ids_recoverencrypteddata": [
       {
-        "title": "Vanduul-Tech Smugglers",
-        "displayTitle": "Vanduul-Tech Smugglers",
-        "titleKey": "@Kaboos_Intro_Title",
-        "faction": "InterSec Defense Solutions",
-        "factionKey": "lawful_intersecdefensesolutions",
-        "debugName": "IDS_RecoverEncryptedData_Intro",
-        "isLawful": true,
-        "system": "Nyx",
-        "region": null,
-        "category": "Investigation",
-        "minStanding": {
-          "name": "Jr. Contractor",
-          "minReputation": 350
-        },
-        "maxStanding": {
-          "name": "Elite Contractor",
-          "minReputation": 21150,
-          "topRank": true
-        },
-        "repPoints": 100,
-        "repEffects": [
-          {
-            "factionKey": "lawful_intersecdefensesolutions",
-            "faction": "InterSec Defense Solutions",
-            "amount": 100
-          }
-        ],
-        "repCareerLabel": "Standing",
-        "repScopeKey": "FactionReputationScope",
-        "frequency": {
-          "maxInstances": -1,
-          "maxInstancesPerPlayer": 1,
-          "respawnTimeMinutes": 0,
-          "respawnTimeVariationMinutes": 0,
-          "instanceLifeTimeMinutes": null,
-          "instanceLifeTimeVariationMinutes": null,
-          "hasPersonalCooldown": false,
-          "personalCooldownSeconds": 1,
-          "personalCooldownVariationSeconds": 1,
-          "abandonedCooldownSeconds": 60,
-          "abandonedCooldownVariationSeconds": 1,
-          "onceOnly": false,
-          "canReacceptAfterAbandoning": true,
-          "canReacceptAfterFailing": false,
-          "canBeShared": true
-        }
-      },
-      {
         "title": "Retrieve Additional Smuggler Intel",
         "displayTitle": "Retrieve Additional Smuggler Intel",
         "titleKey": "@Kaboos_Mission_Title",
@@ -468214,54 +467680,6 @@
       }
     ],
     "idsrecoverencrypteddatavgear": [
-      {
-        "title": "Vanduul-Tech Smugglers",
-        "displayTitle": "Vanduul-Tech Smugglers",
-        "titleKey": "@Kaboos_Intro_Title",
-        "faction": "InterSec Defense Solutions",
-        "factionKey": "lawful_intersecdefensesolutions",
-        "debugName": "IDS_RecoverEncryptedData_Intro",
-        "isLawful": true,
-        "system": "Nyx",
-        "region": null,
-        "category": "Investigation",
-        "minStanding": {
-          "name": "Jr. Contractor",
-          "minReputation": 350
-        },
-        "maxStanding": {
-          "name": "Elite Contractor",
-          "minReputation": 21150,
-          "topRank": true
-        },
-        "repPoints": 100,
-        "repEffects": [
-          {
-            "factionKey": "lawful_intersecdefensesolutions",
-            "faction": "InterSec Defense Solutions",
-            "amount": 100
-          }
-        ],
-        "repCareerLabel": "Standing",
-        "repScopeKey": "FactionReputationScope",
-        "frequency": {
-          "maxInstances": -1,
-          "maxInstancesPerPlayer": 1,
-          "respawnTimeMinutes": 0,
-          "respawnTimeVariationMinutes": 0,
-          "instanceLifeTimeMinutes": null,
-          "instanceLifeTimeVariationMinutes": null,
-          "hasPersonalCooldown": false,
-          "personalCooldownSeconds": 1,
-          "personalCooldownVariationSeconds": 1,
-          "abandonedCooldownSeconds": 60,
-          "abandonedCooldownVariationSeconds": 1,
-          "onceOnly": false,
-          "canReacceptAfterAbandoning": true,
-          "canReacceptAfterFailing": false,
-          "canBeShared": true
-        }
-      },
       {
         "title": "Retrieve Additional Smuggler Intel",
         "displayTitle": "Retrieve Additional Smuggler Intel",
@@ -469710,41 +469128,6 @@
           "canReacceptAfterAbandoning": true,
           "canReacceptAfterFailing": false,
           "canBeShared": true
-        }
-      },
-      {
-        "title": "Orison Platforms Under Attack",
-        "displayTitle": "Orison Platforms Under Attack",
-        "titleKey": "@northrock_SOO_intro_title_001",
-        "faction": "Northrock Service Group",
-        "factionKey": "lawful_northrockservicegroup",
-        "debugName": "SOO2_Intro",
-        "isLawful": true,
-        "system": "Stanton",
-        "region": null,
-        "category": "Mercenary",
-        "minStanding": null,
-        "maxStanding": null,
-        "repPoints": 0,
-        "repEffects": [],
-        "repCareerLabel": null,
-        "repScopeKey": null,
-        "frequency": {
-          "maxInstances": -1,
-          "maxInstancesPerPlayer": 1,
-          "respawnTimeMinutes": 5,
-          "respawnTimeVariationMinutes": 2,
-          "instanceLifeTimeMinutes": null,
-          "instanceLifeTimeVariationMinutes": null,
-          "hasPersonalCooldown": false,
-          "personalCooldownSeconds": 1,
-          "personalCooldownVariationSeconds": 1,
-          "abandonedCooldownSeconds": 1,
-          "abandonedCooldownVariationSeconds": 1,
-          "onceOnly": false,
-          "canReacceptAfterAbandoning": true,
-          "canReacceptAfterFailing": false,
-          "canBeShared": null
         }
       }
     ],
@@ -503756,127 +503139,13 @@
         "repScopeKey": null,
         "frequency": null
       }
-    ],
-    "redwind": [
-      {
-        "title": "Red Wind Guild Hall Hauling",
-        "displayTitle": "Red Wind Guild Hall Hauling",
-        "titleKey": "",
-        "faction": "Red Wind Linehaul",
-        "factionKey": "lawful_redwindlinehaul",
-        "debugName": "bridged_redwind_careerboard",
-        "isLawful": true,
-        "system": "Nyx",
-        "region": null,
-        "category": "Hauling",
-        "minStanding": null,
-        "maxStanding": null,
-        "repPoints": 0,
-        "repEffects": [],
-        "repCareerLabel": null,
-        "repScopeKey": null,
-        "frequency": null
-      },
-      {
-        "title": "Red Wind Interstellar Hauling",
-        "displayTitle": "Red Wind Interstellar Hauling",
-        "titleKey": "@RedWind_HaulCargo_SingleToMulti_title_01",
-        "faction": "Red Wind Linehaul",
-        "factionKey": "lawful_redwindlinehaul",
-        "debugName": "bridged_redwind_hauling",
-        "isLawful": true,
-        "system": "Stanton",
-        "region": null,
-        "category": "Hauling Interstellar",
-        "minStanding": {
-          "name": "Rookie",
-          "minReputation": 200
-        },
-        "maxStanding": {
-          "name": "Master",
-          "minReputation": 16600
-        },
-        "repPoints": 200,
-        "repEffects": [
-          {
-            "factionKey": "lawful_redwindlinehaul",
-            "faction": "Red Wind Linehaul",
-            "amount": 200
-          }
-        ],
-        "repCareerLabel": null,
-        "repScopeKey": null,
-        "frequency": null
-      },
-      {
-        "title": "Red Wind Easy Cargo Recovery",
-        "displayTitle": "Red Wind Easy Cargo Recovery",
-        "titleKey": "@RedWind_RecoverCargo_Easy_Title",
-        "faction": "Red Wind Linehaul",
-        "factionKey": "lawful_redwindlinehaul",
-        "debugName": "bridged_redwind_recovercargo",
-        "isLawful": true,
-        "system": "Nyx",
-        "region": null,
-        "category": "Hauling",
-        "minStanding": {
-          "name": "Trainee",
-          "minReputation": 0
-        },
-        "maxStanding": {
-          "name": "Master",
-          "minReputation": 16600
-        },
-        "repPoints": 100,
-        "repEffects": [
-          {
-            "factionKey": "lawful_redwindlinehaul",
-            "faction": "Red Wind Linehaul",
-            "amount": 100
-          }
-        ],
-        "repCareerLabel": null,
-        "repScopeKey": null,
-        "frequency": null
-      },
-      {
-        "title": "Red Wind Package Recovery",
-        "displayTitle": "Red Wind Package Recovery",
-        "titleKey": "@spacecollect_cargo_title_intro_01",
-        "faction": "Red Wind Linehaul",
-        "factionKey": "lawful_redwindlinehaul",
-        "debugName": "bridged_redwind_recoveritem",
-        "isLawful": true,
-        "system": "Stanton",
-        "region": null,
-        "category": "Hauling",
-        "minStanding": {
-          "name": "Applicant",
-          "minReputation": 0
-        },
-        "maxStanding": {
-          "name": "Elite Contractor",
-          "minReputation": 21150
-        },
-        "repPoints": 100,
-        "repEffects": [
-          {
-            "factionKey": "lawful_redwindlinehaul",
-            "faction": "Red Wind Linehaul",
-            "amount": 100
-          }
-        ],
-        "repCareerLabel": null,
-        "repScopeKey": null,
-        "frequency": null
-      }
     ]
   },
   "summary": {
-    "totalPools": 192,
-    "totalBlueprints": 831,
-    "contractsWithBlueprints": 851,
-    "contractsTotal": 2981,
-    "poolsWithMissionData": 192
+    "totalPools": 191,
+    "totalBlueprints": 825,
+    "contractsWithBlueprints": 845,
+    "contractsTotal": 2977,
+    "poolsWithMissionData": 191
   }
 }
