@@ -387,6 +387,17 @@ func Run(opts Options) {
 						noteMissionActivity()
 					}
 				}
+				// A mission whose contract id came after the accept line: send that one again.
+				if opts.Client != nil && !opts.DryRun && parse.IsLiveMissionSyncReady(session) {
+					for _, late := range state.ConsumeLateIDs() {
+						if err := opts.Client.SendMission(late); err != nil {
+							fmt.Printf("  [Live] %s✗ Mission update failed:%s %v\n", colors.Red, colors.Reset, err)
+							continue
+						}
+						fmt.Printf("  [%s] [%s] %sMission identified: %s (%s)%s\n", tsStr, filepathBase(path), colors.Green, late.DebugName, late.GUID, colors.Reset)
+						noteMissionActivity()
+					}
+				}
 				missionEnd := parse.PatternEndMission.FindStringSubmatch(line)
 				blueprintHit := parse.PatternBlueprint.FindStringSubmatch(line)
 
@@ -402,15 +413,7 @@ func Run(opts Options) {
 				if active != nil {
 					session.OnMissionAccepted()
 					if opts.Client != nil && !opts.DryRun && parse.IsLiveMissionSyncReady(session) {
-						started := map[string]any{
-							"missionGuid":          active.GUID,
-							"contractDefinitionId": active.ContractDefinitionID,
-							"debugName":            active.DebugName,
-						}
-						if active.Dropoff != nil {
-							started["dropoff"] = active.Dropoff
-						}
-						_ = opts.Client.PostEvent("mission_started", started)
+						_ = opts.Client.SendMission(active)
 						pingCtrl.Resume("mission activity")
 						noteMissionActivity()
 					} else if pingCtrl.IsPaused() && parse.IsLiveMissionSyncReady(session) {

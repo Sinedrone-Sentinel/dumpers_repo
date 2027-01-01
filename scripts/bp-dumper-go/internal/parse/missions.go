@@ -59,6 +59,8 @@ type WatcherState struct {
 	SpawnConfirm    *SpawnConfirmTracker
 	// DropoffSync is set when an active mission's drop-off changed and the snapshot should be sent again.
 	DropoffSync bool
+	// LateIDs are active missions whose contract id reached the log after the accept line.
+	LateIDs []string
 }
 
 func NewWatcherState() *WatcherState {
@@ -88,6 +90,7 @@ func (s *WatcherState) RecordMarker(guid, generator, contract, contractDefinitio
 		if contractDefinitionID != "" && existing.ContractDefinitionID == "" {
 			existing.ContractDefinitionID = contractDefinitionID
 		}
+		s.attachLateID(guid, contractDefinitionID)
 		return
 	}
 	s.GUIDMap[guid] = &MissionEntry{
@@ -95,6 +98,35 @@ func (s *WatcherState) RecordMarker(guid, generator, contract, contractDefinitio
 		Generator:            generator,
 		ContractDefinitionID: contractDefinitionID,
 	}
+	s.attachLateID(guid, contractDefinitionID)
+}
+
+// attachLateID gives an already accepted mission its contract id and queues it to be sent again.
+// Some missions log the id seconds or even an hour after the accept line, so there is no time limit.
+func (s *WatcherState) attachLateID(guid, contractDefinitionID string) {
+	active := s.Active[guid]
+	if contractDefinitionID == "" || active == nil || active.ContractDefinitionID != "" {
+		return
+	}
+	active.ContractDefinitionID = contractDefinitionID
+	for _, e := range s.RecentLifecycle {
+		if e.GUID == guid && e.ContractDefinitionID == "" {
+			e.ContractDefinitionID = contractDefinitionID
+		}
+	}
+	s.LateIDs = append(s.LateIDs, guid)
+}
+
+// ConsumeLateIDs returns the queued missions that are still active and empties the queue.
+func (s *WatcherState) ConsumeLateIDs() []*ActiveMission {
+	var out []*ActiveMission
+	for _, guid := range s.LateIDs {
+		if active := s.Active[guid]; active != nil {
+			out = append(out, active)
+		}
+	}
+	s.LateIDs = nil
+	return out
 }
 
 func (s *WatcherState) RecordAccepted(guid string, ts float64, title string) *ActiveMission {

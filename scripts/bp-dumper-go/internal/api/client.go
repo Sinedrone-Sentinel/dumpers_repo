@@ -189,7 +189,17 @@ func (c *Client) SyncActiveMissions(state *parse.WatcherState) error {
 	for _, active := range state.Active {
 		missions = append(missions, missionSnapshotRow(active))
 	}
-	return c.PostEvent("missions_snapshot", map[string]any{"missions": missions})
+	if err := c.PostEvent("missions_snapshot", map[string]any{"missions": missions}); err != nil {
+		return err
+	}
+	// The snapshot already carried every id the log has shown.
+	state.LateIDs = nil
+	return nil
+}
+
+// SendMission posts one accepted mission. Sending it again updates the same row on the site.
+func (c *Client) SendMission(active *parse.ActiveMission) error {
+	return c.PostEvent("mission_started", missionSnapshotRow(active))
 }
 
 type PingController struct {
