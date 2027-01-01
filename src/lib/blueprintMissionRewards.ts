@@ -4,6 +4,7 @@ import { formatMissionDisplayTitle, isValidBrowseMissionTitle } from './missionD
 import type { MissionFrequency } from './missionFrequency'
 import { rewardSplitForContract, type RewardSplit } from './missionSplits'
 import { resolveMissionIsLawful } from './missionLawfulStatus'
+import { isMissionUnavailable } from './missionEvents'
 
 export { formatMissionDisplayTitle, isValidBrowseMissionTitle } from './missionDisplay'
 export type { MissionFrequency } from './missionFrequency'
@@ -89,6 +90,10 @@ export interface BlueprintRewardMission {
   rewardSplit?: RewardSplit | null
   /** CIG notForRelease flag — listed with an NFR tag when true. */
   notForRelease?: boolean
+  /** Faction is not offering contracts in game right now. */
+  inactive?: boolean
+  /** Event that has to be running for this contract to appear. */
+  eventId?: string | null
   /** Offered only on a Guild Hall terminal on Nyx I. */
   guildHall?: boolean
   /** Guild board that lists it (Mercenary Guild, United Resource Workers, …). */
@@ -118,7 +123,11 @@ type ContractEntry = {
   descriptionKey?: string | null
   faction: string
   factionKey?: string
+  /** Other titles the game can give the same contract. */
+  altTitles?: string[]
   system: string
+  /** Set when the contract is offered in more than one system. */
+  systems?: string[]
   region: string | null
   category: string | null
   blueprintPools: ContractBlueprintPool[]
@@ -134,6 +143,8 @@ type ContractEntry = {
   locality?: MissionLocality | null
   frequency?: MissionFrequency | null
   notForRelease?: boolean
+  inactive?: boolean
+  eventId?: string | null
   guildHall?: boolean
   /** Guild board that lists it (Mercenary Guild, United Resource Workers, …). */
   guildHallGuild?: string | null
@@ -215,6 +226,8 @@ function buildBlueprintRewardIndex(): Map<string, BlueprintRewardMission[]> {
           frequency: contract.frequency ?? null,
           rewardSplit: rewardSplitForContract(contract.id),
           notForRelease: contract.notForRelease === true,
+          inactive: contract.inactive === true,
+          eventId: contract.eventId ?? null,
           guildHall: contract.guildHall === true,
           guildHallGuild: contract.guildHallGuild ?? null,
           minReputation: contract.minStanding?.minReputation ?? null,
@@ -289,7 +302,7 @@ export function getRewardMissionsForBlueprint(blueprintId: string): BlueprintRew
   }
 
   return [...grouped.values()]
-    .filter((reward) => reward.notForRelease !== true)
+    .filter((reward) => !isMissionUnavailable(reward))
     .sort((a, b) => {
     const repDiff = (a.minReputation ?? 0) - (b.minReputation ?? 0)
     if (repDiff !== 0) return repDiff
@@ -557,7 +570,9 @@ export interface ContractMissionBrowseEntry {
   debugName?: string
   titleKey?: string
   isLawful: boolean
+  altTitles: string[]
   system: string | null
+  systems: string[]
   region: string | null
   category: string | null
   minStanding: { name: string; minReputation: number } | null
@@ -571,6 +586,8 @@ export interface ContractMissionBrowseEntry {
   frequency: MissionFrequency | null
   rewardSplit?: RewardSplit | null
   notForRelease?: boolean
+  inactive?: boolean
+  eventId?: string | null
   guildHall?: boolean
   /** Guild board that lists it (Mercenary Guild, United Resource Workers, …). */
   guildHallGuild?: string | null
@@ -640,7 +657,9 @@ function buildContractBrowseCatalog(): ContractMissionBrowseEntry[] {
         factionName: contract.faction,
         debugName: contract.debugName,
       }),
+      altTitles: contract.altTitles ?? [],
       system: contract.system || null,
+      systems: contract.systems ?? (contract.system && contract.system !== 'Unknown' ? [contract.system] : []),
       region: contract.region ?? null,
       category: contract.category ?? null,
       minStanding: contract.minStanding,
@@ -654,6 +673,8 @@ function buildContractBrowseCatalog(): ContractMissionBrowseEntry[] {
       frequency: contract.frequency ?? null,
       rewardSplit: rewardSplitForContract(contract.id),
       notForRelease: contract.notForRelease === true,
+      inactive: contract.inactive === true,
+      eventId: contract.eventId ?? null,
       guildHall: contract.guildHall === true,
       guildHallGuild: contract.guildHallGuild ?? null,
       poolKeys,

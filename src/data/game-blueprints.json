@@ -1,6 +1,6 @@
 {
   "_source": "Star Citizen Game Files (extracted)",
-  "_extracted": "2026-12-31T18:14:31.016Z",
+  "_extracted": "2027-01-01T02:03:02.558Z",
   "version": "5.0.x",
   "blueprints": [
     {
@@ -193936,6 +193936,25 @@
           "repScopeKey": null
         },
         {
+          "mission": "Red Wind Linehaul: Red Wind Guild Hall Hauling",
+          "chance": 0.16666666666666666,
+          "poolChance": 1,
+          "poolKey": "redwind",
+          "locations": [
+            "Nyx"
+          ],
+          "system": "Nyx",
+          "region": null,
+          "category": "Hauling",
+          "repPoints": 0,
+          "minReputation": null,
+          "maxReputation": null,
+          "standingName": null,
+          "maxStandingName": null,
+          "repCareerLabel": null,
+          "repScopeKey": null
+        },
+        {
           "mission": "Red Wind Linehaul: Red Wind Package Recovery",
           "chance": 0.16666666666666666,
           "poolChance": 1,
@@ -193951,25 +193970,6 @@
           "maxReputation": 21150,
           "standingName": "Applicant",
           "maxStandingName": "Elite Contractor",
-          "repCareerLabel": null,
-          "repScopeKey": null
-        },
-        {
-          "mission": "Red Wind Linehaul: Redwind_CareerBoard_Global",
-          "chance": 0.16666666666666666,
-          "poolChance": 1,
-          "poolKey": "redwind",
-          "locations": [
-            "Stanton"
-          ],
-          "system": "Stanton",
-          "region": null,
-          "category": "Hauling",
-          "repPoints": 0,
-          "minReputation": null,
-          "maxReputation": null,
-          "standingName": null,
-          "maxStandingName": null,
           "repCareerLabel": null,
           "repScopeKey": null
         },
@@ -194901,6 +194901,25 @@
           "repScopeKey": null
         },
         {
+          "mission": "Red Wind Linehaul: Red Wind Guild Hall Hauling",
+          "chance": 0.16666666666666666,
+          "poolChance": 1,
+          "poolKey": "redwind",
+          "locations": [
+            "Nyx"
+          ],
+          "system": "Nyx",
+          "region": null,
+          "category": "Hauling",
+          "repPoints": 0,
+          "minReputation": null,
+          "maxReputation": null,
+          "standingName": null,
+          "maxStandingName": null,
+          "repCareerLabel": null,
+          "repScopeKey": null
+        },
+        {
           "mission": "Red Wind Linehaul: Red Wind Package Recovery",
           "chance": 0.16666666666666666,
           "poolChance": 1,
@@ -194916,25 +194935,6 @@
           "maxReputation": 21150,
           "standingName": "Applicant",
           "maxStandingName": "Elite Contractor",
-          "repCareerLabel": null,
-          "repScopeKey": null
-        },
-        {
-          "mission": "Red Wind Linehaul: Redwind_CareerBoard_Global",
-          "chance": 0.16666666666666666,
-          "poolChance": 1,
-          "poolKey": "redwind",
-          "locations": [
-            "Stanton"
-          ],
-          "system": "Stanton",
-          "region": null,
-          "category": "Hauling",
-          "repPoints": 0,
-          "minReputation": null,
-          "maxReputation": null,
-          "standingName": null,
-          "maxStandingName": null,
           "repCareerLabel": null,
           "repScopeKey": null
         },
@@ -195599,6 +195599,25 @@
           "repScopeKey": null
         },
         {
+          "mission": "Red Wind Linehaul: Red Wind Guild Hall Hauling",
+          "chance": 0.16666666666666666,
+          "poolChance": 1,
+          "poolKey": "redwind",
+          "locations": [
+            "Nyx"
+          ],
+          "system": "Nyx",
+          "region": null,
+          "category": "Hauling",
+          "repPoints": 0,
+          "minReputation": null,
+          "maxReputation": null,
+          "standingName": null,
+          "maxStandingName": null,
+          "repCareerLabel": null,
+          "repScopeKey": null
+        },
+        {
           "mission": "Red Wind Linehaul: Red Wind Package Recovery",
           "chance": 0.16666666666666666,
           "poolChance": 1,
@@ -195614,25 +195633,6 @@
           "maxReputation": 21150,
           "standingName": "Applicant",
           "maxStandingName": "Elite Contractor",
-          "repCareerLabel": null,
-          "repScopeKey": null
-        },
-        {
-          "mission": "Red Wind Linehaul: Redwind_CareerBoard_Global",
-          "chance": 0.16666666666666666,
-          "poolChance": 1,
-          "poolKey": "redwind",
-          "locations": [
-            "Stanton"
-          ],
-          "system": "Stanton",
-          "region": null,
-          "category": "Hauling",
-          "repPoints": 0,
-          "minReputation": null,
-          "maxReputation": null,
-          "standingName": null,
-          "maxStandingName": null,
           "repCareerLabel": null,
           "repScopeKey": null
         },
@@ -242028,6 +242028,25 @@
           "repScopeKey": null
         },
         {
+          "mission": "Red Wind Linehaul: Red Wind Guild Hall Hauling",
+          "chance": 0.16666666666666666,
+          "poolChance": 1,
+          "poolKey": "redwind",
+          "locations": [
+            "Nyx"
+          ],
+          "system": "Nyx",
+          "region": null,
+          "category": "Hauling",
+          "repPoints": 0,
+          "minReputation": null,
+          "maxReputation": null,
+          "standingName": null,
+          "maxStandingName": null,
+          "repCareerLabel": null,
+          "repScopeKey": null
+        },
+        {
           "mission": "Red Wind Linehaul: Red Wind Package Recovery",
           "chance": 0.16666666666666666,
           "poolChance": 1,
@@ -242043,25 +242062,6 @@
           "maxReputation": 21150,
           "standingName": "Applicant",
           "maxStandingName": "Elite Contractor",
-          "repCareerLabel": null,
-          "repScopeKey": null
-        },
-        {
-          "mission": "Red Wind Linehaul: Redwind_CareerBoard_Global",
-          "chance": 0.16666666666666666,
-          "poolChance": 1,
-          "poolKey": "redwind",
-          "locations": [
-            "Stanton"
-          ],
-          "system": "Stanton",
-          "region": null,
-          "category": "Hauling",
-          "repPoints": 0,
-          "minReputation": null,
-          "maxReputation": null,
-          "standingName": null,
-          "maxStandingName": null,
           "repCareerLabel": null,
           "repScopeKey": null
         },
@@ -242507,6 +242507,25 @@
           "repScopeKey": null
         },
         {
+          "mission": "Red Wind Linehaul: Red Wind Guild Hall Hauling",
+          "chance": 0.16666666666666666,
+          "poolChance": 1,
+          "poolKey": "redwind",
+          "locations": [
+            "Nyx"
+          ],
+          "system": "Nyx",
+          "region": null,
+          "category": "Hauling",
+          "repPoints": 0,
+          "minReputation": null,
+          "maxReputation": null,
+          "standingName": null,
+          "maxStandingName": null,
+          "repCareerLabel": null,
+          "repScopeKey": null
+        },
+        {
           "mission": "Red Wind Linehaul: Red Wind Package Recovery",
           "chance": 0.16666666666666666,
           "poolChance": 1,
@@ -242522,25 +242541,6 @@
           "maxReputation": 21150,
           "standingName": "Applicant",
           "maxStandingName": "Elite Contractor",
-          "repCareerLabel": null,
-          "repScopeKey": null
-        },
-        {
-          "mission": "Red Wind Linehaul: Redwind_CareerBoard_Global",
-          "chance": 0.16666666666666666,
-          "poolChance": 1,
-          "poolKey": "redwind",
-          "locations": [
-            "Stanton"
-          ],
-          "system": "Stanton",
-          "region": null,
-          "category": "Hauling",
-          "repPoints": 0,
-          "minReputation": null,
-          "maxReputation": null,
-          "standingName": null,
-          "maxStandingName": null,
           "repCareerLabel": null,
           "repScopeKey": null
         },
@@ -242986,6 +242986,25 @@
           "repScopeKey": null
         },
         {
+          "mission": "Red Wind Linehaul: Red Wind Guild Hall Hauling",
+          "chance": 0.16666666666666666,
+          "poolChance": 1,
+          "poolKey": "redwind",
+          "locations": [
+            "Nyx"
+          ],
+          "system": "Nyx",
+          "region": null,
+          "category": "Hauling",
+          "repPoints": 0,
+          "minReputation": null,
+          "maxReputation": null,
+          "standingName": null,
+          "maxStandingName": null,
+          "repCareerLabel": null,
+          "repScopeKey": null
+        },
+        {
           "mission": "Red Wind Linehaul: Red Wind Package Recovery",
           "chance": 0.16666666666666666,
           "poolChance": 1,
@@ -243001,25 +243020,6 @@
           "maxReputation": 21150,
           "standingName": "Applicant",
           "maxStandingName": "Elite Contractor",
-          "repCareerLabel": null,
-          "repScopeKey": null
-        },
-        {
-          "mission": "Red Wind Linehaul: Redwind_CareerBoard_Global",
-          "chance": 0.16666666666666666,
-          "poolChance": 1,
-          "poolKey": "redwind",
-          "locations": [
-            "Stanton"
-          ],
-          "system": "Stanton",
-          "region": null,
-          "category": "Hauling",
-          "repPoints": 0,
-          "minReputation": null,
-          "maxReputation": null,
-          "standingName": null,
-          "maxStandingName": null,
           "repCareerLabel": null,
           "repScopeKey": null
         },

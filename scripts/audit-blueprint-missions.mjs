@@ -10,6 +10,7 @@ import { fileURLToPath } from 'url'
 
 import { auditContractStandings } from './lib/contractStandingAudit.mjs'
 import { HATHOR_PAF_OLP_MARKERS } from './lib/hathorPafSites.mjs'
+import { isRunTogetherName } from './lib/missionAvailability.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const missionData = JSON.parse(readFileSync(join(root, 'src/data/game-blueprint-missions.json'), 'utf-8'))
@@ -122,6 +123,30 @@ for (const contract of allContracts) {
       `Unknown faction [${contract.debugName}] "${contract.displayTitle || contract.title}" → faction=${contract.faction} key=${contract.factionKey}`
     )
   }
+}
+
+// What a member can see must have a place, a real title, and one name per faction.
+const keysByFaction = new Map()
+const companyKeys = new Map()
+for (const contract of allContracts) {
+  const name = contract.debugName || contract.id
+  const title = contract.displayTitle || contract.title || ''
+  if (contract.guildHall && contract.system !== 'Nyx') {
+    issues.push(`Guild Hall contract not on Nyx [${contract.faction}] ${name} → ${contract.system}`)
+  }
+  if (!contract.notForRelease && !contract.inactive) {
+    if (contract.system === 'Unknown') issues.push(`Unknown location [${contract.faction}] ${name}`)
+    if (title.includes('~mission')) issues.push(`Raw title [${contract.faction}] ${name} → "${title}"`)
+  }
+  if (!keysByFaction.has(contract.faction)) keysByFaction.set(contract.faction, new Set())
+  keysByFaction.get(contract.faction).add(contract.factionKey)
+}
+for (const [faction, keys] of keysByFaction) {
+  if (isRunTogetherName(faction)) issues.push(`Run-together faction name "${faction}"`)
+  if (keys.size > 1) issues.push(`Faction "${faction}" has ${keys.size} keys: ${[...keys].join(', ')}`)
+  const company = faction.toLowerCase().replace(/\b(?:incorporated|inc|corporation|corp|company|co)\b\.?/g, '').replace(/[^a-z0-9]/g, '')
+  if (companyKeys.has(company)) issues.push(`Same faction twice: "${companyKeys.get(company)}" and "${faction}"`)
+  companyKeys.set(company, faction)
 }
 
 for (const contract of contracts) {

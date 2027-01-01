@@ -11,8 +11,10 @@ export interface BrowseMissionNavState {
   selectedFaction: string | null
   selectedMissionKey: string | null
   searchTerm: string
-  /** When true, Browse Missions leaves out contracts marked Not For Release. */
-  hideNfr: boolean
+  /** When true, Browse Missions also lists contracts that are not offered in game. */
+  showInactive: boolean
+  /** When true, Browse Missions also lists event contracts outside their event dates. */
+  showOutOfSeason: boolean
   /** When true, Browse Missions leaves out contracts whose blueprints are all acquired. */
   hideCompleted: boolean
   /** When true, Browse Missions lists only factions and contracts offered at a Guild Hall. */
@@ -35,7 +37,8 @@ const DEFAULT_STATE: MissionTrackerUiState = {
     selectedFaction: null,
     selectedMissionKey: null,
     searchTerm: '',
-    hideNfr: false,
+    showInactive: false,
+    showOutOfSeason: false,
     hideCompleted: false,
     guildHallOnly: false,
     showAllMissions: false,
@@ -71,7 +74,8 @@ export function readMissionTrackerUiState(): MissionTrackerUiState {
       selectedFaction: typeof browse.selectedFaction === 'string' ? browse.selectedFaction : null,
       selectedMissionKey: typeof browse.selectedMissionKey === 'string' ? browse.selectedMissionKey : null,
       searchTerm: typeof browse.searchTerm === 'string' ? browse.searchTerm : '',
-      hideNfr: browse.hideNfr === true,
+      showInactive: browse.showInactive === true,
+      showOutOfSeason: browse.showOutOfSeason === true,
       hideCompleted: browse.hideCompleted === true,
       guildHallOnly: browse.guildHallOnly === true,
       showAllMissions: browse.showAllMissions === true,

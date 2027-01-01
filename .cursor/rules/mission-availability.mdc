@@ -1,0 +1,50 @@
+---
+description: Every mission needs a real place, one faction name, and a correct "can I get this now" state
+alwaysApply: true
+---
+
+# Mission location, names, and availability
+
+Applies to `contracts` and `allContracts` in `game-blueprint-missions.json`. Rules live in
+`scripts/lib/missionAvailability.mjs`. Fix the parser, never the JSON.
+
+## Location
+
+- **Guild Halls exist only on Nyx I.** Any `guildHall` contract is `system: "Nyx"`, whatever its name says.
+- A contract a member can take must never say **Unknown Location**. Read the location tags on the
+  contract (`Stanton4`, `NewBabbage`, `Levski`, `Pyro`), then the generator, then the board or file it is in.
+- Infer from siblings when the files say nothing: guild `_S_` (whole-system) contracts are Nyx.
+- Offered in two systems: set `systems`.
+
+## Names
+
+- One company is one faction with one key. `Rayari Inc.` is `Rayari Incorporated`.
+- Never ship a run-together name (`Interstellarcartographycentre`). When CIG leaves the record name as a
+  placeholder, find the name in localization and add it to `FACTION_NAME_OVERRIDES`.
+- Never ship `~mission(Title)`. The real titles are options on the contract's `Title` property.
+
+## Can the member get it now
+
+| State | Source | Browse Missions |
+|---|---|---|
+| Not For Release | `notForRelease` on the contract **or its generator**, or no in-game title | Hidden. **Show Inactive** lists it |
+| Switched off in game but not flagged | `inactiveFactions` in `src/data/mission-events.json` | Hidden. **Show Inactive** lists it |
+| Event not running today | `events` in `src/data/mission-events.json` | Hidden. **Show Out of Season** lists it |
+
+Both checkboxes are off by default. Event dates are checked in the browser against today, so an event
+opens and closes without a deploy.
+
+## Events
+
+- Look dates up online (RSI pages first) and keep the `source` link. `annual` is for events that return
+  every year, `lastRun` for ones with no return date.
+- When RSI announces new dates, update the file. Do not wait for a patch.
+- A new scenario gate in the game files fails validation until it is added with dates.
+
+## Every patch
+
+- Re-check `inactiveFactions` against the game and update `checked`.
+- `npm run patch-audit` fails on an unknown location, a Guild Hall contract off Nyx, a raw title, a
+  run-together name, or a faction listed twice.
+- Re-parsing a patch that is already out: `npm run parse-game-data -- --no-digest`. Without it the
+  parse reposts the live ticker.

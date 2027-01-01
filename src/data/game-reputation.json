@@ -265,7 +265,7 @@
     "factionreputation_lawful_interstellarcartographycentre": {
       "id": "3afb087d-5e66-4f3f-996d-521bf48f6e1b",
       "key": "factionreputation_lawful_interstellarcartographycentre",
-      "name": "Interstellarcartographycentre",
+      "name": "Imperial Cartography Center",
       "displayNameKey": "@LOC_PLACEHOLDER",
       "descriptionKey": "@LOC_PLACEHOLDER",
       "recordName": "FactionReputation.FactionReputation_Lawful_InterstellarCartographyCentre",
@@ -23888,7 +23888,7 @@
       ]
     },
     "factionreputation_lawful_interstellarcartographycentre": {
-      "faction": "Interstellarcartographycentre",
+      "faction": "Imperial Cartography Center",
       "factionKey": "factionreputation_lawful_interstellarcartographycentre",
       "scopeName": "FactionReputationScope",
       "standings": [
