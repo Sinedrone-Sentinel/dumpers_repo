@@ -7,6 +7,7 @@ import {
   getContractPoolInternalNames,
 } from './blueprintMissionRewards'
 import {
+  isAcceptedTitle,
   liveMissionMatchTitle,
   parseLiveMissionLabel,
 } from './liveMissionLabel'
@@ -180,6 +181,15 @@ export function poolInternalNamesForContract(
   return lookupPoolFallback(contractId, debugName)
 }
 
+/**
+ * Title the game showed when the mission was accepted, with the real target, ship or place.
+ * Null when the log only carried an internal contract name.
+ */
+function acceptedTitle(debugName: string): string | null {
+  const { title } = parseLiveMissionLabel(debugName)
+  return isAcceptedTitle(debugName.trim()) && title !== 'Unknown mission' ? title : null
+}
+
 function resolveLiveMissionDisplay(mission: DumperActiveMission): Omit<
   LiveMissionRow,
   'missionGuid' | 'remainingCount' | 'hasZeroRemaining' | 'hasBlueprintPool'
@@ -188,7 +198,8 @@ function resolveLiveMissionDisplay(mission: DumperActiveMission): Omit<
   const contract = findContractForLiveMission(contractId, mission.debug_name)
 
   if (contract) {
-    const missionLabel = getContractMissionLabel(contract)
+    const logTitle = acceptedTitle(mission.debug_name)
+    const missionLabel = logTitle ? `${contract.faction}: ${logTitle}` : getContractMissionLabel(contract)
     const rewards = liveMissionRewards(
       [contractId, contract.id],
       contract.repEffects?.length

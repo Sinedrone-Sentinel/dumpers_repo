@@ -72,6 +72,11 @@ export function liveMissionMatchTitle(raw: string | null | undefined): string {
   return formatMissionDisplayTitle({ debugName: trimmed, title: trimmed })
 }
 
+/** True for a title the game showed; false for an internal contract name such as `Foxwell_Ambush_M`. */
+export function isAcceptedTitle(text: string): boolean {
+  return /\s/.test(text) && !text.includes('_') && !text.includes('~mission')
+}
+
 /** Parse mission title + rep suffix from Game.log accept notification or internal debug name. */
 export function parseLiveMissionLabel(raw: string | null | undefined): {
   title: string
@@ -101,6 +106,8 @@ export function parseLiveMissionLabel(raw: string | null | undefined): {
     }
   }
 
-  const title = formatMissionDisplayTitle({ debugName: trimmed, title: trimmed })
+  const title = isAcceptedTitle(trimmed)
+    ? trimmed
+    : formatMissionDisplayTitle({ debugName: trimmed, title: trimmed })
   return { title, rewardText: null }
 }

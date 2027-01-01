@@ -52,6 +52,7 @@ export function buildBlueprintNameLookup(blueprints, contractData, missionBluepr
   }
 
   const byContractDefinitionId = {}
+  const ambiguousTitles = new Set()
   const contracts = contractData?.contracts || []
   for (const contract of contracts) {
     const internalNames = new Set()
@@ -68,6 +69,8 @@ export function buildBlueprintNameLookup(blueprints, contractData, missionBluepr
     for (const id of keys.filter(Boolean)) {
       const key = String(id).trim().toLowerCase()
       if (!key) continue
+      // Once two pools share a title, a third contract must not put it back.
+      if (ambiguousTitles.has(key) && id !== contract.id && id !== contract.debugName) continue
       const existing = byContractDefinitionId[key]
       if (existing && !sameNameSet(existing, names)) {
         // Display-title collision with a different pool — drop the ambiguous title key.
@@ -75,6 +78,7 @@ export function buildBlueprintNameLookup(blueprints, contractData, missionBluepr
           byContractDefinitionId[key] = names
         } else {
           delete byContractDefinitionId[key]
+          ambiguousTitles.add(key)
         }
         continue
       }
