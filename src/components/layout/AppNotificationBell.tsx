@@ -16,8 +16,10 @@ import {
   defaultCollapsedCategories,
   groupNotificationsByCategory,
   loadNotificationInboxCollapsed,
-  NOTIFICATION_CATEGORIES,
+  loadNotificationShowAll,
   saveNotificationInboxCollapsed,
+  saveNotificationShowAll,
+  visibleNotificationCategories,
   type NotificationCategoryId,
 } from '../../lib/notificationCategories'
 import { ORDER_DEAL_MESSAGE_TYPE } from '../../lib/dealChat'
@@ -65,6 +67,10 @@ export default function AppNotificationBell({
   const [collapsedCategories, setCollapsedCategories] = useState<Set<NotificationCategoryId>>(
     () => loadNotificationInboxCollapsed() ?? new Set()
   )
+  const [showAllCategories, setShowAllCategories] = useState(loadNotificationShowAll)
+  // With only active categories listed, each opens expanded so its entries are in view.
+  const [activeCollapsed, setActiveCollapsed] = useState<Set<NotificationCategoryId>>(() => new Set())
+  const visibleCategories = visibleNotificationCategories(groupedNotifications, showAllCategories)
 
   const close = useCallback(() => setOpen(false), [])
 
@@ -79,20 +85,31 @@ export default function AppNotificationBell({
   }, [open, disabled, refresh])
 
   useEffect(() => {
+    if (open) setActiveCollapsed(new Set())
+  }, [open])
+
+  useEffect(() => {
     if (!open || collapsedInitializedRef.current || loadNotificationInboxCollapsed()) return
     collapsedInitializedRef.current = true
     setCollapsedCategories(defaultCollapsedCategories(groupedNotifications))
   }, [open, groupedNotifications])
 
   const toggleCategory = useCallback((categoryId: NotificationCategoryId) => {
-    setCollapsedCategories((prev) => {
+    const setCollapsed = showAllCategories ? setCollapsedCategories : setActiveCollapsed
+    setCollapsed((prev) => {
       const next = new Set(prev)
       if (next.has(categoryId)) next.delete(categoryId)
       else next.add(categoryId)
-      saveNotificationInboxCollapsed(next)
+      if (showAllCategories) saveNotificationInboxCollapsed(next)
       return next
     })
-  }, [])
+  }, [showAllCategories])
+
+  const toggleShowAll = () => {
+    const next = !showAllCategories
+    setShowAllCategories(next)
+    saveNotificationShowAll(next)
+  }
 
   const handleDismiss = async (notificationId: string) => {
     const result = await deleteUserNotification(notificationId)
@@ -161,24 +178,41 @@ export default function AppNotificationBell({
 
       {open && !disabled && (
         <div className="site-menu-panel absolute right-0 top-full mt-2 w-80 max-w-[calc(100vw-2rem)] z-[60]">
-          <div className="flex items-center justify-between gap-2 px-4 py-3 border-b border-orange-500/20 bg-gradient-to-r from-orange-950/35 to-transparent">
-            <p className="text-white font-medium text-sm">Notifications</p>
-            {clearableCount > 0 && (
-              <SiteTooltip content="Does not clear questionnaires, pending friend requests, or open deal chats"><button
+          <div className="px-4 py-3 border-b border-orange-500/20 bg-gradient-to-r from-orange-950/35 to-transparent">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-white font-medium text-sm">Notifications</p>
+              {clearableCount > 0 && (
+                <SiteTooltip content="Does not clear questionnaires, pending friend requests, or open deal chats"><button
+                  type="button"
+                  disabled={loading}
+                  onClick={() => void handleDismissAll()}
+                  className="text-xs text-slate-400 hover:text-white disabled:opacity-50"
+                >
+                  Clear all
+                </button></SiteTooltip>
+              )}
+            </div>
+            <SiteTooltip side="bottom" content="Off, only categories with something to clear are listed.">
+              <button
                 type="button"
-                disabled={loading}
-                onClick={() => void handleDismissAll()}
-                className="text-xs text-slate-400 hover:text-white disabled:opacity-50"
+                role="switch"
+                aria-checked={showAllCategories}
+                onClick={toggleShowAll}
+                className="mt-1.5 flex items-center gap-1.5 text-xs text-slate-400 hover:text-white"
               >
-                Clear all
-              </button></SiteTooltip>
-            )}
+                <span className="site-toggle scale-75 origin-left" data-on={showAllCategories ? 'true' : 'false'} aria-hidden />
+                Show All Categories
+              </button>
+            </SiteTooltip>
           </div>
 
           <div className="max-h-96 overflow-y-auto overscroll-contain">
-            {NOTIFICATION_CATEGORIES.map((category) => {
+            {visibleCategories.length === 0 ? (
+              <p className="px-4 py-6 text-center text-xs text-slate-500">No notifications</p>
+            ) : null}
+            {visibleCategories.map((category) => {
               const items = groupedNotifications[category.id]
-              const isCollapsed = collapsedCategories.has(category.id)
+              const isCollapsed = (showAllCategories ? collapsedCategories : activeCollapsed).has(category.id)
 
               return (
                 <section key={category.id} className="border-b border-orange-500/15 last:border-b-0">

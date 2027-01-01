@@ -449,7 +449,7 @@ export const PAGE_GUIDES: ArchivePageGuide[] = [
     details: [
       'Bell icon in the header shows your unread notification count',
       'Notifications are grouped into collapsible categories — BP Dumper, WTB & Craft Orders, WTS Listings, Support, Mining Ledgers, Friends, and more',
-      'Every category stays visible even when empty; expand a section to see its alerts or a None placeholder',
+      'Only categories with something in them are listed, and each one goes away once you clear it. Turn on **Show All Categories** at the top of the list to keep every category in view, even empty ones. Your choice is remembered in this browser',
       'Alerts cover marketplace events such as order acceptances, ready-for-pickup, deal chat, and status changes',
       'Friend request alerts: incoming show Accept / Deny (no Clear); outgoing show Cancel instead of Clear — under the Friends category',
       'Deal chat alerts stay until the deal ends — Open chat does not dismiss them, and Clear / Clear all skip them',
