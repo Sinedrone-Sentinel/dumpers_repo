@@ -45,11 +45,11 @@ const FEATURES: FeatureCard[] = [
     cta: 'Open Wikelo offline →',
   },
   {
-    title: 'Resource Tracker',
-    body: 'Log the cargo and materials you have, see what you can craft, and keep crafting wishlists.',
+    title: 'Inventory Tracker',
+    body: 'Log the cargo, materials, and Wikelo items you have. Can Acquire shows what you can craft and which Wikelo trades you can make. Keep crafting wishlists.',
     href: '/resources',
     action: 'offline',
-    cta: 'Open Resource Tracker offline →',
+    cta: 'Open Inventory Tracker offline →',
   },
   {
     title: 'Smart Hauler',

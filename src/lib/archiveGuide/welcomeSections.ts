@@ -23,7 +23,7 @@ export const OFFLINE_MODE_SECTION = {
   worksOffline: [
     '**Blueprints** — every blueprint with its crafting materials, quality sliders, and DFP values. Mark the ones you have unlocked (saved in this browser)',
     '**Mission Tracker** — browse every faction\'s missions and build your tracking list (saved in this browser)',
-    '**Resource Tracker** — log your stock and see which blueprints you can craft with it (saved in this browser)',
+    '**Inventory Tracker** — log your stock and see which blueprints you can craft and which Wikelo trades you can make with it (saved in this browser)',
     '**Mining Tracker** — RS signature reference, the Rock Calculator, the Mining Guide, and Caves with a route from where you are',
     '**Wikelo** — every barter trade, what to hand in, and what you get back',
     '**UEX Lookup** — where to buy guns, ammo, ship components, armor, clothing, ships, commodities, food, drinks, medpens, and plushies, and where to sell commodities',
@@ -378,7 +378,7 @@ export const ARCHIVE_TIPS = [
   {
     title: 'Resource Tracking',
     content:
-      "Use the Resource Tracker to keep inventory of your mined and refined materials. Dumper's Fair-Value Price (DFP) calculates fair market values based on quality tiers.",
+      "Use the Inventory Tracker to keep inventory of your mined and refined materials. Dumper's Fair-Value Price (DFP) calculates fair market values based on quality tiers.",
   },
   {
     title: 'Quality Tiers',

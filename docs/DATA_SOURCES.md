@@ -41,7 +41,7 @@ All blueprint, component, mining, ordnance, reputation, and Archive lore data co
 | `game-reputation.json` | Reputation standings, contracts, mission broker entries | `reputation/standings/`, `missionbroker/`, contract generators |
 | `game-quality-bands.json` | Crafting quality quantization + distribution curves | `crafting/qualityquantization/`, `crafting/qualitydistribution/` |
 | `game-lore.json` | Resource/item lore for Archive | Game localization (`global.ini`) |
-| `game-commodities.json` | Cargo commodities not already tracked (Resource Tracker catalog; unrefined ore excluded) | `resourcetypedatabase/` + localization |
+| `game-commodities.json` | Cargo commodities not already tracked (Inventory Tracker catalog; unrefined ore excluded) | `resourcetypedatabase/` + localization |
 | `dfp-commodity-bases.json` | Q0 commodity/salvage DFP bases (UEX-backed) | `fetch-commodity-dfp-bases.mjs` |
 | `component-metadata.json` | Component wiki metadata (DFP engine build input) | Star Citizen Wiki API |
 | `nav-systems.json` | Planets, moons, stations, cities, and jump gateways, plus the gateway links between systems | PU system containers |
@@ -65,7 +65,7 @@ Crowdsourced prices and shop locations. Separate bakes, all offline-first — no
 
 | Command | Output | Used by |
 |---|---|---|
-| `npm run fetch-commodity-bases` | `dfp-commodity-bases.json` | Resource Tracker DFP Q0 bases (monthly refresh) |
+| `npm run fetch-commodity-bases` | `dfp-commodity-bases.json` | Inventory Tracker DFP Q0 bases (monthly refresh) |
 | `npm run fetch-shop-data` | `shop-commodity-index.json` | UEX Lookup commodity terminals and buy/sell listings |
 | `npm run fetch-shop-item-index` | `shop-item-index.json` | UEX Lookup guns, armor, clothing, medpens, food, drinks, and plushies |
 | `npm run fetch-mining-gear-shops` | `mining-gear-shops.json` | Smart Cracker Advisor "where can I buy this head/module/gadget" |

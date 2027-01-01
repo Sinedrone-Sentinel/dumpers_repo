@@ -177,7 +177,7 @@ export default function ThemePreviewRoute() {
             {([
               ['a', 'My Resources'],
               ['b', 'Site Total'],
-              ['c', 'Can Craft'],
+              ['c', 'Can Acquire'],
             ] as const).map(([id, label]) => (
               <button
                 key={id}

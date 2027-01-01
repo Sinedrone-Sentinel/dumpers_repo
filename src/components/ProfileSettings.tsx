@@ -601,7 +601,7 @@ export default function ProfileSettings({ onClose }: { onClose: () => void }) {
 
               <div className="pt-4 site-divider">
                 <p className="text-sm text-slate-400 mb-2">
-                  Remove all quantities and notes from My Resources in the Resource Tracker.
+                  Remove all quantities and notes from My Resources in the Inventory Tracker.
                 </p>
                 {!showResourceWipeConfirm ? (
                   <button

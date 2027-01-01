@@ -34,7 +34,7 @@ const PATH_LABELS: Array<[string, string]> = [
   ['/wikelo', 'Wikelo'],
   ['/targets/live', 'Mission Tracker (Live Tracker)'],
   ['/targets', 'Mission Tracker'],
-  ['/resources', 'Resource Tracker'],
+  ['/resources', 'Inventory Tracker'],
   ['/mining-tracker', 'Mining Tracker'],
   ['/commodity-lookup', 'UEX Lookup'],
   ['/shop-cart', 'Shopping Cart'],

@@ -7,7 +7,7 @@ import {
   isContrabandResource,
   isTradeGoodResource,
 } from './extraResources'
-import { WIKELO_ITEM_RESOURCE_KEYS } from './wikeloItems'
+import { WIKELO_ITEM_RESOURCE_KEYS, WIKELO_TURN_IN_UNIT_KEYS } from './wikeloItems'
 import { gameCommodityKind } from './gameCommodities'
 
 function slugifyResourceName(name: string | null | undefined): string {
@@ -54,19 +54,36 @@ const SHOP_SPECIAL_RESOURCE_KEYS = new Set([
   'mg_scrip',
 ])
 
-/** Whole-unit materials — gems, harvest, shop specials, Wikelo gear (never fractional). */
+/** Whole-unit materials — gems, harvest, shop specials, Wikelo gear and hand-ins (never fractional). */
 export function isWholeUnitResource(resourceKey: string): boolean {
   return (
     GEM_RESOURCE_KEYS.has(resourceKey) ||
     HARVEST_RESOURCE_KEYS.has(resourceKey) ||
     SHOP_SPECIAL_RESOURCE_KEYS.has(resourceKey) ||
-    WIKELO_ITEM_RESOURCE_KEYS.has(resourceKey)
+    WIKELO_ITEM_RESOURCE_KEYS.has(resourceKey) ||
+    WIKELO_TURN_IN_UNIT_KEYS.has(resourceKey)
   )
 }
 
-/** Wikelo Emporium reward gear (armor, weapons, magazines) — whole units, no quality tiers. */
+/**
+ * Wikelo hand-ins that can be tracked but not listed. The DFP engine has no price
+ * for them as stock and would fall back to a placeholder.
+ */
+export function isTrackOnlyResource(resourceKey: string): boolean {
+  return (
+    WIKELO_TURN_IN_UNIT_KEYS.has(resourceKey) &&
+    !GEM_RESOURCE_KEYS.has(resourceKey) &&
+    !HARVEST_RESOURCE_KEYS.has(resourceKey) &&
+    !SHOP_SPECIAL_RESOURCE_KEYS.has(resourceKey)
+  )
+}
+
+/** Wikelo reward gear and hand-in items — whole units, no quality tiers. Mined minerals keep theirs. */
 export function isWikeloItemResource(resourceKey: string): boolean {
-  return WIKELO_ITEM_RESOURCE_KEYS.has(resourceKey)
+  return (
+    WIKELO_ITEM_RESOURCE_KEYS.has(resourceKey) ||
+    (isTrackOnlyResource(resourceKey) && gameCommodityKind(resourceKey) !== 'mineral')
+  )
 }
 
 export function isGemResource(resourceKey: string): boolean {
@@ -90,7 +107,7 @@ export function getResourceType(resourceKey: string): ResourceType {
   if (isTradeGoodResource(resourceKey)) return 'trade_good'
   if (HARVEST_RESOURCE_KEYS.has(resourceKey)) return 'harvest'
   if (SHOP_SPECIAL_RESOURCE_KEYS.has(resourceKey)) return 'shop_special'
-  if (WIKELO_ITEM_RESOURCE_KEYS.has(resourceKey)) return 'wikelo_item'
+  if (isWikeloItemResource(resourceKey)) return 'wikelo_item'
   if (GEM_RESOURCE_KEYS.has(resourceKey)) return 'gem'
   if (EXTRA_CATALOG_RESOURCE_KEYS.has(resourceKey)) return 'trade_good'
   switch (gameCommodityKind(resourceKey)) {

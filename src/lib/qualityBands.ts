@@ -277,7 +277,7 @@ export function resolveLedgerQuality(
   return closest
 }
 
-/** User-facing quality label for Resource Tracker stock cards and add panel preview. */
+/** User-facing quality label for Inventory Tracker stock cards and add panel preview. */
 export function formatInventoryQualityLabel(resourceKey: string, quality: number): string {
   if (isSalvageResource(resourceKey)) return 'Q0 (salvage)'
   if (isHarvestResource(resourceKey)) return 'Harvest'

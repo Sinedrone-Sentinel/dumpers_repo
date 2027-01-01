@@ -8,7 +8,7 @@ export type SeoFaq = {
 export const SEO_LANDING_FAQS: SeoFaq[] = [
   {
     q: 'Do I need an account to use Star Citizen tools here?',
-    a: "No. Choose Browse tools offline to explore Blueprints, Mission Tracker, Wikelo, Resource Tracker, Mining Tracker (including Caves), the Star Map, Fuzy's Ship Shop, UEX Lookup, Loot Finder, the Shopping Cart, Executive Timer, Dumper Apps (StarOrg-Strings, RSI+, and SC Deck), and the archive in this browser. Sign in for Smart Hauler, Smart Cracker, Command Tent, Flight Profile, My Hangar, cloud sync, My Listings, and BP Dumper.",
+    a: "No. Choose Browse tools offline to explore Blueprints, Mission Tracker, Wikelo, Inventory Tracker, Mining Tracker (including Caves), the Star Map, Fuzy's Ship Shop, UEX Lookup, Loot Finder, the Shopping Cart, Executive Timer, Dumper Apps (StarOrg-Strings, RSI+, and SC Deck), and the archive in this browser. Sign in for Smart Hauler, Smart Cracker, Command Tent, Flight Profile, My Hangar, cloud sync, My Listings, and BP Dumper.",
   },
   {
     q: 'Why did Discord or Google sign-in fail on my phone?',

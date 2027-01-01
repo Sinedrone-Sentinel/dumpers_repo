@@ -1,5 +1,5 @@
 /**
- * Resource Tracker Q0 catalog — mirrors src/config/extraResources.ts, game-commodities.json + isNoQualityResource().
+ * Inventory Tracker Q0 catalog — mirrors src/config/extraResources.ts, game-commodities.json + isNoQualityResource().
  * Used by fetch-commodity-dfp-bases.mjs so DFP commodity entries match tracker dropdown items.
  */
 import fs from 'fs'
@@ -42,7 +42,7 @@ export function parseGameCommodityCatalog(gameCommoditiesPath) {
     .map((c) => ({ resourceKey: c.key, label: c.label }))
 }
 
-/** Q0-only Resource Tracker extras (same scope as isNoQualityResource in dfp.ts). */
+/** Q0-only Inventory Tracker extras (same scope as isNoQualityResource in dfp.ts). */
 export function getResourceTrackerQ0Catalog(repoRoot) {
   const extraResourcesPath = path.join(repoRoot, 'src/config/extraResources.ts')
   const extras = parseExtraCatalog(extraResourcesPath)

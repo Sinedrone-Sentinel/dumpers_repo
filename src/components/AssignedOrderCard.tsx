@@ -134,7 +134,7 @@ export default function AssignedOrderCard({
             <p className="text-red-300 text-xs">
               Short at the listed qualities. Add stock in{' '}
               <Link to="/resources" className="text-red-200 underline">
-                Resource Tracker
+                Inventory Tracker
               </Link>
               .
             </p>
