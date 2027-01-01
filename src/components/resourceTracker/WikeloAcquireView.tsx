@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from '@tanstack/react-router'
 import { useAuth } from '../../contexts/AuthContext'
+import type { CraftPlanReduction, CraftStockCardLite } from '../../lib/craftFromStock'
 import type { WikeloTradeProgress } from '../../lib/wikeloAcquire'
 import { stashWikeloMission } from '../../lib/wikeloMission'
 import { collectWikeloTurnInItems, tradeUsesTurnInItem } from '../../lib/wikeloTurnInFilter'
@@ -8,14 +9,23 @@ import type { WikeloTrade } from '../../routes/wikelo'
 import BlueprintMaterialFilter from '../BlueprintMaterialFilter'
 import WikeloTradeCard from '../WikeloTradeCard'
 import WikeloTradeDetailsModal from '../WikeloTradeDetailsModal'
+import WikeloTradeAction from './WikeloTradeAction'
 
 interface WikeloAcquireViewProps {
   /** Trades covered by tracked stock, plus close ones when that option is on. */
   matches: WikeloTradeProgress[]
   closeNoCigar: boolean
+  /** Stock the matches were built from. */
+  stockCards: CraftStockCardLite[]
+  onRemoveStock: (reductions: CraftPlanReduction[]) => Promise<{ error?: string }>
 }
 
-export default function WikeloAcquireView({ matches, closeNoCigar }: WikeloAcquireViewProps) {
+export default function WikeloAcquireView({
+  matches,
+  closeNoCigar,
+  stockCards,
+  onRemoveStock,
+}: WikeloAcquireViewProps) {
   const navigate = useNavigate()
   const { dfpDisplayEnabled, isApproved, isGuestPreview } = useAuth()
   const canAddToOrder = isApproved && !isGuestPreview
@@ -112,6 +122,17 @@ export default function WikeloAcquireView({ matches, closeNoCigar }: WikeloAcqui
         <WikeloTradeDetailsModal
           trade={selected.trade}
           progress={selected}
+          handInAction={
+            selected.ready ? (
+              <WikeloTradeAction
+                key={selected.trade.id}
+                trade={selected.trade}
+                stockCards={stockCards}
+                onRemove={onRemoveStock}
+                onDone={() => setSelectedTradeId(null)}
+              />
+            ) : null
+          }
           onClose={() => setSelectedTradeId(null)}
           onOpenMission={openMission}
           dfpDisplayEnabled={dfpDisplayEnabled}

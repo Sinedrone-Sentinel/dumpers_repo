@@ -61,6 +61,7 @@ const modules = [
   'src/lib/wikeloTurnInFilter.ts',
   'src/lib/wikeloAcquire.ts',
   'src/config/wikeloItems.ts',
+  'src/lib/resourceTrackerUiState.ts',
   'src/lib/missionEvents.ts',
   'src/lib/notificationCategories.ts',
   'src/lib/starMap.ts',
@@ -2495,6 +2496,30 @@ check(
   acquire.acquirableWikeloTrades([{ ...singleTrade, notForRelease: true }], { vanduul_metal: 10 }, true).length === 0,
   'can acquire: Not For Release trades are left out',
 )
+const card = (resource_key, quality, quantity, note = null) => ({ resource_key, quality, quantity, note })
+const handInPlan = acquire.planWikeloHandIns(
+  { costs: [{ name: 'Carinite', amount: 5 }, { name: 'Copper', scu: 1.5 }] },
+  [card('carinite', 800, 10), card('carinite', 200, 3, 'Area18'), card('copper', 500, 1), card('copper', 0, 0.75)],
+)
+check(
+  JSON.stringify(handInPlan.map((r) => [r.resource_key, r.quality, r.note, r.delta])) ===
+    JSON.stringify([['carinite', 200, 'Area18', 3], ['carinite', 800, null, 2], ['copper', 0, null, 0.75], ['copper', 500, null, 0.75]]),
+  'trade made: takes the exact amount, lowest quality first',
+)
+check(
+  acquire.planWikeloHandIns({ costs: [{ name: 'Carinite', amount: 5 }] }, [card('carinite', 200, 4)]) === null,
+  'trade made: removes nothing when stock is short',
+)
+check(
+  releasedTrades.every((t) => {
+    const cards = Object.entries(fullStock(t)).map(([key, qty]) => card(key, 0, qty))
+    const plan = acquire.planWikeloHandIns(t, cards)
+    return plan && plan.every((r) => r.delta === cards.find((c) => c.resource_key === r.resource_key).quantity)
+  }),
+  'trade made: a ready trade always has a full plan',
+)
+const trackerUi = await import(pathToFileURL(path.join(outDir, 'resourceTrackerUiState.mjs')).href)
+check(trackerUi.readResourceTrackerUiState('x').removeTradeItems === true, 'trade made: removing hand-ins is on by default')
 const unitSql = readFileSync(path.join(root, 'supabase/migrations/254_wikelo_turn_in_items.sql'), 'utf8')
 const sqlUnits = new Set([...unitSql.split('ARRAY[')[1].split(']::text[]')[0].matchAll(/'([a-z0-9_]+)'/g)].map((m) => m[1]))
 check(
