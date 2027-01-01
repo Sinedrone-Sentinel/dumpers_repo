@@ -920,7 +920,12 @@ export default function CanAcquireTab({
       )}
 
       {view === 'wikelo' ? (
-        <WikeloAcquireView matches={wikeloMatches} closeNoCigar={closeNoCigar} />
+        <WikeloAcquireView
+          matches={wikeloMatches}
+          closeNoCigar={closeNoCigar}
+          stockCards={scopedStockCards}
+          onRemoveStock={onCraft}
+        />
       ) : (
       <>
       <div className="space-y-3 mb-6 w-full min-w-0">

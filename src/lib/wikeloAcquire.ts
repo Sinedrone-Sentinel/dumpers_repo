@@ -2,7 +2,8 @@ import { isWholeUnitResource } from '../config/resourceTypes'
 import { wikeloTurnInResourceKey } from '../config/wikeloItems'
 import type { WikeloTrade } from '../routes/wikelo'
 import { isNearlyStocked } from './canCraft'
-import { formatResourceQuantity } from './resourceQuantity'
+import type { CraftPlanReduction, CraftStockCardLite } from './craftFromStock'
+import { formatResourceQuantity, fromMilliScu, toMilliScu } from './resourceQuantity'
 
 export interface WikeloHandInProgress {
   name: string
@@ -70,6 +71,40 @@ export function acquirableWikeloTrades(
     .sort(
       (a, b) => Number(b.ready) - Number(a.ready) || a.trade.title.localeCompare(b.trade.title)
     )
+}
+
+/**
+ * Stock cards to draw from for one trade, or null when stock falls short.
+ * Wikelo takes any quality, so the lowest goes first and better stock is kept
+ * for crafting. Within a quality, smaller cards go first.
+ */
+export function planWikeloHandIns(
+  trade: Pick<WikeloTrade, 'costs'>,
+  cards: CraftStockCardLite[]
+): CraftPlanReduction[] | null {
+  const reductions: CraftPlanReduction[] = []
+  for (const cost of trade.costs) {
+    const resourceKey = wikeloTurnInResourceKey(cost)
+    const whole = isWholeUnitResource(resourceKey)
+    let remaining = toMilliScu(cost.scu ?? cost.amount ?? 1)
+    const usable = cards
+      .filter((card) => card.resource_key === resourceKey && Number(card.quantity) > 0)
+      .sort((a, b) => a.quality - b.quality || a.quantity - b.quantity)
+    for (const card of usable) {
+      if (remaining <= 0) break
+      const take = Math.min(remaining, toMilliScu(whole ? Math.trunc(card.quantity) : card.quantity))
+      if (take <= 0) continue
+      reductions.push({
+        resource_key: resourceKey,
+        quality: card.quality,
+        note: card.note,
+        delta: fromMilliScu(take),
+      })
+      remaining -= take
+    }
+    if (remaining > 0) return null
+  }
+  return reductions
 }
 
 /** "3/5" or "12.5/36 SCU". */

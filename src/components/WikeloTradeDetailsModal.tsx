@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, type ReactNode } from 'react'
 import AppModal from './layout/AppModal'
 import { calculateWikeloTradeDfp, formatDfpAuec, formatWikeloDfpLabel } from '../lib/dfp'
 import { useDfpEngineReady } from '../hooks/useDfpEngineReady'
@@ -19,6 +19,8 @@ interface WikeloTradeDetailsModalProps {
   onOpenMission: (trade: WikeloTrade) => void
   /** Have and need per hand-in, from tracked stock. */
   progress?: WikeloTradeProgress
+  /** Shown under the hand-in list. */
+  handInAction?: ReactNode
   dfpDisplayEnabled?: boolean
   canAddToOrder?: boolean
 }
@@ -28,6 +30,7 @@ export default function WikeloTradeDetailsModal({
   onClose,
   onOpenMission,
   progress,
+  handInAction,
   dfpDisplayEnabled = true,
   canAddToOrder = false,
 }: WikeloTradeDetailsModalProps) {
@@ -156,6 +159,7 @@ export default function WikeloTradeDetailsModal({
               Items without a DFP base yet are excluded from the total.
             </p>
           )}
+          {handInAction}
         </section>
 
         <section>
