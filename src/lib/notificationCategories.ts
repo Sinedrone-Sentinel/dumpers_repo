@@ -112,6 +112,28 @@ export function isNotificationCategoryId(value: string): value is NotificationCa
   return CATEGORY_ID_SET.has(value)
 }
 
+/** Every category, or only the ones holding something that has not been cleared. */
+export function visibleNotificationCategories(
+  grouped: Record<NotificationCategoryId, UserNotification[]>,
+  showAll: boolean
+): NotificationCategoryDefinition[] {
+  if (showAll) return NOTIFICATION_CATEGORIES
+  return NOTIFICATION_CATEGORIES.filter((category) => grouped[category.id].length > 0)
+}
+
+export const NOTIFICATION_SHOW_ALL_KEY = 'notification-inbox-show-all'
+
+/** Off unless the member turned it on in this browser. */
+export function loadNotificationShowAll(): boolean {
+  if (typeof localStorage === 'undefined') return false
+  return localStorage.getItem(NOTIFICATION_SHOW_ALL_KEY) === 'true'
+}
+
+export function saveNotificationShowAll(showAll: boolean): void {
+  if (typeof localStorage === 'undefined') return
+  localStorage.setItem(NOTIFICATION_SHOW_ALL_KEY, String(showAll))
+}
+
 export const NOTIFICATION_INBOX_COLLAPSED_KEY = 'notification-inbox-collapsed'
 
 export function loadNotificationInboxCollapsed(): Set<NotificationCategoryId> | null {

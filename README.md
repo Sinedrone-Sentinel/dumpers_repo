@@ -296,6 +296,7 @@ The production build regenerates [`public/archive-guide.html`](public/archive-gu
 ### Notifications
 
 - Header bell with unread count; categories include BP Dumper, WTB/WTS, Support, Mining Ledger, Friends, and more
+- Lists only categories with uncleared entries; **Show All Categories** (off by default, saved per browser) lists every category
 - Friend request / accept / decline alerts open the Friends header menu
 - Deal-chat pings stay until the deal ends (Open chat does not Clear them)
 - Dismiss (**Clear**) deletes the row — no read-history archive

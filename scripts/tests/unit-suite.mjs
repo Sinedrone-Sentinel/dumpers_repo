@@ -60,6 +60,7 @@ const modules = [
   'src/lib/lootBlueprintLookup.ts',
   'src/lib/wikeloTurnInFilter.ts',
   'src/lib/missionEvents.ts',
+  'src/lib/notificationCategories.ts',
   'src/lib/starMap.ts',
   'src/lib/starMapHighlight.ts',
   'src/lib/starMapLocationInfo.ts',
@@ -2458,6 +2459,14 @@ check(
   !parsedMissions.contracts.some((contract) => contract.faction === 'lawfulsecurity_foxwell'),
   'scenario progress: Foxwell does not appear as a second internal faction name',
 )
+const notify = await import(pathToFileURL(path.join(outDir, 'notificationCategories.mjs')).href)
+const notifyRow = { id: 'n1', type: 'mining_ledger_paid', title: 'Paid', payload: {} }
+const activeIds = (rows, showAll) =>
+  notify.visibleNotificationCategories(notify.groupNotificationsByCategory(rows), showAll).map((c) => c.id)
+check(activeIds([notifyRow], false).join() === 'mining', 'notifications: only categories with entries are listed')
+check(activeIds([], false).length === 0, 'notifications: a cleared category goes away')
+check(activeIds([], true).length === notify.NOTIFICATION_CATEGORIES.length, 'notifications: Show All lists every category')
+check(notify.loadNotificationShowAll() === false, 'notifications: Show All is off by default')
 const missionEvents = await import(pathToFileURL(path.join(outDir, 'missionEvents.mjs')).href)
 const availability = await import(pathToFileURL(path.join(root, 'scripts/lib/missionAvailability.mjs')).href)
 const onDay = (id, day) => missionEvents.isMissionEventActive(id, new Date(`${day}T12:00:00Z`))
