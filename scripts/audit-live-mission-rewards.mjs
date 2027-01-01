@@ -53,7 +53,7 @@ if (existsSync(buildPath)) {
 }
 
 // 2. Blueprint contracts' rep matches the rewards entry (catches a half-updated pair).
-// Rows the parser synthesises (scenario tiers, bridged pools) are not game contracts.
+// Rows the parser synthesises (scenario tiers) are not game contracts.
 for (const contract of missions.contracts ?? []) {
   if (contract.source) continue
   const expected = (contract.repEffects ?? []).filter((e) => e.amount)
@@ -72,8 +72,9 @@ for (const contract of missions.contracts ?? []) {
 }
 
 // 3. Aliases resolve
+const catalogIds = new Set((missions.allContracts ?? []).map((c) => c.id))
 for (const [sub, parent] of Object.entries(aliases)) {
-  if (!byId[parent] && !(missions.contracts ?? []).some((c) => c.id === parent)) {
+  if (!byId[parent] && !catalogIds.has(parent)) {
     fail(`sub-contract alias ${sub} points at unknown contract ${parent}`)
   }
 }

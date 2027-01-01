@@ -107,6 +107,7 @@ export function makeBrowseMissionKey(mission: { entryKey: string }): string {
 }
 
 export function stashBrowseMissionFromReward(reward: {
+  contractId?: string | null
   mission: string
   faction: string
   system?: string | null
@@ -116,6 +117,7 @@ export function stashBrowseMissionFromReward(reward: {
   locality?: { key?: string | null } | null
 }): boolean {
   const entry = findBrowseMissionEntry(reward.mission, {
+    contractId: reward.contractId,
     faction: reward.faction,
     system: reward.system,
     region: reward.region,

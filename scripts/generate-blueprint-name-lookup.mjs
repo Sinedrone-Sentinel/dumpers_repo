@@ -13,7 +13,7 @@ const missions = JSON.parse(readFileSync(join(root, 'src/data/game-blueprint-mis
 
 const lookup = buildBlueprintNameLookup(
   blueprints.blueprints ?? [],
-  { contracts: missions.contracts ?? [] },
+  { allContracts: missions.allContracts ?? missions.contracts ?? [] },
   missions.missionBlueprints ?? {}
 )
 

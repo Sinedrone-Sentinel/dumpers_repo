@@ -268,6 +268,7 @@ export default function TargetsRoute() {
 
   const openMissionInBrowse = useCallback((mission: MissionListEntry) => {
     const entry = findBrowseMissionEntry(mission.mission, {
+      contractId: mission.contractId,
       faction: mission.giver,
       system: mission.system,
       region: mission.subRegion,

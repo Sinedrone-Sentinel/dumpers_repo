@@ -175,47 +175,19 @@ const soo2Variant = {
   template: 'file://./soo2_intro.json',
   contractResults: { contractResults: [] },
 }
-const mixedEmpty = {
-  debugName: 'FoxwellEnforcement_Mercenary_Intro',
-  template: 'file://./foxwell_intro.json',
-  contractResults: { contractResults: [] },
-}
-const mixedA = {
-  debugName: 'FoxwellEnforcement_Ambush',
-  template: 'file://./ambush.json',
-  contractResults: {
-    contractResults: [
-      {
-        _Type_: 'BlueprintRewards',
-        chance: 1,
-        blueprintPool: 'file://./bp_missionreward_foxwell_a.json',
-      },
-    ],
-  },
-}
-const mixedB = {
-  debugName: 'FoxwellEnforcement_Defend',
-  template: 'file://./defend.json',
-  contractResults: {
-    contractResults: [
-      {
-        _Type_: 'BlueprintRewards',
-        chance: 1,
-        blueprintPool: 'file://./bp_missionreward_foxwell_b.json',
-      },
-    ],
-  },
-}
-
-const sooIndexes = pools.buildSiblingPoolIndexes([soo2, soo2Variant])
-const sooInherited = pools.inheritSiblingBlueprintPools(soo2Variant, sooIndexes)
-check(sooInherited.length === 1 && sooInherited[0].key === 'superheavy', 'Orison variant inherits Retake superheavy pool')
-check(pools.inheritSiblingBlueprintPools(soo2, sooIndexes)[0].key === 'superheavy', 'Retake keeps its own pool')
-
-const mixedIndexes = pools.buildSiblingPoolIndexes([mixedEmpty, mixedA, mixedB])
+check(pools.extractContractBlueprintPools(soo2)[0].key === 'superheavy', 'Retake Platforms keeps the pool it links')
 check(
-  pools.inheritSiblingBlueprintPools(mixedEmpty, mixedIndexes).length === 0,
-  'mixed generator does not union sibling pools onto an unmatched variant'
+  pools.extractContractBlueprintPools(soo2Variant).length === 0,
+  'a contract with no blueprint reward does not borrow one from the same activity'
+)
+const legacyContract = { id: 'legacy', contractResults: {}, subContracts: [{ id: 'legacy-sub', contractResults: {} }] }
+const readContract = { id: 'read', contractResults: {} }
+check(
+  pools
+    .unreadContracts({ contracts: [readContract], legacyContracts: [legacyContract] }, [readContract])
+    .map((contract) => contract.id)
+    .join() === 'legacy',
+  'contracts outside the catalog lists are found, their variants stay under them'
 )
 
 const lookupMod = await import(pathToFileURL(path.join(root, 'scripts/lib/blueprintNameLookup.mjs')).href)
@@ -258,6 +230,17 @@ check(
   !('shared title' in sharedTitle.byContractDefinitionId) && sharedTitle.byContractDefinitionId['id-c']?.[0] === 'three',
   'a title shared by three different pools stays out of the lookup',
 )
+const halfRewarded = lookupMod.buildBlueprintNameLookup(
+  [],
+  {
+    allContracts: [
+      { id: 'pays', debugName: 'Pays', displayTitle: 'Same Job', blueprintPools: [{ key: 'a' }] },
+      { id: 'none', debugName: 'None', displayTitle: 'Same Job', blueprintPools: [] },
+    ],
+  },
+  { a: [{ name: 'one' }] }
+).byContractDefinitionId
+check(!('same job' in halfRewarded) && halfRewarded.pays?.[0] === 'one', 'a title some contracts pay nothing for stays out of the lookup')
 
 const live = await import(pathToFileURL(path.join(outDir, 'liveMissionTracker.mjs')).href)
 const view = live.computeLiveTrackerView(
@@ -281,10 +264,9 @@ const view = live.computeLiveTrackerView(
 )
 const orisonRow = view.missions.find((m) => m.title.includes('Orison'))
 const callRow = view.missions.find((m) => m.title.includes('Call To Arms'))
-check(orisonRow?.hasBlueprintPool === true, 'Orison live row has a blueprint pool')
-check(orisonRow?.remainingCount === 3, 'Orison live row lists 3 unacquired blueprints')
+check(orisonRow?.hasBlueprintPool === false, 'Orison Platforms Under Attack gives no blueprints in the game files')
 check(callRow?.hasBlueprintPool === false, 'A Call To Arms has no blueprint pool')
-check(view.remaining.length === 3, 'remaining list is the 3 Orison pool blueprints')
+check(view.remaining.length === 0, 'missions with no blueprint reward list none')
 
 check(
   live.sanitizeLiveMissionRawLabel('Jorrit Dossier: Updated Security Data [bp]') ===
@@ -295,6 +277,11 @@ check(
   live.parseLiveMissionLabel('Jorrit Dossier: Updated Security Data [bp]').title ===
     'Jorrit Dossier: Updated Security Data',
   'parse title drops [bp] before catalog match'
+)
+check(
+  live.parseLiveMissionLabel('Ore Scan Needed [200 Rep] [BP]*').title === 'Ore Scan Needed' &&
+    live.parseLiveMissionLabel('Ore Scan Needed [200 Rep] [BP]*').rewardText === '+200 rep',
+  'parse title drops the [BP]* tag and keeps the rep'
 )
 check(
   live.sanitizeLiveMissionRawLabel('<b>Jorrit Dossier: Updated Security Data</b>') ===
@@ -408,6 +395,79 @@ check(bountyRow('Verified Bounty: X | High-Risk Target').hasBlueprintPool, 'live
 check(
   !missionCatalog.allContracts.some((c) => /^Nyx Bounty/.test(c.displayTitle || '')),
   'Nyx bounties use the in-game title',
+)
+
+// Without the game's id, a shared name is never treated as one of the missions that use it
+const liveRow = (debug_name, id = null, guid = 'g') => ({
+  user_id: 'u', mission_guid: guid, contract_definition_id: id, debug_name, started_at: '',
+})
+const poolNames = (contract) => [
+  ...new Set(contract.blueprintPools.flatMap((pool) => missionCatalog.missionBlueprints[pool.key].map((i) => i.name.toLowerCase()))),
+]
+const killOrders = missionCatalog.allContracts.filter((c) => c.displayTitle === 'Kill Order')
+const killAll = new Set(killOrders.flatMap(poolNames))
+const killUnknown = live.computeLiveTrackerView([liveRow('Kill Order')], {})
+check(killOrders.length > 1 && killUnknown.missions[0].remainingCount === 0, 'Kill Order without an id confirms nothing')
+check(
+  killUnknown.missions[0].potentialCount === killAll.size &&
+    killUnknown.remaining.length === killAll.size &&
+    killUnknown.remaining.every((row) => row.potential),
+  'Kill Order without an id lists every version as potential'
+)
+for (const order of killOrders) {
+  const settled = live.computeLiveTrackerView([liveRow('Kill Order', order.id)], {})
+  check(
+    settled.missions[0].potentialCount === 0 &&
+      settled.remaining.every((row) => !row.potential) &&
+      settled.remaining.map((row) => row.internalName).sort().join() === poolNames(order).sort().join(),
+    `Kill Order turns final when its id arrives (${order.debugName})`
+  )
+}
+const killMixed = live.computeLiveTrackerView(
+  [liveRow('Kill Order', null, 'a'), liveRow('Kill Order', killOrders[0].id, 'b')],
+  {}
+)
+const firstNames = new Set(poolNames(killOrders[0]))
+check(
+  killMixed.remaining.every((row) => row.potential === !firstNames.has(row.internalName)) &&
+    killMixed.remaining.findIndex((row) => row.potential) === firstNames.size,
+  'a blueprint one mission is known to give is final, and potential ones sort below'
+)
+
+// The id is the last word, for every contract in the game
+const wrongLists = missionCatalog.allContracts.filter((contract) => {
+  const { missions: [row], remaining } = live.computeLiveTrackerView([liveRow(contract.displayTitle || contract.title, contract.id)], {})
+  return row.potentialCount !== 0 || remaining.map((r) => r.internalName).sort().join() !== poolNames(contract).sort().join()
+})
+check(wrongLists.length === 0, `every contract id shows exactly its own blueprints (${wrongLists.length} wrong)`)
+
+// A name alone may confirm only what every mission with that name gives
+const byShownTitle = new Map()
+for (const contract of missionCatalog.allContracts) {
+  if (contract.notForRelease || contract.scenarioPointsRequired != null) continue
+  const title = contract.displayTitle
+  byShownTitle.set(title, [...(byShownTitle.get(title) ?? []), contract])
+}
+const overclaimed = [...byShownTitle].filter(([title, contracts]) => {
+  const logged = title.replace(/\[[^\]]+\]/g, 'Zed Nine')
+  const { remaining } = live.computeLiveTrackerView([liveRow(logged)], {})
+  const shown = new Set(remaining.map((row) => row.internalName))
+  return (
+    remaining.some((row) => !row.potential && contracts.some((c) => !poolNames(c).includes(row.internalName))) ||
+    contracts.some((c) => poolNames(c).some((name) => !shown.has(name)))
+  )
+})
+check(overclaimed.length === 0, `a title never confirms too much or hides a possible blueprint (${overclaimed.map(([t]) => t).slice(0, 5).join('; ')})`)
+
+const missionRewardData = JSON.parse(readFileSync(path.join(root, 'src/data/game-mission-rewards.json'), 'utf8'))
+check(missionRewardData.noBlueprints.length > 400, 'contracts outside the catalog are recorded')
+check(
+  live.computeLiveTrackerView([liveRow('Kill Order', missionRewardData.noBlueprints[0])], {}).remaining.length === 0,
+  'a recorded id that gives no blueprints beats the title'
+)
+check(
+  live.computeLiveTrackerView([liveRow('Kill Order', '00000000-0000-0000-0000-000000000000')], {}).missions[0].potentialCount === killAll.size,
+  'an id the site does not know falls back to potential blueprints'
 )
 
 const refuelView = live.computeLiveTrackerView(
@@ -2434,7 +2494,7 @@ check(
   'parsed missions: no displayTitle keeps a raw ~mission token',
 )
 const guildHallBp = parsedMissions.contracts.filter((c) => c.guildHall === true)
-check(guildHallBp.length === 36, 'guild hall: 36 blueprint career-board contracts are marked')
+check(guildHallBp.length === 35, 'guild hall: 35 blueprint career-board contracts are marked')
 check(
   guildHallBp.every((c) => (c.blueprintPools || []).length > 0),
   'guild hall: marked contracts all drop blueprints',

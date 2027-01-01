@@ -25,6 +25,15 @@ Applies to `contracts` and `allContracts` in `game-blueprint-missions.json`. Rul
 - `~mission(Contractor|SomeTitle)` is filled from the organization record's `stringVariants`. Do not
   make a title out of the token (`Open Bounty` was really **A Call to Arms**).
 
+## Blueprints: no guessing
+
+- A mission gives a blueprint only when its own contract (or event milestone) links the pool in the game files.
+  Never attach one by name, sibling contract, activity or faction.
+- A pool no contract links lists no mission. Put it in `scripts/lib/orphanPoolBridges.mjs` and re-check each patch.
+- The Live Mission Tracker trusts the contract id from the game log. With only a name, blueprints that every
+  mission with that name gives are final, and the rest show as **Potential** in red. Never pick one of them.
+- `scripts/audit-blueprint-links.mjs` reads the raw files without the parser and fails on any difference.
+
 ## Can the member get it now
 
 | State | Source | Browse Missions |
@@ -47,7 +56,7 @@ opens and closes without a deploy.
 
 ## Every patch
 
-- `npm run patch-audit` fails on an unknown location, a Guild Hall contract off Nyx, a raw title, a
+- `npm run patch-audit` fails on a blueprint link the game files do not have, an unknown location, a Guild Hall contract off Nyx, a raw title, a
   run-together name, or a faction listed twice.
 - Re-parsing a patch that is already out: `npm run parse-game-data -- --no-digest`. Without it the
   parse reposts the live ticker.
