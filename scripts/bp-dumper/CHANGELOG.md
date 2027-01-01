@@ -1,3 +1,5 @@
+## [1.36.1](https://github.com/Sinedrone-Sentinel/dumpers_repo/compare/v1.36.0...v1.36.1) (2027-01-01)
+
 ## [1.36.0](https://github.com/Sinedrone-Sentinel/dumpers_repo/compare/v1.35.0...v1.36.0) (2027-01-01)
 
 ## [1.35.0](https://github.com/Sinedrone-Sentinel/dumpers_repo/compare/v1.34.0...v1.35.0) (2026-12-30)
