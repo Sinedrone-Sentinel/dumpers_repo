@@ -1,13 +1,3 @@
-const BHG_NYX_DIFFICULTY_LABELS: Record<string, string> = {
-  rehire: 'Rehire',
-  veryeasy: 'Very Easy',
-  easy: 'Easy',
-  medium: 'Medium',
-  hard: 'Hard',
-  veryhard: 'Very Hard',
-  super: 'Super',
-}
-
 const BHG_PAF_DISPLAY_TITLE = 'Verified Bounty · Hathor · Planetary Alignment Facility'
 
 /** In-game Danger labels for generic BHG bounty titles. */
@@ -185,14 +175,6 @@ export function formatMissionDisplayTitle(input: MissionDisplayTitleInput): stri
 
   if (recoveredBoardTitle && (!title || title === debugName || title === humanizeContractDebugName(debugName))) {
     return recoveredBoardTitle
-  }
-
-  const nyxBhgMatch = debugName.match(/^BountyHuntersGuild_Bounty_Nyx_(.+)$/i)
-  if (nyxBhgMatch) {
-    const suffixLower = nyxBhgMatch[1].toLowerCase()
-    const diffLabel =
-      BHG_NYX_DIFFICULTY_LABELS[suffixLower] || humanizeContractDebugName(nyxBhgMatch[1])
-    return `Nyx Bounty · ${diffLabel}`
   }
 
   if (debugLower.includes('asdfacilitydelv')) {

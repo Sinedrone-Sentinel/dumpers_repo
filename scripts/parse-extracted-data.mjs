@@ -483,16 +483,6 @@ const STANTON_LOCATION_MARKERS = [
 /** BHG bounty at Planetary Alignment Facility sites (Hathor mission line). */
 const BHG_PAF_DISPLAY_TITLE = 'Verified Bounty · Hathor · Planetary Alignment Facility'
 
-const BHG_NYX_DIFFICULTY_LABELS = {
-  rehire: 'Rehire',
-  veryeasy: 'Very Easy',
-  easy: 'Easy',
-  medium: 'Medium',
-  hard: 'Hard',
-  veryhard: 'Very Hard',
-  super: 'Super',
-}
-
 function inferSystemFromContractSignals(contractSignals) {
   const lower = contractSignals.toLowerCase()
 
@@ -701,30 +691,6 @@ function collectTitleTokenValues(contract, generator, localization) {
 function resolveContractDisplayTitle({ title, titleKey, debugName, localization, category, system, tokenValues }) {
   const debugLower = (debugName || '').toLowerCase()
   const titleLower = (title || '').toLowerCase()
-
-  const nyxBhgMatch = debugName?.match(/^BountyHuntersGuild_Bounty_Nyx_(.+)$/i)
-  if (nyxBhgMatch) {
-    const suffix = nyxBhgMatch[1]
-    const suffixLower = suffix.toLowerCase()
-    const diffLabel =
-      BHG_NYX_DIFFICULTY_LABELS[suffixLower] ||
-      humanizeContractDebugName(suffix)
-
-    const locCandidates = [
-      debugName,
-      `bhg_bounty_nyx_${suffixLower}`,
-      `BountyHuntersGuild_Bounty_Nyx_${suffix}`,
-      titleKey?.startsWith('@') ? titleKey.slice(1) : titleKey,
-    ].filter(Boolean)
-
-    for (const key of locCandidates) {
-      const loc = localization[key]
-      if (loc && !loc.includes('~mission') && !isUnresolvedDisplayName(loc)) {
-        return cleanContractTitle(loc)
-      }
-    }
-    return `Nyx Bounty · ${diffLabel}`
-  }
 
   if (debugLower.includes('asdfacilitydelv')) {
     if (debugLower.includes('researchwing')) return 'Verified Bounty · ASD Research Wing'

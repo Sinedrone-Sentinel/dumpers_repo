@@ -242,6 +242,22 @@ check(
   ),
   'lookup indexes accept title for live tracker'
 )
+const sharedTitle = lookupMod.buildBlueprintNameLookup(
+  [],
+  {
+    contracts: ['a', 'b', 'c'].map((key) => ({
+      id: `id-${key}`,
+      debugName: `Shared_${key}`,
+      displayTitle: 'Shared Title',
+      blueprintPools: [{ key }],
+    })),
+  },
+  { a: [{ name: 'one' }], b: [{ name: 'two' }], c: [{ name: 'three' }] }
+)
+check(
+  !('shared title' in sharedTitle.byContractDefinitionId) && sharedTitle.byContractDefinitionId['id-c']?.[0] === 'three',
+  'a title shared by three different pools stays out of the lookup',
+)
 
 const live = await import(pathToFileURL(path.join(outDir, 'liveMissionTracker.mjs')).href)
 const view = live.computeLiveTrackerView(
@@ -372,6 +388,26 @@ const labView = live.computeLiveTrackerView(
 check(
   labView.missions[0]?.hasBlueprintPool === false && labView.remaining.length === 0,
   'unknown Lab Sample title does not invent a blueprint pool'
+)
+
+const bountyRow = (debug_name) =>
+  live.computeLiveTrackerView(
+    [{ user_id: 'u', mission_guid: 'b', contract_definition_id: '539de750-ba46-4986-b4f4-9780c45f6f07', debug_name, started_at: '' }],
+    {}
+  ).missions[0]
+check(
+  bountyRow('Verified Bounty: Kesse Winkleman | High-Risk Target').displayLabel ===
+    'Bounty Hunters Guild: Verified Bounty: Kesse Winkleman | High-Risk Target',
+  'live tracker shows the title the game showed, target included',
+)
+check(
+  bountyRow('BountyHuntersGuild_Bounty_Nyx_Hard').title === 'Verified Bounty: [Target] | High-Risk Target',
+  'live tracker uses the catalog title when the log only has an internal name',
+)
+check(bountyRow('Verified Bounty: X | High-Risk Target').hasBlueprintPool, 'live bounty keeps its blueprint pool')
+check(
+  !missionCatalog.allContracts.some((c) => /^Nyx Bounty/.test(c.displayTitle || '')),
+  'Nyx bounties use the in-game title',
 )
 
 const refuelView = live.computeLiveTrackerView(

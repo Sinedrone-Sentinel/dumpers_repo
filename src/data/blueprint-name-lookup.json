@@ -1,11 +1,11 @@
 {
   "_source": "Generated from game-blueprints.json + contract data",
-  "_extracted": "2027-01-01T02:20:42.245Z",
+  "_extracted": "2027-01-01T04:23:09.127Z",
   "stats": {
     "internalNames": 1721,
     "displayNames": 1711,
     "ambiguousDisplayNames": 10,
-    "contractDefinitions": 2127
+    "contractDefinitions": 2051
   },
   "byInternalName": {
     "behr_lmg_ballistic_01_mag": {
@@ -14054,15 +14054,6 @@
       "clda_utility_heavy_helmet_03_01_01",
       "volt_shotgun_energy_01_mag"
     ],
-    "additional resources for research": [
-      "volt_shotgun_energy_01_tint02",
-      "volt_shotgun_energy_01_tint01",
-      "volt_shotgun_energy_01_tint03",
-      "volt_shotgun_energy_01",
-      "clda_utility_heavy_suit_03_01_01",
-      "clda_utility_heavy_helmet_03_01_01",
-      "volt_shotgun_energy_01_mag"
-    ],
     "e1bef9a9-15ab-453f-a88c-18f0f458cdc6": [
       "ksar_shotgun_energy_01_tan01"
     ],
@@ -14929,9 +14920,6 @@
     "itg_s_ftl_courier_nyx_localsupplies_1box": [
       "hdgw_pistol_ballistic_01_mag"
     ],
-    "courier needed: supply – exp: u": [
-      "hdgw_pistol_ballistic_01_mag"
-    ],
     "4472405b-dc81-4b7e-8845-bbd4b66554cf": [
       "qdrv_raco_s01_spectre",
       "qdrv_raco_s01_zephyr",
@@ -15396,7 +15384,7 @@
       "kap_combat_heavy_helmet_02_08_01",
       "gmni_shotgun_ballistic_01_mag"
     ],
-    "nyx bounty · rehire": [
+    "verified bounty: [target] | very low-risk target": [
       "gmni_shotgun_ballistic_01",
       "kap_combat_heavy_arms_02_01_01",
       "kap_combat_heavy_core_02_01_01",
@@ -15432,18 +15420,6 @@
       "kap_combat_heavy_helmet_02_08_01",
       "gmni_shotgun_ballistic_01_mag"
     ],
-    "nyx bounty · very easy": [
-      "gmni_shotgun_ballistic_01",
-      "kap_combat_heavy_arms_02_01_01",
-      "kap_combat_heavy_core_02_01_01",
-      "kap_combat_heavy_legs_02_01_01",
-      "kap_combat_heavy_helmet_02_01_01",
-      "kap_combat_heavy_arms_02_08_01",
-      "kap_combat_heavy_core_02_08_01",
-      "kap_combat_heavy_legs_02_08_01",
-      "kap_combat_heavy_helmet_02_08_01",
-      "gmni_shotgun_ballistic_01_mag"
-    ],
     "27804bcd-eadd-4b75-ad00-ce4fd5450ec8": [
       "gmni_shotgun_ballistic_01",
       "kap_combat_heavy_arms_02_01_01",
@@ -15468,7 +15444,7 @@
       "kap_combat_heavy_helmet_02_08_01",
       "gmni_shotgun_ballistic_01_mag"
     ],
-    "nyx bounty · easy": [
+    "verified bounty: [target] | low-risk target": [
       "gmni_shotgun_ballistic_01",
       "kap_combat_heavy_arms_02_01_01",
       "kap_combat_heavy_core_02_01_01",
@@ -15504,7 +15480,7 @@
       "kap_combat_heavy_helmet_02_08_01",
       "gmni_shotgun_ballistic_01_mag"
     ],
-    "nyx bounty · medium": [
+    "verified bounty: [target] | moderate-risk target": [
       "gmni_shotgun_ballistic_01",
       "kap_combat_heavy_arms_02_01_01",
       "kap_combat_heavy_core_02_01_01",
@@ -15540,18 +15516,6 @@
       "kap_combat_heavy_helmet_02_08_01",
       "gmni_shotgun_ballistic_01_mag"
     ],
-    "nyx bounty · hard": [
-      "gmni_shotgun_ballistic_01",
-      "kap_combat_heavy_arms_02_01_01",
-      "kap_combat_heavy_core_02_01_01",
-      "kap_combat_heavy_legs_02_01_01",
-      "kap_combat_heavy_helmet_02_01_01",
-      "kap_combat_heavy_arms_02_08_01",
-      "kap_combat_heavy_core_02_08_01",
-      "kap_combat_heavy_legs_02_08_01",
-      "kap_combat_heavy_helmet_02_08_01",
-      "gmni_shotgun_ballistic_01_mag"
-    ],
     "44616d84-c549-4c9f-b967-573b035c3c3e": [
       "gmni_shotgun_ballistic_01",
       "kap_combat_heavy_arms_02_01_01",
@@ -15565,18 +15529,6 @@
       "gmni_shotgun_ballistic_01_mag"
     ],
     "bountyhuntersguild_bounty_nyx_veryhard": [
-      "gmni_shotgun_ballistic_01",
-      "kap_combat_heavy_arms_02_01_01",
-      "kap_combat_heavy_core_02_01_01",
-      "kap_combat_heavy_legs_02_01_01",
-      "kap_combat_heavy_helmet_02_01_01",
-      "kap_combat_heavy_arms_02_08_01",
-      "kap_combat_heavy_core_02_08_01",
-      "kap_combat_heavy_legs_02_08_01",
-      "kap_combat_heavy_helmet_02_08_01",
-      "gmni_shotgun_ballistic_01_mag"
-    ],
-    "nyx bounty · very hard": [
       "gmni_shotgun_ballistic_01",
       "kap_combat_heavy_arms_02_01_01",
       "kap_combat_heavy_core_02_01_01",
@@ -15612,7 +15564,7 @@
       "kap_combat_heavy_helmet_02_08_01",
       "gmni_shotgun_ballistic_01_mag"
     ],
-    "nyx bounty · super": [
+    "verified bounty: [target] | extreme-risk target": [
       "gmni_shotgun_ballistic_01",
       "kap_combat_heavy_arms_02_01_01",
       "kap_combat_heavy_core_02_01_01",
@@ -15640,9 +15592,6 @@
       "cds_legacy_armor_medium_arms_01_01_02"
     ],
     "mg_s_bountyhuntersguild_bounty_veryhard_space": [
-      "cds_legacy_armor_medium_arms_01_01_02"
-    ],
-    "verified bounty: [target] | very high-risk target": [
       "cds_legacy_armor_medium_arms_01_01_02"
     ],
     "cc66e468-7ab9-4a89-8888-3c3aa75ab36f": [
@@ -16567,34 +16516,6 @@
       "gmni_sniper_ballistic_01_mag",
       "behr_sniper_ballistic_01_mag"
     ],
-    "disable outlaw stronghold at [location]": [
-      "behr_sniper_ballistic_01",
-      "gmni_sniper_ballistic_01",
-      "cds_legacy_armor_light_helmet_01_01_01",
-      "cds_legacy_armor_light_arms_01_01_01",
-      "cds_legacy_armor_light_core_01_01_01",
-      "cds_legacy_armor_light_legs_01_01_01",
-      "vgl_armor_light_arms_01_01_01",
-      "vgl_armor_light_core_01_01_01",
-      "vgl_armor_light_helmet_01_01_01",
-      "vgl_armor_light_legs_01_01_01",
-      "gmni_sniper_ballistic_01_mag",
-      "behr_sniper_ballistic_01_mag"
-    ],
-    "disable outlaw stronghold at ~mission(location)": [
-      "behr_sniper_ballistic_01",
-      "gmni_sniper_ballistic_01",
-      "cds_legacy_armor_light_helmet_01_01_01",
-      "cds_legacy_armor_light_arms_01_01_01",
-      "cds_legacy_armor_light_core_01_01_01",
-      "cds_legacy_armor_light_legs_01_01_01",
-      "vgl_armor_light_arms_01_01_01",
-      "vgl_armor_light_core_01_01_01",
-      "vgl_armor_light_helmet_01_01_01",
-      "vgl_armor_light_legs_01_01_01",
-      "gmni_sniper_ballistic_01_mag",
-      "behr_sniper_ballistic_01_mag"
-    ],
     "d90427cd-7890-4bc4-9c6d-08eab3eb7576": [
       "behr_sniper_ballistic_01",
       "gmni_sniper_ballistic_01",
@@ -16623,20 +16544,6 @@
       "gmni_sniper_ballistic_01_mag",
       "behr_sniper_ballistic_01_mag"
     ],
-    "eliminate fuel stores": [
-      "behr_sniper_ballistic_01",
-      "gmni_sniper_ballistic_01",
-      "cds_legacy_armor_light_helmet_01_01_01",
-      "cds_legacy_armor_light_arms_01_01_01",
-      "cds_legacy_armor_light_core_01_01_01",
-      "cds_legacy_armor_light_legs_01_01_01",
-      "vgl_armor_light_arms_01_01_01",
-      "vgl_armor_light_core_01_01_01",
-      "vgl_armor_light_helmet_01_01_01",
-      "vgl_armor_light_legs_01_01_01",
-      "gmni_sniper_ballistic_01_mag",
-      "behr_sniper_ballistic_01_mag"
-    ],
     "25fc0706-2ad7-4ef1-8df5-0fb319f79b11": [
       "behr_sniper_ballistic_01",
       "gmni_sniper_ballistic_01",
@@ -16652,20 +16559,6 @@
       "behr_sniper_ballistic_01_mag"
     ],
     "cfp_pyro_regionc_m_2asteroidbase_criminals_sabotage(nfr)": [
-      "behr_sniper_ballistic_01",
-      "gmni_sniper_ballistic_01",
-      "cds_legacy_armor_light_helmet_01_01_01",
-      "cds_legacy_armor_light_arms_01_01_01",
-      "cds_legacy_armor_light_core_01_01_01",
-      "cds_legacy_armor_light_legs_01_01_01",
-      "vgl_armor_light_arms_01_01_01",
-      "vgl_armor_light_core_01_01_01",
-      "vgl_armor_light_helmet_01_01_01",
-      "vgl_armor_light_legs_01_01_01",
-      "gmni_sniper_ballistic_01_mag",
-      "behr_sniper_ballistic_01_mag"
-    ],
-    "halt narcotics operation": [
       "behr_sniper_ballistic_01",
       "gmni_sniper_ballistic_01",
       "cds_legacy_armor_light_helmet_01_01_01",
@@ -16823,22 +16716,6 @@
       "behr_shotgun_ballistic_01_mag",
       "klwe_rifle_energy_01_mag"
     ],
-    "destroy headhunter stolen data": [
-      "behr_lmg_ballistic_01",
-      "behr_shotgun_ballistic_01",
-      "klwe_rifle_energy_01",
-      "cds_legacy_armor_heavy_arms_01_01_01",
-      "cds_legacy_armor_heavy_core_01_01_01",
-      "cds_legacy_armor_heavy_legs_01_01_01",
-      "cds_legacy_armor_heavy_helmet_01_01_01",
-      "cds_armor_heavy_arms_01_01_01",
-      "cds_armor_heavy_legs_01_01_01",
-      "cds_armor_heavy_core_01_01_01",
-      "cds_armor_heavy_helmet_01_01_01",
-      "behr_lmg_ballistic_01_mag",
-      "behr_shotgun_ballistic_01_mag",
-      "klwe_rifle_energy_01_mag"
-    ],
     "919f5dcf-ded5-411b-a56d-048ed74d61b9": [
       "behr_lmg_ballistic_01",
       "behr_shotgun_ballistic_01",
@@ -16967,22 +16844,6 @@
       "behr_shotgun_ballistic_01_mag",
       "klwe_rifle_energy_01_mag"
     ],
-    "destroy xenothreat logistic data": [
-      "behr_lmg_ballistic_01",
-      "behr_shotgun_ballistic_01",
-      "klwe_rifle_energy_01",
-      "cds_legacy_armor_heavy_arms_01_01_01",
-      "cds_legacy_armor_heavy_core_01_01_01",
-      "cds_legacy_armor_heavy_legs_01_01_01",
-      "cds_legacy_armor_heavy_helmet_01_01_01",
-      "cds_armor_heavy_arms_01_01_01",
-      "cds_armor_heavy_legs_01_01_01",
-      "cds_armor_heavy_core_01_01_01",
-      "cds_armor_heavy_helmet_01_01_01",
-      "behr_lmg_ballistic_01_mag",
-      "behr_shotgun_ballistic_01_mag",
-      "klwe_rifle_energy_01_mag"
-    ],
     "4445c5ea-6f35-43e1-89e7-8264bd442f89": [
       "behr_lmg_ballistic_01",
       "behr_shotgun_ballistic_01",
@@ -17062,20 +16923,6 @@
       "behr_sniper_ballistic_01_mag"
     ],
     "cfp_pyro_regionc_m_2asteroidbase_criminals_bombingrun_sabotage(nfr)": [
-      "behr_sniper_ballistic_01",
-      "gmni_sniper_ballistic_01",
-      "cds_legacy_armor_light_helmet_01_01_01",
-      "cds_legacy_armor_light_arms_01_01_01",
-      "cds_legacy_armor_light_core_01_01_01",
-      "cds_legacy_armor_light_legs_01_01_01",
-      "vgl_armor_light_arms_01_01_01",
-      "vgl_armor_light_core_01_01_01",
-      "vgl_armor_light_helmet_01_01_01",
-      "vgl_armor_light_legs_01_01_01",
-      "gmni_sniper_ballistic_01_mag",
-      "behr_sniper_ballistic_01_mag"
-    ],
-    "reduce outlaw's operational readiness": [
       "behr_sniper_ballistic_01",
       "gmni_sniper_ballistic_01",
       "cds_legacy_armor_light_helmet_01_01_01",
@@ -17407,14 +17254,6 @@
       "qrt_specialist_medium_helmet_01_01_16",
       "ksar_rifle_energy_01_mag"
     ],
-    "reclaim headhunter outpost": [
-      "ksar_rifle_energy_01_cian_black01",
-      "qrt_specialist_medium_core_01_01_16",
-      "qrt_specialist_medium_arms_01_01_16",
-      "qrt_specialist_medium_legs_01_01_16",
-      "qrt_specialist_medium_helmet_01_01_16",
-      "ksar_rifle_energy_01_mag"
-    ],
     "1c5e4a84-749c-4747-9f37-e1ad310da801": [
       "ksar_rifle_energy_01_blue_gold",
       "qrt_specialist_medium_core_01_01_10",
@@ -17488,14 +17327,6 @@
       "ksar_rifle_energy_01_mag"
     ],
     "cfp_pyro_regiond_cfpoutpost_hheliminateall": [
-      "ksar_rifle_energy_01_cian_black01",
-      "qrt_specialist_medium_core_01_01_16",
-      "qrt_specialist_medium_arms_01_01_16",
-      "qrt_specialist_medium_legs_01_01_16",
-      "qrt_specialist_medium_helmet_01_01_16",
-      "ksar_rifle_energy_01_mag"
-    ],
-    "defenders needed against headhunters": [
       "ksar_rifle_energy_01_cian_black01",
       "qrt_specialist_medium_core_01_01_16",
       "qrt_specialist_medium_arms_01_01_16",
@@ -17890,22 +17721,6 @@
       "ksar_rifle_energy_01_mag"
     ],
     "cfp_pyro_regiond_cfpoutpost_stage1_regionlink_toregiona_eliminateall": [
-      "ksar_rifle_energy_01_red01",
-      "qrt_specialist_medium_core_01_01_15",
-      "qrt_specialist_medium_arms_01_01_15",
-      "qrt_specialist_medium_legs_01_01_15",
-      "qrt_specialist_medium_helmet_01_01_15",
-      "ksar_rifle_energy_01_mag"
-    ],
-    "call for help: [location]": [
-      "ksar_rifle_energy_01_red01",
-      "qrt_specialist_medium_core_01_01_15",
-      "qrt_specialist_medium_arms_01_01_15",
-      "qrt_specialist_medium_legs_01_01_15",
-      "qrt_specialist_medium_helmet_01_01_15",
-      "ksar_rifle_energy_01_mag"
-    ],
-    "call for help: ~mission(location)": [
       "ksar_rifle_energy_01_red01",
       "qrt_specialist_medium_core_01_01_15",
       "qrt_specialist_medium_arms_01_01_15",
@@ -18309,9 +18124,6 @@
       "klwe_lmg_energy_01"
     ],
     "cb_mg_r_eckhart_multikillhvt_m": [
-      "klwe_lmg_energy_01"
-    ],
-    "crash the party": [
       "klwe_lmg_energy_01"
     ],
     "9fb393dd-ff74-43e8-a0f2-ab64b921028d": [
@@ -21821,42 +21633,6 @@
       "cool_wcpr_s03_elsen",
       "cool_wcpr_s03_kragen"
     ],
-    "yellow lvl. contract: defend fuel tanks and escort employees": [
-      "cool_jspn_s00_froststarsl",
-      "cool_wcpr_s00_fridan",
-      "cool_wcpr_s00_tepilo",
-      "cool_jspn_s01_froststar",
-      "cool_lplt_s01_arcticstorm",
-      "cool_wcpr_s01_berian",
-      "cool_wcpr_s01_gelid",
-      "cool_jspn_s02_froststarex",
-      "cool_lplt_s02_coldsnap",
-      "cool_wcpr_s02_aufeis",
-      "cool_wcpr_s02_graupel",
-      "cool_jspn_s03_froststarxl",
-      "cool_lplt_s03_frostburn",
-      "cool_wcpr_s03_draug",
-      "cool_wcpr_s03_elsen",
-      "cool_wcpr_s03_kragen"
-    ],
-    "yellow lvl. contract: defend ~mission(objects) and escort employees": [
-      "cool_jspn_s00_froststarsl",
-      "cool_wcpr_s00_fridan",
-      "cool_wcpr_s00_tepilo",
-      "cool_jspn_s01_froststar",
-      "cool_lplt_s01_arcticstorm",
-      "cool_wcpr_s01_berian",
-      "cool_wcpr_s01_gelid",
-      "cool_jspn_s02_froststarex",
-      "cool_lplt_s02_coldsnap",
-      "cool_wcpr_s02_aufeis",
-      "cool_wcpr_s02_graupel",
-      "cool_jspn_s03_froststarxl",
-      "cool_lplt_s03_frostburn",
-      "cool_wcpr_s03_draug",
-      "cool_wcpr_s03_elsen",
-      "cool_wcpr_s03_kragen"
-    ],
     "7e59e676-7b82-448a-b37e-a18035c74612": [
       "cool_jspn_s00_froststarsl",
       "cool_wcpr_s00_fridan",
@@ -21876,42 +21652,6 @@
       "cool_wcpr_s03_kragen"
     ],
     "foxwell_defendentitiesandescort_nyx_easy": [
-      "cool_jspn_s00_froststarsl",
-      "cool_wcpr_s00_fridan",
-      "cool_wcpr_s00_tepilo",
-      "cool_jspn_s01_froststar",
-      "cool_lplt_s01_arcticstorm",
-      "cool_wcpr_s01_berian",
-      "cool_wcpr_s01_gelid",
-      "cool_jspn_s02_froststarex",
-      "cool_lplt_s02_coldsnap",
-      "cool_wcpr_s02_aufeis",
-      "cool_wcpr_s02_graupel",
-      "cool_jspn_s03_froststarxl",
-      "cool_lplt_s03_frostburn",
-      "cool_wcpr_s03_draug",
-      "cool_wcpr_s03_elsen",
-      "cool_wcpr_s03_kragen"
-    ],
-    "yellow lvl. contract: protect fuel tanks and escort employees": [
-      "cool_jspn_s00_froststarsl",
-      "cool_wcpr_s00_fridan",
-      "cool_wcpr_s00_tepilo",
-      "cool_jspn_s01_froststar",
-      "cool_lplt_s01_arcticstorm",
-      "cool_wcpr_s01_berian",
-      "cool_wcpr_s01_gelid",
-      "cool_jspn_s02_froststarex",
-      "cool_lplt_s02_coldsnap",
-      "cool_wcpr_s02_aufeis",
-      "cool_wcpr_s02_graupel",
-      "cool_jspn_s03_froststarxl",
-      "cool_lplt_s03_frostburn",
-      "cool_wcpr_s03_draug",
-      "cool_wcpr_s03_elsen",
-      "cool_wcpr_s03_kragen"
-    ],
-    "yellow lvl. contract: protect ~mission(objects) and escort employees": [
       "cool_jspn_s00_froststarsl",
       "cool_wcpr_s00_fridan",
       "cool_wcpr_s00_tepilo",
@@ -21965,42 +21705,6 @@
       "cool_wcpr_s03_elsen",
       "cool_wcpr_s03_kragen"
     ],
-    "orange lvl. contract: defend fuel tanks and escort employees": [
-      "cool_jspn_s00_froststarsl",
-      "cool_wcpr_s00_fridan",
-      "cool_wcpr_s00_tepilo",
-      "cool_jspn_s01_froststar",
-      "cool_lplt_s01_arcticstorm",
-      "cool_wcpr_s01_berian",
-      "cool_wcpr_s01_gelid",
-      "cool_jspn_s02_froststarex",
-      "cool_lplt_s02_coldsnap",
-      "cool_wcpr_s02_aufeis",
-      "cool_wcpr_s02_graupel",
-      "cool_jspn_s03_froststarxl",
-      "cool_lplt_s03_frostburn",
-      "cool_wcpr_s03_draug",
-      "cool_wcpr_s03_elsen",
-      "cool_wcpr_s03_kragen"
-    ],
-    "orange lvl. contract: defend ~mission(objects) and escort employees": [
-      "cool_jspn_s00_froststarsl",
-      "cool_wcpr_s00_fridan",
-      "cool_wcpr_s00_tepilo",
-      "cool_jspn_s01_froststar",
-      "cool_lplt_s01_arcticstorm",
-      "cool_wcpr_s01_berian",
-      "cool_wcpr_s01_gelid",
-      "cool_jspn_s02_froststarex",
-      "cool_lplt_s02_coldsnap",
-      "cool_wcpr_s02_aufeis",
-      "cool_wcpr_s02_graupel",
-      "cool_jspn_s03_froststarxl",
-      "cool_lplt_s03_frostburn",
-      "cool_wcpr_s03_draug",
-      "cool_wcpr_s03_elsen",
-      "cool_wcpr_s03_kragen"
-    ],
     "6c4b94f2-3b43-4e0a-9be5-93186e0a957e": [
       "cool_jspn_s00_froststarsl",
       "cool_wcpr_s00_fridan",
@@ -22027,56 +21731,6 @@
       "radr_grnp_s00_v6026"
     ],
     "foxwell_defendentitiesandescort_nyx_hard": [
-      "cool_jspn_s00_froststarsl",
-      "cool_wcpr_s00_fridan",
-      "cool_wcpr_s00_tepilo",
-      "cool_jspn_s01_froststar",
-      "cool_lplt_s01_arcticstorm",
-      "cool_wcpr_s01_berian",
-      "cool_wcpr_s01_gelid",
-      "cool_jspn_s02_froststarex",
-      "cool_lplt_s02_coldsnap",
-      "cool_wcpr_s02_aufeis",
-      "cool_wcpr_s02_graupel",
-      "cool_jspn_s03_froststarxl",
-      "cool_lplt_s03_frostburn",
-      "cool_wcpr_s03_draug",
-      "cool_wcpr_s03_elsen",
-      "cool_wcpr_s03_kragen",
-      "klwe_laserrepeater_s1",
-      "klwe_laserrepeater_s2",
-      "klwe_laserrepeater_s3",
-      "klwe_laserrepeater_s4",
-      "klwe_laserrepeater_s5",
-      "klwe_laserrepeater_s6",
-      "radr_grnp_s00_v6026"
-    ],
-    "orange lvl. contract: protect fuel tanks and escort employees": [
-      "cool_jspn_s00_froststarsl",
-      "cool_wcpr_s00_fridan",
-      "cool_wcpr_s00_tepilo",
-      "cool_jspn_s01_froststar",
-      "cool_lplt_s01_arcticstorm",
-      "cool_wcpr_s01_berian",
-      "cool_wcpr_s01_gelid",
-      "cool_jspn_s02_froststarex",
-      "cool_lplt_s02_coldsnap",
-      "cool_wcpr_s02_aufeis",
-      "cool_wcpr_s02_graupel",
-      "cool_jspn_s03_froststarxl",
-      "cool_lplt_s03_frostburn",
-      "cool_wcpr_s03_draug",
-      "cool_wcpr_s03_elsen",
-      "cool_wcpr_s03_kragen",
-      "klwe_laserrepeater_s1",
-      "klwe_laserrepeater_s2",
-      "klwe_laserrepeater_s3",
-      "klwe_laserrepeater_s4",
-      "klwe_laserrepeater_s5",
-      "klwe_laserrepeater_s6",
-      "radr_grnp_s00_v6026"
-    ],
-    "orange lvl. contract: protect ~mission(objects) and escort employees": [
       "cool_jspn_s00_froststarsl",
       "cool_wcpr_s00_fridan",
       "cool_wcpr_s00_tepilo",
@@ -22151,56 +21805,6 @@
       "klwe_laserrepeater_s6",
       "radr_grnp_s00_v6026"
     ],
-    "red lvl. contract: defend fuel tanks and escort employees": [
-      "cool_jspn_s00_froststarsl",
-      "cool_wcpr_s00_fridan",
-      "cool_wcpr_s00_tepilo",
-      "cool_jspn_s01_froststar",
-      "cool_lplt_s01_arcticstorm",
-      "cool_wcpr_s01_berian",
-      "cool_wcpr_s01_gelid",
-      "cool_jspn_s02_froststarex",
-      "cool_lplt_s02_coldsnap",
-      "cool_wcpr_s02_aufeis",
-      "cool_wcpr_s02_graupel",
-      "cool_jspn_s03_froststarxl",
-      "cool_lplt_s03_frostburn",
-      "cool_wcpr_s03_draug",
-      "cool_wcpr_s03_elsen",
-      "cool_wcpr_s03_kragen",
-      "klwe_laserrepeater_s1",
-      "klwe_laserrepeater_s2",
-      "klwe_laserrepeater_s3",
-      "klwe_laserrepeater_s4",
-      "klwe_laserrepeater_s5",
-      "klwe_laserrepeater_s6",
-      "radr_grnp_s00_v6026"
-    ],
-    "red lvl. contract: defend ~mission(objects) and escort employees": [
-      "cool_jspn_s00_froststarsl",
-      "cool_wcpr_s00_fridan",
-      "cool_wcpr_s00_tepilo",
-      "cool_jspn_s01_froststar",
-      "cool_lplt_s01_arcticstorm",
-      "cool_wcpr_s01_berian",
-      "cool_wcpr_s01_gelid",
-      "cool_jspn_s02_froststarex",
-      "cool_lplt_s02_coldsnap",
-      "cool_wcpr_s02_aufeis",
-      "cool_wcpr_s02_graupel",
-      "cool_jspn_s03_froststarxl",
-      "cool_lplt_s03_frostburn",
-      "cool_wcpr_s03_draug",
-      "cool_wcpr_s03_elsen",
-      "cool_wcpr_s03_kragen",
-      "klwe_laserrepeater_s1",
-      "klwe_laserrepeater_s2",
-      "klwe_laserrepeater_s3",
-      "klwe_laserrepeater_s4",
-      "klwe_laserrepeater_s5",
-      "klwe_laserrepeater_s6",
-      "radr_grnp_s00_v6026"
-    ],
     "13bb2a40-ff41-4fed-b71b-a6489b8a0a7d": [
       "cool_jspn_s00_froststarsl",
       "cool_wcpr_s00_fridan",
@@ -22227,56 +21831,6 @@
       "radr_grnp_s00_v6026"
     ],
     "foxwell_defendentitiesandescort_nyx_super": [
-      "cool_jspn_s00_froststarsl",
-      "cool_wcpr_s00_fridan",
-      "cool_wcpr_s00_tepilo",
-      "cool_jspn_s01_froststar",
-      "cool_lplt_s01_arcticstorm",
-      "cool_wcpr_s01_berian",
-      "cool_wcpr_s01_gelid",
-      "cool_jspn_s02_froststarex",
-      "cool_lplt_s02_coldsnap",
-      "cool_wcpr_s02_aufeis",
-      "cool_wcpr_s02_graupel",
-      "cool_jspn_s03_froststarxl",
-      "cool_lplt_s03_frostburn",
-      "cool_wcpr_s03_draug",
-      "cool_wcpr_s03_elsen",
-      "cool_wcpr_s03_kragen",
-      "klwe_laserrepeater_s1",
-      "klwe_laserrepeater_s2",
-      "klwe_laserrepeater_s3",
-      "klwe_laserrepeater_s4",
-      "klwe_laserrepeater_s5",
-      "klwe_laserrepeater_s6",
-      "radr_grnp_s00_v6026"
-    ],
-    "red lvl. contract: protect fuel tanks and escort employees": [
-      "cool_jspn_s00_froststarsl",
-      "cool_wcpr_s00_fridan",
-      "cool_wcpr_s00_tepilo",
-      "cool_jspn_s01_froststar",
-      "cool_lplt_s01_arcticstorm",
-      "cool_wcpr_s01_berian",
-      "cool_wcpr_s01_gelid",
-      "cool_jspn_s02_froststarex",
-      "cool_lplt_s02_coldsnap",
-      "cool_wcpr_s02_aufeis",
-      "cool_wcpr_s02_graupel",
-      "cool_jspn_s03_froststarxl",
-      "cool_lplt_s03_frostburn",
-      "cool_wcpr_s03_draug",
-      "cool_wcpr_s03_elsen",
-      "cool_wcpr_s03_kragen",
-      "klwe_laserrepeater_s1",
-      "klwe_laserrepeater_s2",
-      "klwe_laserrepeater_s3",
-      "klwe_laserrepeater_s4",
-      "klwe_laserrepeater_s5",
-      "klwe_laserrepeater_s6",
-      "radr_grnp_s00_v6026"
-    ],
-    "red lvl. contract: protect ~mission(objects) and escort employees": [
       "cool_jspn_s00_froststarsl",
       "cool_wcpr_s00_fridan",
       "cool_wcpr_s00_tepilo",
@@ -25608,17 +25162,6 @@
       "outlaw_legacy_armor_medium_legs_01_01_11",
       "klwe_smg_energy_01_mag"
     ],
-    "bleeding edge tech": [
-      "klwe_smg_energy_01",
-      "outlaw_legacy_armor_medium_core_01_01_12",
-      "outlaw_legacy_armor_medium_arms_01_01_12",
-      "outlaw_legacy_armor_medium_legs_01_01_12",
-      "outlaw_legacy_medium_armor_helmet_01_02_01",
-      "outlaw_legacy_armor_medium_core_01_01_11",
-      "outlaw_legacy_armor_medium_arms_01_01_11",
-      "outlaw_legacy_armor_medium_legs_01_01_11",
-      "klwe_smg_energy_01_mag"
-    ],
     "3a5746d9-8691-4c79-8143-40686750c2d7": [
       "klwe_smg_energy_01",
       "outlaw_legacy_armor_medium_core_01_01_12",
@@ -26306,44 +25849,6 @@
       "cool_lplt_s03_coldsurge",
       "cool_lplt_s03_frostbite"
     ],
-    "keep [location] safe": [
-      "cool_jspn_s00_cryostarsl",
-      "cool_jspn_s00_winterstarsl",
-      "cool_wcpr_s00_kelvid",
-      "cool_jspn_s01_cryostar",
-      "cool_jspn_s01_winterstar",
-      "cool_lplt_s01_blastchill",
-      "cool_lplt_s01_flashfreeze",
-      "cool_wcpr_s01_endo",
-      "cool_jspn_s02_cryostarex",
-      "cool_jspn_s02_winterstarex",
-      "cool_lplt_s02_fullfrost",
-      "cool_lplt_s02_whiteout",
-      "cool_wcpr_s02_taiga",
-      "cool_jspn_s03_cryostarxl",
-      "cool_jspn_s03_winterstarxl",
-      "cool_lplt_s03_coldsurge",
-      "cool_lplt_s03_frostbite"
-    ],
-    "keep ~mission(location) safe": [
-      "cool_jspn_s00_cryostarsl",
-      "cool_jspn_s00_winterstarsl",
-      "cool_wcpr_s00_kelvid",
-      "cool_jspn_s01_cryostar",
-      "cool_jspn_s01_winterstar",
-      "cool_lplt_s01_blastchill",
-      "cool_lplt_s01_flashfreeze",
-      "cool_wcpr_s01_endo",
-      "cool_jspn_s02_cryostarex",
-      "cool_jspn_s02_winterstarex",
-      "cool_lplt_s02_fullfrost",
-      "cool_lplt_s02_whiteout",
-      "cool_wcpr_s02_taiga",
-      "cool_jspn_s03_cryostarxl",
-      "cool_jspn_s03_winterstarxl",
-      "cool_lplt_s03_coldsurge",
-      "cool_lplt_s03_frostbite"
-    ],
     "6e2c4232-79a6-4738-8568-014f0c45bfce": [
       "cool_jspn_s00_cryostarsl",
       "cool_jspn_s00_winterstarsl",
@@ -26364,44 +25869,6 @@
       "cool_lplt_s03_frostbite"
     ],
     "headhunters_defendentitiesandescort_nyx_easy": [
-      "cool_jspn_s00_cryostarsl",
-      "cool_jspn_s00_winterstarsl",
-      "cool_wcpr_s00_kelvid",
-      "cool_jspn_s01_cryostar",
-      "cool_jspn_s01_winterstar",
-      "cool_lplt_s01_blastchill",
-      "cool_lplt_s01_flashfreeze",
-      "cool_wcpr_s01_endo",
-      "cool_jspn_s02_cryostarex",
-      "cool_jspn_s02_winterstarex",
-      "cool_lplt_s02_fullfrost",
-      "cool_lplt_s02_whiteout",
-      "cool_wcpr_s02_taiga",
-      "cool_jspn_s03_cryostarxl",
-      "cool_jspn_s03_winterstarxl",
-      "cool_lplt_s03_coldsurge",
-      "cool_lplt_s03_frostbite"
-    ],
-    "provide protection at [location]": [
-      "cool_jspn_s00_cryostarsl",
-      "cool_jspn_s00_winterstarsl",
-      "cool_wcpr_s00_kelvid",
-      "cool_jspn_s01_cryostar",
-      "cool_jspn_s01_winterstar",
-      "cool_lplt_s01_blastchill",
-      "cool_lplt_s01_flashfreeze",
-      "cool_wcpr_s01_endo",
-      "cool_jspn_s02_cryostarex",
-      "cool_jspn_s02_winterstarex",
-      "cool_lplt_s02_fullfrost",
-      "cool_lplt_s02_whiteout",
-      "cool_wcpr_s02_taiga",
-      "cool_jspn_s03_cryostarxl",
-      "cool_jspn_s03_winterstarxl",
-      "cool_lplt_s03_coldsurge",
-      "cool_lplt_s03_frostbite"
-    ],
-    "provide protection at ~mission(location)": [
       "cool_jspn_s00_cryostarsl",
       "cool_jspn_s00_winterstarsl",
       "cool_wcpr_s00_kelvid",
@@ -26458,44 +25925,6 @@
       "cool_lplt_s03_coldsurge",
       "cool_lplt_s03_frostbite"
     ],
-    "secure [location] from upstarts": [
-      "cool_jspn_s00_cryostarsl",
-      "cool_jspn_s00_winterstarsl",
-      "cool_wcpr_s00_kelvid",
-      "cool_jspn_s01_cryostar",
-      "cool_jspn_s01_winterstar",
-      "cool_lplt_s01_blastchill",
-      "cool_lplt_s01_flashfreeze",
-      "cool_wcpr_s01_endo",
-      "cool_jspn_s02_cryostarex",
-      "cool_jspn_s02_winterstarex",
-      "cool_lplt_s02_fullfrost",
-      "cool_lplt_s02_whiteout",
-      "cool_wcpr_s02_taiga",
-      "cool_jspn_s03_cryostarxl",
-      "cool_jspn_s03_winterstarxl",
-      "cool_lplt_s03_coldsurge",
-      "cool_lplt_s03_frostbite"
-    ],
-    "secure ~mission(location) from upstarts": [
-      "cool_jspn_s00_cryostarsl",
-      "cool_jspn_s00_winterstarsl",
-      "cool_wcpr_s00_kelvid",
-      "cool_jspn_s01_cryostar",
-      "cool_jspn_s01_winterstar",
-      "cool_lplt_s01_blastchill",
-      "cool_lplt_s01_flashfreeze",
-      "cool_wcpr_s01_endo",
-      "cool_jspn_s02_cryostarex",
-      "cool_jspn_s02_winterstarex",
-      "cool_lplt_s02_fullfrost",
-      "cool_lplt_s02_whiteout",
-      "cool_wcpr_s02_taiga",
-      "cool_jspn_s03_cryostarxl",
-      "cool_jspn_s03_winterstarxl",
-      "cool_lplt_s03_coldsurge",
-      "cool_lplt_s03_frostbite"
-    ],
     "3fcc6cb4-7831-4f8f-896a-fd099aa75906": [
       "cool_jspn_s00_cryostarsl",
       "cool_jspn_s00_winterstarsl",
@@ -26523,58 +25952,6 @@
       "radr_grnp_s03_v880"
     ],
     "headhunters_defendentitiesandescort_nyx_hard": [
-      "cool_jspn_s00_cryostarsl",
-      "cool_jspn_s00_winterstarsl",
-      "cool_wcpr_s00_kelvid",
-      "cool_jspn_s01_cryostar",
-      "cool_jspn_s01_winterstar",
-      "cool_lplt_s01_blastchill",
-      "cool_lplt_s01_flashfreeze",
-      "cool_wcpr_s01_endo",
-      "cool_jspn_s02_cryostarex",
-      "cool_jspn_s02_winterstarex",
-      "cool_lplt_s02_fullfrost",
-      "cool_lplt_s02_whiteout",
-      "cool_wcpr_s02_taiga",
-      "cool_jspn_s03_cryostarxl",
-      "cool_jspn_s03_winterstarxl",
-      "cool_lplt_s03_coldsurge",
-      "cool_lplt_s03_frostbite",
-      "gats_ballisticcannon_s1",
-      "gats_ballisticcannon_s2",
-      "gats_ballisticcannon_s3",
-      "gats_ballisticgatling_s1",
-      "gats_ballisticgatling_s2",
-      "gats_ballisticgatling_s3",
-      "radr_grnp_s03_v880"
-    ],
-    "stop rival attack at [location]": [
-      "cool_jspn_s00_cryostarsl",
-      "cool_jspn_s00_winterstarsl",
-      "cool_wcpr_s00_kelvid",
-      "cool_jspn_s01_cryostar",
-      "cool_jspn_s01_winterstar",
-      "cool_lplt_s01_blastchill",
-      "cool_lplt_s01_flashfreeze",
-      "cool_wcpr_s01_endo",
-      "cool_jspn_s02_cryostarex",
-      "cool_jspn_s02_winterstarex",
-      "cool_lplt_s02_fullfrost",
-      "cool_lplt_s02_whiteout",
-      "cool_wcpr_s02_taiga",
-      "cool_jspn_s03_cryostarxl",
-      "cool_jspn_s03_winterstarxl",
-      "cool_lplt_s03_coldsurge",
-      "cool_lplt_s03_frostbite",
-      "gats_ballisticcannon_s1",
-      "gats_ballisticcannon_s2",
-      "gats_ballisticcannon_s3",
-      "gats_ballisticgatling_s1",
-      "gats_ballisticgatling_s2",
-      "gats_ballisticgatling_s3",
-      "radr_grnp_s03_v880"
-    ],
-    "stop rival attack at ~mission(location)": [
       "cool_jspn_s00_cryostarsl",
       "cool_jspn_s00_winterstarsl",
       "cool_wcpr_s00_kelvid",
@@ -26652,58 +26029,6 @@
       "gats_ballisticgatling_s3",
       "radr_grnp_s03_v880"
     ],
-    "defend [location] from mercs": [
-      "cool_jspn_s00_cryostarsl",
-      "cool_jspn_s00_winterstarsl",
-      "cool_wcpr_s00_kelvid",
-      "cool_jspn_s01_cryostar",
-      "cool_jspn_s01_winterstar",
-      "cool_lplt_s01_blastchill",
-      "cool_lplt_s01_flashfreeze",
-      "cool_wcpr_s01_endo",
-      "cool_jspn_s02_cryostarex",
-      "cool_jspn_s02_winterstarex",
-      "cool_lplt_s02_fullfrost",
-      "cool_lplt_s02_whiteout",
-      "cool_wcpr_s02_taiga",
-      "cool_jspn_s03_cryostarxl",
-      "cool_jspn_s03_winterstarxl",
-      "cool_lplt_s03_coldsurge",
-      "cool_lplt_s03_frostbite",
-      "gats_ballisticcannon_s1",
-      "gats_ballisticcannon_s2",
-      "gats_ballisticcannon_s3",
-      "gats_ballisticgatling_s1",
-      "gats_ballisticgatling_s2",
-      "gats_ballisticgatling_s3",
-      "radr_grnp_s03_v880"
-    ],
-    "defend ~mission(location) from mercs": [
-      "cool_jspn_s00_cryostarsl",
-      "cool_jspn_s00_winterstarsl",
-      "cool_wcpr_s00_kelvid",
-      "cool_jspn_s01_cryostar",
-      "cool_jspn_s01_winterstar",
-      "cool_lplt_s01_blastchill",
-      "cool_lplt_s01_flashfreeze",
-      "cool_wcpr_s01_endo",
-      "cool_jspn_s02_cryostarex",
-      "cool_jspn_s02_winterstarex",
-      "cool_lplt_s02_fullfrost",
-      "cool_lplt_s02_whiteout",
-      "cool_wcpr_s02_taiga",
-      "cool_jspn_s03_cryostarxl",
-      "cool_jspn_s03_winterstarxl",
-      "cool_lplt_s03_coldsurge",
-      "cool_lplt_s03_frostbite",
-      "gats_ballisticcannon_s1",
-      "gats_ballisticcannon_s2",
-      "gats_ballisticcannon_s3",
-      "gats_ballisticgatling_s1",
-      "gats_ballisticgatling_s2",
-      "gats_ballisticgatling_s3",
-      "radr_grnp_s03_v880"
-    ],
     "d687fa20-4647-4816-b5a5-b3329aceaa67": [
       "cool_jspn_s00_cryostarsl",
       "cool_jspn_s00_winterstarsl",
@@ -26731,58 +26056,6 @@
       "radr_grnp_s03_v880"
     ],
     "headhunters_defendentitiesandescort_nyx_super": [
-      "cool_jspn_s00_cryostarsl",
-      "cool_jspn_s00_winterstarsl",
-      "cool_wcpr_s00_kelvid",
-      "cool_jspn_s01_cryostar",
-      "cool_jspn_s01_winterstar",
-      "cool_lplt_s01_blastchill",
-      "cool_lplt_s01_flashfreeze",
-      "cool_wcpr_s01_endo",
-      "cool_jspn_s02_cryostarex",
-      "cool_jspn_s02_winterstarex",
-      "cool_lplt_s02_fullfrost",
-      "cool_lplt_s02_whiteout",
-      "cool_wcpr_s02_taiga",
-      "cool_jspn_s03_cryostarxl",
-      "cool_jspn_s03_winterstarxl",
-      "cool_lplt_s03_coldsurge",
-      "cool_lplt_s03_frostbite",
-      "gats_ballisticcannon_s1",
-      "gats_ballisticcannon_s2",
-      "gats_ballisticcannon_s3",
-      "gats_ballisticgatling_s1",
-      "gats_ballisticgatling_s2",
-      "gats_ballisticgatling_s3",
-      "radr_grnp_s03_v880"
-    ],
-    "guard [location] from rivals": [
-      "cool_jspn_s00_cryostarsl",
-      "cool_jspn_s00_winterstarsl",
-      "cool_wcpr_s00_kelvid",
-      "cool_jspn_s01_cryostar",
-      "cool_jspn_s01_winterstar",
-      "cool_lplt_s01_blastchill",
-      "cool_lplt_s01_flashfreeze",
-      "cool_wcpr_s01_endo",
-      "cool_jspn_s02_cryostarex",
-      "cool_jspn_s02_winterstarex",
-      "cool_lplt_s02_fullfrost",
-      "cool_lplt_s02_whiteout",
-      "cool_wcpr_s02_taiga",
-      "cool_jspn_s03_cryostarxl",
-      "cool_jspn_s03_winterstarxl",
-      "cool_lplt_s03_coldsurge",
-      "cool_lplt_s03_frostbite",
-      "gats_ballisticcannon_s1",
-      "gats_ballisticcannon_s2",
-      "gats_ballisticcannon_s3",
-      "gats_ballisticgatling_s1",
-      "gats_ballisticgatling_s2",
-      "gats_ballisticgatling_s3",
-      "radr_grnp_s03_v880"
-    ],
-    "guard ~mission(location) from rivals": [
       "cool_jspn_s00_cryostarsl",
       "cool_jspn_s00_winterstarsl",
       "cool_wcpr_s00_kelvid",
@@ -27468,16 +26741,6 @@
       "slaver_armor_medium_helmet_01_01_01",
       "lbco_pistol_energy_01_mag"
     ],
-    "need a hitter": [
-      "lbco_pistol_energy_01",
-      "lbco_pistol_energy_01_chromic01",
-      "lbco_pistol_energy_01_sunset01",
-      "slaver_armor_medium_arms_01_01_01",
-      "slaver_armor_medium_core_01_01_01",
-      "slaver_armor_medium_legs_01_01_01",
-      "slaver_armor_medium_helmet_01_01_01",
-      "lbco_pistol_energy_01_mag"
-    ],
     "e53f2776-1127-401b-be66-0e38d5866315": [
       "lbco_pistol_energy_01",
       "lbco_pistol_energy_01_chromic01",
@@ -27549,16 +26812,6 @@
       "lbco_pistol_energy_01_mag"
     ],
     "hh_pyro_regionc_m_2asteroidbase_criminals_eliminateall_retrievestolengoods": [
-      "lbco_pistol_energy_01",
-      "lbco_pistol_energy_01_chromic01",
-      "lbco_pistol_energy_01_sunset01",
-      "slaver_armor_medium_arms_01_01_01",
-      "slaver_armor_medium_core_01_01_01",
-      "slaver_armor_medium_legs_01_01_01",
-      "slaver_armor_medium_helmet_01_01_01",
-      "lbco_pistol_energy_01_mag"
-    ],
-    "death and cargo": [
       "lbco_pistol_energy_01",
       "lbco_pistol_energy_01_chromic01",
       "lbco_pistol_energy_01_sunset01",
@@ -27648,16 +26901,6 @@
       "slaver_armor_medium_helmet_01_01_01",
       "lbco_pistol_energy_01_mag"
     ],
-    "a tricky tricky task": [
-      "lbco_pistol_energy_01",
-      "lbco_pistol_energy_01_chromic01",
-      "lbco_pistol_energy_01_sunset01",
-      "slaver_armor_medium_arms_01_01_01",
-      "slaver_armor_medium_core_01_01_01",
-      "slaver_armor_medium_legs_01_01_01",
-      "slaver_armor_medium_helmet_01_01_01",
-      "lbco_pistol_energy_01_mag"
-    ],
     "3abe51e5-16c4-4eef-a106-339f637d5bc1": [
       "lbco_pistol_energy_01",
       "lbco_pistol_energy_01_chromic01",
@@ -27689,16 +26932,6 @@
       "lbco_pistol_energy_01_mag"
     ],
     "hh_pyro_regionc_derelictoutpost_eliminateall": [
-      "lbco_pistol_energy_01",
-      "lbco_pistol_energy_01_chromic01",
-      "lbco_pistol_energy_01_sunset01",
-      "slaver_armor_medium_arms_01_01_01",
-      "slaver_armor_medium_core_01_01_01",
-      "slaver_armor_medium_legs_01_01_01",
-      "slaver_armor_medium_helmet_01_01_01",
-      "lbco_pistol_energy_01_mag"
-    ],
-    "reputation management": [
       "lbco_pistol_energy_01",
       "lbco_pistol_energy_01_chromic01",
       "lbco_pistol_energy_01_sunset01",
@@ -28258,16 +27491,6 @@
       "slaver_armor_medium_helmet_01_01_01",
       "lbco_pistol_energy_01_mag"
     ],
-    "hit on xenothreat command": [
-      "lbco_pistol_energy_01",
-      "lbco_pistol_energy_01_chromic01",
-      "lbco_pistol_energy_01_sunset01",
-      "slaver_armor_medium_arms_01_01_01",
-      "slaver_armor_medium_core_01_01_01",
-      "slaver_armor_medium_legs_01_01_01",
-      "slaver_armor_medium_helmet_01_01_01",
-      "lbco_pistol_energy_01_mag"
-    ],
     "8f1499a7-819c-4a14-9f14-2bfd569a048d": [
       "lbco_pistol_energy_01",
       "lbco_pistol_energy_01_chromic01",
@@ -28604,16 +27827,6 @@
       "rrs_specialist_heavy_helmet_01_01_10",
       "ksar_shotgun_energy_01_mag"
     ],
-    "kill the king": [
-      "ksar_shotgun_energy_01",
-      "ksar_shotgun_energy_01_green01",
-      "ksar_shotgun_energy_01_black01",
-      "rrs_specialist_heavy_core_01_01_10",
-      "rrs_specialist_heavy_arms_01_01_10",
-      "rrs_specialist_heavy_legs_01_01_10",
-      "rrs_specialist_heavy_helmet_01_01_10",
-      "ksar_shotgun_energy_01_mag"
-    ],
     "5a47db45-ad11-46f3-a6ae-5e014237a6e2": [
       "ksar_shotgun_energy_01",
       "ksar_shotgun_energy_01_green01",
@@ -28922,18 +28135,6 @@
       "ksar_sniper_ballistic_01_mag",
       "ksar_pistol_ballistic_01_mag"
     ],
-    "need a cfp taken down": [
-      "ksar_sniper_ballistic_01",
-      "ksar_pistol_ballistic_01",
-      "ksar_pistol_ballistic_01_headhunters01",
-      "ksar_pistol_ballistic_01_yellow_black01",
-      "rrs_specialist_heavy_arms_01_01_01",
-      "rrs_specialist_heavy_core_01_01_01",
-      "rrs_specialist_heavy_legs_01_01_01",
-      "rrs_specialist_heavy_helmet_01_01_01",
-      "ksar_sniper_ballistic_01_mag",
-      "ksar_pistol_ballistic_01_mag"
-    ],
     "9ab245c8-3176-40d5-a46a-c1bc2b2bcfe3": [
       "ksar_sniper_ballistic_01",
       "ksar_pistol_ballistic_01",
@@ -29161,16 +28362,6 @@
       "ksar_shotgun_energy_01_mag"
     ],
     "hh_pyro_regionc_rank0_ve_1asteroidbase_criminals_eliminatespecific": [
-      "ksar_shotgun_energy_01",
-      "ksar_shotgun_energy_01_green01",
-      "ksar_shotgun_energy_01_black01",
-      "rrs_specialist_heavy_core_01_01_10",
-      "rrs_specialist_heavy_arms_01_01_10",
-      "rrs_specialist_heavy_legs_01_01_10",
-      "rrs_specialist_heavy_helmet_01_01_10",
-      "ksar_shotgun_energy_01_mag"
-    ],
-    "deep space hit": [
       "ksar_shotgun_energy_01",
       "ksar_shotgun_energy_01_green01",
       "ksar_shotgun_energy_01_black01",
@@ -29724,16 +28915,6 @@
       "banu_tachyoncannon_s2",
       "banu_tachyoncannon_s3"
     ],
-    "wanna be a headhunter?": [
-      "cool_tydt_s01_snowblind",
-      "cool_tydt_s02_nightfall",
-      "behr_lasercannon_s4",
-      "behr_lasercannon_s5",
-      "behr_lasercannon_s6",
-      "banu_tachyoncannon_s1",
-      "banu_tachyoncannon_s2",
-      "banu_tachyoncannon_s3"
-    ],
     "8d28f35c-ce26-4952-996b-b66afe6a74f2": [
       "cool_tydt_s01_snowblind",
       "cool_tydt_s02_nightfall",
@@ -29774,16 +28955,6 @@
       "banu_tachyoncannon_s2",
       "banu_tachyoncannon_s3"
     ],
-    "simple hit": [
-      "cool_tydt_s01_snowblind",
-      "cool_tydt_s02_nightfall",
-      "behr_lasercannon_s4",
-      "behr_lasercannon_s5",
-      "behr_lasercannon_s6",
-      "banu_tachyoncannon_s1",
-      "banu_tachyoncannon_s2",
-      "banu_tachyoncannon_s3"
-    ],
     "1f36f769-0efe-40da-8a2b-1140a4c3672a": [
       "cool_tydt_s01_snowblind",
       "cool_tydt_s02_nightfall",
@@ -29795,16 +28966,6 @@
       "banu_tachyoncannon_s3"
     ],
     "hh_pyro_regiond_mrt_criminals_killship": [
-      "cool_tydt_s01_snowblind",
-      "cool_tydt_s02_nightfall",
-      "behr_lasercannon_s4",
-      "behr_lasercannon_s5",
-      "behr_lasercannon_s6",
-      "banu_tachyoncannon_s1",
-      "banu_tachyoncannon_s2",
-      "banu_tachyoncannon_s3"
-    ],
-    "treat yourself to a fight": [
       "cool_tydt_s01_snowblind",
       "cool_tydt_s02_nightfall",
       "behr_lasercannon_s4",
@@ -29834,26 +28995,6 @@
       "banu_tachyoncannon_s2",
       "banu_tachyoncannon_s3"
     ],
-    "wanted: [target]": [
-      "cool_tydt_s01_snowblind",
-      "cool_tydt_s02_nightfall",
-      "behr_lasercannon_s4",
-      "behr_lasercannon_s5",
-      "behr_lasercannon_s6",
-      "banu_tachyoncannon_s1",
-      "banu_tachyoncannon_s2",
-      "banu_tachyoncannon_s3"
-    ],
-    "wanted: ~mission(targetname)": [
-      "cool_tydt_s01_snowblind",
-      "cool_tydt_s02_nightfall",
-      "behr_lasercannon_s4",
-      "behr_lasercannon_s5",
-      "behr_lasercannon_s6",
-      "banu_tachyoncannon_s1",
-      "banu_tachyoncannon_s2",
-      "banu_tachyoncannon_s3"
-    ],
     "f21844db-4cda-4ee5-bbdd-3fb2e80178d4": [
       "cool_tydt_s01_snowblind",
       "cool_tydt_s02_nightfall",
@@ -29865,16 +29006,6 @@
       "banu_tachyoncannon_s3"
     ],
     "hh_pyro_regiond_mrt_citizensforprosperity_killship": [
-      "cool_tydt_s01_snowblind",
-      "cool_tydt_s02_nightfall",
-      "behr_lasercannon_s4",
-      "behr_lasercannon_s5",
-      "behr_lasercannon_s6",
-      "banu_tachyoncannon_s1",
-      "banu_tachyoncannon_s2",
-      "banu_tachyoncannon_s3"
-    ],
-    "hit a cfp ship": [
       "cool_tydt_s01_snowblind",
       "cool_tydt_s02_nightfall",
       "behr_lasercannon_s4",
@@ -29904,16 +29035,6 @@
       "banu_tachyoncannon_s2",
       "banu_tachyoncannon_s3"
     ],
-    "kill order": [
-      "cool_tydt_s01_snowblind",
-      "cool_tydt_s02_nightfall",
-      "behr_lasercannon_s4",
-      "behr_lasercannon_s5",
-      "behr_lasercannon_s6",
-      "banu_tachyoncannon_s1",
-      "banu_tachyoncannon_s2",
-      "banu_tachyoncannon_s3"
-    ],
     "5222f94d-4fa0-437d-9a05-b59c16215007": [
       "cool_tydt_s01_snowblind",
       "cool_tydt_s02_nightfall",
@@ -29934,16 +29055,6 @@
       "banu_tachyoncannon_s2",
       "banu_tachyoncannon_s3"
     ],
-    "primo target": [
-      "cool_tydt_s01_snowblind",
-      "cool_tydt_s02_nightfall",
-      "behr_lasercannon_s4",
-      "behr_lasercannon_s5",
-      "behr_lasercannon_s6",
-      "banu_tachyoncannon_s1",
-      "banu_tachyoncannon_s2",
-      "banu_tachyoncannon_s3"
-    ],
     "bc1e5f05-8746-4887-8630-e33fdf73a2b9": [
       "cool_tydt_s01_snowblind",
       "cool_tydt_s02_nightfall",
@@ -29955,16 +29066,6 @@
       "banu_tachyoncannon_s3"
     ],
     "hh_pyro_regiond_ert_xenothreat_killship": [
-      "cool_tydt_s01_snowblind",
-      "cool_tydt_s02_nightfall",
-      "behr_lasercannon_s4",
-      "behr_lasercannon_s5",
-      "behr_lasercannon_s6",
-      "banu_tachyoncannon_s1",
-      "banu_tachyoncannon_s2",
-      "banu_tachyoncannon_s3"
-    ],
-    "ghost some xenotrash": [
       "cool_tydt_s01_snowblind",
       "cool_tydt_s02_nightfall",
       "behr_lasercannon_s4",
@@ -30086,16 +29187,6 @@
       "banu_tachyoncannon_s2",
       "banu_tachyoncannon_s3"
     ],
-    "target takedown for a fast track in": [
-      "cool_tydt_s01_snowblind",
-      "cool_tydt_s02_nightfall",
-      "behr_lasercannon_s4",
-      "behr_lasercannon_s5",
-      "behr_lasercannon_s6",
-      "banu_tachyoncannon_s1",
-      "banu_tachyoncannon_s2",
-      "banu_tachyoncannon_s3"
-    ],
     "283ea69b-0b76-48aa-9d24-2efee50002dc": [
       "cool_tydt_s01_snowblind",
       "cool_tydt_s02_nightfall",
@@ -30173,16 +29264,6 @@
       "banu_tachyoncannon_s3"
     ],
     "hh_pyro_regiond_m_2asteroidbase_criminals_multikillship": [
-      "cool_tydt_s01_snowblind",
-      "cool_tydt_s02_nightfall",
-      "behr_lasercannon_s4",
-      "behr_lasercannon_s5",
-      "behr_lasercannon_s6",
-      "banu_tachyoncannon_s1",
-      "banu_tachyoncannon_s2",
-      "banu_tachyoncannon_s3"
-    ],
-    "crash some ships": [
       "cool_tydt_s01_snowblind",
       "cool_tydt_s02_nightfall",
       "behr_lasercannon_s4",
@@ -30433,18 +29514,6 @@
       "none_pistol_ballistic_01_mag"
     ],
     "vaughn_stanton1_eliminateboss_eliminatecompetionworkers": [
-      "none_lmg_ballistic_01",
-      "none_pistol_ballistic_01",
-      "outlaw_legacy_armor_heavy_arms_01_01_01",
-      "outlaw_legacy_armor_heavy_legs_01_01_01",
-      "outlaw_legacy_armor_heavy_core_01_01_01",
-      "outlaw_legacy_armor_heavy_helmet_01_01_01",
-      "gys_jacket_01_01_01",
-      "gys_pants_01_01_01",
-      "none_lmg_ballistic_01_mag",
-      "none_pistol_ballistic_01_mag"
-    ],
-    "all things come to an end": [
       "none_lmg_ballistic_01",
       "none_pistol_ballistic_01",
       "outlaw_legacy_armor_heavy_arms_01_01_01",
@@ -31115,9 +30184,6 @@
     "cb_urw_r_shubin_rg_smine_nyx_lowquantity_quar_tin_hub": [
       "mining_gadget_shin_okunis"
     ],
-    "small purchase order: ship mined materials": [
-      "mining_gadget_shin_okunis"
-    ],
     "6f9f4703-d103-4e26-8b44-9518de1a00e3": [
       "mining_gadget_shin_sabir"
     ],
@@ -31128,9 +30194,6 @@
       "mining_gadget_grin_optimax"
     ],
     "cb_urw_r_shubin_rg_smine_nyx_mediumquantity_lara_hub": [
-      "mining_gadget_grin_optimax"
-    ],
-    "med. purchase order: ship mined materials": [
       "mining_gadget_grin_optimax"
     ],
     "81b50195-3314-42fe-9ba4-551430f88d5d": [
@@ -31217,14 +30280,6 @@
       "fta_medium_helmet_01_01_01",
       "klwe_pistol_energy_01_mag"
     ],
-    "small purchase order: hand mined materials": [
-      "klwe_pistol_energy_01_black01",
-      "grin_utility_medium_arms_02_01_01",
-      "grin_utility_medium_core_02_01_01",
-      "grin_utility_medium_legs_02_01_01",
-      "fta_medium_helmet_01_01_01",
-      "klwe_pistol_energy_01_mag"
-    ],
     "0eddd66a-e377-443a-a83d-b3f9f4087eda": [
       "klwe_pistol_energy_01_black01",
       "grin_utility_medium_arms_02_01_01",
@@ -31283,15 +30338,6 @@
       "klwe_pistol_energy_01_mag"
     ],
     "shubin_rg_discovery_fpsmine_pyro_rank1_mediumquantity_doliv": [
-      "klwe_pistol_energy_01_engraved01",
-      "klwe_pistol_energy_01_tan01",
-      "clda_utility_heavy_suit_01_01_01",
-      "clda_utility_heavy_helmet_01_01_01",
-      "clda_env_armor_heavy_suit_01_01_01",
-      "clda_env_armor_heavy_helmet_01_01_01",
-      "klwe_pistol_energy_01_mag"
-    ],
-    "med. purchase order: hand mined materials": [
       "klwe_pistol_energy_01_engraved01",
       "klwe_pistol_energy_01_tan01",
       "clda_utility_heavy_suit_01_01_01",
@@ -31366,15 +30412,6 @@
       "clda_env_armor_heavy_helmet_01_01_01",
       "klwe_pistol_energy_01_mag"
     ],
-    "lrg. purchase order: hand mined materials": [
-      "klwe_pistol_energy_01_engraved01",
-      "klwe_pistol_energy_01_tan01",
-      "clda_utility_heavy_suit_01_01_01",
-      "clda_utility_heavy_helmet_01_01_01",
-      "clda_env_armor_heavy_suit_01_01_01",
-      "clda_env_armor_heavy_helmet_01_01_01",
-      "klwe_pistol_energy_01_mag"
-    ],
     "32ef02f5-3a3d-416f-a9b2-6e07b3a7ca53": [
       "klwe_pistol_energy_01_engraved01",
       "klwe_pistol_energy_01_tan01",
@@ -31419,15 +30456,6 @@
       "klwe_pistol_energy_01_mag"
     ],
     "shubin_rg_discovery_fpsmine_pyro/nyx_rank3_lowquantity_jacli_saldy": [
-      "klwe_pistol_energy_01_engraved01",
-      "klwe_pistol_energy_01_tan01",
-      "clda_utility_heavy_suit_01_01_01",
-      "clda_utility_heavy_helmet_01_01_01",
-      "clda_env_armor_heavy_suit_01_01_01",
-      "clda_env_armor_heavy_helmet_01_01_01",
-      "klwe_pistol_energy_01_mag"
-    ],
-    "xl purchase order: hand mined materials": [
       "klwe_pistol_energy_01_engraved01",
       "klwe_pistol_energy_01_tan01",
       "clda_utility_heavy_suit_01_01_01",
@@ -31640,23 +30668,6 @@
       "radr_chco_s02_surveyor",
       "radr_chco_s03_surveyormax"
     ],
-    "xs purchase order: ship mined ore": [
-      "klwe_pistol_energy_01_black02",
-      "grin_utility_medium_arms_01_01_01",
-      "grin_utility_medium_core_01_01_01",
-      "grin_utility_medium_legs_01_01_01",
-      "grin_utility_medium_helmet_01_01_01",
-      "klwe_pistol_energy_01_green01",
-      "klwe_pistol_energy_01_mag",
-      "mining_laser_grin_arbor_s0",
-      "mining_laser_shin_hofstede_s0",
-      "mining_laser_shin_klein_s0",
-      "mining_laser_thcn_helix_s0",
-      "radr_chco_s00_surveyorgo",
-      "radr_chco_s01_surveyorlite",
-      "radr_chco_s02_surveyor",
-      "radr_chco_s03_surveyormax"
-    ],
     "67ef3627-a947-4628-b983-7ad1772919e5": [
       "klwe_pistol_energy_01_black02",
       "grin_utility_medium_arms_01_01_01",
@@ -31811,23 +30822,6 @@
       "radr_chco_s03_surveyormax"
     ],
     "shubin_rg_discovery_shipmining_pyro_rank1_smallq_tungsten_copper": [
-      "klwe_pistol_energy_01_white01",
-      "klwe_pistol_energy_01",
-      "rsi_explorer_armor_light_arms_01_01_01",
-      "rsi_explorer_armor_light_core_01_01_01",
-      "rsi_explorer_armor_light_legs_01_01_01",
-      "rsi_deckcrew_armor_light_helmet_01_01_01",
-      "klwe_pistol_energy_01_mag",
-      "mining_laser_grin_arbor_s0",
-      "mining_laser_shin_hofstede_s0",
-      "mining_laser_shin_klein_s0",
-      "mining_laser_thcn_helix_s0",
-      "radr_chco_s00_surveyorgo",
-      "radr_chco_s01_surveyorlite",
-      "radr_chco_s02_surveyor",
-      "radr_chco_s03_surveyormax"
-    ],
-    "small purchase order: ship mined ore": [
       "klwe_pistol_energy_01_white01",
       "klwe_pistol_energy_01",
       "rsi_explorer_armor_light_arms_01_01_01",
@@ -33127,26 +32121,6 @@
       "radr_chco_s04_broadspecmax"
     ],
     "shubin_rg_discovery_shipmining_pyro_unlawful_common_aluminium_copper_silicon_tin": [
-      "klwe_pistol_energy_01_white01",
-      "klwe_pistol_energy_01",
-      "rsi_explorer_armor_light_arms_01_01_01",
-      "rsi_explorer_armor_light_core_01_01_01",
-      "rsi_explorer_armor_light_legs_01_01_01",
-      "rsi_deckcrew_armor_light_helmet_01_01_01",
-      "klwe_pistol_energy_01_mag",
-      "mining_laser_drak_golem_s1",
-      "mining_laser_shin_hofstede_s1",
-      "mining_laser_shin_klein_s1",
-      "mining_laser_thcn_helix_s1",
-      "mining_laser_thcn_impact_s1",
-      "mining_laser_grin_arbor_s1",
-      "mining_laser_grin_lancet_s1",
-      "radr_chco_s00_broadspecgo",
-      "radr_chco_s02_broadspec_lite",
-      "radr_chco_s03_broudspec",
-      "radr_chco_s04_broadspecmax"
-    ],
-    "med. purchase order: ship mined ore": [
       "klwe_pistol_energy_01_white01",
       "klwe_pistol_energy_01",
       "rsi_explorer_armor_light_arms_01_01_01",
@@ -35763,43 +34737,6 @@
       "radr_chco_s03_broudspec",
       "radr_chco_s04_broadspecmax"
     ],
-    "xl purchase order: ship mined ore": [
-      "klwe_pistol_energy_01_white01",
-      "klwe_pistol_energy_01",
-      "rsi_explorer_armor_light_arms_01_01_01",
-      "rsi_explorer_armor_light_core_01_01_01",
-      "rsi_explorer_armor_light_legs_01_01_01",
-      "rsi_deckcrew_armor_light_helmet_01_01_01",
-      "klwe_pistol_energy_01_mag",
-      "mining_laser_grin_arbor_s2",
-      "mining_laser_grin_lancet_s2",
-      "mining_laser_shin_hofstede_s2",
-      "mining_laser_shin_klein_s2",
-      "mining_laser_thcn_helix_s2",
-      "mining_laser_thcn_impact_s2",
-      "radr_chco_s00_fullspecgo",
-      "radr_chco_s02_fullspec",
-      "radr_chco_s03_fullspecmax",
-      "mining_laser_grin_arbor_s0",
-      "mining_laser_shin_hofstede_s0",
-      "mining_laser_shin_klein_s0",
-      "mining_laser_thcn_helix_s0",
-      "radr_chco_s00_surveyorgo",
-      "radr_chco_s01_surveyorlite",
-      "radr_chco_s02_surveyor",
-      "radr_chco_s03_surveyormax",
-      "mining_laser_drak_golem_s1",
-      "mining_laser_shin_hofstede_s1",
-      "mining_laser_shin_klein_s1",
-      "mining_laser_thcn_helix_s1",
-      "mining_laser_thcn_impact_s1",
-      "mining_laser_grin_arbor_s1",
-      "mining_laser_grin_lancet_s1",
-      "radr_chco_s00_broadspecgo",
-      "radr_chco_s02_broadspec_lite",
-      "radr_chco_s03_broudspec",
-      "radr_chco_s04_broadspecmax"
-    ],
     "21b3c23b-8f6d-4803-9a54-d5494327a0e1": [
       "klwe_pistol_energy_01_black02",
       "grin_utility_medium_arms_01_01_01",
@@ -36060,43 +34997,6 @@
       "radr_chco_s04_broadspecmax"
     ],
     "shubin_rg_discovery_shipmining_pyro_lindinium": [
-      "klwe_pistol_energy_01_white01",
-      "klwe_pistol_energy_01",
-      "rsi_explorer_armor_light_arms_01_01_01",
-      "rsi_explorer_armor_light_core_01_01_01",
-      "rsi_explorer_armor_light_legs_01_01_01",
-      "rsi_deckcrew_armor_light_helmet_01_01_01",
-      "klwe_pistol_energy_01_mag",
-      "mining_laser_grin_arbor_s2",
-      "mining_laser_grin_lancet_s2",
-      "mining_laser_shin_hofstede_s2",
-      "mining_laser_shin_klein_s2",
-      "mining_laser_thcn_helix_s2",
-      "mining_laser_thcn_impact_s2",
-      "radr_chco_s00_fullspecgo",
-      "radr_chco_s02_fullspec",
-      "radr_chco_s03_fullspecmax",
-      "mining_laser_grin_arbor_s0",
-      "mining_laser_shin_hofstede_s0",
-      "mining_laser_shin_klein_s0",
-      "mining_laser_thcn_helix_s0",
-      "radr_chco_s00_surveyorgo",
-      "radr_chco_s01_surveyorlite",
-      "radr_chco_s02_surveyor",
-      "radr_chco_s03_surveyormax",
-      "mining_laser_drak_golem_s1",
-      "mining_laser_shin_hofstede_s1",
-      "mining_laser_shin_klein_s1",
-      "mining_laser_thcn_helix_s1",
-      "mining_laser_thcn_impact_s1",
-      "mining_laser_grin_arbor_s1",
-      "mining_laser_grin_lancet_s1",
-      "radr_chco_s00_broadspecgo",
-      "radr_chco_s02_broadspec_lite",
-      "radr_chco_s03_broudspec",
-      "radr_chco_s04_broadspecmax"
-    ],
-    "lrg. purchase order: ship mined ore": [
       "klwe_pistol_energy_01_white01",
       "klwe_pistol_energy_01",
       "rsi_explorer_armor_light_arms_01_01_01",
@@ -36467,43 +35367,6 @@
       "radr_chco_s04_broadspecmax"
     ],
     "shubin_rg_discovery_shipmining_org_weaponmanufacturer": [
-      "klwe_pistol_energy_01_white01",
-      "klwe_pistol_energy_01",
-      "rsi_explorer_armor_light_arms_01_01_01",
-      "rsi_explorer_armor_light_core_01_01_01",
-      "rsi_explorer_armor_light_legs_01_01_01",
-      "rsi_deckcrew_armor_light_helmet_01_01_01",
-      "klwe_pistol_energy_01_mag",
-      "mining_laser_grin_arbor_s2",
-      "mining_laser_grin_lancet_s2",
-      "mining_laser_shin_hofstede_s2",
-      "mining_laser_shin_klein_s2",
-      "mining_laser_thcn_helix_s2",
-      "mining_laser_thcn_impact_s2",
-      "radr_chco_s00_fullspecgo",
-      "radr_chco_s02_fullspec",
-      "radr_chco_s03_fullspecmax",
-      "mining_laser_grin_arbor_s0",
-      "mining_laser_shin_hofstede_s0",
-      "mining_laser_shin_klein_s0",
-      "mining_laser_thcn_helix_s0",
-      "radr_chco_s00_surveyorgo",
-      "radr_chco_s01_surveyorlite",
-      "radr_chco_s02_surveyor",
-      "radr_chco_s03_surveyormax",
-      "mining_laser_drak_golem_s1",
-      "mining_laser_shin_hofstede_s1",
-      "mining_laser_shin_klein_s1",
-      "mining_laser_thcn_helix_s1",
-      "mining_laser_thcn_impact_s1",
-      "mining_laser_grin_arbor_s1",
-      "mining_laser_grin_lancet_s1",
-      "radr_chco_s00_broadspecgo",
-      "radr_chco_s02_broadspec_lite",
-      "radr_chco_s03_broudspec",
-      "radr_chco_s04_broadspecmax"
-    ],
-    "special purchase order: mined materials": [
       "klwe_pistol_energy_01_white01",
       "klwe_pistol_energy_01",
       "rsi_explorer_armor_light_arms_01_01_01",
@@ -37096,43 +35959,6 @@
       "radr_chco_s04_broadspecmax"
     ],
     "shubin_rg_discovery_shipmining_pyro_riccite": [
-      "klwe_pistol_energy_01_white01",
-      "klwe_pistol_energy_01",
-      "rsi_explorer_armor_light_arms_01_01_01",
-      "rsi_explorer_armor_light_core_01_01_01",
-      "rsi_explorer_armor_light_legs_01_01_01",
-      "rsi_deckcrew_armor_light_helmet_01_01_01",
-      "klwe_pistol_energy_01_mag",
-      "mining_laser_grin_arbor_s2",
-      "mining_laser_grin_lancet_s2",
-      "mining_laser_shin_hofstede_s2",
-      "mining_laser_shin_klein_s2",
-      "mining_laser_thcn_helix_s2",
-      "mining_laser_thcn_impact_s2",
-      "radr_chco_s00_fullspecgo",
-      "radr_chco_s02_fullspec",
-      "radr_chco_s03_fullspecmax",
-      "mining_laser_grin_arbor_s0",
-      "mining_laser_shin_hofstede_s0",
-      "mining_laser_shin_klein_s0",
-      "mining_laser_thcn_helix_s0",
-      "radr_chco_s00_surveyorgo",
-      "radr_chco_s01_surveyorlite",
-      "radr_chco_s02_surveyor",
-      "radr_chco_s03_surveyormax",
-      "mining_laser_drak_golem_s1",
-      "mining_laser_shin_hofstede_s1",
-      "mining_laser_shin_klein_s1",
-      "mining_laser_thcn_helix_s1",
-      "mining_laser_thcn_impact_s1",
-      "mining_laser_grin_arbor_s1",
-      "mining_laser_grin_lancet_s1",
-      "radr_chco_s00_broadspecgo",
-      "radr_chco_s02_broadspec_lite",
-      "radr_chco_s03_broudspec",
-      "radr_chco_s04_broadspecmax"
-    ],
-    "mjr. purchase order: ship mined ore": [
       "klwe_pistol_energy_01_white01",
       "klwe_pistol_energy_01",
       "rsi_explorer_armor_light_arms_01_01_01",
