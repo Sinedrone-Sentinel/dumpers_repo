@@ -129,7 +129,7 @@ Prerendered for crawlers at build (`scripts/prerender-seo.mjs`): every path in `
 | `game-mining.json`, `game-mining-spawns.json`, `game-mining-locations.json`, `game-mining-vessels.json`, `mining-ore-aliases.json`, `mining-preferred-builds.json`, `game-caves.json` | parse (+ hand-kept builds and aliases) | Mining Tracker, Smart Cracker |
 | `game-quality-bands.json` | parse | Quality bands everywhere |
 | `game-wikelo-trades.json` | parse | Wikelo |
-| `game-site-loot.json` | parse (`bake-site-loot.mjs`) | Loot Finder |
+| `game-site-loot.json` | parse (`bake-site-loot.mjs`), tables proven in `scripts/lib/lootLocationTables.json`, rules in `scripts/lib/lootThemes.mjs` | Loot Finder, gold chests |
 | `game-lore.json` | parse | Resource Lore |
 | `game-place-security.json`, `nav-systems.json` | parse | Star Map, Caves routes |
 | `game-commodities.json`, `game-salvage-modules.json` | parse | Resource catalog |

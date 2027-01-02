@@ -1,0 +1,141 @@
+{
+  "_about": "Loot table each Loot Finder place loads, as named by its own map file. `container` is under Data/ObjectContainers/PU and `areas` are the parts of it that carry the table. scripts/audit-site-loot.mjs re-reads the map files every patch. Never fill this in from a table name.",
+  "lazarus": [
+    {
+      "preset": "v3slotpreset_stormbreaker_lab.json",
+      "container": "loc/mod/outpost/ht/lab/asd_labresearch_int_01a",
+      "areas": [
+        "labresearch_int_occu_01"
+      ]
+    }
+  ],
+  "onyx": [
+    {
+      "preset": "v3slotpreset_asddelving.json",
+      "container": "loc/mod/ugf/asd/layout/facility/asd_layout_facility_001",
+      "areas": [
+        "layout_int_power_001",
+        "layout_int_lab_004"
+      ]
+    },
+    {
+      "preset": "asddelving_multiconfig.json",
+      "container": "loc/mod/ugf/asd/layout/int/layout_int_lab_001",
+      "areas": [
+        ""
+      ]
+    }
+  ],
+  "onyx_science": [
+    {
+      "preset": "v3slotpreset_asddelving_sciencewing.json",
+      "container": "loc/mod/ugf/asd/layout/int/layout_int_science_001",
+      "areas": [
+        "layout_int_science_001_lc"
+      ]
+    }
+  ],
+  "olp_paf": [
+    {
+      "preset": "v3slotpreset_orbageddon.json",
+      "container": "loc/mod/station/util_a/orbital/layout/util_a_orbital_001_occu_a_final_int",
+      "areas": [
+        "util_a_orbital_001_occu_int_001"
+      ]
+    },
+    {
+      "preset": "v3slotpreset_orbageddon.json",
+      "container": "loc/mod/fob/util/dish/layout/util_dish_001_rund_a_final_int",
+      "areas": [
+        "util_dish_001_int_rund_001"
+      ]
+    },
+    {
+      "preset": "orbageddon/orb_warehouse_multiconfig.json",
+      "container": "loc/mod/fob/util/compound/bunker/layout/util_cmpd_bunker_001_rund_a_final",
+      "areas": [
+        "cmpd_bunker_001_ext",
+        "cmpd_bunker_rund_001_ext"
+      ]
+    }
+  ],
+  "cz_checkmate": [
+    {
+      "preset": "contestedzones/contestedzone_1a.json",
+      "container": "loc/mod/pyro/station/ser/reststop_ext/rs_ext_pyro2_l4",
+      "areas": [
+        "p2l4_contestedzone"
+      ]
+    },
+    {
+      "preset": "contestedzones/contestedzone_1a_rewardroom_001.json",
+      "container": "loc/mod/pyro/station/ser/reststop_ext/rs_ext_pyro2_l4",
+      "areas": [
+        "rs_cz_rewards_001"
+      ]
+    }
+  ],
+  "cz_orbituary": [
+    {
+      "preset": "contestedzones/contestedzone_1a.json",
+      "container": "loc/mod/pyro/station/ser/reststop_ext/rs_ext_pyro3_leo",
+      "areas": [
+        "p5l2_contestedzone"
+      ]
+    },
+    {
+      "preset": "contestedzones/contestedzone_1b_rewardroom_002.json",
+      "container": "loc/mod/pyro/station/ser/reststop_ext/rs_ext_pyro3_leo",
+      "areas": [
+        "rs_cz_rewards_003"
+      ]
+    }
+  ],
+  "cz_ruin": [
+    {
+      "preset": "contestedzones/ghostarena_01.json",
+      "container": "loc/mod/pyro/station/ser/reststop_ext/rs_ext_pyro6_leo",
+      "areas": [
+        "rs_opendungeon_rund_002"
+      ]
+    }
+  ],
+  "executive_hangar": [
+    {
+      "preset": "asteroidbases/asteroidbase_exec_hangar_001.json",
+      "container": "loc/mod/pyro/asteroid_base/ext/ab_ext/ab_pyro_hangar_dungeon_exec_001",
+      "areas": [
+        "hangar_medfrnt_dungeon_exec_rund"
+      ]
+    }
+  ],
+  "qv_investigation": [
+    {
+      "preset": "v3slotpreset_welcometonyx.json",
+      "container": "loc/mod/pyro/station/ser/reststop_int/rs_int_ptn_set",
+      "areas": [
+        "cargo_hub_003_rund_001_nyx",
+        "cargo_hub_004_rund_001_nyx",
+        "cargo_hub_005_rund_001_nyx"
+      ]
+    },
+    {
+      "preset": "v3slotpreset_welcometonyx.json",
+      "container": "ShipCombatOverlay/Polaris/RSI_Polaris_Kaboos_ext",
+      "areas": [
+        "rsi_polaris_kaboos_overlay_001"
+      ]
+    }
+  ],
+  "siege_of_orison": [
+    {
+      "preset": "v3slotpreset_soo.json",
+      "container": "loc/flagship/stanton/orison/siege/siege_instance_main",
+      "areas": [
+        "platform_a_all",
+        "platform_b_all",
+        "platform_c_all"
+      ]
+    }
+  ]
+}

@@ -256,6 +256,20 @@ try {
             throw "System sub-container extraction ($subFilter) exited with code $LASTEXITCODE"
         }
     }
+
+    # Map files that name each Loot Finder place's loot table (checked by audit-site-loot.mjs).
+    $lootTables = Get-Content (Join-Path $PSScriptRoot "lib/lootLocationTables.json") -Raw | ConvertFrom-Json
+    $lootContainers = $lootTables.PSObject.Properties | Where-Object { $_.Name -ne "_about" } |
+        ForEach-Object { $_.Value } | ForEach-Object { $_.container } | Sort-Object -Unique
+    foreach ($container in $lootContainers) {
+        & $StarBreakerPath p4k extract `
+            --p4k $DataP4kPath `
+            --output $OutputPath `
+            --filter "Data/ObjectContainers/PU/$container.socpak"
+        if ($LASTEXITCODE -ne 0) {
+            throw "Loot container extraction ($container) exited with code $LASTEXITCODE"
+        }
+    }
 }
 catch {
     Write-Host "ERROR: System container extraction failed: $_" -ForegroundColor Red

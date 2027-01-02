@@ -122,7 +122,7 @@ export function locationSelectGroups(): {
     }
     entry.locations.push(loc)
   }
-  const groupOrder = ['contested_zone']
+  const groupOrder = ['onyx', 'contested_zone']
   const groups = [
     ...groupOrder.filter((key) => byGroup.has(key)).map((key) => ({ key, ...byGroup.get(key)! })),
     ...[...byGroup.entries()]

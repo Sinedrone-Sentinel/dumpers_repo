@@ -54,9 +54,21 @@ A missing shop row means the item is not sold. Do not invent a shop. The chest s
 
 Shared UI only. Do not hardcode a chest allowlist or a second shop list in React.
 
+## Loot pools come from the game files
+
+- `scripts/lib/lootLocationTables.json` holds the table each place loads and the map file that names it. Prove a new
+  place from its map file. Never pick a table by its name: `asddelving` is Onyx, `stormbreaker_lab` is Lazarus and
+  `welcometonyx` is QV Investigation.
+- An item tagged `CannotGenerateAsLoot` (subscriber, concierge, promotional, reward-only) is never crate loot. It is
+  listed only where a rack or fixed spawn places it by name.
+- Theme layers pick a group by weight, then pick inside it. Do not multiply the weights onto single items.
+- Themes, ordered filters and `excludedTags` all apply (`scripts/lib/lootThemes.mjs`). An unknown rule type fails the
+  parse. Do not make it pass by ignoring the rule.
+- `scripts/audit-site-loot.mjs` runs in `npm run patch-audit` every patch.
+
 ## Loot Finder chest rules
 
-1. **Add or remove a Loot Finder location** → update `LOCATION_DEFS` in `scripts/lib/parseSiteLoot.mjs`, then bake `game-site-loot.json`. Chest icons follow that bake.
+1. **Add or remove a Loot Finder location** → update `LOCATION_DEFS` in `scripts/lib/parseSiteLoot.mjs` and `lootLocationTables.json`, then bake `game-site-loot.json`. Chest icons follow that bake.
 2. **Show the chest** when the blueprint `entityClass` appears in any tracked location (crate loot preferred over NPC-only).
 3. **Remove the chest** only when that entity has zero remaining tracked locations after rebake.
 4. Lookup helpers live in `src/lib/lootBlueprintLookup.ts`. Keep crate-over-NPC and `_scitem` alias behavior.
