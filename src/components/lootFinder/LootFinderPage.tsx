@@ -26,7 +26,7 @@ import { shopItemForLoot } from '../../lib/uexCatalog'
 import { UexItemActions } from '../shop/UexItemActions'
 
 const LOCATION_SELECT = locationSelectGroups()
-const GROUP_SORT = ['contested_zone']
+const GROUP_SORT = ['onyx', 'contested_zone']
 
 const CHIP =
   'px-3 py-1.5 text-sm font-medium rounded-lg transition-colors site-btn-shimmer'

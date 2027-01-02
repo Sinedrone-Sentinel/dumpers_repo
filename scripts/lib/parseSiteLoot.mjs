@@ -2,32 +2,24 @@
  * Bake site loot pools (Lazarus, Onyx, OLP/PAF, Contested Zone, Executive Hangar,
  * QV Investigation, Siege of Orison) into game-site-loot.json for Loot Finder.
  *
- * Uses location-true slot presets (not shared V3 catalogs that flatten every tagged config).
+ * Each place reads the table its own map file names (lootLocationTables.json), with that
+ * table's themes, filters and exclusion lists applied.
  * Relative rates are weight shares within each location after the allowlist.
  */
 
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { basename, dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { filterByThemes, resolveThemes, runPoolFilter, themeShares } from './lootThemes.mjs'
+
+const LOCATION_TABLES = JSON.parse(
+  readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'lootLocationTables.json'), 'utf8'),
+)
 
 const SLOT_PRESET_ROOT = 'libs/foundry/records/harvestable/slotpresets'
 const LOOT_ROOT = 'libs/foundry/records/lootgeneration'
 const ENTITY_ROOT = 'libs/foundry/records/entities/scitem'
 const TAG_DB = 'libs/foundry/records/tagdatabase/tagdatabase.tagdatabase.json'
-
-/**
- * Location-true presets (not shared V3 catalogs that list every tagged config type).
- * V3SlotPreset_* files include Ship Weapon / Ship Missile configs that only apply when
- * a spawn carries those tags — flattening them made ship guns appear at every site.
- *
- * OLP + PAF share one Orbageddon pool (bit-identical) — one member-facing location.
- */
-const ORBAGEDDON_PRESETS = [
-  'lootgeneration_slotpreset_orbageddon.json',
-  'orb_orbitalplatform_ext.json',
-  'orb_orbitalplatform_int.json',
-  'orb_dishalignmentfacility.json',
-  'orbageddon/orb_warehouse_multiconfig.json',
-]
 
 const LOADOUT_BUNDLE_ROOT = 'libs/foundry/records/loadoutkits/pu_loadoutbundles'
 const CHARACTER_LOADOUT_ROOT = 'character-loadouts'
@@ -38,18 +30,25 @@ const LOCATION_DEFS = [
     label: 'Lazarus',
     group: null,
     systems: ['Pyro'],
-    poolId: 'asddelving',
-    presets: ['lootgeneration_slotpreset_asddelving.json'],
+    poolId: 'stormbreaker_lab',
     loadoutFolders: ['associated_science_and_development'],
   },
   {
     id: 'onyx',
-    label: 'Onyx',
-    group: null,
+    label: 'Onyx Engineering & Research',
+    group: 'onyx',
+    groupLabel: 'Onyx',
     systems: ['Stanton'],
-    poolId: 'welcometonyx',
-    // No non-V3 WelcomeToOnyx preset in extract — use V3 but skip Ship Weapon/Missile configs.
-    presets: ['v3slotpreset_welcometonyx.json'],
+    poolId: 'asddelving',
+    loadoutFolders: ['associated_science_and_development'],
+  },
+  {
+    id: 'onyx_science',
+    label: 'Onyx Science Wing',
+    group: 'onyx',
+    groupLabel: 'Onyx',
+    systems: ['Stanton'],
+    poolId: 'asddelving_sciencewing',
     loadoutFolders: ['associated_science_and_development'],
   },
   {
@@ -58,7 +57,6 @@ const LOCATION_DEFS = [
     group: null,
     systems: ['Stanton'],
     poolId: 'orbageddon',
-    presets: ORBAGEDDON_PRESETS,
     loadoutFolders: ['criminal_gang', 'outlaws'],
   },
   {
@@ -68,10 +66,6 @@ const LOCATION_DEFS = [
     groupLabel: 'Contested Zone',
     systems: ['Pyro'],
     poolId: 'contestedzone_checkmate',
-    presets: [
-      'contestedzones/contestedzone_1a.json',
-      'contestedzones/contestedzone_1a_rewardroom_001.json',
-    ],
     loadoutFolders: ['contested_zones', 'pyro_generic_outlaw'],
   },
   {
@@ -81,11 +75,6 @@ const LOCATION_DEFS = [
     groupLabel: 'Contested Zone',
     systems: ['Pyro'],
     poolId: 'contestedzone_orbituary',
-    // 1b reward room is the only Contested Zone preset with Components_ShipWeapons.
-    presets: [
-      'contestedzones/contestedzone_1a.json',
-      'contestedzones/contestedzone_1b_rewardroom_002.json',
-    ],
     loadoutFolders: ['contested_zones', 'rough_and_ready'],
   },
   {
@@ -95,7 +84,6 @@ const LOCATION_DEFS = [
     groupLabel: 'Contested Zone',
     systems: ['Pyro'],
     poolId: 'contestedzone_ruin',
-    presets: ['contestedzones/ghostarena_01.json'],
     loadoutFolders: ['contested_zones', 'headhunters'],
   },
   {
@@ -104,7 +92,6 @@ const LOCATION_DEFS = [
     group: null,
     systems: ['Pyro'],
     poolId: 'executive_hangar',
-    presets: ['asteroidbases/asteroidbase_exec_hangar_001.json'],
     loadoutFolders: [],
   },
   {
@@ -112,8 +99,7 @@ const LOCATION_DEFS = [
     label: 'QV Investigation',
     group: null,
     systems: ['Nyx'],
-    poolId: 'kaboos',
-    presets: ['lootgeneration_slotpreset_kaboos.json'],
+    poolId: 'welcometonyx',
     loadoutFolders: [],
   },
   {
@@ -122,8 +108,6 @@ const LOCATION_DEFS = [
     group: null,
     systems: ['Stanton'],
     poolId: 'soo',
-    // Event-only V3 preset (weapons caches + SOO event armour tables). Skip Ship Weapon/Missile configs.
-    presets: ['v3slotpreset_soo.json'],
     loadoutFolders: ['xenothreat'],
   },
 ]
@@ -410,7 +394,9 @@ function buildEntityIndex(extractedRoot, localization, tagHierarchy) {
     for (const t of expanded) addTag(t, key)
   }
 
-  return { byKey, byTag }
+  const neverLootTag = [...tagHierarchy.byId.values()].find((tag) => tag.name === NEVER_LOOT_TAG)?.id
+  if (!neverLootTag) throw new Error(`The game files no longer have the ${NEVER_LOOT_TAG} tag`)
+  return { byKey, byTag, neverLootTag }
 }
 
 function matchesTags(entity, positiveIds, negativeIds) {
@@ -423,6 +409,9 @@ function matchesTags(entity, positiveIds, negativeIds) {
   }
   return true
 }
+
+/** Tagged by the game as never generated: subscriber, concierge, promotional and reward-only items. */
+const NEVER_LOOT_TAG = 'CannotGenerateAsLoot'
 
 function dnfIds(term) {
   const positive = []
@@ -438,7 +427,12 @@ function dnfIds(term) {
   return { positive, negative }
 }
 
+/** Items a loot table can generate from tags. Racks and fixed spawns do not go through here. */
 function entitiesMatchingTags(index, positive, negative) {
+  return entitiesWithTags(index, positive, negative).filter((entity) => !entity.tags.has(index.neverLootTag))
+}
+
+function entitiesWithTags(index, positive, negative) {
   if (!positive.length) {
     // negative-only: scan is expensive; return empty for safety unless negative alone
     const out = []
@@ -533,194 +527,24 @@ function resolveFixedEntity(slot, extractedRoot, index, cache) {
   return results
 }
 
-function parseSecondaryLayers(secondaryChoices, extractedRoot, cache) {
-  if (!secondaryChoices) return []
-  const layers = []
-  const type = secondaryChoices._Type_ || ''
-  let layerRefs = []
-  if (type.includes('MultiLayer')) {
-    const multi = loadJsonRef(secondaryChoices.multiLayerRecord, extractedRoot, cache)
-    layerRefs = multi?._RecordValue_?.layers || []
-  } else if (type.includes('SingleLayer')) {
-    layerRefs = [secondaryChoices.singleLayerRecord || secondaryChoices.layerRecord].filter(Boolean)
-  }
-
-  for (const ref of layerRefs) {
-    const layerJson = typeof ref === 'string' ? loadJsonRef(ref, extractedRoot, cache) : null
-    const choices = layerJson?._RecordValue_?.choices || []
-    const parsed = []
-    for (const choice of choices) {
-      const sel = choice.selector
-      if (sel?._Type_?.includes('Tags')) {
-        const { positive, negative } = dnfIds(sel.tags)
-        parsed.push({ name: choice.name, weight: Number(choice.weight) || 0, positive, negative })
-      }
-    }
-    if (parsed.length) layers.push(parsed)
-  }
-  return layers
+function mustLoad(ref, extractedRoot, cache) {
+  const record = loadJsonRef(ref, extractedRoot, cache)
+  if (!record) throw new Error(`Loot record is missing: ${ref}`)
+  return record
 }
 
-function secondaryWeight(entity, layers) {
-  if (!layers.length) return 1
-  let weight = 1
-  for (const layer of layers) {
-    let best = null
-    for (const choice of layer) {
-      if (matchesTags(entity, choice.positive, choice.negative)) {
-        if (best == null || choice.weight > best) best = choice.weight
-      }
-    }
-    if (best == null || best <= 0) return 0
-    weight *= best
-  }
-  return weight
+/** Theme categories in the order the game applies them. */
+function themeCategoryOrder(extractedRoot) {
+  const params = readJson(join(extractedRoot, LOOT_ROOT, 'lootgenerationglobalparams.json'))
+  const order = (params?._RecordValue_?.themeCategoryOrdering?.tags || []).map(tagId).filter(Boolean)
+  if (!order.length) throw new Error('Loot theme order is missing from the game files')
+  return order
 }
 
-function evalPoolFilterNode(node, extractedRoot, cache, entity, depth = 0) {
-  if (!node || depth > 12) return true
-  const type = node._Type_ || ''
-
-  if (type === 'PoolFilter_Sequence') {
-    // Sequence is handled by caller with modes; bare sequence without modes = all must pass
-    return (node.filters || []).every((f) => {
-      const inner = f.filter || f
-      return evalPoolFilterNode(inner, extractedRoot, cache, entity, depth + 1)
-    })
-  }
-
-  if (type === 'PoolFilterInstance') {
-    return evalPoolFilterNode(node.filter, extractedRoot, cache, entity, depth + 1)
-  }
-
-  if (type === 'PoolFilter_RecordRef') {
-    const rec = loadJsonRef(node.filterRecord, extractedRoot, cache)
-    return evalPoolFilterNode(rec?._RecordValue_?.filter, extractedRoot, cache, entity, depth + 1)
-  }
-
-  if (type === 'PoolFilter_Tags') {
-    const { positive, negative } = dnfIds(node.tagFilter)
-    return matchesTags(entity, positive, negative)
-  }
-
-  // Unknown filter types: do not exclude
-  return true
-}
-
-function applyPoolFilter(candidates, filterRef, extractedRoot, cache) {
-  if (!filterRef) return candidates
-  const rec = loadJsonRef(filterRef, extractedRoot, cache)
-  const root = rec?._RecordValue_?.filter
-  if (!root) return candidates
-
-  if (root._Type_ !== 'PoolFilter_Sequence') {
-    return candidates.filter((ent) => evalPoolFilterNode(root, extractedRoot, cache, ent))
-  }
-
-  let result = [...candidates]
-  const original = candidates
-  for (const instance of root.filters || []) {
-    const mode = instance.mode || 'Cumulative'
-    const filterNode = instance.filter || instance
-    if (mode === 'Additive') {
-      const added = original.filter((ent) => evalPoolFilterNode(filterNode, extractedRoot, cache, ent))
-      const keys = new Set(result.map((e) => e.key))
-      for (const ent of added) {
-        if (!keys.has(ent.key)) {
-          result.push(ent)
-          keys.add(ent.key)
-        }
-      }
-    } else {
-      result = result.filter((ent) => evalPoolFilterNode(filterNode, extractedRoot, cache, ent))
-    }
-  }
-  return result
-}
-
-function expandArchetypeV3(archetype, index, extractedRoot, cache) {
-  // returns [{ entity, weight }]
-  const type = archetype?._Type_ || ''
-  let entries = []
-  if (type === 'LootArchetypeV3_RecordRef') {
-    const rec = loadJsonRef(archetype.lootArchetypeRecord, extractedRoot, cache)
-    entries = rec?._RecordValue_?.lootArchetype?.entries || []
-  } else if (type === 'LootArchetypeV3') {
-    entries = archetype.entries || []
-  }
-
-  const weighted = []
-  let entryWeightSum = 0
-  const resolvedEntries = []
-
-  for (const entry of entries) {
-    const entryWeight = Number(entry.weight) || 0
-    if (entryWeight <= 0) continue
-    const sel = entry.selector
-    let ents = []
-    if (sel?._Type_?.includes('EntityClasses')) {
-      const list = sel.entityClasses?.entityClasses || []
-      for (const ref of list) {
-        const key = entityClassFromRef(ref)
-        const ent = key ? index.byKey.get(key) : null
-        if (ent) ents.push(ent)
-      }
-    } else if (sel?._Type_?.includes('Tags')) {
-      const { positive, negative } = dnfIds(sel.tags)
-      ents = entitiesMatchingTags(index, positive, negative)
-    }
-    if (!ents.length) continue
-    entryWeightSum += entryWeight
-    resolvedEntries.push({ entryWeight, ents })
-  }
-
-  for (const { entryWeight, ents } of resolvedEntries) {
-    const share = entryWeightSum > 0 ? entryWeight / entryWeightSum : 0
-    const per = share / ents.length
-    for (const ent of ents) weighted.push({ entity: ent, weight: per })
-  }
-  return weighted
-}
-
-function expandLootTableV3(tableRef, index, extractedRoot, cache, poolFilterRef, secondaryLayers) {
-  const rec = loadJsonRef(tableRef, extractedRoot, cache)
-  const entries = rec?._RecordValue_?.lootTable?.lootArchetypes || []
-  const out = new Map() // key -> weight
-
-  let tableWeightSum = 0
-  const resolved = []
-  for (const entry of entries) {
-    const w = Number(entry.weight) || 0
-    if (w <= 0) continue
-    const archWeights = expandArchetypeV3(entry.archetype, index, extractedRoot, cache)
-    if (!archWeights.length) continue
-    tableWeightSum += w
-    resolved.push({ w, archWeights })
-  }
-
-  for (const { w, archWeights } of resolved) {
-    const tableShare = tableWeightSum > 0 ? w / tableWeightSum : 0
-    for (const { entity, weight: archShare } of archWeights) {
-      let candidates = [entity]
-      candidates = applyPoolFilter(candidates, poolFilterRef, extractedRoot, cache)
-      if (!candidates.length) continue
-      const ent = candidates[0]
-      const sec = secondaryWeight(ent, secondaryLayers)
-      if (sec <= 0) continue
-      if (!ent.kind) continue
-      const add = tableShare * archShare * sec
-      out.set(ent.key, (out.get(ent.key) || 0) + add)
-    }
-  }
-
-  // Re-run with pool filter applied before secondary for tag-selected pools:
-  // When expandArchetype returns many ents, filter the set as a group for better Additive behavior.
-  // The per-entity path above is correct for EntityClasses; for large tag sets we redo:
-  return out
-}
-
-function expandLootTableV3Grouped(tableRef, index, extractedRoot, cache, poolFilterRef, secondaryLayers) {
-  const rec = loadJsonRef(tableRef, extractedRoot, cache)
+function expandLootTableV3Grouped(tableRef, index, extractedRoot, cache, poolFilterRef, themes) {
+  const load = (ref) => loadJsonRef(ref, extractedRoot, cache)
+  const slotFilter = poolFilterRef ? mustLoad(poolFilterRef, extractedRoot, cache)._RecordValue_?.filter : null
+  const rec = mustLoad(tableRef, extractedRoot, cache)
   const entries = rec?._RecordValue_?.lootTable?.lootArchetypes || []
   const out = new Map()
 
@@ -733,10 +557,12 @@ function expandLootTableV3Grouped(tableRef, index, extractedRoot, cache, poolFil
     const type = entry.archetype?._Type_ || ''
     let archEntries = []
     if (type === 'LootArchetypeV3_RecordRef') {
-      const archRec = loadJsonRef(entry.archetype.lootArchetypeRecord, extractedRoot, cache)
+      const archRec = mustLoad(entry.archetype.lootArchetypeRecord, extractedRoot, cache)
       archEntries = archRec?._RecordValue_?.lootArchetype?.entries || []
     } else if (type === 'LootArchetypeV3') {
       archEntries = entry.archetype.entries || []
+    } else {
+      throw new Error(`Unknown loot archetype type: ${type}`)
     }
 
     const archBucket = []
@@ -755,15 +581,14 @@ function expandLootTableV3Grouped(tableRef, index, extractedRoot, cache, poolFil
       } else if (sel?._Type_?.includes('Tags')) {
         const { positive, negative } = dnfIds(sel.tags)
         ents = entitiesMatchingTags(index, positive, negative)
+      } else {
+        throw new Error(`Unknown loot selector type: ${sel?._Type_}`)
       }
-      ents = applyPoolFilter(ents, poolFilterRef, extractedRoot, cache)
-      const weightedEnts = []
-      for (const ent of ents) {
-        if (!ent.kind) continue
-        const sec = secondaryWeight(ent, secondaryLayers)
-        if (sec <= 0) continue
-        weightedEnts.push({ ent, sec })
-      }
+      ents = runPoolFilter(slotFilter, filterByThemes(ents, themes, load), load)
+      const shares = themeShares(ents, themes)
+      const weightedEnts = ents
+        .filter((ent) => ent.kind && shares.has(ent.key))
+        .map((ent) => ({ ent, sec: shares.get(ent.key) }))
       if (!weightedEnts.length) continue
       const secSum = weightedEnts.reduce((s, x) => s + x.sec, 0)
       archSum += aw
@@ -789,7 +614,7 @@ function expandLootTableV3Grouped(tableRef, index, extractedRoot, cache, poolFil
 }
 
 function expandClassicLootTable(tableRef, index, extractedRoot, cache) {
-  const rec = loadJsonRef(tableRef, extractedRoot, cache)
+  const rec = mustLoad(tableRef, extractedRoot, cache)
   const archetypes = rec?._RecordValue_?.lootArchetypes || []
   const out = new Map()
   let sum = 0
@@ -802,6 +627,8 @@ function expandClassicLootTable(tableRef, index, extractedRoot, cache) {
     if (!arch) continue
     const primary = arch.primaryOrGroup?.entries || []
     const secondaryGroups = arch.secondaryOrGroups || []
+    // Tags this archetype never drops, such as another place's event gear.
+    const excluded = (arch.excludedTags?.tags || []).map(tagId).filter(Boolean)
 
     const ents = []
     for (const entry of primary) {
@@ -810,7 +637,7 @@ function expandClassicLootTable(tableRef, index, extractedRoot, cache) {
       const positive = [primaryTag, ...add.positive].filter(Boolean)
       const matches = entitiesMatchingTags(index, positive, add.negative)
       for (const ent of matches) {
-        if (!ent.kind) continue
+        if (!ent.kind || excluded.some((id) => ent.tags.has(id))) continue
         let secMul = 1
         for (const group of secondaryGroups) {
           let best = null
@@ -848,37 +675,43 @@ function expandClassicLootTable(tableRef, index, extractedRoot, cache) {
 }
 
 function collectSlotsFromConfig(subConfig, extractedRoot, cache) {
-  if (!subConfig) return { slots: [], initialProb: 1 }
+  if (!subConfig) return { slots: [], initialProb: 1, themes: [] }
   if (subConfig._Type_ === 'SubHarvestableConfigSingleManual') {
     const manual = subConfig.subConfigManual || {}
     return {
       slots: manual.subHarvestables || [],
       initialProb: Number(manual.initialSlotsProbability) || 1,
+      themes: manual.lootThemes || [],
     }
   }
   if (subConfig._Type_ === 'SubHarvestableConfigSingleRef') {
-    const rec = loadJsonRef(subConfig.subConfigRef, extractedRoot, cache)
+    const rec = mustLoad(subConfig.subConfigRef, extractedRoot, cache)
     const cfg = rec?._RecordValue_?.subConfig || {}
     return {
       slots: cfg.subHarvestables || [],
       initialProb: Number(cfg.initialSlotsProbability) || 1,
+      themes: cfg.lootThemes || [],
     }
   }
-  return { slots: [], initialProb: 1 }
+  throw new Error(`Unknown loot container type: ${subConfig._Type_}`)
 }
 
 function accumulatePool(presetPaths, extractedRoot, index, cache) {
   /** @type {Map<string, number>} */
   const weights = new Map()
+  const load = (ref) => loadJsonRef(ref, extractedRoot, cache)
+  const categoryOrder = themeCategoryOrder(extractedRoot)
 
   for (const rel of presetPaths) {
     const presetPath = join(extractedRoot, SLOT_PRESET_ROOT, rel)
     const preset = readJson(presetPath)
-    const tagged = preset?._RecordValue_?.multiConfig?.taggedConfigs || []
+    if (!preset) throw new Error(`Loot table is missing: ${rel}`)
+    const multiConfig = preset._RecordValue_?.multiConfig
+    const tagged = multiConfig?.taggedConfigs || []
     for (const config of tagged) {
       const name = String(config.name || '')
       if (SKIP_CONFIG_NAME.test(name)) continue
-      const { slots, initialProb } = collectSlotsFromConfig(config.subConfig, extractedRoot, cache)
+      const { slots, initialProb, themes: containerThemes } = collectSlotsFromConfig(config.subConfig, extractedRoot, cache)
       if (!slots.length) continue
 
       const slotWeightSum = slots.reduce((s, slot) => s + (Number(slot.relativeProbability) || 0), 0) || slots.length
@@ -892,14 +725,19 @@ function accumulatePool(presetPaths, extractedRoot, index, cache) {
         if (mass <= 0) continue
 
         if (lootConfig?.lootTableV3) {
-          const layers = parseSecondaryLayers(lootConfig.lootConstraints?.secondaryChoices, extractedRoot, cache)
+          const themes = resolveThemes(
+            [multiConfig.lootThemes, containerThemes, lootConfig.lootConstraints?.themes],
+            categoryOrder,
+            load,
+          )
+          if (lootConfig.lootConstraints?.secondaryChoices) throw new Error(`Unread loot choices on ${rel} ${name}`)
           const distributed = expandLootTableV3Grouped(
             lootConfig.lootTableV3,
             index,
             extractedRoot,
             cache,
             lootConfig.lootConstraints?.poolFilter,
-            layers,
+            themes,
           )
           for (const [key, w] of distributed) {
             weights.set(key, (weights.get(key) || 0) + mass * w)
@@ -1107,7 +945,9 @@ export function parseSiteLoot(options = {}) {
 
     if (pools.has(loc.poolId)) continue
     console.log(`  Pool ${loc.poolId} (${loc.label})...`)
-    const weights = accumulatePool(loc.presets, extractedRoot, index, cache)
+    const presets = [...new Set((LOCATION_TABLES[loc.id] || []).map((table) => table.preset))]
+    if (!presets.length) throw new Error(`No proven loot table for ${loc.id}`)
+    const weights = accumulatePool(presets, extractedRoot, index, cache)
     pools.set(loc.poolId, weights)
     console.log(`    ${weights.size} weighted keys before allowlist join`)
   }
@@ -1227,8 +1067,10 @@ export function parseSiteLoot(options = {}) {
 
   return {
     _source:
-      'Star Citizen Game Files (site loot slot presets + NPC loadout worn gear; location-true presets)',
+      'Star Citizen Game Files (loot table named by each map file, with its themes and exclusions, plus NPC loadout worn gear)',
     _extracted: new Date().toISOString(),
+    /** Must match game-build-version.json. Checked by audit-site-loot. */
+    gameBuild: options.gameBuild ?? null,
     locationTypes,
     items: itemList,
     byLocation,

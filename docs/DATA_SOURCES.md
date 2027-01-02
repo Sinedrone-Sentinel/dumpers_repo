@@ -162,6 +162,7 @@ Located in `/scripts/`:
 | `fetch-ship-rentals.mjs` | Refresh UEX ship rental counters and prices → `ship-rentals.json` (`npm run fetch-ship-rentals`). Every patch, after parse |
 | `validate-blueprints.mjs` | Sanity-check `game-blueprints.json` after parse |
 | `audit-blueprint-links.mjs` | Fail if any mission blueprint link differs from the raw game files, or the extract is not the installed build |
+| `audit-site-loot.mjs` | Fail if a Loot Finder place uses a table its map file does not name, lists another place's event gear, or was not rebuilt for this patch. Prints what changed since the last one |
 | `audit-mission-verified.mjs` | Fail if any mission's Verified / Unverified state differs from the raw game files |
 | `audit-blueprint-missions.mjs` | Fail if any mission faction is Unknown / unresolved; also system + title checks |
 | `verify-dfp-spotcheck.mjs` | Spot-check DFP engine output against catalog |

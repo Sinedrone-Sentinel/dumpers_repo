@@ -62,7 +62,9 @@ const catalogs = {
   shipByClass: mapByClass(shipItems?.items),
 }
 
-const data = parseSiteLoot({ extractedRoot: EXTRACTED, localization, catalogs })
+const build = loadJson('game-build-version.json')
+const gameBuild = build?.launcherVersion || build?.version || null
+const data = parseSiteLoot({ extractedRoot: EXTRACTED, localization, catalogs, gameBuild })
 writeFileSync(OUT, JSON.stringify(data, null, 2))
 console.log(`Wrote ${OUT}`)
 console.log(JSON.stringify(data.summary, null, 2))

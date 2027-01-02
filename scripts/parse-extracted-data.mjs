@@ -5612,6 +5612,7 @@ async function main() {
     extractedRoot: EXTRACTED_DATA,
     localization,
     catalogs: { fpsByClass, componentByClass, blueprintByClass, shipByClass },
+    gameBuild: gameBuildInfo?.launcherVersion || gameBuildInfo?.version || null,
   })
   saveJson('game-site-loot.json', siteLoot)
   console.log(

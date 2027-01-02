@@ -4093,6 +4093,108 @@ check(
   'a controller that flips 1 and 7 is ignored, and another controller still counts',
 )
 
+// Loot themes: each place keeps its own gear and drops everyone else's
+{
+  const themes = await import(pathToFileURL(path.join(root, 'scripts/lib/lootThemes.mjs')).href)
+  const tag = (id) => ({ _RecordId_: id })
+  const item = (key, ...tags) => ({ key, tags: new Set(tags) })
+  const tags = (yes, no = []) => ({ _Type_: 'PoolFilter_Tags', tagFilter: { positiveTags: yes.map(tag), negativeTags: no.map(tag) } })
+  const step = (mode, filter) => ({ _Type_: 'PoolFilterInstance', mode, filter })
+  const sequence = (...filters) => ({ _Type_: 'PoolFilter_Sequence', filters })
+  const choice = (weight, yes, no = [], subThemeModifier = null) => ({
+    weight,
+    subThemeModifier,
+    selector: { _Type_: 'LootV3SecondaryChoiceEntrySelector_Tags', tags: { positiveTags: yes.map(tag), negativeTags: no.map(tag) } },
+  })
+  const theme = (category, poolFilters, ...choices) => ({
+    _RecordValue_: {
+      theme: { _Type_: 'LootTheme_Manual', tags: { tags: [tag(category)] }, poolFilters, secondaryChoices: choices.length ? [{ choices }] : [] },
+    },
+  })
+  const pool = [
+    item('plain', 'common'),
+    item('here', 'common', 'event', 'event-here'),
+    item('there', 'common', 'event', 'event-there'),
+    item('faction-ours', 'common', 'faction', 'faction-ours'),
+    item('faction-theirs', 'common', 'faction', 'faction-theirs'),
+    item('untagged'),
+  ]
+  const keys = (list) => list.map((entry) => entry.key).sort().join()
+  const store = {
+    event: theme('cat-event', sequence(step('Cumulative', tags([], ['event'])), step('Additive', tags(['event-here'])))),
+    faction: theme(
+      'cat-faction',
+      // A sequence inside a sequence, the way the faction themes are written
+      sequence(step('Cumulative', sequence(step('Cumulative', tags([], ['faction'])), step('Additive', tags(['faction-ours']))))),
+      choice(0.25, ['faction-ours'], [], {
+        _Type_: 'LootSubThemeModifier_Ignore',
+        themesToIgnore: { tags: { terms: [{ positiveTags: [tag('cat-flavour')] }] } },
+      }),
+      choice(1, [], ['faction-ours'])
+    ),
+    flavour: theme('cat-flavour', sequence(), choice(9, ['fancy']), choice(1, [], ['fancy'])),
+    rarity: theme('cat-rarity', sequence(), choice(100, ['common'])),
+  }
+  const load = (ref) => store[ref]
+  const order = ['cat-event', 'cat-rarity', 'cat-faction', 'cat-flavour']
+  const active = themes.resolveThemes([['flavour', 'faction', 'event'], ['rarity'], ['rarity']], order, load)
+  check(active.map((entry) => entry.category).join() === order.join(), 'loot themes run in the game order, and one set twice counts once')
+  const left = themes.filterByThemes(pool, active, load)
+  check(
+    keys(left) === 'faction-ours,here,plain,untagged',
+    'a place keeps its own event and faction gear and drops the rest, nested filters included'
+  )
+  // Two common items and one common faction item: the faction group is picked first
+  const shares = themes.themeShares(
+    [item('fancy', 'common', 'fancy'), item('drab', 'common'), item('crew', 'common', 'faction-ours'), item('untagged')],
+    active
+  )
+  const near = (value, want) => Math.abs(value - want) < 1e-9
+  check(
+    near(shares.get('crew'), 0.25 / 1.25) && near(shares.get('fancy'), 0.8 * 0.9) && near(shares.get('drab'), 0.8 * 0.1),
+    'each layer picks a group by weight, and faction gear skips the flavour layer'
+  )
+  check(!shares.has('untagged'), 'an item that fits no rarity cannot drop')
+  const crowd = themes.themeShares([...Array(50)].map((_, i) => item(`c${i}`, 'common')).concat(item('crew', 'common', 'faction-ours')), active)
+  check(near(crowd.get('crew'), 0.2), 'a group keeps its chance however many items are in the others')
+  const fails = (run) => {
+    try {
+      run()
+      return false
+    } catch {
+      return true
+    }
+  }
+  check(
+    fails(() => themes.runPoolFilter({ _Type_: 'PoolFilter_New' }, pool, load)) &&
+      fails(() => themes.runPoolFilter(sequence(step('Sideways', tags(['event']))), pool, load)) &&
+      fails(() => themes.resolveThemes([['missing']], order, load)),
+    'an unknown loot rule stops the parse instead of being ignored'
+  )
+
+  const siteLoot = JSON.parse(readFileSync(path.join(root, 'src/data/game-site-loot.json'), 'utf8'))
+  const share = (place, set) =>
+    siteLoot.byLocation[place].filter((entry) => entry.kind !== 'npc_gear' && entry.displayName.startsWith(set)).reduce((sum, entry) => sum + entry.ratePct, 0)
+  for (const [place, set] of [
+    ['lazarus', 'Stirling'],
+    ['onyx', 'Geist'],
+    ['onyx_science', 'Corbel'],
+    ['olp_paf', 'Antium'],
+    ['qv_investigation', 'Testudo'],
+    ['siege_of_orison', 'BUL-H4'],
+  ]) {
+    const elsewhere = ['lazarus', 'onyx', 'onyx_science', 'olp_paf', 'qv_investigation', 'siege_of_orison'].filter((id) => id !== place)
+    check(
+      elsewhere.every((id) => share(place, set) > 10 * share(id, set)),
+      `${set} gear belongs to ${place}, not the other sites`
+    )
+  }
+  check(
+    siteLoot.locationTypes.every((place) => siteLoot.byLocation[place.id].length > 0),
+    'every Loot Finder place has loot'
+  )
+}
+
 const lootLookup = await import(pathToFileURL(path.join(outDir, 'lootBlueprintLookup.mjs')).href)
 {
   const crate = {
